@@ -66,7 +66,7 @@ def test_vat_declaration_carryover_and_reverse_charge():
         {"number": "S1", "vat_treatment": "domestic_23", "net_pln": "1000.00", "vat_pln": "230.00"},
         {"number": "S2", "vat_treatment": "services_eu_28b", "net_pln": "5000.40", "counterparty_vat_id": "DE123"},
         {"number": "C1", "vat_treatment": "other", "net_pln": "100.00", "vat_pln": "23.00"},
-        {"number": "C2", "vat_treatment": "import_services_28b", "net_pln": "200.00", "vat_pln": "46.00"},
+        {"number": "C2", "vat_treatment": "import_services_eu_28b", "net_pln": "200.00", "vat_pln": "46.00"},
         {"number": "C3", "vat_treatment": "no_deduction", "net_pln": "50.00", "vat_pln": "11.50"},
     ]
     r = vat.declaration(entries, carryover_from_previous="150")

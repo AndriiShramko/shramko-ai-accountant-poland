@@ -1,7 +1,7 @@
 # Mapping of register "vat_treatment" codes to JPK_V7M declaration fields (P_xx).
 # status: unverified until checked against the current JPK_V7M schema and the
 # "broszura informacyjna dotycząca struktury JPK_VAT z deklaracją" of the Ministry of Finance.
-status: unverified
+status: observed   # field numbers confirmed against the MF JPK_VAT brochure (from 1.02.2026); XSD check pending
 schema: "JPK_V7M(3)"
 sales:
   domestic_23: {net: P_19, vat: P_20}
@@ -16,8 +16,10 @@ sales:
 reverse_charge_purchases:            # output VAT due by the buyer and, if deductible, the same amount as input VAT
   wnt:                    {net: P_23, vat: P_24, input: [P_42, P_43], vat_ue: B}
   import_goods_33a:       {net: P_25, vat: P_26, input: [P_42, P_43]}
-  import_services_other:  {net: P_27, vat: P_28, input: [P_42, P_43]}
-  import_services_28b:    {net: P_29, vat: P_30, input: [P_42, P_43]}
+  import_services_non_eu: {net: P_27, vat: P_28, input: [P_42, P_43]}   # supplier seated outside the EU (e.g. US, UK)
+  import_services_eu_28b: {net: P_29, vat: P_30, input: [P_42, P_43]}   # supplier is an EU VAT taxpayer, art. 28b
+# Record-level markers (ewidencja): DI = foreign document (WNT, import of services),
+# BFK = invoice issued outside KSeF, NrKSeF = KSeF number, IMP = import of goods.
 purchases:
   fixed_assets:           {net: P_40, vat: P_41}
   other:                  {net: P_42, vat: P_43}

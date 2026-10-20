@@ -13,4 +13,4 @@ Public, generic repository. The taxpayer's data never enters it.
 8. **Tokens:** scripts first; Sonnet by default; Opus for law interpretation and planning; Haiku only for closed labels with validators, never as a judge; ≤3 agents in parallel; no verification fan-out.
 
 ## Map
-`shramko_ksiegowy/` engine · `rulebook/pl/` rules as data (+ schemas, watch sources) · `.claude/skills/ksiegowy*` skill family (canon; copy to `~/.claude/skills/`) · `scripts/` collect adapters, watcher, privacy gate · `docs/` · `tests/` (`pytest -q`).
+`shramko_ksiegowy/` engine (+ `ledger.py` the books: SQLite outside git, append-only; `dashboard.py` the owner's page on 127.0.0.1) · `rulebook/pl/` rules as data (+ schemas, watch sources) · `.claude/skills/ksiegowy*` skill family (canon; copy to `~/.claude/skills/`) · `scripts/` collect adapters, watcher, privacy gate · `docs/` · `tests/` (`pytest -q`).

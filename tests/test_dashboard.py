@@ -61,6 +61,8 @@ def test_page_content(setup):
     for acc in (TAX_ACC, ZUS_ACC):                                       # negative control: no full number
         assert "".join(c for c in acc if c.isdigit()) not in digits
     assert "<script" not in page.lower() and "http://" not in page and "https://" not in page
+    assert "<h3>2026-03</h3>" not in page          # a period known only from a payment is not a book period
+    assert "PIT 03 arrears + interest 2026-03" not in page   # own label, no period appended
 
 
 def test_overdue_and_paid_states(setup):

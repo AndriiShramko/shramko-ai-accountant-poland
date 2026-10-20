@@ -36,7 +36,7 @@ TEXT = {
     "en": {
         "title": "Shramko AI Accountant — the books", "local": "local page · {host} only · built {ts} · ledger {ledger}",
         "deadlines": "Deadlines this month", "pay": "How much, where, by when", "periods": "Periods",
-        "questions": "Open questions", "none": "nothing", "date": "Date", "what": "What", "period": "Period",
+        "questions": "Open questions", "question": "question", "none": "nothing", "date": "Date", "what": "What", "period": "Period",
         "amount": "Amount, PLN", "where": "Where", "by": "By", "status": "Status", "source": "Source",
         "pit": "PIT advance (skala)", "zus": "ZUS (social + health)", "vat": "VAT (JPK_V7M)", "other": "Payment",
         "file": "Submit JPK_V7M", "file_ue": "Submit JPK_V7M + VAT-UE", "paid": "paid {d}", "to_pay": "to pay",
@@ -59,7 +59,7 @@ TEXT = {
     "ru": {
         "title": "Shramko AI Accountant — книги", "local": "локальная страница · только {host} · собрано {ts} · книга {ledger}",
         "deadlines": "Сроки в этом месяце", "pay": "Сколько, куда, до какого дня", "periods": "Периоды",
-        "questions": "Открытые вопросы", "none": "нет", "date": "Дата", "what": "Что", "period": "Период",
+        "questions": "Открытые вопросы", "question": "вопрос", "none": "нет", "date": "Дата", "what": "Что", "period": "Период",
         "amount": "Сумма, zł", "where": "Куда", "by": "До", "status": "Статус", "source": "Источник",
         "pit": "Аванс PIT (skala)", "zus": "ZUS (соц. + здоровье)", "vat": "НДС (JPK_V7M)", "other": "Платёж",
         "file": "Подать JPK_V7M", "file_ue": "Подать JPK_V7M + VAT-UE", "paid": "оплачено {d}", "to_pay": "к оплате",
@@ -135,6 +135,8 @@ def period_views(led: Ledger) -> list[dict]:
         active = [x for x in docs if not x["void"]]
         filings = led.filings(p)
         filed = {f["form"] for f in filings}
+        if not docs and led.status(p) is None and led.latest_state(p)[0] is None and not filings:
+            continue                             # a period known only from a payment (e.g. old arrears)
         views.append({
             "period": p, "status": led.status(p), "docs": active, "void": len(docs) - len(active),
             "unclassified": sum(not is_classified(x["data"]) for x in active),
@@ -286,15 +288,16 @@ def render(led: Ledger, accounts: dict, today: date, lang: str = "en") -> str:
     first, last = month_bounds(today)
     in_month = lambda s: s and first <= date.fromisoformat(s) <= last  # noqa: E731
     what = lambda o: o["label"] or t.get(o["kind"], t["other"])  # noqa: E731
+    what_p = lambda o: o["label"] or f"{what(o)} {o['period']}"  # noqa: E731
 
     # deadlines of the month
-    dl = [(o["due"], f"{what(o)} {o['period']}", _money(o["amount"]), o["state"],
+    dl = [(o["due"], what_p(o), _money(o["amount"]), o["state"],
            t["paid"].format(d=o["paid_on"]) if o["state"] == "paid" else t[o["state"]]) for o in obl if in_month(o["due"])]
     dl += [(f["due"], f"{t['file_ue'] if f['ue'] else t['file']} {f['period']}", "", f["state"],
             t["filed"].format(u=f["upo"]) if f["state"] == "filed" else t[f["state"]]) for f in files if in_month(f["due"])]
     for q in led.open_decisions():
         if in_month(q["due_date"]):
-            dl.append((q["due_date"], f"{q['topic']}: {q['question']}", "", "to_file", t["questions"]))
+            dl.append((q["due_date"], f"{q['topic']}: {q['question']}", "", "to_file", t["question"]))
     prev = date(first.year - (first.month == 1), (first.month - 2) % 12 + 1, 1).strftime("%Y-%m")
     if prev not in [v["period"] for v in views]:
         from .calendar_pl import monthly_deadline

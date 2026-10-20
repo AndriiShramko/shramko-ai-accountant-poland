@@ -1,0 +1,10 @@
+# SYNTHETIC taxpayer for the JPK_V7M(3) generator. Real data lives in a private file OUTSIDE the repository
+# (see docs/privacy-model.md). The NIP below is invented; it only has a valid checksum.
+nip: "1234563218"
+first_name: Jan
+last_name: Testowy
+birth_date: 1980-01-01
+email: jan.testowy@example.com
+phone: "+48 600 100 200"
+tax_office_code: "0202"      # 4-digit code of the tax office (kod urzedu skarbowego)
+# A company instead of a natural person: drop first_name / last_name / birth_date and give  full_name: "Example Sp. z o.o."

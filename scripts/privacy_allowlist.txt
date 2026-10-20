@@ -1,2 +1,4 @@
 # Public facts the author chose to publish (one per line). Keep this list tiny.
 zmei116@gmail.com
+# Invented NIP used in synthetic examples and tests (valid checksum on purpose, belongs to nobody).
+1234563218

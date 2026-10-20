@@ -1,0 +1,69 @@
+{
+  "_comment": "SYNTHETIC month for the JPK_V7M(3) generator. All names, numbers and amounts are invented.",
+  "period": "2026-10",
+  "purpose": 1,
+  "carryover_from_previous": "150",
+  "sales": [
+    {
+      "number": "FS/2026/10/001",
+      "vat_treatment": "domestic_23",
+      "counterparty_name": "Przykladowa Firma Sp. z o.o.",
+      "counterparty_vat_id": "5260000012",
+      "issue_date": "2026-10-05",
+      "ksef_number": "1234563218-20261005-0100001AF629-AF",
+      "net_pln": "1000.00",
+      "vat_pln": "230.00"
+    },
+    {
+      "number": "FS/2026/10/002",
+      "vat_treatment": "services_eu_28b",
+      "counterparty_name": "Beispiel Media GmbH",
+      "counterparty_vat_id": "DE123456789",
+      "issue_date": "2026-10-12",
+      "sale_date": "2026-10-10",
+      "ksef_number": "1234563218-20261012-0200002BF730-CD",
+      "net_pln": "5000.00",
+      "vat_pln": "0.00"
+    }
+  ],
+  "purchases": [
+    {
+      "number": "INV-US-0001",
+      "vat_treatment": "import_services_non_eu",
+      "counterparty_name": "Example Tools Inc.",
+      "counterparty_country": "US",
+      "issue_date": "2026-10-08",
+      "net_pln": "2000.00",
+      "vat_pln": "460.00"
+    },
+    {
+      "number": "IE-2026-0042",
+      "vat_treatment": "import_services_eu_28b",
+      "counterparty_name": "Sample Cloud Ltd",
+      "counterparty_vat_id": "IE1234567T",
+      "issue_date": "2026-10-09",
+      "net_pln": "3000.00",
+      "vat_pln": "690.00"
+    },
+    {
+      "number": "FV/2026/10/55",
+      "vat_treatment": "other",
+      "counterparty_name": "Dostawca Testowy S.A.",
+      "counterparty_vat_id": "7770000001",
+      "issue_date": "2026-10-14",
+      "ksef_number": "7770000001-20261014-0300003CF831-EF",
+      "net_pln": "400.00",
+      "vat_pln": "92.00"
+    },
+    {
+      "number": "PAR-2026-10-77",
+      "vat_treatment": "other",
+      "counterparty_name": "Sklep Testowy",
+      "counterparty_vat_id": "7770000002",
+      "issue_date": "2026-10-20",
+      "ksef_marker": "BFK",
+      "net_pln": "100.00",
+      "vat_pln": "23.00"
+    }
+  ]
+}

@@ -3,9 +3,9 @@
 ## Status
 - [x] Official XSD + 3 imported schemas stored offline in rulebook/pl/schemas/JPK_V7M_3/ with catalog.json
 - [x] Rulebook: marker rules (MF "stosowanie znaczników") + XSD name check in rulebook/pl/jpk_v7m_fields.yaml
-- [ ] shramko_ksiegowy/jpk_v7m.py: validate() with offline resolver
-- [ ] shramko_ksiegowy/jpk_v7m.py: build_jpk_v7m() (Naglowek, Podmiot1, Deklaracja, Ewidencja)
-- [ ] CLI (python -m shramko_ksiegowy.jpk_v7m)
+- [x] shramko_ksiegowy/jpk_v7m.py: validate() with offline resolver
+- [x] shramko_ksiegowy/jpk_v7m.py: build_jpk_v7m() (Naglowek, Podmiot1, Deklaracja, Ewidencja)
+- [x] CLI (python -m shramko_ksiegowy.jpk_v7m) + examples/*.example.*
 - [ ] tests/test_jpk_v7m.py (synthetic month, control sums, negative control)
 - [ ] docs/jpk-v7m.md + examples/ + requirements.txt + README row
 - [ ] privacy scan clean, pushed to origin main

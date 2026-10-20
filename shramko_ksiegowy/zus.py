@@ -45,12 +45,15 @@ def social(base, on: date, chorobowe: bool = True) -> Social:
     )
 
 
-def health_skala(previous_month_income, on: date) -> Decimal:
-    """9% of the previous month's income, not less than 9% of the minimum base.
+def health_skala(previous_month_income, on: date, social_paid_in_previous_month=ZERO) -> Decimal:
+    """9% of the base, not less than 9% of the minimum base.
+    Base (ustawa o świadczeniach art. 81 ust. 2c): the previous month's income
+    minus the social contributions PAID in that month (when they are deducted
+    from income, not booked as costs).
     `on` is any day of the month the contribution is due FOR. The minimum base
     changes on 1 February (health-contribution year 1.02–31.01)."""
     rules = load(on.year)["zus"]["health"]["skala"]
     rate = d(rules["rate_percent"]) / 100
     minimum = grosze(value_on(rules["minimum_base"], on) * rate)
-    income = max(d(previous_month_income), ZERO)
-    return max(grosze(income * rate), minimum)
+    base = max(d(previous_month_income) - d(social_paid_in_previous_month), ZERO)
+    return max(grosze(base * rate), minimum)

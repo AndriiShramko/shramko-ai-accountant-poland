@@ -61,6 +61,11 @@ def test_health_minimum_switches_on_1_february_not_1_january():
     assert zus.health_skala("0", date(2026, 2, 1)) == D("432.54")
 
 
+def test_health_base_minus_social_paid():
+    # art. 81 ust. 2c: income of the previous month minus social contributions paid in it
+    assert zus.health_skala("10000", date(2026, 10, 1), social_paid_in_previous_month="1000") == D("810.00")
+
+
 def test_vat_declaration_carryover_and_reverse_charge():
     entries = [
         {"number": "S1", "vat_treatment": "domestic_23", "net_pln": "1000.00", "vat_pln": "230.00"},

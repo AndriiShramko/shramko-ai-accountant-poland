@@ -8,7 +8,7 @@
 - [x] CLI (python -m shramko_ksiegowy.jpk_v7m) + examples/*.example.*
 - [x] tests/test_jpk_v7m.py (synthetic month, control sums, negative control)
 - [x] docs/jpk-v7m.md + examples/ + requirements.txt + README row
-- [ ] privacy scan clean, pushed to origin main
+- [x] privacy scan clean, pushed to origin main (e108efc)
 
 ## Decisions
 - Marker for foreign invoices (WNT, import of services): BFK when the foreign invoice is the document, DI (+WEW) when there is no invoice. Source: MF explanatory table

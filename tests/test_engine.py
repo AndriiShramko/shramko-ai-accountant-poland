@@ -55,6 +55,12 @@ def test_health_skala_minimum_and_percentage():
     assert zus.health_skala("10000", date(2026, 10, 1)) == D("900.00")
 
 
+def test_health_minimum_switches_on_1_february_not_1_january():
+    # regression: January belongs to the previous health-contribution year
+    assert zus.health_skala("0", date(2026, 1, 15)) == D("314.96")
+    assert zus.health_skala("0", date(2026, 2, 1)) == D("432.54")
+
+
 def test_vat_declaration_carryover_and_reverse_charge():
     entries = [
         {"number": "S1", "vat_treatment": "domestic_23", "net_pln": "1000.00", "vat_pln": "230.00"},
@@ -70,3 +76,10 @@ def test_vat_declaration_carryover_and_reverse_charge():
     assert f["P_48"] == D("219")            # 150 + 23 + 46
     assert r.to_pay == D("57") and r.carry_forward == D("0")
     assert r.vat_ue == [{"part": "C", "vat_id": "DE123", "net_pln": D("5000.40")}]
+
+
+def test_late_interest():
+    from shramko_ksiegowy.interest import late_interest
+    assert late_interest("1000", date(2026, 4, 20), date(2026, 10, 20)) == D("53")   # 183 days x 10.5%
+    assert late_interest("50", date(2026, 9, 20), date(2026, 10, 20)) == D("0")      # below 8.70 zl
+    assert late_interest("1000", date(2026, 10, 20), date(2026, 10, 20)) == D("0")   # on time

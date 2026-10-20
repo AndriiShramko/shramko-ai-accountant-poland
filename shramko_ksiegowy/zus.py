@@ -5,7 +5,7 @@ from datetime import date
 from decimal import Decimal
 
 from .money import ZERO, d, grosze
-from .rulebook import load, minimum_wage
+from .rulebook import load, minimum_wage, value_on
 
 
 @dataclass(frozen=True)
@@ -46,9 +46,11 @@ def social(base, on: date, chorobowe: bool = True) -> Social:
 
 
 def health_skala(previous_month_income, on: date) -> Decimal:
-    """9% of the previous month's income, not less than 9% of the minimum wage."""
+    """9% of the previous month's income, not less than 9% of the minimum base.
+    `on` is any day of the month the contribution is due FOR. The minimum base
+    changes on 1 February (health-contribution year 1.02–31.01)."""
     rules = load(on.year)["zus"]["health"]["skala"]
     rate = d(rules["rate_percent"]) / 100
-    minimum = grosze(minimum_wage(on) * rate)
+    minimum = grosze(value_on(rules["minimum_base"], on) * rate)
     income = max(d(previous_month_income), ZERO)
     return max(grosze(income * rate), minimum)

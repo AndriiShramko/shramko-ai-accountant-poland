@@ -34,9 +34,18 @@ zus:
   health:
     skala:
       rate_percent: "9.00"
-      minimum_base: minimum_wage        # 2026: 100% of the minimum wage
       base: previous_month_income       # dochód of the previous month
-      status: observed
+      # The health-contribution year runs 1 February – 31 January, so January 2026
+      # still uses the 2025 minimum base.
+      minimum_base:
+        - value: "3499.50"              # 75% x 4666.00 (minimum wage 2025)
+          effective_from: 2025-02-01
+          source: "ustawa o świadczeniach opieki zdrowotnej art. 81 ust. 2 (minimum for 2025)"
+          status: observed
+        - value: "4806.00"              # 100% of the minimum wage 2026
+          effective_from: 2026-02-01
+          source: "ustawa o świadczeniach opieki zdrowotnej art. 81 ust. 2; ZUS communication for 2026"
+          status: observed
     liniowy:
       rate_percent: "4.90"
       status: unverified
@@ -64,6 +73,16 @@ vat:
 
 deadlines:
   weekend_holiday_shift: "Ordynacja podatkowa art. 12 §5 — a deadline falling on Saturday, Sunday or a public holiday moves to the next working day."
+
+late_payment_interest:            # odsetki za zwłokę od zaległości podatkowych (Ordynacja art. 56 §1)
+  rates_percent:
+    - value: "10.50"
+      effective_from: 2026-03-05
+      source: "Obwieszczenie MF z 6.03.2026, M.P. 2026 poz. 269 (200% lombard NBP 4.25% + 2%)"
+      status: verified
+  not_charged_up_to: "8.70"       # art. 54 §1 pkt 5: 3 x fee for a registered letter
+  day_count: 365
+  rounding: ordynacja_art_63
 
 exchange_rates:
   pit: "Art. 11a ust. 1 PIT: NBP average rate from the last working day preceding the day the revenue/cost arises."

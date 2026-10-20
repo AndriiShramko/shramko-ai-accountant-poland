@@ -223,6 +223,7 @@ h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 10px}
 table{border-collapse:collapse;width:100%}th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 th{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
 tr:last-child td{border-bottom:0}td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.nowrap{white-space:nowrap}
 .tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;white-space:nowrap;background:var(--chip)}
 .paid,.filed{background:var(--ok-bg);color:var(--ok)}.to_pay,.to_file{background:var(--warn-bg);color:var(--warn)}
 .overdue{background:var(--bad-bg);color:var(--bad)}.nothing{color:var(--muted)}
@@ -310,7 +311,7 @@ def render(led: Ledger, accounts: dict, today: date, lang: str = "en") -> str:
     ) or f"<tr><td colspan='4' class='note'>{_e(t['none'])}</td></tr>"
 
     pay_html = "".join(
-        f"<tr><td>{_e(what(o))}<div class='note'>{_e(_note(o['note'], t))}</div></td><td>{_e(o['period'])}</td>"
+        f"<tr><td>{_e(what(o))}<div class='note'>{_e(_note(o['note'], t))}</div></td><td class='nowrap'>{_e(o['period'])}</td>"
         f"<td class='num'>{_money(o['amount'])}</td><td>{_account(o['account'], accounts, t)}</td>"
         f"<td>{_when(o['due'], today, t)}</td>"
         f"<td><span class='tag {o['state']}'>{_e(t['paid'].format(d=o['paid_on']) if o['state'] == 'paid' else t[o['state']])}</span></td>"

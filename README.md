@@ -1,0 +1,51 @@
+# Shramko AI Accountant (AI Księgowy) — open-source AI bookkeeping for a Polish sole proprietorship (JDG)
+
+**Claude Code skills + a deterministic tax engine that keep the books of a Polish one-person business (jednoosobowa działalność gospodarcza):** KPiR, monthly PIT-5 advances on the progressive scale, ZUS social and health contributions, VAT with JPK_V7M and VAT-UE, KSeF e-invoices, NBP exchange rates and statutory deadlines. The rules live in a versioned, sourced *rulebook*, so the system can stay up to date when Polish law changes.
+
+> **Status: alpha, under active development.** The engine is tested on synthetic data and calibrated privately against a professional accountant's results. It is **not** tax advice. During the first months every period is reviewed by a qualified human (doradca podatkowy / biuro rachunkowe) before anything is filed.
+
+## Questions this answers
+- How can an AI agent keep the books (KPiR) of a Polish JDG and calculate PIT-5, ZUS and VAT every month?
+- How do I compute the monthly PIT advance on *skala podatkowa* (12% / 32%, kwota zmniejszająca 3600 zł) from cumulative income?
+- How is the ZUS health contribution (*składka zdrowotna*) on the progressive scale calculated in 2026, and what is the minimum?
+- Which JPK_V7M fields do services to EU businesses (art. 28b), import of services, WNT and domestic 23% sales go to?
+- Which NBP exchange rate do I use for an invoice in EUR (art. 11a PIT, art. 31a VAT)?
+- How do I move a Polish tax deadline that falls on a weekend or public holiday?
+- How can Claude skills stay up to date with Polish tax law instead of going stale?
+- How do I publish AI accounting tools without leaking my own tax data to GitHub?
+
+## What is inside
+| Part | What it does |
+|---|---|
+| `rulebook/pl/<year>.yaml` | Rates, thresholds and deadlines as data, each with `effective_from`, legal source and verification status. |
+| `shramko_ksiegowy/` | Deterministic engine (Python, `Decimal` money): Ordynacja art. 63 rounding, deadline calendar with Polish public holidays, NBP rates, PIT skala advances, ZUS, VAT declaration aggregation. Arithmetic is never left to a language model. |
+| `skills/` | A family of small Claude Code skills (`/ksiegowy-*`): collect documents, read bank statements and KSeF, classify, close the month, prepare declarations, calibrate against a human reviewer, watch for legal changes, annual settlement. |
+| `scripts/privacy_scan.py` | Privacy gate for commits and pushes: PESEL, NIP and IBAN (checksum-validated), card numbers, API tokens, plus a private denylist that never enters the repo. |
+
+## Privacy model
+Three zones: **public** (this repo: code, generic skills, rulebook, synthetic examples), **private** (your books, documents, taxpayer profile and calibration — outside the repo, mirrored to your own notes vault) and **secrets** (KSeF token, bank PDF password, API keys — in your secrets store, read by pointer, never printed). See [`docs/privacy-model.md`](docs/privacy-model.md).
+
+## Quick start (engine)
+```bash
+python -m pip install pyyaml pytest
+python -m pytest -q
+git config core.hooksPath .githooks   # enable the privacy gate
+```
+
+## Author & working together
+
+<img src="docs/assets/andrii-shramko.webp" alt="Andrii Shramko" width="120" height="120" align="left">
+
+**Andrii Shramko** — filmmaker, drone and 360°/volumetric capture specialist and builder of AI-agent tools, running a Polish JDG myself. I started this because I wanted my own AI accountant: agents that keep the books, explain every number and get checked by a human until they are trustworthy.
+
+**Open to interesting people and ready to help teams build ambitious projects** — accounting firms, KSeF/ERP vendors, tax advisers who want AI agents, partnerships, licensing or funding. Get in touch:
+
+- 📅 Book a call: <https://calendar.app.google/Ff729HqGk4RpzPNDA>
+- 💼 LinkedIn: <https://www.linkedin.com/in/andrii-shramko/>
+- ✉️ Email: zmei116@gmail.com
+- 🐙 GitHub: <https://github.com/AndriiShramko>
+
+<br clear="left">
+
+## License
+Code: MIT. Skills, rulebook commentary and documentation: CC BY 4.0. © 2026 Andrii Shramko — please keep the attribution. See `LICENSE`, `LICENSE-docs` and `NOTICE`.

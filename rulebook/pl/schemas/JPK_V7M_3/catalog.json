@@ -1,0 +1,14 @@
+{
+  "_comment": "Offline catalog for JPK_V7M(3). The official XSD imports three schemas by absolute crd.gov.pl URL; validation resolves exactly these URLs to the local copies below and never touches the network. Source of all files: Ministry of Finance (public e-Declarations schemas), downloaded 2026-10-20; the .xsd files are kept byte-for-byte as published. wyroznik.xml (publication metadata, not needed for validation) is deliberately not kept: it contains an institutional tax number that the repository privacy gate blocks.",
+  "schema": "JPK_V7M_3.xsd",
+  "targetNamespace": "http://crd.gov.pl/wzor/2025/12/19/14090/",
+  "imports": {
+    "http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2023/09/06/eD/KodyKrajow/KodyKrajow_v13-0E.xsd": "KodyKrajow_v13-0E.xsd",
+    "http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/KodyUrzedowSkarbowych/KodyUrzedowSkarbowych_v8-0E.xsd": "KodyUrzedowSkarbowych_v8-0E.xsd",
+    "http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/09/13/eD/DefinicjeTypy/StrukturyDanych_v12-0E.xsd": "StrukturyDanych_v12-0E.xsd"
+  },
+  "published": {
+    "main_schema_url": "http://crd.gov.pl/wzor/2025/12/19/14090/schemat.xsd",
+    "in_force_from": "2026-02-01 (settlement periods from February 2026)"
+  }
+}

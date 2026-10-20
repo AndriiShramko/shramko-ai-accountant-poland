@@ -1,0 +1,71 @@
+# Rulebook: Polish sole proprietorship (JDG) parameters for tax year 2026.
+# Every value carries its legal source and verification status.
+# Skills and the engine read numbers ONLY from here. When a law changes, a new
+# entry with a later `effective_from` is added; old entries are kept for history.
+# Status values: verified (checked against an official source on `checked`),
+# observed (confirmed by real accountant output, not yet by the law text),
+# unverified (needs checking before use in a filed declaration).
+
+year: 2026
+country: PL
+
+minimum_wage:
+  - value: "4806.00"
+    effective_from: 2026-01-01
+    source: "Rozporządzenie Rady Ministrów z 11.09.2025 w sprawie minimalnego wynagrodzenia za pracę w 2026 r."
+    status: observed
+    note: "Confirmed against a professional accountant's monthly results (calibration kept privately)."
+
+forecast_average_wage:
+  - value: "9420.00"
+    effective_from: 2026-01-01
+    source: "Ustawa budżetowa na 2026 r. (prognozowane przeciętne wynagrodzenie)"
+    status: unverified
+
+zus:
+  social_rates_percent:
+    emerytalne: "19.52"
+    rentowe: "8.00"
+    chorobowe: "2.45"       # voluntary for a JDG owner
+    wypadkowe: "1.67"       # default rate for payers reporting up to 9 insured persons
+    fundusz_pracy: "2.45"   # not due when the base is below the minimum wage
+  standard_base_share_of_forecast_wage: "0.60"
+  preferential_base_share_of_minimum_wage: "0.30"
+  health:
+    skala:
+      rate_percent: "9.00"
+      minimum_base: minimum_wage        # 2026: 100% of the minimum wage
+      base: previous_month_income       # dochód of the previous month
+      status: observed
+    liniowy:
+      rate_percent: "4.90"
+      status: unverified
+  due_day: 20
+  status: unverified
+
+pit:
+  skala:
+    brackets:
+      - up_to: "120000"
+        rate_percent: "12"
+      - up_to: null
+        rate_percent: "32"
+    tax_reducing_amount: "3600.00"   # kwota zmniejszająca podatek (applied in monthly advances)
+    status: observed
+    note: "Confirmed against a professional accountant's monthly results (calibration kept privately)."
+  advance_due_day: 20
+  rounding: ordynacja_art_63          # base and tax rounded to full złoty
+
+vat:
+  standard_rate_percent: "23"
+  jpk_v7m_due_day: 25
+  vat_ue_due_day: 25
+  status: unverified
+
+deadlines:
+  weekend_holiday_shift: "Ordynacja podatkowa art. 12 §5 — a deadline falling on Saturday, Sunday or a public holiday moves to the next working day."
+
+exchange_rates:
+  pit: "Art. 11a ust. 1 PIT: NBP average rate from the last working day preceding the day the revenue/cost arises."
+  vat: "Art. 31a ust. 1 VAT: NBP average rate from the last working day preceding the day the tax obligation arises."
+  source_api: "https://api.nbp.pl/api/exchangerates/rates/a/{code}/{date}/?format=json"

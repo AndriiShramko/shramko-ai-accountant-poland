@@ -1,0 +1,30 @@
+# Mapping of register "vat_treatment" codes to JPK_V7M declaration fields (P_xx).
+# status: unverified until checked against the current JPK_V7M schema and the
+# "broszura informacyjna dotycząca struktury JPK_VAT z deklaracją" of the Ministry of Finance.
+status: unverified
+schema: "JPK_V7M(3)"
+sales:
+  domestic_23: {net: P_19, vat: P_20}
+  domestic_8:  {net: P_17, vat: P_18}
+  domestic_5:  {net: P_15, vat: P_16}
+  domestic_0:  {net: P_13}
+  exempt:      {net: P_10}
+  services_eu_28b:        {net: [P_11, P_12], vat_ue: C}   # art. 28b to an EU business, also in VAT-UE part C
+  services_outside_pl:    {net: P_11}                      # art. 28b to non-EU business
+  wdt:                    {net: P_21, vat_ue: A}
+  export_goods:           {net: P_22}
+reverse_charge_purchases:            # output VAT due by the buyer and, if deductible, the same amount as input VAT
+  wnt:                    {net: P_23, vat: P_24, input: [P_42, P_43], vat_ue: B}
+  import_goods_33a:       {net: P_25, vat: P_26, input: [P_42, P_43]}
+  import_services_other:  {net: P_27, vat: P_28, input: [P_42, P_43]}
+  import_services_28b:    {net: P_29, vat: P_30, input: [P_42, P_43]}
+purchases:
+  fixed_assets:           {net: P_40, vat: P_41}
+  other:                  {net: P_42, vat: P_43}
+totals:
+  output_vat: P_38
+  carryover_from_previous: P_39
+  input_vat_total: P_48
+  to_pay: P_51
+  surplus: P_53
+  surplus_carried_forward: P_62

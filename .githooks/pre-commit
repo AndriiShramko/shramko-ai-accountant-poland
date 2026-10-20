@@ -1,0 +1,3 @@
+#!/bin/sh
+# Privacy gate: blocks commits that contain secrets or personal identifiers.
+exec python scripts/privacy_scan.py

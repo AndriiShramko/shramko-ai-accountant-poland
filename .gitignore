@@ -1,0 +1,18 @@
+# Never commit taxpayer data. Real books live outside the repo (see docs/privacy-model.md).
+data/
+private/
+ledger/
+*.local.*
+.env
+.env.*
+config.local.yaml
+*.pdf
+*.xml
+!rulebook/**/*.xml
+*.p7s
+*.sqlite
+*.db
+__pycache__/
+.pytest_cache/
+*.egg-info/
+.venv/

@@ -20,6 +20,9 @@ Year state, YAML:
   depreciation_month: monthly depreciation write-off (from the fixed-asset register)
   vat_carryover: P_62 of the previous JPK_V7M
   social_paid_this_month: social contributions paid in this month (for next month's health base)
+  optional, for the ZUS due for THIS month (paid by the 20th of the next one):
+  zus_social_base: base of the social contributions (e.g. the Mały ZUS Plus base); zus_chorobowe: true/false
+  previous_month_income, social_paid_previous_month: the health base of this month (art. 81 ust. 2c)
 """
 import argparse
 import json
@@ -89,6 +92,18 @@ def close_month(register: list[dict], state: dict) -> dict:
     next_month = date(year + (month == 12), month % 12 + 1, 1)
     health_next = zus.health_skala(income, next_month, d(state.get("social_paid_this_month", "0")))
     declaration = vat.declaration(sales + purchases, carryover_from_previous=d(state.get("vat_carryover", "0")))
+    zus_this_month = None
+    if state.get("zus_social_base") is not None or state.get("previous_month_income") is not None:
+        first_day = date(year, month, 1)
+        zus_this_month = {}
+        if state.get("zus_social_base") is not None:
+            soc = zus.social(state["zus_social_base"], first_day, chorobowe=state.get("zus_chorobowe", True))
+            zus_this_month.update(social=str(soc.total), social_deductible=str(soc.deductible))
+        if state.get("previous_month_income") is not None:
+            zus_this_month["health"] = str(zus.health_skala(state["previous_month_income"], first_day,
+                                                            d(state.get("social_paid_previous_month", "0"))))
+        if "social" in zus_this_month and "health" in zus_this_month:
+            zus_this_month["total"] = str(d(zus_this_month["social"]) + d(zus_this_month["health"]))
     deadlines = {
         "pit_and_zus": calendar_pl.monthly_deadline(next_month.year, next_month.month, 20).isoformat(),
         "jpk_vat_ue": calendar_pl.monthly_deadline(next_month.year, next_month.month, 25).isoformat(),
@@ -104,6 +119,7 @@ def close_month(register: list[dict], state: dict) -> dict:
         "vat_to_pay": str(declaration.to_pay), "vat_carry_forward": str(declaration.carry_forward),
         "vat_ue": [{**x, "net_pln": str(x["net_pln"])} for x in declaration.vat_ue],
         "deadlines": deadlines,
+        **({"zus_this_month": zus_this_month} if zus_this_month is not None else {}),
         "lines": lines,
         "jpk_input": {"period": state["period"], "carryover_from_previous": str(d(state.get("vat_carryover", "0"))),
                       "sales": sales, "purchases": purchases},

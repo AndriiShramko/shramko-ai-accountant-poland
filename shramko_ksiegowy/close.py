@@ -79,7 +79,7 @@ def close_month(register: list[dict], state: dict) -> dict:
             sales.append(jpk)
         else:
             jpk["deductible"] = e.get("deductible", True)
-            if t.startswith(("import_", "wnt")) and not e.get("vat"):
+            if t.startswith(("import_", "wnt")) and vat_amt == ZERO:     # reverse charge: invoice shows no VAT
                 jpk["vat_pln"] = str(money.grosze(net * Decimal("0.23")))
             purchases.append(jpk)
 

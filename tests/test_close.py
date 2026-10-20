@@ -39,3 +39,14 @@ def test_jpk_input_shape():
     assert [s["number"] for s in j["sales"]] == ["S/1"]
     assert [p["number"] for p in j["purchases"]] == ["K/1", "K/2"]
     assert j["purchases"][1]["deductible"] is False
+
+
+def test_import_of_services_with_zero_vat_on_invoice():
+    """Reverse charge: the foreign invoice says VAT 0.00 (a truthy string) — output and input VAT are 23 % of net."""
+    reg = [{"number": "IMP/1", "issue_date": "2026-09-12", "currency": "PLN", "net": "100.00", "vat": "0.00",
+            "pit": "cost", "vat_treatment": "import_services_non_eu"},
+           {"number": "IMP/2", "issue_date": "2026-09-12", "currency": "PLN", "net": "200.00",
+            "pit": "cost", "vat_treatment": "import_services_eu_28b"}]
+    r = close_month(reg, dict(STATE, vat_carryover="0"))
+    assert [p["vat_pln"] for p in r["jpk_input"]["purchases"]] == ["23.00", "46.00"]
+    assert r["vat_to_pay"] == "0"

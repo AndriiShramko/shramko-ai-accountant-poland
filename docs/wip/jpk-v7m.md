@@ -7,7 +7,7 @@
 - [x] shramko_ksiegowy/jpk_v7m.py: build_jpk_v7m() (Naglowek, Podmiot1, Deklaracja, Ewidencja)
 - [x] CLI (python -m shramko_ksiegowy.jpk_v7m) + examples/*.example.*
 - [x] tests/test_jpk_v7m.py (synthetic month, control sums, negative control)
-- [ ] docs/jpk-v7m.md + examples/ + requirements.txt + README row
+- [x] docs/jpk-v7m.md + examples/ + requirements.txt + README row
 - [ ] privacy scan clean, pushed to origin main
 
 ## Decisions

@@ -10,6 +10,7 @@
 - How is the ZUS health contribution (*składka zdrowotna*) on the progressive scale calculated in 2026, and what is the minimum?
 - Which JPK_V7M fields do services to EU businesses (art. 28b), import of services, WNT and domestic 23% sales go to?
 - Which NBP exchange rate do I use for an invoice in EUR (art. 11a PIT, art. 31a VAT)?
+- How do I generate a JPK_V7M(3) XML (from February 2026, with KSeF markers `NrKSeF` / `BFK` / `DI`) that validates against the official XSD? See [`docs/jpk-v7m.md`](docs/jpk-v7m.md).
 - How do I move a Polish tax deadline that falls on a weekend or public holiday?
 - How can Claude skills stay up to date with Polish tax law instead of going stale?
 - How do I publish AI accounting tools without leaking my own tax data to GitHub?
@@ -19,6 +20,7 @@
 |---|---|
 | `rulebook/pl/<year>.yaml` | Rates, thresholds and deadlines as data, each with `effective_from`, legal source and verification status. |
 | `shramko_ksiegowy/` | Deterministic engine (Python, `Decimal` money): Ordynacja art. 63 rounding, deadline calendar with Polish public holidays, NBP rates, PIT skala advances, ZUS, VAT declaration aggregation. Arithmetic is never left to a language model. |
+| `shramko_ksiegowy/jpk_v7m.py` | JPK_V7M(3) XML generator (`python -m shramko_ksiegowy.jpk_v7m`) with offline validation against the official Ministry of Finance XSD (stored in `rulebook/pl/schemas/`), record markers and consistency checks. See [`docs/jpk-v7m.md`](docs/jpk-v7m.md). |
 | `skills/` | A family of small Claude Code skills (`/ksiegowy-*`): collect documents, read bank statements and KSeF, classify, close the month, prepare declarations, calibrate against a human reviewer, watch for legal changes, annual settlement. |
 | `scripts/privacy_scan.py` | Privacy gate for commits and pushes: PESEL, NIP and IBAN (checksum-validated), card numbers, API tokens, plus a private denylist that never enters the repo. |
 
@@ -27,7 +29,7 @@ Three zones: **public** (this repo: code, generic skills, rulebook, synthetic ex
 
 ## Quick start (engine)
 ```bash
-python -m pip install pyyaml pytest
+python -m pip install -r requirements.txt   # pyyaml, lxml, pytest
 python -m pytest -q
 git config core.hooksPath .githooks   # enable the privacy gate
 ```

@@ -19,7 +19,7 @@ The model never computes or retypes a number; the report quotes `close.json`.
 ## Modes
 - `--draft` (around the 8th): numbers + list of open questions → `/ksiegowy-przeglad` pack.
 - `--final` (16–17th): only after reviewer remarks are resolved and `pytest -m regression` is green; rulebook entries used by the month must be `verified` (otherwise the report is marked DRAFT and declarations are not prepared).
-- `--archive` (after submission and UPO): lock the period in the ledger, write the monthly summary to the vault mirror (summary only; detailed files stay outside git), update the hub.
+- `--archive` (after submission and UPO): lock the period in the ledger, write the month to the vault mirror at the detail level the owner chose in the taxpayer profile (full books or summary only; personal identifiers never — they stay in the secrets note), update the hub.
 
 ## What the report must show
 - Revenue, costs, depreciation, income of the month, cumulative income.

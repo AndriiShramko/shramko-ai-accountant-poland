@@ -2,7 +2,7 @@
 
 ## Status
 - [x] Official XSD + 3 imported schemas stored offline in rulebook/pl/schemas/JPK_V7M_3/ with catalog.json
-- [ ] Rulebook: marker rules (MF "stosowanie znaczników") + XSD name check in rulebook/pl/jpk_v7m_fields.yaml
+- [x] Rulebook: marker rules (MF "stosowanie znaczników") + XSD name check in rulebook/pl/jpk_v7m_fields.yaml
 - [ ] shramko_ksiegowy/jpk_v7m.py: validate() with offline resolver
 - [ ] shramko_ksiegowy/jpk_v7m.py: build_jpk_v7m() (Naglowek, Podmiot1, Deklaracja, Ewidencja)
 - [ ] CLI (python -m shramko_ksiegowy.jpk_v7m)

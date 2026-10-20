@@ -1,7 +1,7 @@
 # Mapping of register "vat_treatment" codes to JPK_V7M declaration fields (P_xx).
 # status: unverified until checked against the current JPK_V7M schema and the
 # "broszura informacyjna dotycząca struktury JPK_VAT z deklaracją" of the Ministry of Finance.
-status: observed   # field numbers confirmed against the MF JPK_VAT brochure (from 1.02.2026); XSD check pending
+status: verified   # every P_xx / K_xx name exists in the official JPK_V7M(3) XSD (tests/test_jpk_v7m.py checks it); legal mapping per the MF brochure for periods from 1.02.2026
 schema: "JPK_V7M(3)"
 sales:
   domestic_23: {net: P_19, vat: P_20}
@@ -18,8 +18,8 @@ reverse_charge_purchases:            # output VAT due by the buyer and, if deduc
   import_goods_33a:       {net: P_25, vat: P_26, input: [P_42, P_43]}
   import_services_non_eu: {net: P_27, vat: P_28, input: [P_42, P_43]}   # supplier seated outside the EU (e.g. US, UK)
   import_services_eu_28b: {net: P_29, vat: P_30, input: [P_42, P_43]}   # supplier is an EU VAT taxpayer, art. 28b
-# Record-level markers (ewidencja): DI = foreign document (WNT, import of services),
-# BFK = invoice issued outside KSeF, NrKSeF = KSeF number, IMP = import of goods.
+# Record-level markers (ewidencja) are described in the `markers` section below.
+# The ewidencja fields K_nn are the declaration fields P_nn with the prefix renamed (P_19 -> K_19, P_43 -> K_43).
 purchases:
   fixed_assets:           {net: P_40, vat: P_41}
   other:                  {net: P_42, vat: P_43}
@@ -30,3 +30,29 @@ totals:
   to_pay: P_51
   surplus: P_53
   surplus_carried_forward: P_62
+
+# Record-level marker "Dane z faktur lub oznaczenia dotyczące występowania faktur w KSeF" (one per ewidencja row):
+#   NrKSeF = the KSeF number of the invoice (when it already has one on the filing day)
+#   OFF    = invoice issued in KSeF failure mode (art. 106nf ust. 1) without a KSeF number yet
+#   BFK    = electronic or paper invoice issued outside KSeF
+#   DI     = a document other than an invoice (internal document, customs document, cash-register report,
+#            offline24 / unavailability invoice without a KSeF number on the filing day)
+# Source for reverse-charge transactions: MF table "JPK_VAT z deklaracją - stosowanie w części ewidencyjnej
+# znaczników ... zestawienie przypadków" (ksef.podatki.gov.pl, April 2026,
+# https://ksef.podatki.gov.pl/media/vumdgkoe/jpk_vat-z-deklaracja-stosowanie-znacznikow.pdf):
+#   * WNT and import of services documented by the FOREIGN INVOICE  -> BFK, on the sales row AND on the purchase row;
+#   * WNT and import of services documented by a document other than an invoice (the counterparty issued no
+#     invoice; the entry is an internal document marked WEW)        -> DI + WEW;
+#   * import of goods settled under art. 33a: customs document       -> DI (invoice -> BFK); purchase row also IMP=1.
+# GTU_nn codes are NOT used on reverse-charge rows (MF brochure, Tabela 6, "WAŻNE").
+markers:
+  document_kinds:
+    invoice:  {marker: BFK}
+    internal: {marker: DI, doc_type: WEW}
+    customs:  {marker: DI}
+  default_document_kind:
+    wnt: invoice
+    import_services_non_eu: invoice
+    import_services_eu_28b: invoice
+    import_goods_33a: customs
+  imp_flag_treatments: [import_goods_33a]

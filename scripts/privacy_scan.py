@@ -161,27 +161,52 @@ def denylist_path():
     return None
 
 
+# Only these file types may live in the repo. Anything else (pdf, xlsx, sqlite,
+# docx, archives, statements) is blocked outright — real documents never belong here.
+TEXT_SUFFIXES = {".py", ".md", ".yaml", ".yml", ".json", ".txt", ".toml", ".ini", ".cfg", ".xsd",
+                 ".cff", ".sh", ".ps1", ".js", ".ts", ".css", ".html", ""}
+BINARY_ALLOWED = {".webp", ".png", ".svg"}           # documentation images only (author photo, diagrams)
+TEXT_NAMES = {"LICENSE", "LICENSE-docs", "NOTICE", ".gitignore", ".gitattributes", "pre-commit", "pre-push"}
+
+
+def staged_blob(rel):
+    """The staged content (what will actually be committed), not the working file."""
+    out = subprocess.run(["git", "show", f":{rel}"], cwd=ROOT, capture_output=True, check=True)
+    return out.stdout
+
+
 def main():
     allow = set(load_list(ALLOW))
     path = denylist_path()
     deny = load_list(path)
-    files = tracked_files() if "--all" in sys.argv else staged_files()
+    full = "--all" in sys.argv
+    files = tracked_files() if full else staged_files()
     findings = []
     for rel in files:
         p = ROOT / rel
-        if not p.is_file() or p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".pdf", ".zip"}:
-            if p.suffix.lower() == ".pdf":
-                findings.append((rel, "binary document in repo", "pdf"))
-            continue
+        name, suffix = p.name, p.suffix.lower()
         if rel == "scripts/privacy_allowlist.txt":
             continue
+        if suffix in BINARY_ALLOWED and rel.startswith("docs/"):
+            continue
+        if suffix not in TEXT_SUFFIXES and name not in TEXT_NAMES:
+            findings.append((rel, f"file type not allowed in the public repo ({suffix or name})", suffix or name))
+            continue
         try:
-            text = p.read_text(encoding="utf-8")
+            raw = p.read_bytes() if full else staged_blob(rel)
+        except (OSError, subprocess.CalledProcessError):
+            continue                                   # deleted in the working tree / index
+        try:
+            text = raw.decode("utf-8")
         except UnicodeDecodeError:
+            findings.append((rel, "not valid UTF-8 text — cannot be scanned", "bytes"))
             continue
         findings.extend(scan_text(rel, text, allow, deny))
     if not deny:
         print("WARNING: private denylist not found or empty — private term check skipped", file=sys.stderr)
+        if full or os.environ.get("CI"):
+            print("BLOCK: a full scan without the private denylist is not a real check (set SHRAMKO_PRIVACY_DENYLIST)")
+            return 1
     for f in findings:
         print(f"BLOCK {f[0]}: {f[1]} [{f[2]}]")
     if findings:

@@ -21,7 +21,10 @@
 | `rulebook/pl/<year>.yaml` | Rates, thresholds and deadlines as data, each with `effective_from`, legal source and verification status. |
 | `shramko_ksiegowy/` | Deterministic engine (Python, `Decimal` money): Ordynacja art. 63 rounding, deadline calendar with Polish public holidays, NBP rates, PIT skala advances, ZUS, VAT declaration aggregation. Arithmetic is never left to a language model. |
 | `shramko_ksiegowy/jpk_v7m.py` | JPK_V7M(3) XML generator (`python -m shramko_ksiegowy.jpk_v7m`) with offline validation against the official Ministry of Finance XSD (stored in `rulebook/pl/schemas/`), record markers and consistency checks. See [`docs/jpk-v7m.md`](docs/jpk-v7m.md). |
-| `skills/` | A family of small Claude Code skills (`/ksiegowy-*`): collect documents, read bank statements and KSeF, classify, close the month, prepare declarations, calibrate against a human reviewer, watch for legal changes, annual settlement. |
+| `shramko_ksiegowy/close.py` | Monthly close: classified register + year state → income, PIT advance (with/without the social-ZUS deduction), next month's health contribution, VAT fields and the JPK input (`python -m shramko_ksiegowy.close`). |
+| `.claude/skills/ksiegowy*` | Ten small Claude Code skills, one per stage of the month: `/ksiegowy` (router and "what to pay, where, by when"), `-zbierz` (collect), `-klasyfikuj` (classify), `-uzgodnij` (reconcile with bank and official balances), `-zamknij` (close), `-deklaracje` (JPK_V7M, VAT-UE, ZUS DRA sheet), `-korekta` (corrections), `-przeglad` (human-review loop: every remark becomes a rule fix and a regression test), `-przepisy` (law watcher triage), `-rok` (thresholds and annual decisions). |
+| `scripts/watch/` | Zero-token change detector for official sources (ELI Dziennik Ustaw/Monitor Polski, ZUS, podatki.gov.pl, KSeF, JPK structures) — runs daily from the OS scheduler and feeds `/ksiegowy-przepisy`. |
+| `scripts/collect/` | Collect adapters, e.g. bank statements e-mailed as password-protected PDFs (password read from a private note, never printed). |
 | `scripts/privacy_scan.py` | Privacy gate for commits and pushes: PESEL, NIP and IBAN (checksum-validated), card numbers, API tokens, plus a private denylist that never enters the repo. |
 
 ## Privacy model

@@ -1,0 +1,25 @@
+---
+name: ksiegowy-uzgodnij
+description: Reconcile a Polish JDG's books — match bank payments to documents, find payments without documents and documents without payments, and compare what the books say is due with the official balances (PUE ZUS «Stan rozliczeń», e-Urząd Skarbowy) to detect arrears or overpayments. Use for «сверка», «есть ли долги», «uzgodnienie», «saldo ZUS», weekly and before every close.
+version: 0.1.0
+---
+
+# /ksiegowy-uzgodnij — reconciliation and official balances
+
+## 1. Payments ↔ documents (script first)
+- Fuzzy match by amount (± card FX difference), date window and counterparty name; output: matched, `payment_without_document`, `document_without_payment`.
+- Remaining ambiguous pairs → Sonnet (medium) with both records only.
+- Card-funded transfers in credit-card statements may lack the recipient — only transfers labelled to ZUS/US are tax payments.
+
+## 2. Taxes and contributions paid vs due
+Build a table per obligation and period: **due** (from the books/accountant), **paid** (bank: date, amount, account — ZUS NRS or tax micro-account), **difference**, **interest** (`shramko_ksiegowy.interest.late_interest`, rate from the rulebook).
+- ZUS credits a payment to the oldest debt first; the balance can only be confirmed in PUE ZUS.
+- A "suspected arrear" from the bank scan stays suspected until the official balance confirms it — it never enters the "to pay" total.
+
+## 3. Official balances (owner logs in, agent reads)
+1. Open PUE ZUS (eZUS) for the owner → he logs in → read «Stan rozliczeń», submitted DRA (last 3 months), unread letters, RWS (wakacje składkowe) availability.
+2. Open e-Urząd Skarbowy → read tax balance / arrears, UPO of the last JPK_V7M (carry-over P_62), annual PIT status, e-Doręczenia address.
+Never type the owner's credentials; never store screenshots with identifiers in the repo.
+
+## Output
+`<ledger_home>/<YYYY>/<MM>/reconciliation.json` + a short section in the month report: confirmed arrears (with interest to today), overpayments, unmatched items with the action for each. Update the counterparty memory with newly identified payees.

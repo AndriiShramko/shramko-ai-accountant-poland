@@ -1,0 +1,79 @@
+# Sources the regulation watcher re-reads so the accountant's knowledge never goes stale.
+# The detector (scripts/watch/detect_changes.py) only hashes content — zero model tokens.
+# A change becomes work for /ksiegowy-przepisy (triage), never an automatic rule edit.
+# frequency: daily | weekly | monthly ; kind: json | rss | atom | html
+# keywords: if set, only entries/text containing one of them count as a relevant change.
+sources:
+  - id: eli-du
+    url: https://api.sejm.gov.pl/eli/acts/DU/2026
+    kind: json
+    frequency: daily
+    signal: "new acts in Dziennik Ustaw (laws, regulations: PIT, VAT, ZUS, Ordynacja, KSeF)"
+    keywords: ["podatk", "VAT", "ubezpieczeń społecznych", "Ordynacja", "zdrowotn", "rachunkow", "faktur", "minimalnego wynagrodzenia"]
+  - id: eli-mp
+    url: https://api.sejm.gov.pl/eli/acts/MP/2026
+    kind: json
+    frequency: daily
+    signal: "Monitor Polski: GUS average wage, MF announcements (limits, interest rates)"
+    keywords: ["wynagrodzeni", "odsetek", "podatk", "Ministra Finansów", "Prezesa Głównego Urzędu Statystycznego"]
+  - id: sejm-prints
+    url: https://api.sejm.gov.pl/sejm/term10/prints?limit=50
+    kind: json
+    frequency: weekly
+    signal: "bills before they pass (1–3 months ahead of Dz.U.)"
+    keywords: ["podatk", "VAT", "ubezpiecze", "zdrowotn", "KSeF", "faktur"]
+  - id: zus-news
+    url: https://www.zus.pl/o-zus/aktualnosci/-/asset_publisher/aktualnosci/rss
+    kind: rss
+    frequency: daily
+    signal: "ZUS news: rates, deadlines, Mały ZUS Plus, wakacje składkowe"
+  - id: zus-tech
+    url: https://www.zus.pl/o-zus/komunikaty/komunikaty-techniczne/-/asset_publisher/komunikaty-techniczne/rss
+    kind: rss
+    frequency: daily
+    signal: "ZUS technical notices (PUE/eZUS, KEDU format)"
+  - id: zus-rates-page
+    url: https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/skladki/wysokosc-skladek-na-ubezpieczenia-spoleczne
+    kind: html
+    frequency: monthly
+    signal: "contribution bases and amounts"
+  - id: podatki-news
+    url: https://www.podatki.gov.pl/aktualnosci
+    kind: html
+    frequency: daily
+    signal: "MF news on PIT/VAT/JPK/KSeF"
+  - id: ksef-news
+    url: https://ksef.podatki.gov.pl/ksef-news/
+    kind: html
+    frequency: daily
+    signal: "KSeF outages, API and certificate changes"
+  - id: ksef-tech
+    url: https://ksef.podatki.gov.pl/komunikaty-techniczne/
+    kind: html
+    frequency: daily
+    signal: "KSeF technical notices"
+  - id: ksef-api-releases
+    url: https://github.com/CIRFMF/ksef-api/releases.atom
+    kind: atom
+    frequency: daily
+    signal: "KSeF API 2.x releases (schema/endpoint changes)"
+  - id: mf-news
+    url: https://www.gov.pl/web/finanse/wiadomosci
+    kind: html
+    frequency: weekly
+    signal: "Ministry of Finance announcements"
+  - id: kas-news
+    url: https://www.gov.pl/web/kas/wiadomosci
+    kind: html
+    frequency: weekly
+    signal: "KAS announcements, JPK structures"
+  - id: jpk-structures
+    url: https://www.gov.pl/web/kas/struktury-jpk
+    kind: html
+    frequency: weekly
+    signal: "new JPK schema versions (JPK_V7M, JPK_PKPIR, JPK_ST)"
+  - id: minimum-wage
+    url: https://www.gov.pl/web/rodzina/minimalne-wynagrodzenie-za-prace
+    kind: html
+    frequency: monthly
+    signal: "minimum wage proposal (15.06) and decision (15.09) — drives ZUS and health minimums"

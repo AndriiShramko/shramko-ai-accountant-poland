@@ -5,8 +5,9 @@ metadata:
   owner: andrii
   status: active
   version: "0.2.0"
-  last_verified: "2026-11-06"
-  tested_models: "opus"
+  last_verified: "none"
+  verify_result: "none"
+  tested_models: "none"
 ---
 
 # /ksiegowy-zbierz: collect the documents of a month

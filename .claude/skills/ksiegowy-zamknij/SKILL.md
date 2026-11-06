@@ -1,7 +1,7 @@
 ---
 name: ksiegowy-zamknij
 description: Close a month for a Polish JDG on skala podatkowa — load the classified register into the ledger, run the engine to get KPiR income, the PIT advance (with and without the social-ZUS deduction), ZUS, the VAT fields and the JPK input, record UPOs, lock the period and refresh the owner's dashboard; modes draft, final, archive. Use for «закрой месяц», «посчитай PIT ZUS VAT», «zamknięcie miesiąca», «monthly close».
-version: 0.2.0
+version: 0.3.0
 ---
 
 # /ksiegowy-zamknij — the numbers (engine + ledger only)
@@ -28,6 +28,10 @@ The model never computes or retypes a number; the report quotes `close.json` / t
 - **final** (16–17th): `close --final` — refused while a document is unclassified or a question of the period is open; reviewer remarks resolved, `pytest -m regression` green; rulebook entries used by the month must be `verified` (otherwise the report says DRAFT and declarations are not prepared).
 - **filed**: after submission record each UPO: `file --period … --form JPK_V7M --submitted-on … --upo … --file <xml>` (and `VAT-UE` when there are EU lines). Payments: `payment … --account tax|zus` and `paid <id> --on <date>`.
 - **archive**: `archive --period …` (only when every required form has a UPO and no question is open) → the database refuses any further write for the period. Then `export-jsonl --period … --out <ledger_home>/export` (SHA-256 chain + MANIFEST), write the month to the vault mirror at the detail level the owner chose in the taxpayer profile (personal identifiers never — they stay in the secrets note), update the hub.
+
+## Deadline gate (3 days before every deadline)
+
+At every draft and at D−3 before each deadline, list the filings and payments due within 3 days and check each one: (a) the UPO is recorded (`file …`), (b) the payment is booked in the bank on or before the deadline, (c) the DRA for the period is submitted. Any «no» → the first line of the report says «ТРЕБУЕТ ВНИМАНИЯ», and the owner gets the concrete step in chat. A late payment is reported with the days late and the interest estimate.
 
 ## What the report must show
 - Revenue, costs, depreciation, income of the month, cumulative income.

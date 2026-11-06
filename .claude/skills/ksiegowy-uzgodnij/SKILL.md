@@ -1,7 +1,7 @@
 ---
 name: ksiegowy-uzgodnij
 description: Reconcile a Polish JDG's books — match bank payments to documents, find payments without documents and documents without payments, and compare what the books say is due with the official balances (PUE ZUS «Stan rozliczeń», e-Urząd Skarbowy) to detect arrears or overpayments. Use for «сверка», «есть ли долги», «uzgodnienie», «saldo ZUS», weekly and before every close.
-version: 0.1.0
+version: 0.2.0
 ---
 
 # /ksiegowy-uzgodnij — reconciliation and official balances
@@ -15,9 +15,10 @@ version: 0.1.0
 Build a table per obligation and period: **due** (from the books/accountant), **paid** (bank: date, amount, account — ZUS NRS or tax micro-account), **difference**, **interest** (`shramko_ksiegowy.interest.late_interest`, rate from the rulebook).
 - ZUS credits a payment to the oldest debt first; the balance can only be confirmed in PUE ZUS.
 - A "suspected arrear" from the bank scan stays suspected until the official balance confirms it — it never enters the "to pay" total.
+- Payment timing: take the date of the bank's execution confirmation (not the order date) and compare it with the deadline. A payment after the deadline is listed as late, with the days late and an interest estimate, until the official balance confirms the period.
 
 ## 3. Official balances (owner logs in, agent reads)
-1. Open PUE ZUS (eZUS) for the owner → he logs in → read «Stan rozliczeń», submitted DRA (last 3 months), unread letters, RWS (wakacje składkowe) availability.
+1. Open PUE ZUS (eZUS) for the owner → he logs in → read «Stan rozliczeń», submitted DRA for every month of the year with the submission dates (the DRA for the previous month must be visible before the 20th), unread letters, RWS (wakacje składkowe) availability.
 2. Open e-Urząd Skarbowy → read tax balance / arrears, UPO of the last JPK_V7M (carry-over P_62), annual PIT status, e-Doręczenia address.
 Never type the owner's credentials; never store screenshots with identifiers in the repo.
 

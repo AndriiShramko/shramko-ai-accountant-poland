@@ -1,44 +1,68 @@
 ---
 name: ksiegowy-zamknij
-description: Close a month for a Polish JDG on skala podatkowa — load the classified register into the ledger, run the engine to get KPiR income, the PIT advance (with and without the social-ZUS deduction), ZUS, the VAT fields and the JPK input, record UPOs, lock the period and refresh the owner's dashboard; modes draft, final, archive. Use for «закрой месяц», «посчитай PIT ZUS VAT», «zamknięcie miesiąca», «monthly close».
-version: 0.3.0
+description: "Закрыть месяц JDG в книгах: PIT, ZUS, VAT через движок, черновик, финал, UPO, архив. Вызывать при «закрой месяц», «посчитай PIT ZUS VAT», «zamknięcie miesiąca», статусе периода."
+metadata:
+  owner: andrii
+  status: active
+  version: "0.4.0"
+  last_verified: "2026-11-06"
+  tested_models: "opus"
 ---
 
-# /ksiegowy-zamknij — the numbers (engine + ledger only)
+# /ksiegowy-zamknij: the numbers of a month
 
-The **ledger** is the source of truth: SQLite at `<ledger_home>/ledger.sqlite` (`SHRAMKO_LEDGER_HOME`, else `ledger_home` in `~/.shramko_ksiegowy.yaml`), outside any git worktree, one writer, append-only (a change is a new revision with a reason), the period is locked after `archive`. Files in `<ledger_home>/<YYYY>/<MM>/` are inputs and outputs, not the truth.
+The **ledger** is the source of truth: SQLite at `<ledger_home>/ledger.sqlite` (`SHRAMKO_LEDGER_HOME`, else `ledger_home` in `~/.shramko_ksiegowy.yaml`), outside any git worktree, one writer, append-only (a change is a new revision with a reason), the period is locked after `archive`. Files in `<ledger_home>/<YYYY>/<MM>/` are inputs and outputs, not the truth. The model never computes or retypes a number; the report quotes `close.json` or the ledger.
 
-## Inputs (private)
-- `register.json` from `/ksiegowy-klasyfikuj` (close.py format: `number`/`id`, dates, `currency`, `net`, `vat` as strings, `pit`, `vat_treatment`, counterparty fields). Every collected document goes in, excluded ones with `pit: exclude` and a note — nothing is left out silently.
-- `state.yaml`: `period`, `cumulative_income_before`, `advances_due_before`, `social_deduction` (social ZUS paid this year and confirmed by the official balance, not booked as costs), `depreciation_month` (fixed-asset register), `vat_carryover` (P_62 of the previous JPK, from its UPO), `social_paid_this_month`; for the ZUS of the month: `zus_social_base`, `zus_chorobowe`, `previous_month_income`, `social_paid_previous_month`.
+## When not to use
+- Documents not classified yet: /ksiegowy-klasyfikuj.
+- An error in a period with a UPO: /ksiegowy-korekta.
+- Any tax form other than skala: the engine computes only skala.
 
-## Run
+## Steps
+`KS="python ${CLAUDE_SKILL_DIR}/../ksiegowy/scripts/ks.py"`
+
+1. Inputs, both private:
+   - `register.json` from /ksiegowy-klasyfikuj (`number` or `id`, dates, `currency`, `net`, `vat` as strings, `pit`, `vat_treatment`, counterparty fields). Every collected document goes in, excluded ones with `pit: exclude` and a note, so nothing is left out silently.
+   - `state.yaml`: `period`, `cumulative_income_before`, `advances_due_before`, `social_deduction` (social ZUS paid this year, confirmed by the official balance, not booked as costs), `depreciation_month` (fixed-asset register), `vat_carryover` (P_62 of the previous JPK, from its UPO), `social_paid_this_month`; for the ZUS of the month `zus_social_base`, `zus_chorobowe`, `previous_month_income`, `social_paid_previous_month`; for the counters `revenue_ytd_before`. Optional for the cumulative health reading: `health_established_before`, `social_paid_ytd`, `social_deducted_before`, `health_cumulative`.
+2. Load and compute:
 ```bash
-L="python -m shramko_ksiegowy.ledger"
-$L import-register register.json --period 2026-10 --state state.yaml      # re-import after changes: add --reason "…"
-$L question --period 2026-10 --topic VAT --text "…" [--due 2026-10-23]     # every doubt becomes a row
-$L close --period 2026-10 --out close.json --jpk-input jpk_month.json      # draft
-$L status
-python -m shramko_ksiegowy.dashboard --out <ledger_home>/dashboard          # refresh the owner's page
+$KS ledger import-register register.json --period 2026-10 --state state.yaml      # re-import after changes: add --reason "…"
+$KS ledger question --period 2026-10 --topic VAT --text "…" --due 2026-10-23       # every doubt becomes a row
+$KS ledger close --period 2026-10 --out close.json --jpk-input jpk_month.json      # draft
+$KS ledger status
+$KS dashboard --out <ledger_home>/dashboard                                        # refresh the owner's page
 ```
-The model never computes or retypes a number; the report quotes `close.json` / the ledger.
+3. **Draft**, around the 8th: `close`, the numbers and open questions go to /ksiegowy-przeglad.
+4. **Final**, 16th–17th: `close --final`. The ledger refuses it while a document is unclassified, a question of the period is open, or a rule the period reads is not `verified`. Remarks of the reviewer are resolved first and `$KS test -m regression` is green.
+5. **Filed**: after submission record each UPO: `file --period … --form JPK_V7M --submitted-on … --upo … --file <xml>`, and `VAT-UE` when there are EU lines. Payments: `payment … --account tax|zus`, then `paid <id> --on <date>`.
+6. **Archive**: `archive --period …`, only when every required form has a UPO and no question is open; the database then refuses any further write for the period. Then `export-jsonl --period … --out <ledger_home>/export` (SHA-256 chain and MANIFEST), write the month to the vault at the detail level the owner chose in the taxpayer profile (personal identifiers never: they stay in the secrets note) and refresh the status note.
 
-## Modes
-- **draft** (around the 8th): `close` → numbers + open questions (`question`) → `/ksiegowy-przeglad` pack.
-- **final** (16–17th): `close --final` — refused while a document is unclassified or a question of the period is open; reviewer remarks resolved, `pytest -m regression` green; rulebook entries used by the month must be `verified` (otherwise the report says DRAFT and declarations are not prepared).
-- **filed**: after submission record each UPO: `file --period … --form JPK_V7M --submitted-on … --upo … --file <xml>` (and `VAT-UE` when there are EU lines). Payments: `payment … --account tax|zus` and `paid <id> --on <date>`.
-- **archive**: `archive --period …` (only when every required form has a UPO and no question is open) → the database refuses any further write for the period. Then `export-jsonl --period … --out <ledger_home>/export` (SHA-256 chain + MANIFEST), write the month to the vault mirror at the detail level the owner chose in the taxpayer profile (personal identifiers never — they stay in the secrets note), update the hub.
+## Deadline gate
+At every draft and 3 days before each deadline, list the filings and payments due within 3 days and check each one: the UPO is recorded, the payment is booked in the bank on or before the deadline, the DRA for the period is submitted. Any «no» → the first line of the report says «ТРЕБУЕТ ВНИМАНИЯ» and the owner gets the concrete step. A late payment is reported with the days late and the interest estimate.
 
-## Deadline gate (3 days before every deadline)
-
-At every draft and at D−3 before each deadline, list the filings and payments due within 3 days and check each one: (a) the UPO is recorded (`file …`), (b) the payment is booked in the bank on or before the deadline, (c) the DRA for the period is submitted. Any «no» → the first line of the report says «ТРЕБУЕТ ВНИМАНИЯ», and the owner gets the concrete step in chat. A late payment is reported with the days late and the interest estimate.
-
-## What the report must show
+## What the report shows
 - Revenue, costs, depreciation, income of the month, cumulative income.
-- PIT advance: recommended value + fork (without deduction / confirmed deduction / full deduction) with the article (art. 44 ust. 3, art. 26 ust. 1 pkt 2 lit. a).
-- ZUS of the month (`zus_this_month`) and the health contribution for next month: base = income − social paid in the month (art. 81 ust. 2c); minimum from the rulebook (changes on 1 February).
+- PIT advance: recommended value and the fork (without deduction, confirmed deduction, full deduction) with PIT art. 44 ust. 3 and art. 26 ust. 1 pkt 2 lit. a.
+- ZUS of the month (`zus_this_month`) and the health contribution for next month (`health_basis` says the method).
 - VAT: P-fields, to pay or carry forward; VAT-UE lines.
-- Deadlines (shifted), accounts from the secrets note (the dashboard masks them to the last 4 digits), and what is confirmed vs suspected.
+- `revenue_counter`, when the state has `revenue_ytd_before`.
+- `rulebook.draft`: true means the report says DRAFT and names `not_verified`.
+- Deadlines (shifted), accounts from the secrets note (the dashboard masks them to the last 4 digits), what is confirmed and what is suspected.
 
-## Checks
-Negative control once per release (a deliberately wrong register must change the result); before `--final` the second, independent recomputation from the JSONL export must agree to the grosz; once a quarter restore the export into an empty ledger (`import-jsonl`) and compare.
+## Check the result
+- `close` prints the numbers and, for a draft with unverified rules, the line `DRAFT, rules not verified`.
+- `ledger status` shows the period at the expected stage.
+- Negative control once per release: a deliberately wrong register must change the result.
+- Once a quarter restore the export into an empty ledger (`import-jsonl`) and compare.
+
+## Pitfalls
+- Health base: the engine defaults to the monthly method (income of the month minus social paid in it). Health act art. 81 ust. 2c pkt 3–4 speaks of a running sum, and whether a loss month lowers later months is open (OQ-HEALTH-LOSS in `rulebook/pl/law.yaml`). With the cumulative fields in the state, `health_basis` shows both results; `health_cumulative: true` makes the cumulative one the value used. Unused social contributions carry forward in the cumulative reading only. This is an interpretation until the accountant answers.
+- December reads the health rules of next year, so `rulebook/pl/<next year>.yaml` must exist.
+- The second independent recomputation from the JSONL export is not built. Until then the reviewer's figures are the second check.
+- `close` books revenue in the period of the register. The engine does not read `service_completion_date`, so the classifier puts a document in the right month.
+- An import of services with no VAT on the invoice gets the standard rate. An exempt service needs `exempt_reverse_charge: true`, and that treatment is the accountant's call.
+
+## Files
+- Code and rules: `shramko_ksiegowy/ledger.py`, `close.py`, `dashboard.py`, `rulebook/pl/`. `docs/ledger-and-dashboard.md` when the guarantees or the export format matter.
+- `references/lessons.md`: raw lessons, not read in normal work.
+- `references/history.md`: text moved out of this file, not read in normal work.

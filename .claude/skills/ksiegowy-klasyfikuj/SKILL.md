@@ -1,27 +1,51 @@
 ---
 name: ksiegowy-klasyfikuj
-description: Classify each collected document of a Polish JDG — PIT revenue/cost/cost-gross/exclude, VAT treatment for JPK_V7M (domestic rates, art. 28b, import of services EU/non-EU, WNT, import of goods), tax date and NBP rate date, business vs private — using the counterparty memory and the rulebook. Use for «классифицируй документы», «jak zaksięgować», «VAT treatment», step 2 of the close.
-version: 0.1.0
+description: "Разнести документы JDG: PIT, режим VAT для JPK, дата и курс, GTU, фирма или личное. Вызывать при «классифицируй», «jak zaksięgować», вопросе, как провести фактуру."
+metadata:
+  owner: andrii
+  status: active
+  version: "0.2.0"
+  last_verified: "2026-11-06"
+  tested_models: "opus"
 ---
 
-# /ksiegowy-klasyfikuj — what each document is for tax
+# /ksiegowy-klasyfikuj: what each document is for tax
 
-Input `register.collect.json` → output `register.json` (the format `shramko_ksiegowy.close` reads: `pit`, `vat_treatment`, `deductible`, `rate_date`, plus JPK fields). Every non-obvious choice writes a **decision record** (`decisions.yaml` in the ledger: document, choice, rule + article, confidence, who decided).
+Input `register.collect.json`, output `register.json` (the format `shramko_ksiegowy.close` reads: `pit`, `vat_treatment`, `deductible`, `rate_date`, plus JPK fields). A choice that is not obvious becomes a row in the ledger: `ledger question --period … --doc … --topic … --text …`, closed with `ledger answer`, with the rule and who decided.
 
-## Order (cheapest first)
-1. **Counterparty memory** (`counterparties.yaml` in the private ledger; seeded from the taxpayer profile): known supplier/customer → apply its stored treatment. Script, zero tokens.
-2. **New counterparty**: Sonnet (medium) with the rulebook excerpt in a cached prefix → proposal + reason; stored in memory after the reviewer or owner confirms.
-3. **Unclear law** (new type of transaction, mixed use, corrections across periods): Opus (high), one agent, sources attached → decision record; still unclear → reviewer question, never a guess.
+## When not to use
+- Collecting documents: /ksiegowy-zbierz.
+- A document of a period that already has a UPO: /ksiegowy-korekta.
 
-## Rules that are easy to get wrong (from the research notes; cite the article)
-- PIT revenue date (art. 14 ust. 1c): service completion, not later than invoice/payment → keep `service_completion_date`; KPiR cost date = invoice issue date (art. 22 ust. 6b).
-- Rate (art. 11a PIT, art. 31a VAT): NBP table A, last working day before the event; a correction for an error uses the corrected invoice's rate (`rate_date`).
-- Corrections (art. 14 ust. 1m): error/obvious mistake → original period; later events → period of the correcting invoice.
-- Import of services (MF brochure JPK_VAT from 01.02.2026): K_29/K_30 only for art. 28b services bought from a VAT taxpayer of another EU Member State; every other import of services → K_27/K_28. A transaction with no output tax shows «0.00» in the tax field.
-- Foreign invoice in JPK: marker per the MF table (BFK for invoices outside KSeF, DI only without an invoice) — the generator reads `rulebook/pl/jpk_v7m_fields.yaml`.
+## Steps
+`KS="python ${CLAUDE_SKILL_DIR}/../ksiegowy/scripts/ks.py"`
+
+Cheapest first:
+1. **Known counterparty**: `$KS ledger history --counterparty "<part of name or tax id>"` shows how it was classified before; the card in the vault folder Контрагенты holds its VAT regime, GTU and KSeF need. Apply it. Script, zero tokens.
+2. **New counterparty**: the default model with the rulebook excerpt → proposal and reason; stored after the reviewer or the owner confirms.
+3. **Unclear law** (a new type of transaction, mixed use, corrections across periods): the strongest model, one agent, sources attached → a question row. Still unclear → a question to the reviewer, never a guess.
+
+## Rules that are easy to get wrong
+- PIT revenue date (art. 14 ust. 1c): service completion, not later than invoice or payment. KPiR cost date: invoice issue date (art. 22 ust. 6b).
+- Rate (PIT art. 11a, VAT art. 31a): NBP table A, last working day before the event; a correction for an error uses the rate of the corrected invoice (`rate_date`).
+- Corrections (art. 14 ust. 1m): error or obvious mistake → original period; later events → period of the correcting invoice.
+- Import of services: K_29/K_30 only for art. 28b services bought from a VAT taxpayer of another EU Member State; every other import of services → K_27/K_28 (`vat.jpk.k29_only_eu_vat_taxpayers`). In the register: `import_services_eu_28b` and `import_services_non_eu`.
+- A transaction with no output tax shows «0.00» in the tax field (`vat.jpk.zero_output_tax`): register flag `exempt_reverse_charge: true`, the accountant confirms the exemption.
+- Foreign invoice in JPK: marker per the MF table (BFK for invoices outside KSeF, DI only without an invoice). The generator reads `rulebook/pl/jpk_v7m_fields.yaml`.
+- GTU_12: intangible services, listed by PKWiU in the MF brochure (advisory, management, marketing and advertising 73.1, research and development 72, and others). Own sales of training or consulting need the code checked against the list. Reverse-charge rows carry no GTU.
 - No buyer NIP on a domestic invoice → no VAT deduction; PIT cost at gross only if the business purpose is documented.
-- Platform income (Stripe, stock sites, marketplaces) is business revenue regardless of channel; date by platform sales report, else payout date.
+- Platform income (Stripe, stock sites, marketplaces) is business revenue regardless of channel; date by the platform sales report, else the payout date.
 - Private use (home internet, mixed subscriptions): default from the profile; never invent a business share.
 
-## Output check (script)
-Every record has `pit` and `vat_treatment`; totals by treatment; list of records with confidence < threshold → `/ksiegowy-przeglad` queue.
+## Check the result
+`$KS ledger import-register register.json --period …`, then `$KS ledger status` shows `unclassified 0`. Records with doubts are rows under open questions and go to /ksiegowy-przeglad.
+
+## Pitfalls
+- A register entry with `pit` set but no `vat_treatment` key counts as unclassified; outside the VAT register it needs `vat_treatment: null` or `not_vat`.
+- The ledger stores the counterparty name, tax id and country, not its treatment. The treatment is read from earlier documents with `ledger history`.
+- The engine ignores `service_completion_date`, so the month of revenue is decided here.
+
+## Files
+- `rulebook/pl/jpk_v7m_fields.yaml` in the repository root: treatments and markers.
+- `references/lessons.md`: raw lessons, not read in normal work.
+- `references/history.md`: text moved out of this file, not read in normal work.

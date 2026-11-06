@@ -1,55 +1,82 @@
 ---
 name: ksiegowy
-description: Entry point of the AI accountant for a Polish JDG — tells what is due now (PIT, ZUS, VAT/JPK, VAT-UE), routes to the right /ksiegowy-* step and produces the "how much, to which account, by which day" report. Use for «бухгалтерия», «что платить», «сколько заплатить в этом месяце», «zamknij miesiąc», «what taxes are due», «księgowość».
-version: 0.2.0
+description: "Что платить и сдавать по JDG сейчас: ZUS, PIT, VAT, JPK, суммы, счета, сроки. Вызывать при вопросах про бухгалтерию, налоги, долги, «что платить», «księgowość»; вход в семейство ksiegowy-*."
+metadata:
+  owner: andrii
+  status: active
+  version: "0.4.0"
+  last_verified: "2026-11-06"
+  tested_models: "opus"
 ---
 
-# /ksiegowy — router and payment report
+# /ksiegowy: what is due, how much, where
 
-Public, generic skill of **Shramko AI Accountant** (repo `shramko-ai-accountant-poland`). Everything personal comes from the private config `~/.shramko_ksiegowy.yaml` (paths to the taxpayer profile, secrets note, ledger home, vault mirror). Never copy private values into this repo.
+Entry point of **Shramko AI Accountant** (repo `shramko-ai-accountant-poland`). Everything personal comes from the private config `~/.shramko_ksiegowy.yaml` (taxpayer profile, secrets note, ledger home, vault mirror, finance start note). No private value enters this repository. This is bookkeeping support for the owner and his accountant, not legal advice: where the law leaves room, the report says «толкование» and names who decides.
 
-## Start of every run (2 minutes, scripts only)
-1. Read `~/.shramko_ksiegowy.yaml`, then the **taxpayer profile** (tax form, VAT period, ZUS scheme, counterparties, owner decisions) and the project hub/status.
-2. Today's deadlines: `python -c "from shramko_ksiegowy import calendar_pl as c; ..."` — PIT/ZUS on the 20th, JPK_V7M + VAT-7 + VAT-UE on the 25th, documents to the accountant on the 7th (internal), shifted to the next working day (Ordynacja art. 12 §5). Pay/submit 1–2 working days earlier (payment date = debit day).
-3. Watcher health: `<ledger_home>/watch/heartbeat.json` older than 36 h → flag it; open `changes-*.json` files → route to `/ksiegowy-przepisy`.
-4. Rulebook gate: any `unverified|proposed|stale` entry used by this month's numbers → the report says DRAFT and nothing is submitted.
+Always:
+- Numbers come from the engine. A model never computes or retypes an amount.
+- The owner pays, signs and sends. The agent prepares the file, opens the page and says in 2–3 lines what to click. E-mail stays a draft until he says «отправь» or «send».
+- Never ask for passwords, PESEL or authorising data in chat; he types them into the page or the secrets note.
 
-## Calendar and filing gate
+## When not to use
+- A known step: call it directly (table in step 6).
+- Filing the free ZUS month: /zus-rws.
+- A legal opinion: the accountant or a doradca.
 
-Every legal deadline lives in the owner's calendar, so nothing depends on memory:
-- Title starts with «🔴 ПОСЛЕДНИЙ ДЕНЬ» (last day). The date is the legal last day after the working-day shift, not an internal target.
-- Description (3–5 lines): what to file or pay; the steps (sign and submit 2 working days early, record the UPO in the vault); the consequence (interest per day late; for JPK_V7M and VAT-UE the petty fiscal offence fine, and the czynny żal option before the authority detects the error); accounts only as a link to the secrets note.
-- Reminders: 3 days, 1 day and 1 hour before.
-- Dedupe first: list events with «ПОСЛЕДНИЙ ДЕНЬ» in the window and create only what is missing. Never delete an event without the owner's word; when a filing is done, retitle it «✅ сдано — UPO …».
-- Refresh at the start of each month and at each close, for the next 60 days. Dates come from `calendar_pl`, never typed by hand.
-- Deadline set: 20th — ZUS and PIT advance; 25th — JPK_V7M, VAT-7 and VAT-UE; 7th — documents to the accountant (internal); 30 April — PIT-36, JPK_PKPIR and JPK_ST; 20 May — DRA for April with the health annual reconciliation; 20 February — DRA for January with the Mały ZUS Plus data; RWS — applied for in the month before the free month, by its last day.
+## Steps
+`KS="python ${CLAUDE_SKILL_DIR}/scripts/ks.py"` runs the engine from any folder.
 
-Filing gate (3 days before each deadline): is the UPO for JPK_V7M and VAT-UE recorded? Is the DRA for the period submitted in PUE? Is the payment booked in the bank on or before the deadline? Any «no» → one line to the owner in chat with the concrete step (the owner signs; the agent prepares). A late payment is reported with the days late and the interest estimate, never left out.
+1. Read `~/.shramko_ksiegowy.yaml`, then the finance start note, then the taxpayer profile (tax form, VAT period, ZUS scheme, owner decisions).
+2. Deadlines: `$KS calendar_pl --days 60`. Each row names its `rule_id`; `$KS rules show <rule_id>` gives the quote. Pay and submit 1–2 working days before the legal date, since a payment counts on the debit day.
+3. Watcher: `<ledger_home>/watch/heartbeat.json` older than 36 h → flag it. Files `changes-*.json` in that folder → /ksiegowy-przepisy.
+4. Books: `$KS ledger status`, then `$KS ledger revenue --year <year>`. Level `warn` or `limit` goes on the first line of the report (/ksiegowy-rok).
+5. Rule gate: `$KS rules period <YYYY-MM>`. Anything under `not_verified` → the report says DRAFT and nothing is submitted.
+6. Route:
 
-## Route
 | Situation | Next step |
 |---|---|
-| new month, documents not collected | `/ksiegowy-zbierz` → `/ksiegowy-klasyfikuj` |
-| documents classified | `/ksiegowy-uzgodnij` (payments ↔ documents, official balances) |
-| ready to compute | `/ksiegowy-zamknij --draft` → `/ksiegowy-przeglad` → `--final` |
-| final numbers | `/ksiegowy-deklaracje` (JPK_V7M XML, VAT-UE, ZUS DRA data sheet) |
-| error in a filed period | `/ksiegowy-korekta` |
-| law/rate changed | `/ksiegowy-przepisy` |
-| December/January/April, thresholds | `/ksiegowy-rok` |
+| new month, documents not collected | /ksiegowy-zbierz, then /ksiegowy-klasyfikuj |
+| documents classified | /ksiegowy-uzgodnij (payments and official balances) |
+| ready to compute | /ksiegowy-zamknij draft, /ksiegowy-przeglad, final |
+| final numbers | /ksiegowy-deklaracje (JPK_V7M, VAT-UE, DRA data) |
+| error in a filed period | /ksiegowy-korekta |
+| law or rate changed | /ksiegowy-przepisy |
+| December, January, April, thresholds | /ksiegowy-rok |
 
-## Payment report (the owner's view — one table)
+## Payment report
+One table for the owner:
+
 | Deadline | What | Amount | Where (account from the secrets note) | Confidence |
-- Numbers only from `shramko_ksiegowy.close` output, never typed by the model.
-- Separate **confirmed** (official balance, engine) from **suspected** (bank scan) — suspected items are not in the total.
-- Every amount shows its source and the rule (article) in one line; a fork (e.g. with/without a deduction) is shown as a fork with the recommended value.
-- The owner pays and signs himself. The agent never pays, never signs, never sends e-mail without the word «отправь»/«send».
 
-## Owner involvement — one page at a time
-When a step needs the owner (bank, PUE ZUS, e-Urząd Skarbowy, KSeF token, signature), open exactly that page in the browser and say in 2–3 lines what to click. Queue the rest. Never ask for passwords, PESEL or authorising data in chat; the owner types them into the page or into the secrets note.
+- Amounts only from `close.json`, the ledger or an official balance.
+- **Confirmed** (official balance, engine) stays apart from **suspected** (bank scan); suspected items are not in the total.
+- Every amount shows its source and rule in one line. A fork, such as with or without a deduction, is shown as a fork with the recommended value.
 
-## Records (always)
-- Owner's words verbatim → the project brief note. Decisions → profile «journal of decisions». Results → hub + Daily note.
-- Private numbers stay in the ledger home and the vault; this repo stays generic.
+## Calendar and filing gate
+Every legal deadline lives in the owner's calendar, so nothing depends on memory.
+- Title starts with «🔴 ПОСЛЕДНИЙ ДЕНЬ». The date is the legal last day after the working-day shift, from `calendar_pl`, never typed by hand.
+- Description, 3–5 lines: what to file or pay; the steps (sign and submit 2 working days early, record the UPO in the vault); the consequence (interest per day late; for JPK_V7M and VAT-UE the petty fiscal offence, and the option of a correction or czynny żal before the authority acts); accounts only as a link to the secrets note.
+- Reminders 3 days, 1 day and 1 hour before.
+- List events with «ПОСЛЕДНИЙ ДЕНЬ» in the window first and create only what is missing. An event is deleted only on the owner's word; a finished filing is retitled «✅ сдано — UPO …».
+- Refresh at the start of each month and at each close, for the next 60 days.
+- `calendar_pl` covers ZUS, PIT, KPiR entries, JPK with VAT and VAT-UE, PIT-36 with JPK_PKPIR and JPK_ST, the DRA for January with the Mały ZUS Plus data, the DRA for April with the annual health settlement, and spis z natury. The RWS day comes with `--rws <YYYY-MM>`. The 7th, documents to the accountant, is an internal date of the accountant's terms.
 
-## Models
-Scripts for every number. Router itself: Sonnet. Interpretation of law: Opus. Haiku only for closed labels with validators, never as a judge. ≤3 agents in parallel, no verification fan-out.
+Filing gate, 3 days before each deadline: is the UPO for JPK_V7M and VAT-UE recorded? Is the DRA for the period submitted? Is the payment booked in the bank on or before the deadline? Any «no» → one line to the owner with the concrete step. A late payment is reported with the days late and the interest estimate, never left out.
+
+## Owner involvement
+When a step needs the owner (bank, eZUS, e-Urząd Skarbowy, KSeF token, signature), open exactly that page and queue the rest. One page at a time.
+
+## Check the result
+The report is done when every amount has a source and a rule, `$KS rules period` was read, and the first line says either «ТРЕБУЕТ ВНИМАНИЯ» with the step or that nothing is due.
+
+## Pitfalls
+- `ledger status` knows only what entered the ledger. A month kept by a bureau is absent from it, so an empty line is not proof of an unfiled month; the status note in the vault holds the rest.
+- `ledger revenue` with a non-empty `missing` list is a partial total, not the year.
+- An `import` from the vault folder fails with ModuleNotFoundError; go through `ks.py`.
+- Models: scripts for every number, the default model for routing, the strongest one for interpretation of law, the cheapest only for closed labels with validators and never as a judge. At most 3 agents in parallel, no verification fan-out.
+- Records: the owner's words verbatim go to the project brief, decisions to the journal of decisions, results to the status note and Daily. Private numbers stay in the ledger home and the vault.
+
+## Files
+- `scripts/ks.py`: runs any engine module from any folder; also `ks.py test`.
+- `references/lessons.md`: raw lessons, not read in normal work. A correction by the owner or a miss by an agent is added here first.
+- `references/history.md`: text moved out of this file, not read in normal work.

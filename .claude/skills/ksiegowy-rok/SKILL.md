@@ -1,29 +1,55 @@
 ---
 name: ksiegowy-rok
-description: Yearly duties of a Polish JDG — threshold counters (Mały ZUS Plus 120 000 zł, ryczałt, VAT), the free ZUS month (wakacje składkowe), annual PIT-36 and health reconciliation, Mały ZUS Plus base, and the December–January comparison of skala vs liniowy vs ryczałt. Use for «годовая декларация», «PIT-36», «какую форму налога выбрать», «wakacje składkowe», «limit».
-version: 0.2.0
+description: "Годовые дела JDG: счётчик przychód и Mały ZUS Plus, PIT-36, JPK_PKPIR, JPK_ST, годовое здоровье, выбор формы налога. Вызывать при «годовая декларация», «лимит», «какую форму выбрать»."
+metadata:
+  owner: andrii
+  status: active
+  version: "0.3.0"
+  last_verified: "2026-11-06"
+  tested_models: "opus"
 ---
 
-# /ksiegowy-rok — thresholds and annual decisions
+# /ksiegowy-rok: thresholds and annual decisions
 
-## Running counters (every close)
-- Revenue YTD vs **120 000 zł** (Mały ZUS Plus eligibility next year) — warn at 100 000; record the month of crossing. Losing it means the full social base next year (rulebook value).
-- Revenue vs ryczałt limit, VAT-related limits, payments > 15 000 zł only by bank (PIT art. 22p).
-- Months of Mały ZUS Plus used in the 60-month window (36 allowed).
+The revenue counter comes first: crossing the Mały ZUS Plus limit in one year costs the full social base in the next. The owner decides and signs; the numbers come from the engine; the choice of tax form is prepared with the accountant, since it rests on interpretation and forecasts.
 
-## Wakacje składkowe (one month per year without social contributions)
-Application RWS in PUE ZUS **in the month before** the free month (e.g. for November by the end of October). Check in PUE whether it was used this year (eZUS → Sprawy płatnika → Wakacje składkowe); propose the month with the highest saving; the owner submits.
-- The form has statements under criminal liability and a de minimis block (previous RWS months count as de minimis aid) — the agent prepares the facts and saves a draft; the owner ticks the statements and signs.
-- A decided application cannot be withdrawn or corrected (SUS art. 36e ust. 3). ZUS issues a decision when it does not grant the application in full, or when an inquiry or control finds that the conditions of art. 17a or 17b were not met (ust. 4). For the free month the settlement documents are filed by the usual deadline (art. 47 ust. 2fa) and the health contribution is paid on time. Calendar both as «ПОСЛЕДНИЙ ДЕНЬ»: the RWS application (by the last day of the month before the free month, e.g. 30 November for December), and the DRA and health payment for the free month (the 20th of the following month, shifted).
+## When not to use
+- Filing the free ZUS month: /zus-rws, this skill only picks the month and the calendar dates.
+- A monthly close: /ksiegowy-zamknij.
 
-## December → January: tax form for next year
-Compare skala / liniowy / ryczałt on actual Jan–Nov data + forecast with **enacted** parameters only (drafts marked pending). Include ZUS consequences (health rules per form), the ryczałt rate by PKWiU of each service (8.5 % / 12 % / 15 % — mixed activities need separate records), deductions available per form. The owner decides; change is reported in CEIDG by the 20th of the month after the first revenue of the year (shifted to a working day).
+## Steps
+`KS="python ${CLAUDE_SKILL_DIR}/../ksiegowy/scripts/ks.py"`
 
-## Annual filings
-- **PIT-36** by 30 April (calendar as «ПОСЛЕДНИЙ ДЕНЬ»): income per KPiR, social ZUS deducted (only paid and not in costs), advances, reliefs (children, internet, IKZE) — ask the owner for family facts once a year.
-- **Health contribution annual reconciliation** (art. 81 ust. 2k–2o of the health act): shown in the settlement document for the month in which the PIT return deadline falls, so the DRA for April, due 20 May. A shortfall is paid by the same date (ust. 2l). A refund goes through the application ZUS prepares on the eZUS profile (ust. 2m), filed within a month of the PIT return deadline (ust. 2n); a late application is left unexamined (ust. 2o).
-- **Mały ZUS Plus** (SUS art. 18c): base = 0.5 × (annual income ÷ calendar days in business × 30), each step rounded to the grosz (ust. 3–4), with social contributions booked as costs added back to income (ust. 4a); floor 30 % of the January minimum wage, ceiling 60 % of the forecast average wage (ust. 2). The revenue limit shrinks in proportion to days in business (ust. 7). The data goes in the DRA for January (ust. 9), due 20 February, shifted to the next working day when needed.
-- **JPK_PKPIR(3) and JPK_ST(1)**: a PIT taxpayer who sends JPK_V7M files the book and the fixed-asset register for tax years starting after 31.12.2025 (MF Q&A JPK_PD, questions 10 and 116), by the PIT return deadline (PIT art. 24a ust. 1e). First files: for 2026, by 30.04.2027. The engine has no generator for them yet.
+**Every close, running counters**
+- `$KS ledger revenue --year <year>`: revenue of the year against the Mały ZUS Plus limit of 120 000 zł (`zus.maly_zus_plus` in the year file), with an early warning at 100 000 zł. Report `missing` months: months booked outside the ledger enter through `revenue_ytd_before` in the state. Record the month of crossing. A limit that is exactly reached is not exceeded, and it shrinks with days in business (SUS art. 18c ust. 7).
+- Months of Mały ZUS Plus used in the window: `sus.mzp.months`, 36 in each 60 (art. 18c ust. 11a–11c). Counted by hand in the status note.
+- VAT exemption limit from the year file, relevant only for a taxpayer not registered for VAT. Payments above 15 000 zł only through a payment account (`pit.art22p.cash_limit`); until the end of 2026 also the white list (`pit.art22p.white_list_until_2026`).
 
-## Output
-A one-page yearly note in the vault (summary only) and reminders in the owner's calendar for each date above.
+**The free ZUS month**
+Pick the month with the highest saving and check in eZUS that it is unused this year. Calendar both as «ПОСЛЕДНИЙ ДЕНЬ»: the application, within the month before the free month (`sus.rws.filing_month`; `$KS calendar_pl --rws <YYYY-MM>`), and the settlement documents and health payment for the free month, by the usual deadline (`sus.rws.settlement_documents`). The filing itself: /zus-rws.
+
+**December to January: tax form for next year**
+Compare skala, liniowy and ryczałt on actual January–November data plus a forecast, with enacted parameters only (bills marked pending). Include the ZUS consequences (health rules per form), the ryczałt rate by PKWiU of each service (mixed activities need separate records) and the deductions available per form. The owner decides; a change is reported by the 20th of the month after the first revenue of the year (PIT art. 9a ust. 2), shifted to a working day. Spis z natury at the year end (`kpir.spis_z_natury`).
+
+**Annual filings**
+- **PIT-36** by 30 April (`pit.return_deadline`): income per KPiR, social ZUS deducted (only paid and not in costs), advances, reliefs (children, internet, IKZE). Ask the owner for family facts once a year.
+- **JPK_PKPIR(3) and JPK_ST(1)** with the same deadline (`pit.jpk_pkpir_and_st`): a PIT taxpayer who sends JPK_V7M files the book and the fixed-asset register for tax years from 2026; first files for 2026, by 30 April 2027 (PIT art. 24a ust. 1e, MF Q&A JPK_PD, questions 10 and 116). The book is kept in Polish and in PLN (`kpir.language_and_currency`).
+- **Health annual settlement** (`zdr.annual_settlement`): in the DRA for April, due 20 May; a shortfall is paid by the same date. A refund goes through the application ZUS prepares on the eZUS profile, within a month of the PIT return deadline; a late application is left unexamined (`zdr.refund_application`).
+- **Mały ZUS Plus base**: `$KS zus mzp --income … --days … --year <next year> --social-in-costs …` gives 0.5 × (annual income ÷ calendar days in business × 30), each step rounded to the grosz, with social contributions booked as costs added back, floor 30 % of the January minimum wage, ceiling 60 % of the forecast average wage (`sus.mzp.formula`). The data goes in the DRA for January, due 20 February, shifted (`sus.mzp.data_in_january_dra`).
+
+**Keeping documents**
+Books and documents stay until the tax obligation is time-barred: 5 years from the end of the year in which the payment deadline fell (`ordynacja.retention`), so documents of a tax year are kept to the end of the sixth year after it, unless the period was interrupted; the accountant confirms. KSeF holds structured invoices for 10 years (`vat.ksef.retention`). Copies of ZUS settlement documents: 5 years from sending (`sus.documents_retention`).
+
+## Check the result
+A one-page yearly note in the vault (summary only), a reminder in the owner's calendar for each date above, and `$KS ledger revenue` read at every close.
+
+## Pitfalls
+- A sum from notes is an estimate. The figure for the limit comes from the books of the whole year, corrections included; what counts as revenue here is a question for the accountant when corrections move between years.
+- The engine has no generator for JPK_PKPIR and JPK_ST and no comparison of tax forms. The plan is in the project hub.
+- Bills are not parameters: a pending PIT scale stays out of the comparison until it is in Dziennik Ustaw.
+- A decided RWS application cannot be withdrawn or corrected (`sus.rws.no_withdrawal`).
+
+## Files
+- `rulebook/pl/law.yaml` in the repository root: quote and source of every rule above.
+- `references/lessons.md`: raw lessons, not read in normal work.
+- `references/history.md`: text moved out of this file, not read in normal work.

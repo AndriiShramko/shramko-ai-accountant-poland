@@ -1,5 +1,10 @@
 """ZUS contributions of a JDG owner: social part on a given base, the health
-contribution for the progressive scale (skala podatkowa) and the Mały ZUS Plus base."""
+contribution for the progressive scale (skala podatkowa) and the Mały ZUS Plus base.
+
+  python -m shramko_ksiegowy.zus mzp --income 60000 --days 365 --year 2027
+"""
+import argparse
+import sys
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
@@ -105,3 +110,20 @@ def mzp_base(annual_income, days_in_business: int, year: int, social_in_costs=ZE
     floor = grosze(minimum_wage(january) * d(rules["preferential_base_share_of_minimum_wage"]))
     ceiling = grosze(forecast_average_wage(january) * d(rules["standard_base_share_of_forecast_wage"]))
     return min(max(base, floor), ceiling)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="ZUS calculations.")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("mzp", help="Mały ZUS Plus base for a year from the income of the previous year")
+    s.add_argument("--income", required=True, help="annual income of the previous year")
+    s.add_argument("--days", type=int, required=True, help="calendar days in business in the previous year")
+    s.add_argument("--year", type=int, required=True)
+    s.add_argument("--social-in-costs", default="0", help="social contributions booked as costs in the previous year")
+    a = ap.parse_args(argv)
+    print(mzp_base(a.income, a.days, a.year, a.social_in_costs))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -368,6 +368,19 @@ class Ledger:
         return self.rows("SELECT * FROM payments p WHERE NOT EXISTS "
                          "(SELECT 1 FROM payments s WHERE s.supersedes = p.id) ORDER BY COALESCE(due_date, '9999'), id")
 
+    def counterparty_history(self, text: str, limit: int = 5) -> list[dict]:
+        """The latest documents of a counterparty (name or tax id contains `text`, any case),
+        newest period first: how it was classified before."""
+        text = text.lower()
+        found = []
+        for period in reversed(self.periods()):
+            for e in reversed(self.register(period)):
+                keys = (e.get(k) for k in ("counterparty_name", "counterparty", "counterparty_vat_id", "tax_id"))
+                if any(text in str(k).lower() for k in keys if k):
+                    found.append({"period": period, **{k: e.get(k) for k in (
+                        "number", "counterparty_name", "pit", "vat_treatment", "deductible", "gtu", "ksef_marker")}})
+        return found[:limit]
+
     def revenue_ytd(self, year: int) -> dict:
         """Revenue (przychód) of the year from the stored closes. `revenue_ytd_before` in the
         state of a period sets the running total: months booked outside the ledger enter that
@@ -711,6 +724,9 @@ def main(argv=None):
     sub.add_parser("status", help="periods, statuses, open questions")
     s = sub.add_parser("revenue", help="revenue of the year from the closes, against the Mały ZUS Plus limit")
     s.add_argument("--year", type=int, required=True)
+    s = sub.add_parser("history", help="how a counterparty was classified before")
+    s.add_argument("--counterparty", required=True, help="part of the name or tax id")
+    s.add_argument("--limit", type=int, default=5)
     s = sub.add_parser("export-jsonl", help="canonical JSONL with a SHA-256 chain + MANIFEST")
     s.add_argument("--period", action="append", help="repeatable; default: every period")
     s.add_argument("--out", required=True)
@@ -720,7 +736,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
 
     try:
-        write = a.cmd not in ("status", "revenue")
+        write = a.cmd not in ("status", "revenue", "history")
         with Ledger(a.home, write=write) as led:
             if a.cmd == "import-register":
                 summary = led.import_register(read_json(a.register), a.period, a.reason, _load_state(a.state),
@@ -765,6 +781,8 @@ def main(argv=None):
                 _print_status(led)
             elif a.cmd == "revenue":
                 print(json.dumps(led.revenue_ytd(a.year), ensure_ascii=False))
+            elif a.cmd == "history":
+                print(json.dumps(led.counterparty_history(a.counterparty, a.limit), ensure_ascii=False, indent=1))
             elif a.cmd == "export-jsonl":
                 refuse_inside_git(Path(a.out), "the export")
                 for p in a.period or led.periods():

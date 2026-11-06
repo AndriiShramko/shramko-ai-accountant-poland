@@ -32,13 +32,13 @@ rules:
     unit: days
     source: VAT art. 109 ust. 3e
     quote: "W terminie 14 dni od dnia: 1) stwierdzenia przez podatnika, że przesłana ewidencja zawiera błędy"
-    used_by: [ksiegowy-korekta, ksiegowy-deklaracje]
+    used_by: [ksiegowy-korekta]
   - rule_id: vat.jpk.summons_14d
     value: 14
     unit: days
     source: VAT art. 109 ust. 3g
     quote: "Podatnik w terminie 14 dni od dnia doręczenia wezwania"
-    used_by: [ksiegowy-korekta, ksiegowy-deklaracje]
+    used_by: [ksiegowy-korekta]
   - rule_id: vat.jpk.penalty_per_error
     value: 500
     unit: PLN
@@ -54,7 +54,7 @@ rules:
     unit: day_of_month
     source: VAT art. 99 ust. 1
     quote: "w terminie do 25. dnia miesiąca następującego po każdym kolejnym miesiącu"
-    used_by: [ksiegowy, ksiegowy-deklaracje]
+    used_by: [ksiegowy-deklaracje]
   - rule_id: vat.ue.only_months_with_transactions
     value: 25
     unit: day_of_month
@@ -75,23 +75,23 @@ rules:
     effective_to: 2026-12-31
     source: VAT art. 145m ust. 1-2
     quote: "jest mniejsza lub równa 10 000 zł"
-    used_by: [ksiegowy-zbierz]
+    used_by: []
   - rule_id: ksef.mandatory_all
     value: 2027-01-01
     unit: date
     source: KSEF-E
     quote: "1 stycznia 2027 r. KSeF obowiązkowy dla wszystkich"
-    used_by: [ksiegowy-zbierz]
+    used_by: []
   - rule_id: ksef.mandatory_others
     value: 2026-04-01
     unit: date
     source: KSEF-E
     quote: "1 kwietnia 2026 r. KSeF obowiązkowy dla pozostałych przedsiębiorstw"
-    used_by: [ksiegowy-zbierz]
+    used_by: []
   - rule_id: ordynacja.deadline_shift
     source: Ordynacja art. 12 §5
     quote: "ostatni dzień terminu do wykonania czynności przypada"
-    used_by: [ksiegowy, ksiegowy-deklaracje, ksiegowy-przepisy]
+    used_by: []
   - rule_id: ordynacja.reduced_interest_share
     value: 50
     unit: percent
@@ -103,13 +103,13 @@ rules:
     unit: months
     source: Ordynacja art. 56a §1 pkt 1
     quote: "niepóźniej niż w terminie 6 miesięcy od dnia upływu terminu do złożenia deklaracji"
-    used_by: [ksiegowy-korekta]
+    used_by: []
   - rule_id: ordynacja.reduced_interest_payment_days
     value: 7
     unit: days
     source: Ordynacja art. 56a §1 pkt 2
     quote: "zapłaty zaległości podatkowej w ciągu 7 dni od dnia złożenia korekty"
-    used_by: [ksiegowy-korekta]
+    used_by: []
   - rule_id: ordynacja.reduced_interest_exclusions
     source: Ordynacja art. 56a §3
     quote: "dokonanej w wyniku czynności sprawdzających"
@@ -148,7 +148,7 @@ rules:
   - rule_id: kks.vat_ue_late
     source: KKS art. 80a §2
     quote: "nie składa w terminie właściwemu organowi informacji podsumowującej"
-    used_by: [ksiegowy-korekta, ksiegowy-deklaracje]
+    used_by: [ksiegowy-deklaracje, ksiegowy-korekta]
   - rule_id: kks.vat_ue_false
     value: 240
     unit: daily_rates
@@ -160,7 +160,7 @@ rules:
     unit: day_of_month
     source: SUS art. 47 ust. 1 pkt 4
     quote: "do 20 dnia następnego miesiąca – dla pozostałych płatników składek"
-    used_by: [ksiegowy, ksiegowy-deklaracje]
+    used_by: [ksiegowy-deklaracje]
   - rule_id: sus.interest_threshold
     value: 1
     unit: percent_of_minimum_wage
@@ -178,7 +178,7 @@ rules:
   - rule_id: sus.mzp.data_in_january_dra
     source: SUS art. 18c ust. 9
     quote: "składanych za styczeń danego roku kalendarzowego"
-    used_by: [ksiegowy, ksiegowy-rok, ksiegowy-przepisy]
+    used_by: [ksiegowy-rok]
   - rule_id: sus.mzp.months
     value: 36
     unit: months
@@ -196,7 +196,7 @@ rules:
   - rule_id: sus.rws.decision_when_conditions_fail
     source: SUS art. 36e ust. 4
     quote: "nie spełnia warunków, o których mowa w art. 17a lub art. 17b – Zakład wydaje decyzję"
-    used_by: [ksiegowy-rok, zus-rws]
+    used_by: [zus-rws]
   - rule_id: sus.rws.settlement_documents
     source: SUS art. 47 ust. 2fa
     quote: "Za miesiąc kalendarzowy objęty zwolnieniem z opłacenia składek"
@@ -210,7 +210,7 @@ rules:
   - rule_id: zdr.annual_settlement
     source: Health act art. 81 ust. 2k, 2ka, 2l
     quote: "w dokumencie rozliczeniowym składanym za miesiąc, w którym upływa termin złożenia zeznania"
-    used_by: [ksiegowy, ksiegowy-rok, ksiegowy-przepisy]
+    used_by: [ksiegowy-rok]
   - rule_id: zdr.refund_application
     source: Health act art. 81 ust. 2m-2o
     quote: "w terminie miesiąca od upływu terminu do złożenia zeznania"
@@ -220,19 +220,19 @@ rules:
     unit: date_of_year
     source: PIT art. 45 ust. 1
     quote: "w terminie od dnia 15 lutego do dnia 30 kwietnia roku następującego po roku podatkowym"
-    used_by: [ksiegowy, ksiegowy-rok, ksiegowy-przepisy]
+    used_by: [ksiegowy-rok]
   - rule_id: pit.advance_due_day
     value: 20
     unit: day_of_month
     source: PIT art. 44 ust. 6
     quote: "wpłaca się w terminie do 20 dnia każdego miesiąca za miesiąc poprzedni"
-    used_by: [ksiegowy, ksiegowy-deklaracje]
+    used_by: []
   - rule_id: pit.jpk_pkpir_and_st
     value: 2026-01-01
     unit: first_tax_year_start
     source: PIT art. 24a ust. 1e (PIT-Z779); JPK-PD questions 10 and 116
     quote: "podatników PIT/PPE/PPL obowiązanych przesyłać pliki JPK_V7M"
-    used_by: [ksiegowy, ksiegowy-rok, ksiegowy-przepisy]
+    used_by: [ksiegowy-rok]
   - rule_id: pit.art22p.cash_limit
     value: 15000
     unit: PLN
@@ -244,6 +244,12 @@ rules:
     source: PIT art. 22p ust. 1 pkt 2 until PIT-Z1371, art. 3 ust. 2
     quote: "Do płatności wynikającej z faktury wystawionej przed dniem 1 stycznia 2027 r."
     used_by: [ksiegowy-rok]
+  - rule_id: kpir.entries_due
+    value: 20
+    unit: day_of_month
+    source: Rozporządzenie KPiR § 11 ust. 2
+    quote: "najpóźniej do 20. dnia każdego miesiąca następującego po miesiącu uzyskania tych przychodów"
+    used_by: []
   - rule_id: kpir.language_and_currency
     source: Rozporządzenie KPiR § 6 ust. 1
     quote: "Zapisy w księdze są dokonywane w języku polskim i w walucie polskiej"

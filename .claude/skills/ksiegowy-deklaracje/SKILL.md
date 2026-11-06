@@ -1,30 +1,49 @@
 ---
 name: ksiegowy-deklaracje
-description: Prepare a Polish JDG's monthly filings — JPK_V7M(3) XML validated against the official XSD, VAT-UE lines, and the ZUS DRA data sheet — and guide the owner to sign and submit them himself (Klient JPK_WEB / e-Urząd Skarbowy, PUE ZUS). Use for «подготовь JPK», «JPK_V7M», «VAT-UE», «DRA», «deklaracja», «złóż JPK».
-version: 0.2.0
+description: "Подготовить JPK_V7M, VAT-UE и данные DRA к подписи владельца и список переводов. Вызывать при «подготовь JPK», «VAT-UE», «DRA», «złóż deklarację», после финального закрытия."
+metadata:
+  owner: andrii
+  status: active
+  version: "0.3.0"
+  last_verified: "2026-11-06"
+  tested_models: "opus"
 ---
 
-# /ksiegowy-deklaracje — files ready to sign
+# /ksiegowy-deklaracje: files ready to sign
 
-## JPK_V7M(3)
+The owner signs and submits. The agent prepares the files, opens the page, reads the status and records the UPO. It never types authorising data (NIP, birth date, previous-year income) and never stores it. A period counts as filed only with a UPO (status 200): XSD-valid is not accepted.
+
+## When not to use
+- Numbers not final: /ksiegowy-zamknij.
+- A correction of a filed period: /ksiegowy-korekta.
+- JPK_PKPIR, JPK_ST and PIT-36: /ksiegowy-rok.
+
+## Steps
+`KS="python ${CLAUDE_SKILL_DIR}/../ksiegowy/scripts/ks.py"`
+
+1. **JPK_V7M(3)**
 ```bash
-python -m shramko_ksiegowy.jpk_v7m --input jpk_month.json --taxpayer <private taxpayer file> --out JPK_V7M_<YYYY-MM>.xml
-python -m shramko_ksiegowy.jpk_v7m --validate JPK_V7M_<YYYY-MM>.xml
+$KS jpk_v7m --input jpk_month.json --taxpayer <private taxpayer file> --out JPK_V7M_<YYYY-MM>.xml
+$KS jpk_v7m --validate JPK_V7M_<YYYY-MM>.xml
 ```
-- The taxpayer file (name, birth date, e-mail, tax office code) is generated at run time from the secrets note into the ledger home and deleted after the build; the XML stays in `<ledger_home>/<YYYY>/<MM>/` (outside git — it contains personal data).
-- `KodUrzedu`: the office from the taxpayer profile (it follows the registered address — check CEIDG after a move).
-- Carry-over `P_39` = `P_62` from the previous period's UPO, never from memory.
-- XSD-valid ≠ accepted: the period counts as filed only with a UPO (status 200).
-- Legal deadline: the **25th** of the following month, moved to the next working day when it falls on a weekend or a public holiday (Ordynacja art. 12 §5). Internal target: the **23rd** (or two working days before the legal date), to leave time to fix a rejection. Calendar the legal date as «ПОСЛЕДНИЙ ДЕНЬ» (see /ksiegowy). An error found after filing starts a 14-day clock for a correction from the day of discovery (VAT art. 109 ust. 3e), and a summons starts its own 14 days (ust. 3g); see /ksiegowy-korekta.
+   - The taxpayer file (name, birth date, e-mail, tax office code) is generated at run time from the secrets note into the ledger home and deleted after the build. The XML stays in `<ledger_home>/<YYYY>/<MM>/`, outside git, since it holds personal data.
+   - `KodUrzedu`: the office from the taxpayer profile; after a change of address the competent office follows Ordynacja art. 18 and 18a, and the accountant confirms the period of the change.
+   - Carry-over `P_39` = `P_62` from the UPO of the previous period, never from memory.
+   - Legal deadline: `vat.declaration.due_day`, the 25th of the following month, shifted to the next working day. Internal target: two working days earlier, to leave time to fix a rejection. An error found after filing starts its own 14 days (/ksiegowy-korekta).
+2. **VAT-UE**: one line per EU customer of art. 28b services (part C), WDT (part A), WNT (part B): VAT-ID and PLN value in full złoty, from `vat_ue` in `close.json`. Due on the 25th for every month in which such a transaction arose; a month without them needs no VAT-UE (`vat.ue.only_months_with_transactions`). Filing late is a petty fiscal offence (`kks.vat_ue_late`).
+3. **ZUS DRA data**: previous-month income, health base, contribution amounts from `zus_this_month`, scheme codes (for example Mały ZUS Plus), RWS month if used. The owner enters them in eZUS, one line for a self-employed person paying only for himself. The DRA is due with the payment (`sus.due_day`), and a missing one shows up in the filing gate of /ksiegowy.
+4. **Owner step, one page**: open the submission page (Klient JPK_WEB at e-mikrofirma.mf.gov.pl/jpk-client, or the e-Urząd Skarbowy form; eZUS for the DRA). The owner picks the file and signs with Profil Zaufany. Then read the status and save the UPO with `$KS ledger file …`.
+5. **Payments**: each transfer with the account from the secrets note (NRB checksum verified), form symbol, period (for example `26M09`) and amount. The owner pays.
 
-## VAT-UE
-One line per EU customer of art. 28b services (part C) / WDT (A) / WNT (B): VAT-ID and PLN value (full złoty). VAT-UE is monthly and due with the JPK_V7M on the 25th for every month in which such a transaction arose; a month without them needs no VAT-UE (VAT art. 100 ust. 3). Filing late is a petty fiscal offence (KKS art. 80a §2). The agent prepares the exact lines; the owner signs and submits; the UPO is checked 2 days before the deadline (see /ksiegowy, filing gate).
+## Check the result
+`$KS jpk_v7m --validate` passes, and after submission `$KS ledger status` shows the UPO for JPK_V7M and, with EU lines, for VAT-UE. The UPO check runs 2 days before the deadline.
 
-## ZUS DRA data sheet
-Previous month income, health base (income − social paid), contribution amounts, scheme codes (e.g. Mały ZUS Plus), RWS month if used. The owner enters it in PUE ZUS (one line for a self-employed person paying only for himself) — KEDU generator is phase 2.
+## Pitfalls
+- A close with `rulebook.draft: true` is a draft: no declaration is prepared from it.
+- The KEDU generator does not exist, so the DRA is entered by hand in eZUS.
+- VAT-UE, PIT-36, JPK_PKPIR and JPK_ST have no generator here; VAT-UE lines are entered in the form by the owner.
 
-## Owner step (one page)
-Open the submission page (Klient JPK_WEB at e-mikrofirma.mf.gov.pl/jpk-client, or the e-Urząd Skarbowy form; PUE ZUS for DRA). The owner picks the file and signs with Profil Zaufany. **The agent never types authorising data** (NIP + birth date + previous-years income) and never stores it. After submission the agent reads the status and saves the UPO number in the month report. The DRA for each month is due on the 20th of the following month, together with the contribution payment; a missing DRA shows up in the filing gate.
-
-## Payments
-List each transfer: account (from the secrets note, NRB checksum verified), form symbol, period (e.g. `26M09`), amount. The owner pays.
+## Files
+- `docs/jpk-v7m.md` in the repository root: read for the input format, markers and treatment table.
+- `references/lessons.md`: raw lessons, not read in normal work.
+- `references/history.md`: text moved out of this file, not read in normal work.

@@ -9,7 +9,11 @@ and the thresholds differ:
   zus  SUS art. 23 ust. 1a: 1 % of the minimum wage.
 SUS art. 23 ust. 1 applies the Ordynacja to contributions except art. 56a, so the
 50 % rate of art. 56a exists only for taxes.
+
+  python -m shramko_ksiegowy.interest --amount 1000 --deadline 2026-10-20 --paid 2026-10-26 --kind zus
 """
+import argparse
+import sys
 from datetime import date, timedelta
 from decimal import Decimal
 
@@ -44,3 +48,18 @@ def late_interest(amount, deadline: date, paid_on: date, kind: str = "tax") -> D
         day += timedelta(days=1)
     result = full_zloty(total)
     return ZERO if result <= not_charged_up_to(kind, paid_on) else result
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Late-payment interest.")
+    ap.add_argument("--amount", required=True)
+    ap.add_argument("--deadline", required=True, help="YYYY-MM-DD, after the working-day shift")
+    ap.add_argument("--paid", required=True, help="YYYY-MM-DD, the day the bank executed the payment")
+    ap.add_argument("--kind", choices=KINDS, default="tax")
+    a = ap.parse_args(argv)
+    print(late_interest(a.amount, date.fromisoformat(a.deadline), date.fromisoformat(a.paid), a.kind))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

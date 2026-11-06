@@ -1,28 +1,48 @@
 ---
 name: ksiegowy-zbierz
-description: Collect all accounting documents of a month for a Polish JDG — invoices and receipts from Gmail and Drive, KSeF invoices (read-only token), bank statements e-mailed as encrypted PDFs, NBP rates — into one register with sources, deduplicated. Use for «собери документы за месяц», «zbierz faktury», «collect invoices», step 1 of the monthly close.
-version: 0.1.0
+description: "Собрать документы месяца JDG: фактуры из Gmail и Drive, выписки, KSeF, курсы NBP, в один реестр. Вызывать при «собери документы», «zbierz faktury», начале закрытия месяца."
+metadata:
+  owner: andrii
+  status: active
+  version: "0.2.0"
+  last_verified: "2026-11-06"
+  tested_models: "opus"
 ---
 
-# /ksiegowy-zbierz — collect documents (adapters, not prose)
+# /ksiegowy-zbierz: collect the documents of a month
 
-Output: `<ledger_home>/<YYYY>/<MM>/register.collect.json` — one record per document: `id, kind, counterparty, country, tax_id, number, issue_date, sale_date, currency, net, vat_rate, vat, gross, ksef, source, notes`. Amounts as strings in the document currency. Nothing is classified here (that is `/ksiegowy-klasyfikuj`).
+Output: `<ledger_home>/<YYYY>/<MM>/register.collect.json`, one record per document: `id, kind, counterparty, country, tax_id, number, issue_date, sale_date, currency, net, vat_rate, vat, gross, ksef, source, notes`. Amounts are strings in the document currency. Nothing is classified here.
 
-## Adapters (run ≤3 in parallel; each is idempotent and re-runnable)
+## When not to use
+- Classifying: /ksiegowy-klasyfikuj.
+- Issuing sales invoices: no skill yet, the plan is in the project hub.
+
+## Steps
+Run at most 3 adapters in parallel; each is idempotent and can be repeated.
+
 | Source | How | Notes |
 |---|---|---|
-| Bank statements | Gmail search from the bank (`zestawienie operacji`, card statements) → `get_message` RAW (big result lands in a file) → `python scripts/collect/bank_statement_pdf.py RAW.json --out <ledger>/<YYYY>/<MM>/bank --secrets-md <secrets_note> --match "<statement_password_match>"` | password never printed; statements arrive ~5th (accounts) and ~21st (credit card) |
-| KSeF | own thin client with a token having only `InvoiceRead` (token value only in the secrets note); incremental download by `acquisitionDate`; check Latarnia KSeF for outages | never give the token to third-party MCP servers |
-| Gmail | queries per vendor and `faktura OR invoice OR rachunek OR receipt OR Rechnung has:attachment after:<1st> before:<+1 month>`; platform payouts (Stripe, PayPal, stock sites) | late invoices dated next month that concern this month: record the ISSUE date |
-| Drive | the owner's monthly folder (profile says which); read every file | sales invoices PDFs |
-| NBP | `shramko_ksiegowy.nbp.rate_for(code, event_day)` | cached; last working day before |
+| Bank statements | Gmail search from the bank (`zestawienie operacji`, card statements) → `get_message` RAW (a big result lands in a file) → `python scripts/collect/bank_statement_pdf.py RAW.json --out <ledger>/<YYYY>/<MM>/bank --secrets-md <secrets_note> --match "<statement_password_match>"` | the password is never printed; statements arrive around the 5th (accounts) and the 21st (credit card) |
+| KSeF | no client yet: the owner exports the invoices from the KSeF app, the file goes to the month folder. A token gets only `InvoiceRead`, lives only in the secrets note and never goes to a third-party server | incremental by `acquisitionDate` once a client exists; check Latarnia KSeF for outages |
+| Gmail | queries per vendor and `faktura OR invoice OR rachunek OR receipt OR Rechnung has:attachment after:<1st> before:<+1 month>`; platform payouts (Stripe, PayPal, stock sites) | a late invoice dated next month that concerns this month: record the ISSUE date |
+| Drive | the owner's monthly folder (the profile says which); read every file | sales invoices as PDF |
+| NBP | `shramko_ksiegowy.nbp.rate_for(code, event_day)` | cached; last working day before the event |
 
-## Rules
-- Dedup: proforma vs invoice, receipt vs invoice, PayPal receipt vs supplier invoice, KSeF XML vs PDF — keep the legal document, link the others as `duplicate_of`.
-- Field extraction from text-layer PDFs: Sonnet with a JSON schema; Haiku only after a golden set shows ≥99 % on money fields. A script validates every record: NIP checksum, net + VAT = gross, dates, currency code. A failed record goes to the review queue, never guessed.
-- Private items found on business cards (furniture, rides, groceries) are recorded as `private` — the owner's decision is in the profile.
-- Payment found but no document → list "payment without document" with the action (download from portal X).
+Rules:
+- Dedup: proforma vs invoice, receipt vs invoice, PayPal receipt vs supplier invoice, KSeF XML vs PDF. Keep the legal document and link the others as `duplicate_of`.
+- Field extraction from text-layer PDFs goes through a JSON schema. Validate every record: NIP checksum, net + VAT = gross, dates, currency code. A failed record goes to the review queue, never guessed.
+- Private items found on business cards (furniture, rides, groceries) are recorded as `private`; the owner's decision is in the profile.
+- A payment with no document goes on the list «payment without document» with the action (download from portal X).
 - Agents get only paths and summaries back; documents stay files.
 
-## Done
-Register written, counts per source, list of missing documents, list of doubtful private/business items, files of the month under `<ledger_home>/<YYYY>/<MM>/`. Update the hub status.
+## Check the result
+The register is written, with counts per source, the list of missing documents and the list of doubtful private or business items. The files of the month sit under `<ledger_home>/<YYYY>/<MM>/`.
+
+## Pitfalls
+- Receiving through KSeF is mandatory for the whole year; invoices missing from Gmail may exist only there. Without a client the check is manual.
+- Corrections and late invoices belong to the month of their rule, not of arrival: /ksiegowy-klasyfikuj decides.
+
+## Files
+- `scripts/collect/bank_statement_pdf.py` in the repository root: the bank adapter.
+- `references/lessons.md`: raw lessons, not read in normal work.
+- `references/history.md`: text moved out of this file, not read in normal work.

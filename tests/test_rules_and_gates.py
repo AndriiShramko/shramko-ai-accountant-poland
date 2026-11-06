@@ -182,6 +182,16 @@ def test_ledger_revenue_of_the_year(led):
     assert r["missing"] == ["2026-10"] and r["covered_through"] == "2026-11"
 
 
+def test_counterparty_history_for_the_classifier(led):
+    doc = dict(revenue_doc(), counterparty_name="Klient Testowy", gtu="GTU_12")
+    led.import_register([doc], "2026-09", state=STATE)
+    led.import_register([dict(doc, number="S/2", day="2026-10-02")], "2026-10", state=dict(STATE, period="2026-10"))
+    rows = led.counterparty_history("klient")
+    assert [r["period"] for r in rows] == ["2026-10", "2026-09"]
+    assert rows[0]["vat_treatment"] == "services_outside_pl" and rows[0]["gtu"] == "GTU_12"
+    assert led.counterparty_history("nobody") == []
+
+
 # ---------------------------------------------------------------- the verified gate
 
 def test_rules_of_a_close_cover_the_next_month_file():

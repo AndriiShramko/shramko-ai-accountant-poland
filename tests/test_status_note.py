@@ -1,0 +1,82 @@
+"""The generated status note: synthetic ledger and month notes."""
+from datetime import date, datetime, timezone
+
+import pytest
+
+from shramko_ksiegowy import ledger as L, status_note as S
+
+STATE = {"period": "2026-09", "cumulative_income_before": "0", "advances_due_before": "0"}
+DOC = {"number": "S/1", "issue_date": "2026-09-04", "currency": "PLN", "net": "1000.00", "vat": "230.00",
+       "pit": "revenue", "vat_treatment": "domestic_23"}
+NOTE = """---
+type: area
+status: active
+created: 2026-10-01
+summary: "Месяц"
+period: 2026-10
+stage: collected
+responsible: бюро
+---
+
+| Форма | Срок | Подано | UPO | Оплачено |
+|---|---|---|---|---|
+| ZUS DRA | 20.11 | — | — | — |
+| PIT | 20.11 | подано бюро | — | оплачено 19.11 |
+"""
+
+
+@pytest.fixture
+def led(tmp_path, monkeypatch):
+    monkeypatch.setenv("SHRAMKO_KSIEGOWY_CONFIG", str(tmp_path / "no-config.yaml"))
+    monkeypatch.delenv("SHRAMKO_LEDGER_HOME", raising=False)
+    with L.Ledger(tmp_path / "ledger", write=True) as x:
+        x.import_register([DOC], "2026-09", state=STATE)
+        x.run_close("2026-09")
+        x.add_filing("2026-09", "JPK_V7M", "2026-10-22", "UPO-TEST")
+        x.add_payment("2026-03", "pit", "PIT 03", "100", "2026-04-20", "tax")
+        yield x
+
+
+def test_month_note_is_read(tmp_path):
+    p = tmp_path / "JDG 2026-10.md"
+    p.write_text(NOTE, encoding="utf-8")
+    note = S.read_month_note(p)
+    assert note["period"] == "2026-10" and note["responsible"] == "бюро"
+    assert note["forms"]["PIT"] == {"deadline": "20.11", "filed": "подано бюро", "upo": "—", "paid": "оплачено 19.11"}
+
+
+def test_build_joins_the_ledger_and_the_notes(tmp_path, led):
+    year = tmp_path / "Годы" / "2026"
+    year.mkdir(parents=True)
+    (year / "JDG 2026-10.md").write_text(NOTE, encoding="utf-8")
+    text = S.build(led, S.month_notes(tmp_path / "Годы"), date(2026, 11, 6), "2026-11-06",
+                   datetime(2026, 11, 6, tzinfo=timezone.utc))
+    assert text.startswith("---\ntype: state\n")
+    assert "generated: shramko_ksiegowy.status_note" in text
+    assert "| 2026-11-20 | ZUS: DRA and payment for 2026-10 | 14 |" in text
+    assert "| [[JDG 2026-10]] | бюро | collected | 0 (0) | 0 | — | подано бюро; оплачено 19.11 | — | — |" in text
+    assert "| 2026-09 | — | filed | 1 (0) | 0 | — | — | UPO UPO-TEST | — |" in text
+    assert "| 2026-03 | PIT 03 | 100 | 2026-04-20 |" in text
+    assert "без закрытия: 2026-01" in text
+    assert "heartbeat не найден" in text
+
+
+def test_cli_writes_and_keeps_created(tmp_path, monkeypatch):
+    monkeypatch.setenv("SHRAMKO_KSIEGOWY_CONFIG", str(tmp_path / "no-config.yaml"))
+    monkeypatch.delenv("SHRAMKO_LEDGER_HOME", raising=False)
+    home = tmp_path / "ledger"
+    with L.Ledger(home, write=True) as x:
+        x.import_register([DOC], "2026-09", state=STATE)
+    years = tmp_path / "Годы"
+    years.mkdir()
+    out = tmp_path / "Финансы — статус.md"
+    out.write_text("---\ncreated: 2026-01-02\n---\n", encoding="utf-8")
+    assert S.main(["--years", str(years), "--out", str(out), "--home", str(home), "--today", "2026-11-06"]) == 0
+    text = out.read_text(encoding="utf-8")
+    assert "created: 2026-01-02" in text and "updated: 2026-11-06" in text
+
+
+def test_cli_needs_paths(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("SHRAMKO_KSIEGOWY_CONFIG", str(tmp_path / "no-config.yaml"))
+    assert S.main([]) == 1
+    assert "finance_years" in capsys.readouterr().err

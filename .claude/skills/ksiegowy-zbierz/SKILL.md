@@ -39,7 +39,7 @@ Rules:
 The register is written, with counts per source, the list of missing documents and the list of doubtful private or business items. The files of the month sit under `<ledger_home>/<YYYY>/<MM>/`.
 
 ## Pitfalls
-- Receiving through KSeF is mandatory for the whole year; invoices missing from Gmail may exist only there. Without a client the check is manual.
+- Receiving through KSeF is mandatory, so an invoice missing from Gmail may exist only there. Without a client the check is manual.
 - Corrections and late invoices belong to the month of their rule, not of arrival: /ksiegowy-klasyfikuj decides.
 
 ## Files

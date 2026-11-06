@@ -21,6 +21,7 @@ sources:
   KPIR: https://api.sejm.gov.pl/eli/acts/DU/2025/1299/text.pdf
   EDOR: https://api.sejm.gov.pl/eli/acts/DU/2026/3/text.pdf
   JPK-PD: https://podatki.gov.pl/podatki-firmowe/jednolity-plik-kontrolny/jpk_pd/pytania-i-odpowiedzi-jpk_pd
+  PP: https://api.sejm.gov.pl/eli/acts/DU/2025/1480/text.pdf
   BROSZ: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
   KSEF-E: https://ksef.podatki.gov.pl/etapy-wdrozenia-ksef/
 
@@ -236,8 +237,8 @@ rules:
   - rule_id: pit.art22p.cash_limit
     value: 15000
     unit: PLN
-    source: PIT art. 22p ust. 1 with art. 19 of the Entrepreneurs' Law
-    quote: "została dokonana bez pośrednictwa rachunku płatniczego"
+    source: PIT art. 22p ust. 1 with PP art. 19 pkt 2
+    quote: "jednorazowa wartość transakcji, bez względu na liczbę wynikających z niej płatności, przekracza 15 000 zł"
     used_by: [ksiegowy-rok]
   - rule_id: pit.art22p.white_list_until_2026
     effective_to: 2026-12-31
@@ -261,8 +262,8 @@ rules:
   - rule_id: edoreczenia.ceidg
     value: 2026-09-30
     unit: date
-    source: Ustawa o doręczeniach elektronicznych art. 152 ust. 3
-    quote: "Podmioty niepubliczne nieposiadające adresu do doręczeń elektronicznych"
+    source: EDOR, art. 152 ust. 3
+    quote: "są obowiązane uzyskać wpis adresu do doręczeń elektronicznych do bazy adresów elektronicznych w terminie do dnia 30 września 2026 r."
     used_by: [ksiegowy-uzgodnij]
 
 open_questions:

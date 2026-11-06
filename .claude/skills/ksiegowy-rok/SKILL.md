@@ -22,7 +22,7 @@ The revenue counter comes first: crossing the Mały ZUS Plus limit in one year c
 
 **Every close, running counters**
 - `$KS ledger revenue --year <year>`: revenue of the year against the Mały ZUS Plus limit of 120 000 zł (`zus.maly_zus_plus` in the year file), with an early warning at 100 000 zł. Report `missing` months: months booked outside the ledger enter through `revenue_ytd_before` in the state. Record the month of crossing. A limit that is exactly reached is not exceeded, and it shrinks with days in business (SUS art. 18c ust. 7).
-- Months of Mały ZUS Plus used in the window: `sus.mzp.months`, 36 in each 60 (art. 18c ust. 11a–11c). Counted by hand in the status note.
+- Months of Mały ZUS Plus used in the window: `sus.mzp.months`, 36 in each 60 (art. 18c ust. 11a–11c). eZUS shows the current count in the individual account.
 - VAT exemption limit from the year file, relevant only for a taxpayer not registered for VAT. Payments above 15 000 zł only through a payment account (`pit.art22p.cash_limit`); until the end of 2026 also the white list (`pit.art22p.white_list_until_2026`).
 
 **The free ZUS month**

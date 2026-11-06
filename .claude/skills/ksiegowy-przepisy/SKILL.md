@@ -25,7 +25,7 @@ The self-update rule, also in `docs/rulebook-policy.md`:
 ## Steps
 `KS="python ${CLAUDE_SKILL_DIR}/../ksiegowy/scripts/ks.py"`
 
-Two layers. The detector `scripts/watch/detect_changes.py` (no model, zero tokens) runs daily at 07:00 through Windows Task Scheduler (task `ShramkoAIAccountant-Watch`, run when available) over `rulebook/pl/watch_sources.yaml` and writes `<ledger_home>/watch/changes-YYYY-MM-DD.json`, `state.json`, `heartbeat.json`. Triage, this skill, runs weekly or when a changes file appears, on the default model, and reads only the new items.
+Two layers. The detector `scripts/watch/detect_changes.py` (no model, zero tokens) runs daily in the early morning through Windows Task Scheduler (task `ShramkoAIAccountant-Watch`, run when available) over `rulebook/pl/watch_sources.yaml` and writes `<ledger_home>/watch/changes-YYYY-MM-DD.json`, `state.json`, `heartbeat.json`. Triage, this skill, runs weekly or when a changes file appears, on the default model, and reads only the new items.
 
 1. For each new item: is it about PIT, VAT or JPK, KSeF, ZUS or health, Ordynacja (deadlines, interest), minimum wage, average wage, exchange-rate rules? Unrelated → one line in the log.
 2. Related → open the primary text (ELI PDF or HTML, zus.pl, podatki.gov.pl). Note the act, article, value, effective date and status (law or bill).

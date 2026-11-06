@@ -53,7 +53,7 @@ def test_build_joins_the_ledger_and_the_notes(tmp_path, led):
                    datetime(2026, 11, 6, tzinfo=timezone.utc))
     assert text.startswith("---\ntype: state\n")
     assert "generated: shramko_ksiegowy.status_note" in text
-    assert "| 2026-11-20 | ZUS: DRA and payment for 2026-10 | 14 |" in text
+    assert "| 2026-11-20 | ZUS: DRA и оплата за 2026-10 | 14 |" in text
     assert "| [[JDG 2026-10]] | бюро | collected | 0 (0) | 0 | — | подано бюро; оплачено 19.11 | — | — |" in text
     assert "| 2026-09 | — | filed | 1 (0) | 0 | — | — | UPO UPO-TEST | — |" in text
     assert "| 2026-03 | PIT 03 | 100 | 2026-04-20 |" in text

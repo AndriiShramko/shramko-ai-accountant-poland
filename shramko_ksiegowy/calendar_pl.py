@@ -76,27 +76,33 @@ def _month_deadlines(year: int, month: int) -> list[dict]:
     period = _previous_month(year, month)
     d20 = monthly_deadline(year, month, 20)
     d25 = monthly_deadline(year, month, 25)
-    zus_note = {2: " with the Mały ZUS Plus data", 5: " with the annual health settlement"}.get(month, "")
+    zus_note = {2: (" with the Mały ZUS Plus data", " с данными Mały ZUS Plus"),
+                5: (" with the annual health settlement", " с годовым расчётом здоровья")}.get(month, ("", ""))
     zus_rule = {2: "sus.mzp.data_in_january_dra", 5: "zdr.annual_settlement"}.get(month, "sus.due_day")
     out = [
         {"date": d20, "code": "zus", "period": period, "rule_id": zus_rule,
-         "what": f"ZUS: DRA and payment for {period}{zus_note}"},
+         "what": f"ZUS: DRA and payment for {period}{zus_note[0]}",
+         "what_ru": f"ZUS: DRA и оплата за {period}{zus_note[1]}"},
         {"date": d20, "code": "pit", "period": period, "rule_id": "pit.advance_due_day",
-         "what": f"PIT advance for {period}"},
+         "what": f"PIT advance for {period}", "what_ru": f"Аванс PIT за {period}"},
         {"date": d20, "code": "kpir", "period": period, "rule_id": "kpir.entries_due",
-         "what": f"KPiR entries for {period}"},
+         "what": f"KPiR entries for {period}", "what_ru": f"Записи KPiR за {period}"},
         {"date": d25, "code": "jpk", "period": period, "rule_id": "vat.declaration.due_day",
-         "what": f"JPK_V7M and VAT for {period}, VAT-UE if there were EU transactions"},
+         "what": f"JPK_V7M and VAT for {period}, VAT-UE if there were EU transactions",
+         "what_ru": f"JPK_V7M и VAT за {period}, VAT-UE если были операции в ЕС"},
     ]
     if month == 4:
         out.append({"date": shift_deadline(date(year, 4, 30)), "code": "pit36", "period": str(year - 1),
-                    "rule_id": "pit.return_deadline", "what": f"PIT-36 for {year - 1}"})
+                    "rule_id": "pit.return_deadline", "what": f"PIT-36 for {year - 1}",
+                    "what_ru": f"PIT-36 за {year - 1}"})
         if year >= 2027:
             out.append({"date": shift_deadline(date(year, 4, 30)), "code": "jpk_pkpir", "period": str(year - 1),
-                        "rule_id": "pit.jpk_pkpir_and_st", "what": f"JPK_PKPIR and JPK_ST for {year - 1}"})
+                        "rule_id": "pit.jpk_pkpir_and_st", "what": f"JPK_PKPIR and JPK_ST for {year - 1}",
+                        "what_ru": f"JPK_PKPIR и JPK_ST за {year - 1}"})
     if month == 12:
         out.append({"date": date(year, 12, 31), "code": "spis", "period": str(year),
-                    "rule_id": "kpir.spis_z_natury", "what": f"Spis z natury at the end of {year}"})
+                    "rule_id": "kpir.spis_z_natury", "what": f"Spis z natury at the end of {year}",
+                    "what_ru": f"Spis z natury на конец {year}"})
     return out
 
 
@@ -112,7 +118,7 @@ def legal_deadlines(start: date, end: date, rws_free_month: str = None) -> list[
         y, m = map(int, rws_free_month.split("-"))
         last = date(y, m, 1) - timedelta(days=1)
         out.append({"date": last, "code": "rws", "period": rws_free_month, "rule_id": "sus.rws.filing_month",
-                    "what": f"RWS application for {rws_free_month}"})
+                    "what": f"RWS application for {rws_free_month}", "what_ru": f"Заявление RWS на {rws_free_month}"})
     return sorted((x for x in out if start <= x["date"] <= end), key=lambda x: (x["date"], x["code"]))
 
 

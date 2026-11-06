@@ -31,12 +31,6 @@ from shramko_ksiegowy import calendar_pl  # noqa: E402
 from shramko_ksiegowy.ledger import Ledger, LedgerError, ledger_home, load_config  # noqa: E402
 
 WEEKDAYS = ("пн", "вт", "ср", "чт", "пт", "сб", "вс")
-LABELS = {
-    "zus": "ZUS: DRA и оплата за {period}", "pit": "Аванс PIT за {period}", "kpir": "Записи KPiR за {period}",
-    "jpk": "JPK_V7M и VAT за {period}, VAT-UE если были операции в ЕС", "pit36": "PIT-36 за {period}",
-    "jpk_pkpir": "JPK_PKPIR и JPK_ST за {period}", "spis": "Spis z natury на конец {period}",
-}
-NOTES = {"sus.mzp.data_in_january_dra": " (с данными Mały ZUS Plus)", "zdr.annual_settlement": " (с годовым расчётом здоровья)"}
 FILING_OF = {"jpk": "JPK_V7M", "zus": "DRA", "pit36": "PIT-36", "jpk_pkpir": "JPK_PKPIR"}
 TIMEOUT_S = 25
 
@@ -65,9 +59,7 @@ def recorded(led, row: dict) -> bool:
 def message(when: date, days_left: int, rows: list) -> str:
     head = f"Бухгалтерия: {days_left} дн. до срока, {WEEKDAYS[when.weekday()]} {when:%d.%m}"
     lines = [head]
-    for row in rows:
-        label = LABELS.get(row["code"], row["what"]).format(period=row["period"]) + NOTES.get(row["rule_id"], "")
-        lines.append(f"- {label}")
+    lines += [f"- {row['what_ru']}" for row in rows]
     lines.append("В ledger не отмечено как сделанное. Дальше: /ksiegowy.")
     return "\n".join(lines)
 

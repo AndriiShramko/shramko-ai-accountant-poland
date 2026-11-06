@@ -8,7 +8,7 @@ A heartbeat file proves the detector ran (the /ksiegowy router raises a flag
 when it is older than 36 hours).
 
 Usage: python scripts/watch/detect_changes.py [--all] [--ledger PATH]
-Schedule: Windows Task Scheduler daily 07:00, "run as soon as possible after a missed start".
+Schedule: Windows Task Scheduler daily in the early morning, "run as soon as possible after a missed start".
 """
 import argparse
 import hashlib

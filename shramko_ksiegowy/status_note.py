@@ -94,7 +94,7 @@ def build(led: Ledger, notes: dict, today: date, created: str, now: datetime = N
              "---", "", "Файл генерируется скриптом `status_note`, руками не править: факты идут в ledger и заметки месяцев.", "",
              "# Финансы — статус", "", f"Собрано {today.isoformat()}. Вход: [[Финансы — старт]].", "",
              "## Ближайшие сроки", "", "| Дата | Что | Дней |", "|---|---|---|"]
-    lines += [f"| {x['date'].isoformat()} | {x['what']} | {(x['date'] - today).days} |" for x in deadlines]
+    lines += [f"| {x['date'].isoformat()} | {x['what_ru']} | {(x['date'] - today).days} |" for x in deadlines]
     lines += ["", "## Периоды", "", "Документы: всего (неразнесено). Вопросы: открытые в ledger.", "",
               "| Период | Ведёт | Стадия | Документы | Вопросы | " + " | ".join(FORMS) + " |",
               "|---|---|---|---|---|---|---|---|---|"]

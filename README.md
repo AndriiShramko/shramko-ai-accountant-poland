@@ -1,11 +1,11 @@
 # Shramko AI Accountant (AI Księgowy) — open-source AI bookkeeping for a Polish sole proprietorship (JDG)
 
-**Claude Code skills + a deterministic tax engine that keep the books of a Polish one-person business (jednoosobowa działalność gospodarcza):** KPiR, monthly PIT-5 advances on the progressive scale, ZUS social and health contributions, VAT with JPK_V7M and VAT-UE, KSeF e-invoices, NBP exchange rates and statutory deadlines. The rules live in a versioned, sourced *rulebook*, so the system can stay up to date when Polish law changes.
+**Claude Code skills + a deterministic tax engine that keep the books of a Polish one-person business (jednoosobowa działalność gospodarcza):** KPiR, monthly PIT advances on the progressive scale, ZUS social and health contributions, VAT with JPK_V7M and VAT-UE, KSeF e-invoices, NBP exchange rates and statutory deadlines. The rules live in a versioned, sourced *rulebook*, so the system can stay up to date when Polish law changes.
 
 > **Status: alpha, under active development.** The engine is tested on synthetic data and calibrated privately against a professional accountant's results. It is **not** tax advice. During the first months every period is reviewed by a qualified human (doradca podatkowy / biuro rachunkowe) before anything is filed.
 
 ## Questions this answers
-- How can an AI agent keep the books (KPiR) of a Polish JDG and calculate PIT-5, ZUS and VAT every month?
+- How can an AI agent keep the books (KPiR) of a Polish JDG and calculate the PIT advance, ZUS and VAT every month?
 - How do I compute the monthly PIT advance on *skala podatkowa* (12% / 32%, kwota zmniejszająca 3600 zł) from cumulative income?
 - How is the ZUS health contribution (*składka zdrowotna*) on the progressive scale calculated in 2026, and what is the minimum?
 - Which JPK_V7M fields do services to EU businesses (art. 28b), import of services, WNT and domestic 23% sales go to?

@@ -25,12 +25,12 @@ Keep these facts current (a change becomes a proposal, see the steps above):
 - 25th: JPK_V7M, the VAT payment and VAT-UE for the previous month; same shift rule.
 - 7th: documents to the accountant (an internal deadline from the accountant's terms).
 - RWS (wakacje składkowe): applied for in the month before the free month, by its last day.
-- PIT-36: 30 April. Health annual reconciliation: 20 May (verify each year). Mały ZUS Plus: DRA by 20 February (verify each year).
-- JPK_PKPiR start: disputed in secondary sources (2026 or 2027); verify on podatki.gov.pl.
-- Minimum wage 2026: 4 806 zł (secondary sources, Dz.U. item 1242; verify the text).
+- PIT-36: 30 April. Health annual reconciliation: DRA for April, 20 May (health act art. 81 ust. 2k–2l). Mały ZUS Plus data: DRA for January, 20 February (SUS art. 18c ust. 9).
+- JPK_PKPIR(3) and JPK_ST(1): with the PIT return deadline, for tax years starting after 31.12.2025 for JPK_V7M filers (PIT art. 24a ust. 1e, MF Q&A JPK_PD 10 and 116).
+- Minimum wage: Dz.U. 2025 poz. 1242 (2026), Dz.U. 2026 poz. 1213 (2027); values live in the rulebook.
 
 ## Calendar of known yearly changes
-Minimum wage (proposal 15.06, decision 15.09), forecast average wage (budget act), GUS Q4 wage (February), health minimum (from 1 February), interest rate (NBP lombard), Mały ZUS Plus limits, KSeF schedule, JPK_PKPIR start, 2027 PIT scale draft.
+Minimum wage (proposal 15.06, decision 15.09), forecast average wage (budget act), GUS Q4 wage (February), health minimum (from 1 February), interest rate (NBP lombard), Mały ZUS Plus limits, KSeF schedule, 2027 PIT scale.
 
 ## Health of the watcher
 Heartbeat older than 36 h → `/ksiegowy` raises a flag; a source that errors 3 runs in a row → fix its URL in `watch_sources.yaml` (research note lists alternatives).

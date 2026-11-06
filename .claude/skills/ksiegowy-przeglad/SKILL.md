@@ -11,7 +11,7 @@ The first months every period is reviewed by a qualified person (doradca podatko
 ## Review pack (day 8–9, one folder + one note)
 - Month report from `/ksiegowy-zamknij --draft`: KPiR summary, PIT advance with the fork, health base, VAT fields, VAT-UE lines.
 - Every **judgement call** of the month (decision records with confidence < threshold, new counterparties, corrections, mixed-use items) as numbered questions with our proposed answer and the article.
-- Open systemic questions (e.g. split of import of services K_27 vs K_29, platform revenue date rule, health base method).
+- Open systemic questions (e.g. platform revenue date rule, health base method).
 - Synthetic-safe: the pack contains the owner's data → shared only with the reviewer under a data processing agreement (RODO art. 28), never in the repo.
 
 ## Remark intake

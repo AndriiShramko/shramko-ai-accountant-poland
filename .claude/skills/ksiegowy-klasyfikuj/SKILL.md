@@ -17,7 +17,7 @@ Input `register.collect.json` → output `register.json` (the format `shramko_ks
 - PIT revenue date (art. 14 ust. 1c): service completion, not later than invoice/payment → keep `service_completion_date`; KPiR cost date = invoice issue date (art. 22 ust. 6b).
 - Rate (art. 11a PIT, art. 31a VAT): NBP table A, last working day before the event; a correction for an error uses the corrected invoice's rate (`rate_date`).
 - Corrections (art. 14 ust. 1m): error/obvious mistake → original period; later events → period of the correcting invoice.
-- Import of services: supplier seated outside the EU → K_27/K_28; EU VAT taxpayer, art. 28b → K_29/K_30 (the split by supplier status vs EU/non-EU is open — keep it in the reviewer pack until confirmed).
+- Import of services (MF brochure JPK_VAT from 01.02.2026): K_29/K_30 only for art. 28b services bought from a VAT taxpayer of another EU Member State; every other import of services → K_27/K_28. A transaction with no output tax shows «0.00» in the tax field.
 - Foreign invoice in JPK: marker per the MF table (BFK for invoices outside KSeF, DI only without an invoice) — the generator reads `rulebook/pl/jpk_v7m_fields.yaml`.
 - No buyer NIP on a domestic invoice → no VAT deduction; PIT cost at gross only if the business purpose is documented.
 - Platform income (Stripe, stock sites, marketplaces) is business revenue regardless of channel; date by platform sales report, else payout date.

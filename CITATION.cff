@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Shramko AI Accountant (AI Księgowy): Claude Code skills and a deterministic tax engine for a Polish sole proprietorship"
-abstract: "Open-source AI bookkeeping for a Polish JDG: KPiR, PIT-5 advances on the progressive scale, ZUS social and health contributions, VAT JPK_V7M and VAT-UE, KSeF, NBP exchange rates and statutory deadlines, driven by a versioned and sourced rulebook with a human-review calibration loop."
+abstract: "Open-source AI bookkeeping for a Polish JDG: KPiR, PIT advances on the progressive scale, ZUS social and health contributions, VAT JPK_V7M and VAT-UE, KSeF, NBP exchange rates and statutory deadlines, driven by a versioned and sourced rulebook with a human-review calibration loop."
 authors:
   - family-names: Shramko
     given-names: Andrii

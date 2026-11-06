@@ -12,7 +12,7 @@ version: 0.2.0
 - Card-funded transfers in credit-card statements may lack the recipient — only transfers labelled to ZUS/US are tax payments.
 
 ## 2. Taxes and contributions paid vs due
-Build a table per obligation and period: **due** (from the books/accountant), **paid** (bank: date, amount, account — ZUS NRS or tax micro-account), **difference**, **interest** (`shramko_ksiegowy.interest.late_interest`, rate from the rulebook).
+Build a table per obligation and period: **due** (from the books/accountant), **paid** (bank: date, amount, account — ZUS NRS or tax micro-account), **difference**, **interest** (`shramko_ksiegowy.interest.late_interest`, rate from the rulebook). The no-charge thresholds differ: tax interest up to 3× the registered-letter fee (Ordynacja art. 54 §1 pkt 5), ZUS interest up to 1 % of the minimum wage (SUS art. 23 ust. 1a). The 50 % rate of art. 56a never applies to ZUS (art. 23 ust. 1).
 - ZUS credits a payment to the oldest debt first; the balance can only be confirmed in PUE ZUS.
 - A "suspected arrear" from the bank scan stays suspected until the official balance confirms it — it never enters the "to pay" total.
 - Payment timing: take the date of the bank's execution confirmation (not the order date) and compare it with the deadline. A payment after the deadline is listed as late, with the days late and an interest estimate, until the official balance confirms the period.

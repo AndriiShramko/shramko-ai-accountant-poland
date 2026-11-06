@@ -10,8 +10,9 @@
 |---|---|
 | Append-only | `BEFORE UPDATE` / `BEFORE DELETE` triggers on every book table raise `ledger is append-only`. A changed document is a **new revision with a reason**; a payment is marked paid by a new row that supersedes the old one; an answer supersedes its question. |
 | Period lock | After `archive` the triggers refuse any new document, revision, state, question, close, filing or status for that period. Payments stay possible (money moves after filing). |
-| Money | Amounts are Decimal **text**. The register is read with `parse_float=Decimal`, so `4870.12` stays exactly `"4870.12"`; `payments.amount` has no column affinity, so a REAL is refused instead of being converted. |
+| Money | Amounts are Decimal **text**. The register is read with `parse_float=Decimal`, so `1357.91` stays exactly `"1357.91"`; `payments.amount` has no column affinity, so a REAL is refused instead of being converted. |
 | One writer | A lock file next to the database (OS byte-range lock, released when the process dies). Readers, the dashboard among them, open the file read-only. Journal mode WAL. |
+| Verified rules | `close --final` is refused while a rule the period reads is not `verified` (`rulebook.close_rules`, December reads the next year's health rules). A draft says so in its output. |
 | Filed = UPO | `file` needs the UPO number; a period becomes `filed` only when every required form (JPK_V7M, plus VAT-UE when there are EU lines) has one. `archive` needs `filed` and no open question. |
 
 Tables: `documents`, `revisions`, `states` (year state per period), `decisions` (open questions and answers), `counterparties`, `closes` (stored engine results), `filings` (UPO), `payments`, `periods` (status events: collected → classified → closed → filed → archived).
@@ -28,6 +29,7 @@ $L payment --period 2026-03 --kind pit --label "PIT 03 arrears" --amount 401 --d
 $L paid 5 --on 2026-10-21
 $L file --period 2026-09 --form JPK_V7M --submitted-on 2026-10-22 --upo <number> --file JPK.xml
 $L archive --period 2026-09
+$L revenue --year 2026                                  # revenue of the year against the Mały ZUS Plus limit, read-only
 $L export-jsonl --out ~/ShramkoLedger/export          # every period; --period to choose
 $L import-jsonl ~/ShramkoLedger/export                 # into an empty ledger: restore test
 ```

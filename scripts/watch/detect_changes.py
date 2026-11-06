@@ -37,6 +37,11 @@ def due(freq, today, force):
     return force or freq == "daily" or (freq == "weekly" and today.weekday() == 0) or (freq == "monthly" and today.day == 1)
 
 
+def resolve_url(url, today):
+    """Sources by year carry {year} in the URL, so the detector follows the calendar."""
+    return url.replace("{year}", str(today.year))
+
+
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -85,7 +90,8 @@ def main(argv=None):
         if not due(src["frequency"], today, a.all):
             continue
         try:
-            items = items_of(src["kind"], fetch(src["url"]))
+            url = resolve_url(src["url"], today)
+            items = items_of(src["kind"], fetch(url))
         except Exception as e:                                    # network, parse — record, never crash the run
             errors.append({"id": src["id"], "error": f"{type(e).__name__}: {e}"[:300]})
             continue
@@ -96,7 +102,7 @@ def main(argv=None):
         digest = hashlib.sha256("\n".join(sorted(relevant)).encode()).hexdigest()
         first_run = src["id"] not in state
         if new and not first_run:
-            changes.append({"id": src["id"], "url": src["url"], "signal": src["signal"], "new_items": new[:50]})
+            changes.append({"id": src["id"], "url": url, "signal": src["signal"], "new_items": new[:50]})
         state[src["id"]] = {"items": sorted(relevant)[-1000:], "sha256": digest, "checked": today.isoformat()}
     state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
     if changes or errors:

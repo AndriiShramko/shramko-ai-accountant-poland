@@ -3,15 +3,16 @@
 # A change becomes work for /ksiegowy-przepisy (triage), never an automatic rule edit.
 # frequency: daily | weekly | monthly ; kind: json | rss | atom | html
 # keywords: if set, only entries/text containing one of them count as a relevant change.
+# {year} in a URL is replaced by the current year at run time.
 sources:
   - id: eli-du
-    url: https://api.sejm.gov.pl/eli/acts/DU/2026
+    url: https://api.sejm.gov.pl/eli/acts/DU/{year}
     kind: json
     frequency: daily
     signal: "new acts in Dziennik Ustaw (laws, regulations: PIT, VAT, ZUS, Ordynacja, KSeF)"
     keywords: ["podatk", "VAT", "ubezpieczeń społecznych", "Ordynacja", "zdrowotn", "rachunkow", "faktur", "minimalnego wynagrodzenia"]
   - id: eli-mp
-    url: https://api.sejm.gov.pl/eli/acts/MP/2026
+    url: https://api.sejm.gov.pl/eli/acts/MP/{year}
     kind: json
     frequency: daily
     signal: "Monitor Polski: GUS average wage, MF announcements (limits, interest rates)"

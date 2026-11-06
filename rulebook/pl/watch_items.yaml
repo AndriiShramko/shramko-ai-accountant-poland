@@ -1,0 +1,33 @@
+# Bills and announced changes: not law yet, so not in the year files. /ksiegowy-przepisy
+# moves an item into <year>.yaml or law.yaml only after publication in Dziennik Ustaw.
+# The status text is a dated snapshot; `check` says where to look next.
+items:
+  - id: pit-scale-2027
+    what: "New PIT scale from 1.01.2027: 12 % to 130 000 zł, 24 % to 150 000 zł, 32 % above; art. 30h 5 %; ryczałt limit and rate changes"
+    bill: "Sejm print 3293"
+    check: https://api.sejm.gov.pl/sejm/term10/processes/3293
+    status: "Sejm third reading 5.11.2026 with amendments, Senate position 6.11.2026; no Dz.U. entry on 6.11.2026"
+    expected: "Dz.U. by 30.11.2026 (the Government's note on print 3293)"
+    then: "update pit.skala in 2027.yaml from the published text, drop pending_change"
+    checked: 2026-11-06
+  - id: ksef-penalties-delay
+    what: "Delay of KSeF penalties (VAT art. 106ni) to the end of 2027"
+    bill: "Sejm process 3245"
+    check: https://api.sejm.gov.pl/sejm/term10/processes/3245
+    status: "before the Sejm on 6.11.2026, not law; art. 106ni applies from 1.01.2027 until an act says otherwise"
+    expected: "unknown"
+    then: "add a law.yaml record after publication"
+    checked: 2026-11-06
+  - id: zus-table-2027
+    what: "ZUS table of contributions 2027 and the rates of wypadkowe and Fundusz Pracy"
+    check: https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/skladki/wysokosc-skladek-na-ubezpieczenia-spoleczne
+    status: "not published on 6.11.2026; 2027.yaml carries the 2026 values with status pending"
+    expected: "January 2027"
+    then: "set zus.status verified in 2027.yaml"
+    checked: 2026-11-06
+  - id: postal-fee-2027
+    what: "Registered-letter fee behind the tax interest threshold (Ordynacja art. 54 §1 pkt 5)"
+    status: "the 8.70 zł value in the year files has status unverified"
+    expected: "postal tariff for 2027"
+    then: "set late_payment_interest.not_charged_up_to and its status from the tariff"
+    checked: 2026-11-06

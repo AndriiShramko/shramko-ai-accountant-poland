@@ -24,6 +24,7 @@ CLI (all private data stays in the ledger home):
   python -m shramko_ksiegowy.ledger close --period 2026-09 [--final]
   python -m shramko_ksiegowy.ledger export-jsonl --period 2026-09 --out DIR
   python -m shramko_ksiegowy.ledger status
+  python -m shramko_ksiegowy.ledger revenue --year 2026
 """
 import argparse
 import contextlib
@@ -39,7 +40,9 @@ from pathlib import Path
 
 import yaml
 
-from .money import d
+from . import thresholds
+from .money import ZERO, d
+from .rulebook import close_rules, not_verified
 
 DB_NAME = "ledger.sqlite"
 SCHEMA_VERSION = "1"
@@ -365,6 +368,30 @@ class Ledger:
         return self.rows("SELECT * FROM payments p WHERE NOT EXISTS "
                          "(SELECT 1 FROM payments s WHERE s.supersedes = p.id) ORDER BY COALESCE(due_date, '9999'), id")
 
+    def revenue_ytd(self, year: int) -> dict:
+        """Revenue (przychód) of the year from the stored closes. `revenue_ytd_before` in the
+        state of a period sets the running total: months booked outside the ledger enter that
+        way. Months with neither a close nor such an opening value are listed as missing, so
+        a partial total is never mistaken for the year."""
+        running, covered, missing, last = ZERO, 0, [], None
+        for month in range(1, 13):
+            period = f"{year}-{month:02d}"
+            close = self.latest_close(period)
+            if close is None:
+                missing.append(period)
+                continue
+            state = self.latest_state(period)[1] or {}
+            if state.get("revenue_ytd_before") is not None:
+                running = d(state["revenue_ytd_before"])
+                covered, missing = month - 1, []
+            running += d(close["result"]["revenue"])
+            covered += 1
+            last = period
+        out = thresholds.revenue_status(running, year)
+        out.update(covered_through=last, months_covered=covered,
+                   missing=[p for p in missing if last is not None and p < last])
+        return out
+
     def dump(self) -> dict:
         """Every row of every book table, for equality checks."""
         return {t: self.rows(f"SELECT * FROM {t} ORDER BY {KEYS[t]}") for t in TABLES}
@@ -464,6 +491,11 @@ class Ledger:
         if final:
             if not all(is_classified(e) for e in register):
                 raise LedgerError("final close needs every document classified")
+            year, month = map(int, period.split("-"))
+            blocked = not_verified(close_rules(year, month))
+            if blocked:
+                names = ", ".join(f"{r['rule']} {r['year']} ({r['status']})" for r in blocked)
+                raise LedgerError(f"final close needs verified rules; not verified: {names}")
             if self.open_decisions(period):
                 raise LedgerError("final close needs the open questions of the period answered")
         result = close_month(register, state)
@@ -677,6 +709,8 @@ def main(argv=None):
     s.add_argument("--on", required=True)
     s.add_argument("--note")
     sub.add_parser("status", help="periods, statuses, open questions")
+    s = sub.add_parser("revenue", help="revenue of the year from the closes, against the Mały ZUS Plus limit")
+    s.add_argument("--year", type=int, required=True)
     s = sub.add_parser("export-jsonl", help="canonical JSONL with a SHA-256 chain + MANIFEST")
     s.add_argument("--period", action="append", help="repeatable; default: every period")
     s.add_argument("--out", required=True)
@@ -686,7 +720,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
 
     try:
-        write = a.cmd != "status"
+        write = a.cmd not in ("status", "revenue")
         with Ledger(a.home, write=write) as led:
             if a.cmd == "import-register":
                 summary = led.import_register(read_json(a.register), a.period, a.reason, _load_state(a.state),
@@ -707,6 +741,10 @@ def main(argv=None):
                     print(f"{k}: {result[k]}")
                 if "zus_this_month" in result:
                     print("zus_this_month:", result["zus_this_month"])
+                if "revenue_counter" in result:
+                    print("revenue_counter:", result["revenue_counter"])
+                if result["rulebook"]["draft"]:
+                    print("DRAFT, rules not verified:", "; ".join(result["rulebook"]["not_verified"]))
                 print("deadlines:", result["deadlines"], "| mode:", "final" if a.final else "draft")
             elif a.cmd == "file":
                 led.add_filing(a.period, a.form, a.submitted_on, a.upo, a.file, a.note)
@@ -725,6 +763,8 @@ def main(argv=None):
                 print(f"payment #{led.mark_paid(a.id, a.on, a.note)} (paid {a.on})")
             elif a.cmd == "status":
                 _print_status(led)
+            elif a.cmd == "revenue":
+                print(json.dumps(led.revenue_ytd(a.year), ensure_ascii=False))
             elif a.cmd == "export-jsonl":
                 refuse_inside_git(Path(a.out), "the export")
                 for p in a.period or led.periods():

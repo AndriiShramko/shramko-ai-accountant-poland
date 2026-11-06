@@ -1,0 +1,269 @@
+# Law facts the skills rely on: one record per rule, with a short quote from the primary text.
+# Numbers the engine computes with live in <year>.yaml; deadlines, penalties and limits the
+# skills cite live here. A SKILL.md names the rule_id or a value that exists here or in the
+# year file (tests/test_rulebook_policy.py checks it).
+#
+# Self-update rule (docs/rulebook-policy.md):
+#   a rule changes only with a quote from the primary text; a secondary source never
+#   overrides a record of this file. Each change: a journal line, a test, a commit in one go.
+#
+# Sources (ELI PDF of the consolidated text, checked 2026-11-06):
+sources:
+  VAT: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+  PIT: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+  PIT-Z779: https://api.sejm.gov.pl/eli/acts/DU/2026/779/text.pdf
+  PIT-Z1371: https://api.sejm.gov.pl/eli/acts/DU/2026/1371/text.pdf
+  ORD: https://api.sejm.gov.pl/eli/acts/DU/2026/622/text.pdf
+  ORD-Z846: https://api.sejm.gov.pl/eli/acts/DU/2026/846/text.pdf
+  SUS: https://api.sejm.gov.pl/eli/acts/DU/2026/199/text.pdf
+  ZDR: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf
+  KKS: https://api.sejm.gov.pl/eli/acts/DU/2025/633/text.pdf
+  KPIR: https://api.sejm.gov.pl/eli/acts/DU/2025/1299/text.pdf
+  EDOR: https://api.sejm.gov.pl/eli/acts/DU/2026/3/text.pdf
+  JPK-PD: https://podatki.gov.pl/podatki-firmowe/jednolity-plik-kontrolny/jpk_pd/pytania-i-odpowiedzi-jpk_pd
+  BROSZ: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+  KSEF-E: https://ksef.podatki.gov.pl/etapy-wdrozenia-ksef/
+
+defaults: {status: verified, checked: 2026-11-06}
+
+rules:
+  - rule_id: vat.jpk.correction_14d
+    value: 14
+    unit: days
+    source: VAT art. 109 ust. 3e
+    quote: "W terminie 14 dni od dnia: 1) stwierdzenia przez podatnika, że przesłana ewidencja zawiera błędy"
+    used_by: [ksiegowy-korekta, ksiegowy-deklaracje]
+  - rule_id: vat.jpk.summons_14d
+    value: 14
+    unit: days
+    source: VAT art. 109 ust. 3g
+    quote: "Podatnik w terminie 14 dni od dnia doręczenia wezwania"
+    used_by: [ksiegowy-korekta, ksiegowy-deklaracje]
+  - rule_id: vat.jpk.penalty_per_error
+    value: 500
+    unit: PLN
+    source: VAT art. 109 ust. 3h
+    quote: "karę pieniężną w wysokości 500 zł za każdy błąd"
+    used_by: [ksiegowy-korekta]
+  - rule_id: vat.jpk.penalty_not_with_kks
+    source: VAT art. 109 ust. 3i
+    quote: "za ten sam czyn ponosi odpowiedzialność za wykroczenie skarbowe lub przestępstwo skarbowe"
+    used_by: [ksiegowy-korekta]
+  - rule_id: vat.declaration.due_day
+    value: 25
+    unit: day_of_month
+    source: VAT art. 99 ust. 1
+    quote: "w terminie do 25. dnia miesiąca następującego po każdym kolejnym miesiącu"
+    used_by: [ksiegowy, ksiegowy-deklaracje]
+  - rule_id: vat.ue.only_months_with_transactions
+    value: 25
+    unit: day_of_month
+    source: VAT art. 100 ust. 3
+    quote: "w terminie do 25. dnia miesiąca następującego po miesiącu, w którym: 1) powstał obowiązek podatkowy"
+    used_by: [ksiegowy-deklaracje]
+  - rule_id: vat.jpk.k29_only_eu_vat_taxpayers
+    source: BROSZ, K_27 and K_29
+    quote: "nabywanych od podatników podatku od wartości dodanej, do których stosuje się art. 28b"
+    used_by: [ksiegowy-klasyfikuj]
+  - rule_id: vat.jpk.zero_output_tax
+    source: BROSZ, K_27 and K_29
+    quote: "w których podatek należny nie występuje, w polu należy wykazać „0.00”"
+    used_by: [ksiegowy-klasyfikuj]
+  - rule_id: ksef.outside_limit_2026
+    value: 10000
+    unit: PLN
+    effective_to: 2026-12-31
+    source: VAT art. 145m ust. 1-2
+    quote: "jest mniejsza lub równa 10 000 zł"
+    used_by: [ksiegowy-zbierz]
+  - rule_id: ksef.mandatory_all
+    value: 2027-01-01
+    unit: date
+    source: KSEF-E
+    quote: "1 stycznia 2027 r. KSeF obowiązkowy dla wszystkich"
+    used_by: [ksiegowy-zbierz]
+  - rule_id: ksef.mandatory_others
+    value: 2026-04-01
+    unit: date
+    source: KSEF-E
+    quote: "1 kwietnia 2026 r. KSeF obowiązkowy dla pozostałych przedsiębiorstw"
+    used_by: [ksiegowy-zbierz]
+  - rule_id: ordynacja.deadline_shift
+    source: Ordynacja art. 12 §5
+    quote: "ostatni dzień terminu do wykonania czynności przypada"
+    used_by: [ksiegowy, ksiegowy-deklaracje, ksiegowy-przepisy]
+  - rule_id: ordynacja.reduced_interest_share
+    value: 50
+    unit: percent
+    source: Ordynacja art. 56a §1
+    quote: "w wysokości 50 % stawki odsetek za zwłokę"
+    used_by: [ksiegowy-korekta]
+  - rule_id: ordynacja.reduced_interest_correction_months
+    value: 6
+    unit: months
+    source: Ordynacja art. 56a §1 pkt 1
+    quote: "niepóźniej niż w terminie 6 miesięcy od dnia upływu terminu do złożenia deklaracji"
+    used_by: [ksiegowy-korekta]
+  - rule_id: ordynacja.reduced_interest_payment_days
+    value: 7
+    unit: days
+    source: Ordynacja art. 56a §1 pkt 2
+    quote: "zapłaty zaległości podatkowej w ciągu 7 dni od dnia złożenia korekty"
+    used_by: [ksiegowy-korekta]
+  - rule_id: ordynacja.reduced_interest_exclusions
+    source: Ordynacja art. 56a §3
+    quote: "dokonanej w wyniku czynności sprawdzających"
+    used_by: [ksiegowy-korekta]
+  - rule_id: ordynacja.correction_overpayment_justification
+    value: 10000
+    unit: PLN
+    effective_from: 2026-10-01
+    source: ORD-Z846, art. 81 §2b
+    quote: "Korektę deklaracji, z której wynika nadpłata w wysokości większej niż 10 000 zł"
+    used_by: [ksiegowy-korekta]
+  - rule_id: ordynacja.interest_threshold_tax
+    source: Ordynacja art. 54 §1 pkt 5
+    quote: "nie przekraczałaby trzykrotności wartości opłaty"
+    used_by: [ksiegowy-korekta, ksiegowy-uzgodnij]
+  - rule_id: ordynacja.retention
+    value: 5
+    unit: years
+    source: Ordynacja art. 86 §1, art. 70 §1; VAT art. 112
+    quote: "przedawnia się z upływem 5 lat, licząc od końca roku kalendarzowego"
+    used_by: [ksiegowy-rok]
+  - rule_id: vat.ksef.retention
+    value: 10
+    unit: years
+    source: VAT art. 112aa ust. 1
+    quote: "przez okres 10 lat, licząc od końca roku, w którym zostały wystawione"
+    used_by: [ksiegowy-rok]
+  - rule_id: kks.correction_protection
+    source: KKS art. 16a
+    quote: "została złożona organowi podatkowemu prawnie skuteczna korekta deklaracji lub księgi"
+    used_by: [ksiegowy-korekta]
+  - rule_id: kks.czynny_zal_ineffective
+    source: KKS art. 16 §5
+    quote: "miał już wyraźnie udokumentowaną wiadomość"
+    used_by: [ksiegowy-korekta]
+  - rule_id: kks.vat_ue_late
+    source: KKS art. 80a §2
+    quote: "nie składa w terminie właściwemu organowi informacji podsumowującej"
+    used_by: [ksiegowy-korekta, ksiegowy-deklaracje]
+  - rule_id: kks.vat_ue_false
+    value: 240
+    unit: daily_rates
+    source: KKS art. 80a §1
+    quote: "podlega karze grzywny do 240 stawek dziennych"
+    used_by: [ksiegowy-korekta]
+  - rule_id: sus.due_day
+    value: 20
+    unit: day_of_month
+    source: SUS art. 47 ust. 1 pkt 4
+    quote: "do 20 dnia następnego miesiąca – dla pozostałych płatników składek"
+    used_by: [ksiegowy, ksiegowy-deklaracje]
+  - rule_id: sus.interest_threshold
+    value: 1
+    unit: percent_of_minimum_wage
+    source: SUS art. 23 ust. 1a
+    quote: "nie przekraczałaby 1 % kwoty minimalnego wynagrodzenia"
+    used_by: [ksiegowy-korekta, ksiegowy-uzgodnij]
+  - rule_id: sus.no_art_56a
+    source: SUS art. 23 ust. 1
+    quote: "z wyłączeniem art. 56a"
+    used_by: [ksiegowy-korekta, ksiegowy-uzgodnij]
+  - rule_id: sus.mzp.formula
+    source: SUS art. 18c ust. 3-4
+    quote: "mnożąc przeciętny miesięczny dochód ... przez współczynnik 0,5"
+    used_by: [ksiegowy-rok]
+  - rule_id: sus.mzp.data_in_january_dra
+    source: SUS art. 18c ust. 9
+    quote: "składanych za styczeń danego roku kalendarzowego"
+    used_by: [ksiegowy, ksiegowy-rok, ksiegowy-przepisy]
+  - rule_id: sus.mzp.months
+    value: 36
+    unit: months
+    source: SUS art. 18c ust. 11a
+    quote: "maksymalnie przez 36 miesięcy kalendarzowych w każdym okresie 60 miesięcy"
+    used_by: [ksiegowy-rok]
+  - rule_id: sus.rws.filing_month
+    source: SUS art. 36d ust. 1, 5
+    quote: "w miesiącu poprzedzającym miesiąc kalendarzowy, który ma być objęty zwolnieniem"
+    used_by: [ksiegowy-rok, zus-rws]
+  - rule_id: sus.rws.no_withdrawal
+    source: SUS art. 36e ust. 3
+    quote: "Wniosek rozstrzygnięty przez Zakład nie podlega wycofaniu albo korekcie"
+    used_by: [ksiegowy-rok, zus-rws]
+  - rule_id: sus.rws.decision_when_conditions_fail
+    source: SUS art. 36e ust. 4
+    quote: "nie spełnia warunków, o których mowa w art. 17a lub art. 17b – Zakład wydaje decyzję"
+    used_by: [ksiegowy-rok, zus-rws]
+  - rule_id: sus.rws.settlement_documents
+    source: SUS art. 47 ust. 2fa
+    quote: "Za miesiąc kalendarzowy objęty zwolnieniem z opłacenia składek"
+    used_by: [ksiegowy-rok, zus-rws]
+  - rule_id: sus.documents_retention
+    value: 5
+    unit: years
+    source: SUS art. 47 ust. 3c
+    quote: "przechowywać przez okres 5 lat od dnia ich przekazania"
+    used_by: [ksiegowy-rok]
+  - rule_id: zdr.annual_settlement
+    source: Health act art. 81 ust. 2k, 2ka, 2l
+    quote: "w dokumencie rozliczeniowym składanym za miesiąc, w którym upływa termin złożenia zeznania"
+    used_by: [ksiegowy, ksiegowy-rok, ksiegowy-przepisy]
+  - rule_id: zdr.refund_application
+    source: Health act art. 81 ust. 2m-2o
+    quote: "w terminie miesiąca od upływu terminu do złożenia zeznania"
+    used_by: [ksiegowy-rok]
+  - rule_id: pit.return_deadline
+    value: "30 April"
+    unit: date_of_year
+    source: PIT art. 45 ust. 1
+    quote: "w terminie od dnia 15 lutego do dnia 30 kwietnia roku następującego po roku podatkowym"
+    used_by: [ksiegowy, ksiegowy-rok, ksiegowy-przepisy]
+  - rule_id: pit.advance_due_day
+    value: 20
+    unit: day_of_month
+    source: PIT art. 44 ust. 6
+    quote: "wpłaca się w terminie do 20 dnia każdego miesiąca za miesiąc poprzedni"
+    used_by: [ksiegowy, ksiegowy-deklaracje]
+  - rule_id: pit.jpk_pkpir_and_st
+    value: 2026-01-01
+    unit: first_tax_year_start
+    source: PIT art. 24a ust. 1e (PIT-Z779); JPK-PD questions 10 and 116
+    quote: "podatników PIT/PPE/PPL obowiązanych przesyłać pliki JPK_V7M"
+    used_by: [ksiegowy, ksiegowy-rok, ksiegowy-przepisy]
+  - rule_id: pit.art22p.cash_limit
+    value: 15000
+    unit: PLN
+    source: PIT art. 22p ust. 1 with art. 19 of the Entrepreneurs' Law
+    quote: "została dokonana bez pośrednictwa rachunku płatniczego"
+    used_by: [ksiegowy-rok]
+  - rule_id: pit.art22p.white_list_until_2026
+    effective_to: 2026-12-31
+    source: PIT art. 22p ust. 1 pkt 2 until PIT-Z1371, art. 3 ust. 2
+    quote: "Do płatności wynikającej z faktury wystawionej przed dniem 1 stycznia 2027 r."
+    used_by: [ksiegowy-rok]
+  - rule_id: kpir.language_and_currency
+    source: Rozporządzenie KPiR § 6 ust. 1
+    quote: "Zapisy w księdze są dokonywane w języku polskim i w walucie polskiej"
+    used_by: [ksiegowy-rok]
+  - rule_id: kpir.spis_z_natury
+    source: Rozporządzenie KPiR § 20 ust. 1
+    quote: "na dzień 1 stycznia, na koniec każdego roku podatkowego"
+    used_by: [ksiegowy-rok]
+  - rule_id: edoreczenia.ceidg
+    value: 2026-09-30
+    unit: date
+    source: Ustawa o doręczeniach elektronicznych art. 152 ust. 3
+    quote: "Podmioty niepubliczne nieposiadające adresu do doręczeń elektronicznych"
+    used_by: [ksiegowy-uzgodnij]
+
+open_questions:
+  - id: OQ-HEALTH-LOSS
+    topic: ZUS
+    question: "Does a loss month lower the health base of later months (health act art. 81 ust. 2c pkt 3-4)?"
+    why_open: "The act speaks of the sum of incomes established for earlier months and does not say whether a loss month counts as a negative income or as zero. The ZUS page does not settle it. It is an interpretation."
+    default: "Monthly method in the engine; the cumulative result is shown next to it when the state has the data; `health_cumulative: true` switches it on."
+    who_decides: "the accountant, or the ZUS calculator on a test case"
+    affects: [shramko_ksiegowy.zus.health_base_cumulative, shramko_ksiegowy.close]

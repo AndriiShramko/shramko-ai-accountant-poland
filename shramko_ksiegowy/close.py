@@ -10,6 +10,8 @@ Register entry (one document), JSON:
   pit            revenue | cost | cost_gross | exclude
   vat_treatment  a key of rulebook/pl/jpk_v7m_fields.yaml, or no_deduction / not_vat
   deductible     purchases: input VAT may be deducted (default true)
+  exempt_reverse_charge   true: an import of services exempt from VAT, so the tax field stays "0.00" instead of the
+                 standard rate (MF brochure JPK_VAT, K_27/K_29; the treatment of each such service is the accountant's call)
   counterparty_name, counterparty_vat_id, counterparty_country, ksef_number, ksef_marker   (passed to JPK)
 
 Year state, YAML:
@@ -23,6 +25,11 @@ Year state, YAML:
   optional, for the ZUS due for THIS month (paid by the 20th of the next one):
   zus_social_base: base of the social contributions (e.g. the Mały ZUS Plus base); zus_chorobowe: true/false
   previous_month_income, social_paid_previous_month: the health base of this month (art. 81 ust. 2c)
+  previous_month_health_base: the established base of the previous month; wins over the two above
+  optional counters and the cumulative health base (art. 81 ust. 2c pkt 3-4):
+  revenue_ytd_before: przychód from 1 January to the end of the previous month; days_in_business: when not the whole year
+  health_established_before, social_paid_ytd (this month included), social_deducted_before: the cumulative reading is
+  then shown next to the monthly one; health_cumulative: true makes it the value used (open question OQ-HEALTH-LOSS)
 """
 import argparse
 import json
@@ -33,10 +40,11 @@ from pathlib import Path
 
 import yaml
 
-from . import calendar_pl, money, nbp, pit, vat, zus
+from . import calendar_pl, money, nbp, pit, rulebook, thresholds, vat, zus
 from .money import ZERO, d
 
 SALES_TREATMENTS = set(vat.FIELDS["sales"])
+HEALTH_QUESTION = "OQ-HEALTH-LOSS"
 
 
 def to_pln(entry, field):
@@ -49,8 +57,28 @@ def to_pln(entry, field):
     return money.grosze(amount * rate), rate, table
 
 
+def health_next_month(state: dict, income, cumulative, next_month: date):
+    """The health contribution for next month and how it was reached. The monthly method
+    stays the default until the accountant answers OQ-HEALTH-LOSS (rulebook/pl/law.yaml)."""
+    monthly = zus.health_skala(income, next_month, d(state.get("social_paid_this_month", "0")))
+    basis = {"method": "monthly", "monthly": str(monthly), "open_question": HEALTH_QUESTION}
+    if state.get("health_established_before") is None:
+        if state.get("health_cumulative"):
+            raise ValueError("health_cumulative needs health_established_before, social_paid_ytd and social_deducted_before")
+        return monthly, basis
+    base = zus.health_base_cumulative(cumulative, state["health_established_before"],
+                                      state.get("social_paid_ytd", "0"), state.get("social_deducted_before", "0"))
+    amount = zus.health_from_base(base.base, next_month)
+    basis.update(cumulative=str(amount), cumulative_basis=base.as_dict())
+    if state.get("health_cumulative"):
+        basis["method"] = "cumulative"
+        return amount, basis
+    return monthly, basis
+
+
 def close_month(register: list[dict], state: dict) -> dict:
     year, month = map(int, state["period"].split("-"))
+    vat_rate = rulebook.standard_vat_rate(date(year, month, 1))
     revenue = cost = ZERO
     sales, purchases, lines = [], [], []
     for e in register:
@@ -79,8 +107,8 @@ def close_month(register: list[dict], state: dict) -> dict:
             sales.append(jpk)
         else:
             jpk["deductible"] = e.get("deductible", True)
-            if t.startswith(("import_", "wnt")) and vat_amt == ZERO:     # reverse charge: invoice shows no VAT
-                jpk["vat_pln"] = str(money.grosze(net * Decimal("0.23")))
+            if t.startswith(("import_", "wnt")) and vat_amt == ZERO and not e.get("exempt_reverse_charge"):
+                jpk["vat_pln"] = str(money.grosze(net * vat_rate))       # reverse charge: invoice shows no VAT
             purchases.append(jpk)
 
     depreciation = d(state.get("depreciation_month", "0"))
@@ -90,16 +118,18 @@ def close_month(register: list[dict], state: dict) -> dict:
     without = pit.advance_skala(cumulative, 0, paid_before, year)
     with_social = pit.advance_skala(cumulative, d(state.get("social_deduction", "0")), paid_before, year)
     next_month = date(year + (month == 12), month % 12 + 1, 1)
-    health_next = zus.health_skala(income, next_month, d(state.get("social_paid_this_month", "0")))
+    health_next, health_basis = health_next_month(state, income, cumulative, next_month)
     declaration = vat.declaration(sales + purchases, carryover_from_previous=d(state.get("vat_carryover", "0")))
     zus_this_month = None
-    if state.get("zus_social_base") is not None or state.get("previous_month_income") is not None:
+    if any(state.get(k) is not None for k in ("zus_social_base", "previous_month_income", "previous_month_health_base")):
         first_day = date(year, month, 1)
         zus_this_month = {}
         if state.get("zus_social_base") is not None:
             soc = zus.social(state["zus_social_base"], first_day, chorobowe=state.get("zus_chorobowe", True))
             zus_this_month.update(social=str(soc.total), social_deductible=str(soc.deductible))
-        if state.get("previous_month_income") is not None:
+        if state.get("previous_month_health_base") is not None:
+            zus_this_month["health"] = str(zus.health_from_base(state["previous_month_health_base"], first_day))
+        elif state.get("previous_month_income") is not None:
             zus_this_month["health"] = str(zus.health_skala(state["previous_month_income"], first_day,
                                                             d(state.get("social_paid_previous_month", "0"))))
         if "social" in zus_this_month and "health" in zus_this_month:
@@ -108,6 +138,10 @@ def close_month(register: list[dict], state: dict) -> dict:
         "pit_and_zus": calendar_pl.monthly_deadline(next_month.year, next_month.month, 20).isoformat(),
         "jpk_vat_ue": calendar_pl.monthly_deadline(next_month.year, next_month.month, 25).isoformat(),
     }
+    blocked = rulebook.not_verified(rulebook.close_rules(year, month))
+    counter = None
+    if state.get("revenue_ytd_before") is not None:
+        counter = thresholds.revenue_status(d(state["revenue_ytd_before"]) + revenue, year, state.get("days_in_business"))
     return {
         "period": state["period"],
         "revenue": str(revenue), "costs": str(cost), "depreciation": str(depreciation),
@@ -115,10 +149,13 @@ def close_month(register: list[dict], state: dict) -> dict:
         "pit_advance_without_social_deduction": str(without.advance_due),
         "pit_advance_with_social_deduction": str(with_social.advance_due),
         "health_contribution_next_month": str(health_next),
+        "health_basis": health_basis,
         "vat": {k: str(v) for k, v in sorted(declaration.fields.items())},
         "vat_to_pay": str(declaration.to_pay), "vat_carry_forward": str(declaration.carry_forward),
         "vat_ue": [{**x, "net_pln": str(x["net_pln"])} for x in declaration.vat_ue],
         "deadlines": deadlines,
+        "rulebook": {"draft": bool(blocked), "not_verified": [f"{r['rule']} {r['year']}: {r['status']}" for r in blocked]},
+        **({"revenue_counter": counter} if counter is not None else {}),
         **({"zus_this_month": zus_this_month} if zus_this_month is not None else {}),
         "lines": lines,
         "jpk_input": {"period": state["period"], "carryover_from_previous": str(d(state.get("vat_carryover", "0"))),
@@ -145,6 +182,10 @@ def main(argv=None):
     sys.stdout.reconfigure(encoding="utf-8")
     for k in keys:
         print(f"{k}: {result[k]}")
+    if "revenue_counter" in result:
+        print("revenue_counter:", result["revenue_counter"])
+    if result["rulebook"]["draft"]:
+        print("DRAFT, rules not verified:", "; ".join(result["rulebook"]["not_verified"]))
     print("deadlines:", result["deadlines"])
     return 0
 

@@ -1,0 +1,127 @@
+# Rulebook: Polish sole proprietorship (JDG) parameters for tax year 2027.
+# Only what is already law or officially published. Legend of `status`: see 2026.yaml.
+# Rates in force at the end of 2026 carry over until a new act says otherwise; a group
+# marked `pending` keeps those values and blocks a final close until it is verified.
+
+year: 2027
+country: PL
+
+minimum_wage:
+  - value: "4950.00"
+    effective_from: 2027-01-01
+    source: "Rozporządzenie Rady Ministrów z 14.09.2026, Dz.U. 2026 poz. 1213, § 1"
+    url: https://api.sejm.gov.pl/eli/acts/DU/2026/1213/text.pdf
+    status: verified
+    checked: 2026-11-06
+
+forecast_average_wage:
+  - value: "10033.00"
+    effective_from: 2027-01-01
+    source: "Obwieszczenie MRPiPS z 3.11.2026, M.P. 2026 poz. 1098"
+    url: https://api.sejm.gov.pl/eli/acts/MP/2026/1098/text.pdf
+    status: verified
+    checked: 2026-11-06
+
+zus:
+  social_rates_percent:
+    emerytalne: "19.52"     # SUS art. 22 ust. 1 pkt 1
+    rentowe: "8.00"         # SUS art. 22 ust. 1 pkt 2
+    chorobowe: "2.45"       # SUS art. 22 ust. 1 pkt 3, voluntary for a JDG owner
+    wypadkowe: "1.67"       # value of 2026, default rate for payers reporting up to 9 insured persons
+    fundusz_pracy: "2.45"   # value of 2026, not due when the base is below the minimum wage
+  standard_base_share_of_forecast_wage: "0.60"
+  preferential_base_share_of_minimum_wage: "0.30"
+  annual_base_limit: "300990.00"    # M.P. 2026 poz. 1098
+  source: "SUS art. 22 ust. 1, art. 18 ust. 8; M.P. 2026 poz. 1098"
+  url: https://api.sejm.gov.pl/eli/acts/MP/2026/1098/text.pdf
+  status: pending
+  status_note: "ZUS has not published the 2027 table; wypadkowe and fundusz pracy are carried over from 2026."
+  checked: 2026-11-06
+  maly_zus_plus:
+    revenue_limit: "120000.00"
+    warn_at: "100000.00"
+    income_share: "0.5"
+    days_in_month: 30
+    months_allowed: 36
+    window_months: 60
+    source: "SUS art. 18c"
+    url: https://api.sejm.gov.pl/eli/acts/DU/2026/199/text.pdf
+    status: verified
+    checked: 2026-11-06
+  health:
+    skala:
+      rate_percent: "9.00"
+      base: previous_month_income
+      source: "Ustawa o świadczeniach opieki zdrowotnej art. 81 ust. 2c, 2d"
+      url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf
+      status: verified
+      checked: 2026-11-06
+      minimum_base:
+        - value: "4806.00"              # health year 1.02.2026 – 31.01.2027
+          effective_from: 2026-02-01
+          source: "Ustawa o świadczeniach opieki zdrowotnej art. 81 ust. 2d; Dz.U. 2025 poz. 1242"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf
+          status: verified
+          checked: 2026-11-06
+        - value: "4950.00"              # health year from 1.02.2027
+          effective_from: 2027-02-01
+          source: "Ustawa o świadczeniach opieki zdrowotnej art. 81 ust. 2d; Dz.U. 2026 poz. 1213"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1213/text.pdf
+          status: verified
+          checked: 2026-11-06
+  due_day: 20
+
+pit:
+  skala:
+    # The scale in force (PIT art. 27 ust. 1). Bill 3293 would replace it from 1.01.2027;
+    # its numbers stay in `pending_change` and in watch_items.yaml until the Dz.U. text.
+    brackets:
+      - up_to: "120000"
+        rate_percent: "12"
+      - up_to: null
+        rate_percent: "32"
+    tax_reducing_amount: "3600.00"
+    source: "PIT art. 27 ust. 1, in force"
+    url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+    status: pending
+    status_note: "Passed by the Sejm 5.11.2026, Senate position 6.11.2026, not in Dz.U. Update after publication."
+    checked: 2026-11-06
+    pending_change:
+      bill: "Sejm print 3293 (as submitted; the Sejm adopted amendments, check the published text)"
+      url: https://api.sejm.gov.pl/sejm/term10/processes/3293
+      brackets:
+        - up_to: "130000"
+          rate_percent: "12"
+        - up_to: "150000"
+          rate_percent: "24"
+        - up_to: null
+          rate_percent: "32"
+      tax_reducing_amount: "3600.00"
+  advance_due_day: 20
+  rounding: ordynacja_art_63
+
+vat:
+  standard_rate_percent: "23"
+  exemption_limit: "240000.00"
+  jpk_v7m_due_day: 25
+  vat_ue_due_day: 25
+  source: "VAT art. 146ef, art. 113 ust. 1, in force"
+  url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+  status: verified
+  checked: 2026-11-06
+
+deadlines:
+  weekend_holiday_shift: "Ordynacja podatkowa art. 12 §5 — a deadline falling on Saturday, Sunday or a public holiday moves to the next working day."
+
+late_payment_interest:
+  not_charged_up_to: "8.70"       # value of 2026; follows the postal tariff
+  not_charged_source: "Ordynacja art. 54 §1 pkt 5; the amount follows the postal tariff"
+  not_charged_status: unverified
+  zus_not_charged_share_of_minimum_wage: "0.01"
+  zus_source: "SUS art. 23 ust. 1 (Ordynacja without art. 56a), ust. 1a"
+  rounding: ordynacja_art_63
+
+exchange_rates:
+  pit: "Art. 11a ust. 1 PIT: NBP average rate from the last working day preceding the day the revenue/cost arises."
+  vat: "Art. 31a ust. 1 VAT: NBP average rate from the last working day preceding the day the tax obligation arises."
+  source_api: "https://api.nbp.pl/api/exchangerates/rates/a/{code}/{date}/?format=json"

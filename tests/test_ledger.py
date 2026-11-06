@@ -101,11 +101,11 @@ def test_void_missing_needs_reason_and_keeps_history(led):
 
 def test_floats_become_exact_decimal_text(led, tmp_path):
     p = tmp_path / "reg.json"
-    p.write_text('[{"number": "F/1", "net": 4870.12, "vat": 0.1, "pit": "revenue", "vat_treatment": null}]',
+    p.write_text('[{"number": "F/1", "net": 1357.91, "vat": 0.1, "pit": "revenue", "vat_treatment": null}]',
                  encoding="utf-8")
     led.import_register(L.read_json(p), "2026-09")
     e = led.register("2026-09")[0]
-    assert e["net"] == "4870.12" and e["vat"] == "0.1"
+    assert e["net"] == "1357.91" and e["vat"] == "0.1"
     with pytest.raises(TypeError):
         L.normalize_entry({"number": "F/2", "net": 0.1})
 

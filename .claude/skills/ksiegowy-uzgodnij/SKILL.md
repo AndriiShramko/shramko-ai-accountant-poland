@@ -22,8 +22,8 @@ Build a table per obligation and period: **due** (from the books/accountant), **
 2. Open e-Urząd Skarbowy → read tax balance / arrears, UPO of the last JPK_V7M (carry-over P_62), annual PIT status, e-Doręczenia address.
 Never type the owner's credentials; never store screenshots with identifiers in the repo.
 
-Lessons from the first real run (keep):
-- A bank scan over-estimates ZUS arrears (payments from other accounts/cards, ZUS allocation) — the eZUS saldo is the only truth; it showed an overpayment where the scan suggested ~2.4k of debt.
+Traps of the official balances:
+- A bank scan over-estimates ZUS arrears (payments from other accounts or cards, ZUS allocation): the eZUS saldo is the only truth, and it can show an overpayment where the scan suggests a debt.
 - e-US «Rozliczenia → PIT» lists advances **only as they are paid** (the office cannot see unpaid self-assessed advances, so «no arrears» there is not proof). Compare the payments per period with the advances due from the books; the gap is a real arrear with interest.
 - e-US «Raport podatnika»: check the refund account, the contact data, active UPL-1 proxies (revoke the former accountant after handover) and the tax office code used in JPK.
 - eZUS «Podstawa wymiaru składek MDG» shows the Mały ZUS Plus base and the previous-year income ZUS used — verify the social contribution against it.

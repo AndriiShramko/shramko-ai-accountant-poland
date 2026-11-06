@@ -2,9 +2,15 @@
 # Every value carries its legal source and verification status.
 # Skills and the engine read numbers ONLY from here. When a law changes, a new
 # entry with a later `effective_from` is added; old entries are kept for history.
-# Status values: verified (checked against an official source on `checked`),
-# observed (confirmed by real accountant output, not yet by the law text),
-# unverified (needs checking before use in a filed declaration).
+# Status values:
+#   verified    checked against a primary text or an official table on `checked`
+#   observed    confirmed by real accountant output, not yet by the law text
+#   unverified  needs checking before use in a filed declaration
+#   proposed    written by /ksiegowy-przepisy, waiting for approval
+#   pending     passed or announced, not yet published; the value in force stays in use
+#   stale       `checked` older than a year, or superseded
+# A final close needs every rule it uses to be `verified` (rulebook.close_rules).
+# Interest rates live in interest_rates.yaml, law facts with quotes in law.yaml.
 
 year: 2026
 country: PL
@@ -12,15 +18,18 @@ country: PL
 minimum_wage:
   - value: "4806.00"
     effective_from: 2026-01-01
-    source: "Rozporządzenie Rady Ministrów z 11.09.2025 w sprawie minimalnego wynagrodzenia za pracę w 2026 r."
-    status: observed
-    note: "Confirmed against a professional accountant's monthly results (calibration kept privately)."
+    source: "Rozporządzenie Rady Ministrów z 11.09.2025, Dz.U. 2025 poz. 1242, § 1"
+    url: https://api.sejm.gov.pl/eli/acts/DU/2025/1242/text.pdf
+    status: verified
+    checked: 2026-11-06
 
 forecast_average_wage:
   - value: "9420.00"
     effective_from: 2026-01-01
-    source: "Ustawa budżetowa na 2026 r. (prognozowane przeciętne wynagrodzenie)"
-    status: unverified
+    source: "ZUS table of contributions 2026, footnote to the 60 % base"
+    url: https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/skladki/wysokosc-skladek-na-ubezpieczenia-spoleczne
+    status: verified
+    checked: 2026-11-06
 
 zus:
   social_rates_percent:
@@ -31,26 +40,49 @@ zus:
     fundusz_pracy: "2.45"   # not due when the base is below the minimum wage
   standard_base_share_of_forecast_wage: "0.60"
   preferential_base_share_of_minimum_wage: "0.30"
+  annual_base_limit: "282600.00"
+  source: "SUS art. 22 ust. 1, art. 18 ust. 8; ZUS table of contributions 2026"
+  url: https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/skladki/wysokosc-skladek-na-ubezpieczenia-spoleczne
+  status: verified
+  checked: 2026-11-06
+  maly_zus_plus:
+    revenue_limit: "120000.00"       # art. 18c ust. 1, previous calendar year; shrinks with days in business (ust. 7)
+    warn_at: "100000.00"             # internal early warning, not law
+    income_share: "0.5"              # art. 18c ust. 3
+    days_in_month: 30                # art. 18c ust. 4
+    months_allowed: 36               # art. 18c ust. 11a
+    window_months: 60
+    source: "SUS art. 18c"
+    url: https://api.sejm.gov.pl/eli/acts/DU/2026/199/text.pdf
+    status: verified
+    checked: 2026-11-06
   health:
     skala:
       rate_percent: "9.00"
       base: previous_month_income       # dochód of the previous month
+      source: "Ustawa o świadczeniach opieki zdrowotnej art. 81 ust. 2c, 2d"
+      url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text.pdf
+      status: verified
+      checked: 2026-11-06
       # The health-contribution year runs 1 February – 31 January, so January 2026
       # still uses the 2025 minimum base.
       minimum_base:
         - value: "3499.50"              # 75% x 4666.00 (minimum wage 2025)
           effective_from: 2025-02-01
-          source: "ustawa o świadczeniach opieki zdrowotnej art. 81 ust. 2 (minimum for 2025)"
-          status: observed
-        - value: "4806.00"              # 100% of the minimum wage 2026
+          source: "ZUS table of contributions, health contribution January 2026: 314.96 zł"
+          url: https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/skladki/wysokosc-skladek-na-ubezpieczenia-spoleczne
+          status: verified
+          checked: 2026-11-06
+        - value: "4806.00"              # 100% of the minimum wage on the first day of the health year
           effective_from: 2026-02-01
-          source: "ustawa o świadczeniach opieki zdrowotnej art. 81 ust. 2; ZUS communication for 2026"
-          status: observed
+          source: "Ustawa o świadczeniach opieki zdrowotnej art. 81 ust. 2d; ZUS table of contributions: 432.54 zł"
+          url: https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/skladki/wysokosc-skladek-na-ubezpieczenia-spoleczne
+          status: verified
+          checked: 2026-11-06
     liniowy:
       rate_percent: "4.90"
       status: unverified
   due_day: 20
-  status: unverified
 
 pit:
   skala:
@@ -60,28 +92,32 @@ pit:
       - up_to: null
         rate_percent: "32"
     tax_reducing_amount: "3600.00"   # kwota zmniejszająca podatek (applied in monthly advances)
-    status: observed
-    note: "Confirmed against a professional accountant's monthly results (calibration kept privately)."
+    source: "PIT art. 27 ust. 1; podatki.gov.pl, stawki i limity PIT"
+    url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text.pdf
+    status: verified
+    checked: 2026-11-06
   advance_due_day: 20
   rounding: ordynacja_art_63          # base and tax rounded to full złoty
 
 vat:
   standard_rate_percent: "23"
+  exemption_limit: "240000.00"        # art. 113 ust. 1, sales net of VAT, previous or current year
   jpk_v7m_due_day: 25
   vat_ue_due_day: 25
-  status: unverified
+  source: "VAT art. 146ef, art. 113 ust. 1, art. 99, 100 ust. 3; podatki.gov.pl, stawki i limity VAT"
+  url: https://podatki.gov.pl/podatki-firmowe/vat/stawki-i-limity
+  status: verified
+  checked: 2026-11-06
 
 deadlines:
   weekend_holiday_shift: "Ordynacja podatkowa art. 12 §5 — a deadline falling on Saturday, Sunday or a public holiday moves to the next working day."
 
-late_payment_interest:            # odsetki za zwłokę od zaległości podatkowych (Ordynacja art. 56 §1)
-  rates_percent:
-    - value: "10.50"
-      effective_from: 2026-03-05
-      source: "Obwieszczenie MF z 6.03.2026, M.P. 2026 poz. 269 (200% lombard NBP 4.25% + 2%)"
-      status: verified
-  not_charged_up_to: "8.70"       # art. 54 §1 pkt 5: 3 x fee for a registered letter
-  day_count: 365
+late_payment_interest:            # odsetki za zwłokę; rates in interest_rates.yaml
+  not_charged_up_to: "8.70"       # Ordynacja art. 54 §1 pkt 5: 3 x fee for a registered letter
+  not_charged_source: "Ordynacja art. 54 §1 pkt 5; the amount follows the postal tariff"
+  not_charged_status: unverified  # the norm is checked, the tariff behind 8.70 is not
+  zus_not_charged_share_of_minimum_wage: "0.01"   # SUS art. 23 ust. 1a
+  zus_source: "SUS art. 23 ust. 1 (Ordynacja without art. 56a), ust. 1a"
   rounding: ordynacja_art_63
 
 exchange_rates:

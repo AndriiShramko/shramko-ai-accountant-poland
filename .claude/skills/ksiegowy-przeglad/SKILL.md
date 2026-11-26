@@ -4,7 +4,7 @@ description: "Пакет живому бухгалтеру и его замеч�
 metadata:
   owner: andrii
   status: active
-  version: "0.2.0"
+  version: "0.3.0"
   last_verified: "none"
   verify_result: "none"
   tested_models: "none"
@@ -30,6 +30,17 @@ In the first months every period is reviewed by a qualified person (doradca poda
 4. **Regression test**: a synthetic test that reproduces the mistake, marked `@pytest.mark.regression`, fails on the old logic and passes after the fix.
 5. A filed period is affected → /ksiegowy-korekta.
 6. Update the skill canon in the repository, a line in `references/lessons.md` of that skill, and a line in the law journal in the vault when a rule changed.
+
+**Monthly cross-check of the office's e-mail** (around the 20th, the office sends PIT, ZUS, VAT, income of the month and from 1 January):
+```bash
+$KS crosscheck --month <YYYY-MM> --income-ytd <office> --prior-advances <office's sum> \
+    --health-prev-income <income of the previous month> --health-loss-carry <loss the office carries> \
+    --social-base <MZP base> --social-paid-ytd <paid 1.01–end of month> --social-paid-prev-month <paid last month> \
+    --office-pit <office> --office-zus <office>
+```
+   - First `reproduced` must be true for both: the office's own method gives its numbers. False means a data or arithmetic error: find it before anything else. `--prior-advances` is the office's sum, derived as cumulative tax minus its advance when it is not stated; a gap against the advances known in the ledger is a question to the office.
+   - Then report the fork `with_deductions` (social ZUS deducted from income and from the health base) next to the office method, with the difference, and say which number to pay: the office's, unless the owner decided otherwise.
+   - Then check payment: the office's amounts on the bank account by the deadline (/ksiegowy-uzgodnij step 2).
 
 **Calibration against a professional's history**: recompute past months with the engine and tabulate the differences against the accountant's figures (field, ours, theirs, difference, hypothesis, status). An unexplained difference blocks «done». Example patterns: a constant offset → a manual deduction; health off by 9 % of social → a wrong health base.
 

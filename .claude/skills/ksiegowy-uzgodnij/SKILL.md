@@ -4,7 +4,7 @@ description: "Сверить книги JDG с банком и сальдо eZUS
 metadata:
   owner: andrii
   status: active
-  version: "0.3.0"
+  version: "0.4.0"
   last_verified: "none"
   verify_result: "none"
   tested_models: "none"
@@ -25,6 +25,7 @@ The official balance decides. A bank scan gives suspicions; only eZUS and e-Urz�
 2. **Taxes and contributions, paid against due**: a table per obligation and period: **due** (books or accountant), **paid** (bank: date, amount, account, ZUS NRS or tax micro-account), **difference**, **interest**: `$KS interest --amount … --deadline … --paid … --kind tax|zus`, rates from `rulebook/pl/interest_rates.yaml`.
    - The no-charge thresholds differ: tax interest up to 3× the registered-letter fee (`ordynacja.interest_threshold_tax`), ZUS interest up to 1 % of the minimum wage (`sus.interest_threshold`). The 50 % rate of art. 56a never applies to ZUS (`sus.no_art_56a`).
    - Payment timing: take the date of the bank's execution confirmation, not the order date, and compare it with the deadline. A payment after the deadline is listed as late, with the days late and an interest estimate, until the official balance confirms the period.
+   - Without bank access, the daily mBank e-mail «mBank - powiadomienie e-mail» (attachment `Powiadomienie e-mail z <date>.htm`, sent the next morning) lists every transfer of the day: download the attachments from the deadline week and look for ZUS and the tax micro-account. No such line by the deadline → «payment not seen», not «paid».
    - A suspected arrear from the bank scan stays suspected until the official balance confirms it, and it never enters the «to pay» total.
 3. **Official balances**:
    - eZUS: «Stan rozliczeń», every DRA of the year with its submission date (the DRA for the previous month must be visible before the 20th), unread letters, RWS availability.

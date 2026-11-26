@@ -66,6 +66,8 @@ Filing gate, 3 days before each deadline: is the UPO for JPK_V7M and VAT-UE reco
 
 ## Owner involvement
 When a step needs the owner (bank, eZUS, e-Urząd Skarbowy, KSeF token, signature), open exactly that page and queue the rest. One page at a time.
+- The pages live in the owner's Chrome (Claude in Chrome). Open the login page in a tab of the Claude group, tell him in one line «войдите через login.gov.pl», then read the logged-in pages yourself. Do the rest of the work meanwhile.
+- From a cloud session: the ledger and `~/.shramko_ksiegowy.yaml` are only on the owner's PC; the vault and this repository are on GitHub. The cloud proxy blocks api.nbp.pl: read NBP tables through the owner's Chrome (`https://api.nbp.pl/api/exchangerates/tables/a/<from>/<to>/?format=json`).
 
 ## Check the result
 The report is done when every amount has a source and a rule, `$KS rules period` was read, and the first line says either «ТРЕБУЕТ ВНИМАНИЯ» with the step or that nothing is due.

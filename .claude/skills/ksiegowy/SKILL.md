@@ -4,7 +4,7 @@ description: "Что платить и сдавать по JDG сейчас: ZUS
 metadata:
   owner: andrii
   status: active
-  version: "0.4.0"
+  version: "0.4.1"
   last_verified: "none"
   verify_result: "none"
   tested_models: "none"
@@ -43,6 +43,7 @@ Always:
 | error in a filed period | /ksiegowy-korekta |
 | law or rate changed | /ksiegowy-przepisy |
 | December, January, April, thresholds | /ksiegowy-rok |
+| donations, Open Collective, fiscal host, «донаты», «касса проекта» | /ksiegowy-klasyfikuj (rule «Fiscal host»); the plan and the questions for the accountant: vault «Донаты — прозрачная касса (решение и план)» |
 
 ## Payment report
 One table for the owner:

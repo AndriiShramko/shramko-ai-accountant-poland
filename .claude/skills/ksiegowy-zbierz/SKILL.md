@@ -4,7 +4,7 @@ description: "Собрать документы месяца JDG: фактуры
 metadata:
   owner: andrii
   status: active
-  version: "0.2.0"
+  version: "0.3.0"
   last_verified: "none"
   verify_result: "none"
   tested_models: "none"
@@ -28,12 +28,14 @@ Run at most 3 adapters in parallel; each is idempotent and can be repeated.
 | Gmail | queries per vendor and `faktura OR invoice OR rachunek OR receipt OR Rechnung has:attachment after:<1st> before:<+1 month>`; platform payouts (Stripe, PayPal, stock sites) | a late invoice dated next month that concerns this month: record the ISSUE date |
 | Drive | the owner's monthly folder (the profile says which); read every file | sales invoices as PDF |
 | NBP | `shramko_ksiegowy.nbp.rate_for(code, event_day)` | cached; last working day before the event |
+| Fiscal host (Open Collective) | `python scripts/collect/fiscal_host_oc.py --slug <collective> --payee <owner's account slug> --month YYYY-MM --out <ledger>/<YYYY>/<MM>`; slugs from the profile; a token, if any, only by pointer to the secrets note | money at the host is not revenue: only the owner's own paid expenses become records, the rest is a snapshot (`fiscal_host.<slug>.json`) |
 
 Rules:
 - Dedup: proforma vs invoice, receipt vs invoice, PayPal receipt vs supplier invoice, KSeF XML vs PDF. Keep the legal document and link the others as `duplicate_of`.
 - Field extraction from text-layer PDFs goes through a JSON schema. Validate every record: NIP checksum, net + VAT = gross, dates, currency code. A failed record goes to the review queue, never guessed.
 - Private items found on business cards (furniture, rides, groceries) are recorded as `private`; the owner's decision is in the profile.
 - A payment with no document goes on the list «payment without document» with the action (download from portal X).
+- A payout from a fiscal host is matched to the owner's own sales invoice (record `sales_invoice_fiscal_host`, link it with `duplicate_of`), never booked as a second revenue. Donations that reached the owner directly (PayPal and similar) are collected like any platform payout and flagged `donation` for /ksiegowy-klasyfikuj.
 - Agents get only paths and summaries back; documents stay files.
 
 ## Check the result
@@ -45,5 +47,6 @@ The register is written, with counts per source, the list of missing documents a
 
 ## Files
 - `scripts/collect/bank_statement_pdf.py` in the repository root: the bank adapter.
+- `scripts/collect/fiscal_host_oc.py` in the repository root: the fiscal-host adapter (Open Collective, public GraphQL).
 - `references/lessons.md`: raw lessons, not read in normal work.
 - `references/history.md`: text moved out of this file, not read in normal work.

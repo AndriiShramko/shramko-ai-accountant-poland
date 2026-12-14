@@ -9,7 +9,12 @@ Register entry (one document), JSON:
   rate_date      optional: date whose preceding NBP rate applies (corrections use the original invoice's date)
   pit            revenue | cost | cost_gross | exclude
   vat_treatment  a key of rulebook/pl/jpk_v7m_fields.yaml, or no_deduction / not_vat
-  deductible     purchases: input VAT may be deducted (default true)
+  deductible     purchases: false keeps the input VAT out of the declaration (default: true for a JPK purchase
+                 treatment; no_deduction, not_vat and null never deduct, so the VAT goes into the PIT cost; a
+                 contradiction such as no_deduction with deductible true raises; vat.deductible decides)
+  cost_category  accommodation | catering | representation | other. Accommodation and catering never deduct
+                 VAT (VAT art. 88 ust. 1 pkt 4): the close raises unless vat_treatment is no_deduction or
+                 no_deduction_exception names passenger_meals (catering) or accommodation_resale (accommodation)
   exempt_reverse_charge   true: an import of services exempt from VAT, so the tax field stays "0.00" instead of the
                  standard rate (MF brochure JPK_VAT, K_27/K_29; the treatment of each such service is the accountant's call)
   counterparty_name, counterparty_vat_id, counterparty_country, ksef_number, ksef_marker   (passed to JPK)
@@ -104,10 +109,11 @@ def close_month(register: list[dict], state: dict, final: bool = False) -> dict:
         vat_amt, _, _ = to_pln(e, "vat")
         gross = net + vat_amt
         mode = e.get("pit", "exclude")
+        vat.check_cost_category(e)
         if mode == "revenue":
             revenue += net
         elif mode == "cost":
-            cost += net if e.get("deductible", True) else gross
+            cost += net if vat.deductible(e) else gross
         elif mode == "cost_gross":
             cost += gross
         lines.append({"number": e["number"], "pit": mode, "currency": e.get("currency", "PLN"),
@@ -124,7 +130,7 @@ def close_month(register: list[dict], state: dict, final: bool = False) -> dict:
         if t in SALES_TREATMENTS:
             sales.append(jpk)
         else:
-            jpk["deductible"] = e.get("deductible", True)
+            jpk["deductible"] = vat.deductible(e)
             if t.startswith(("import_", "wnt")) and vat_amt == ZERO and not e.get("exempt_reverse_charge"):
                 jpk["vat_pln"] = str(money.grosze(net * vat_rate))       # reverse charge: invoice shows no VAT
             purchases.append(jpk)

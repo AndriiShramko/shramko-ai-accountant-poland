@@ -1,7 +1,7 @@
 """Monthly VAT (JPK_V7M declaration part) from a document register.
 
 Each register entry carries `vat_treatment` (see rulebook/pl/jpk_v7m_fields.yaml),
-`net_pln`, `vat_pln` and `deductible` (bool, for purchases).
+`net_pln`, `vat_pln` and `deductible` (bool, for purchases; see `deductible()`).
 Declaration amounts are rounded to full złoty.
 """
 from collections import defaultdict
@@ -14,6 +14,46 @@ import yaml
 from .money import ZERO, d, full_zloty
 
 FIELDS = yaml.safe_load((Path(__file__).resolve().parent.parent / "rulebook" / "pl" / "jpk_v7m_fields.yaml").read_text(encoding="utf-8"))
+# Register field `cost_category`. Accommodation and catering: input VAT is never deducted
+# (law rule vat.no_deduction.accommodation_catering, VAT art. 88 ust. 1 pkt 4), except the two cases of
+# that point, named per document in `no_deduction_exception`.
+COST_CATEGORIES = ("accommodation", "catering", "representation", "other")
+NO_DEDUCTION_CATEGORIES = ("accommodation", "catering")
+NO_DEDUCTION_EXCEPTIONS = {
+    "passenger_meals": "catering",            # lit. b: ready meals for passengers bought by a passenger carrier
+    "accommodation_resale": "accommodation",  # lit. c: accommodation bought for resale, taxed under art. 8 ust. 2a
+}
+
+
+def deductible(e: dict) -> bool:
+    """Is the input VAT of this document deducted? The one place this is decided. A purchase treatment
+    (a JPK purchase field) deducts unless `deductible: false`; no_deduction, not_vat, null and sales
+    treatments never do, so their VAT is part of the PIT cost. `deductible: true` on such a treatment
+    is a contradiction and raises."""
+    t, flag = e.get("vat_treatment"), e.get("deductible")
+    if flag is not None and not isinstance(flag, bool):
+        raise ValueError(f"{e.get('number')}: deductible must be true or false, got {flag!r}")
+    if t in FIELDS["purchases"] or t in FIELDS["reverse_charge_purchases"]:
+        return flag is not False
+    if flag is True:
+        raise ValueError(f"{e.get('number')}: vat_treatment {t!r} deducts no input VAT, but deductible is true")
+    return False
+
+
+def check_cost_category(e: dict):
+    """Raise when the category is unknown, or when accommodation or catering would deduct VAT."""
+    cat, exc = e.get("cost_category"), e.get("no_deduction_exception")
+    if cat is not None and cat not in COST_CATEGORIES:
+        raise ValueError(f"{e.get('number')}: cost_category must be one of {', '.join(COST_CATEGORIES)}, got {cat!r}")
+    if exc is not None:
+        if NO_DEDUCTION_EXCEPTIONS.get(exc) is None or NO_DEDUCTION_EXCEPTIONS[exc] != cat:
+            raise ValueError(f"{e.get('number')}: no_deduction_exception {exc!r} applies to "
+                             + ", ".join(f"{k} ({v})" for k, v in NO_DEDUCTION_EXCEPTIONS.items()) + " only")
+        return
+    if cat in NO_DEDUCTION_CATEGORIES and deductible(e):
+        raise ValueError(f"{e.get('number')}: {cat}: input VAT is not deductible (VAT art. 88 ust. 1 pkt 4, "
+                         "vat.no_deduction.accommodation_catering); set vat_treatment no_deduction, or name the "
+                         "exception in no_deduction_exception (passenger_meals, accommodation_resale)")
 
 
 @dataclass
@@ -46,13 +86,13 @@ def declaration(entries: list[dict], carryover_from_previous=ZERO) -> VatResult:
             m = FIELDS["reverse_charge_purchases"][t]
             raw[m["net"]] += net
             raw[m["vat"]] += vat
-            if e.get("deductible", True):
+            if deductible(e):
                 raw[m["input"][0]] += net
                 raw[m["input"][1]] += vat
             if "vat_ue" in m:
                 vat_ue.append({"part": m["vat_ue"], "vat_id": e.get("counterparty_vat_id"), "net_pln": net})
         elif t in FIELDS["purchases"]:
-            if e.get("deductible", True):
+            if deductible(e):
                 m = FIELDS["purchases"][t]
                 raw[m["net"]] += net
                 raw[m["vat"]] += vat

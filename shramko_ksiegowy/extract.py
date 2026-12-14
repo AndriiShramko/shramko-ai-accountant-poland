@@ -75,6 +75,7 @@ from decimal import InvalidOperation
 
 from .jpk_v7m import nip_checksum_ok
 from .money import d, grosze
+from .vat import COST_CATEGORIES
 
 KINDS = ("invoice_purchase", "invoice_sale", "correction", "statement_line", "receipt")
 VAT_RATES = ("23", "8", "5", "0", "zw", "np", "oo")
@@ -82,8 +83,11 @@ ALLOWED_KEYS = (
     "kind", "number", "issue_date", "sale_date", "due_date",
     "seller_name", "seller_tax_id", "buyer_name", "buyer_tax_id",
     "currency", "net", "vat", "gross", "vat_rate",
-    "iban", "title", "description", "ksef_id",
+    "iban", "title", "description", "ksef_id", "cost_category",
 )
+# Accommodation and catering: VAT never deducted (VAT art. 88 ust. 1 pkt 4). A record that looks like one and has
+# no `cost_category` is flagged `no_deduction_candidate`.
+NO_DEDUCTION_HINT = re.compile(r"nocleg|hotel|apartament|hostel|booking|gastronom|restaurac|catering|\bbar\b", re.I)
 DATE_KEYS = ("issue_date", "sale_date", "due_date")
 AMOUNT_KEYS = ("net", "vat", "gross")
 TAX_ID_KEYS = ("seller_tax_id", "buyer_tax_id")
@@ -314,6 +318,7 @@ _CHECKS = {
     "title": _text,
     "description": _text,
     "ksef_id": _pattern(r"[A-Za-z0-9-]{1,64}", "only letters, digits and hyphens, at most 64"),
+    "cost_category": _enum(COST_CATEGORIES),
 }
 
 
@@ -341,6 +346,9 @@ def validate_document(rec: dict, known_ibans: dict | None = None) -> dict:
         problems.append("kind: missing")
     if all(k in clean for k in AMOUNT_KEYS) and clean["net"] + clean["vat"] != clean["gross"]:
         problems.append("net + vat does not equal gross")
+    if "cost_category" not in clean and NO_DEDUCTION_HINT.search(
+            " ".join(str(clean.get(k, "")) for k in ("seller_name", "title", "description"))):
+        flags.append("no_deduction_candidate")
     if known_ibans and "seller_tax_id" in clean and "iban" in clean:
         known = {norm_tax_id(str(k)): {norm_iban(str(i)) for i in (v or [])} for k, v in known_ibans.items()}
         confirmed = known.get(clean["seller_tax_id"])

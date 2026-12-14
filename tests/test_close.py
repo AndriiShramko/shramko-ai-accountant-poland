@@ -80,3 +80,32 @@ def test_draft_close_prints_the_defaults_it_used(tmp_path, capsys):
     assert C.main(["--register", str(reg), "--state", str(st)]) == 0
     out = capsys.readouterr().out
     assert "DRAFT, default used: vat_carryover" in out and "DRAFT, default used: advances_due_before" in out
+
+
+@pytest.mark.regression
+def test_vat_that_is_not_deducted_is_part_of_the_pit_cost():
+    doc = {"number": "K/9", "issue_date": "2026-09-08", "currency": "PLN", "net": "100.00", "vat": "23.00",
+           "pit": "cost", "vat_treatment": "no_deduction"}
+    assert close_month([doc], STATE)["costs"] == "123.00"
+    assert close_month([dict(doc, vat_treatment=None)], STATE)["costs"] == "123.00"
+    assert close_month([dict(doc, vat_treatment="other")], STATE)["costs"] == "100.00"
+    assert close_month([dict(doc, vat_treatment="other", deductible=False)], STATE)["costs"] == "123.00"
+    with pytest.raises(ValueError, match="deductible is true"):
+        close_month([dict(doc, deductible=True)], STATE)
+
+
+@pytest.mark.regression
+def test_accommodation_and_catering_vat_is_never_deducted():
+    hotel = {"number": "H/1", "issue_date": "2026-09-12", "currency": "PLN", "net": "400.00", "vat": "32.00",
+             "pit": "cost", "vat_treatment": "other", "cost_category": "accommodation"}
+    for doc in (hotel, dict(hotel, cost_category="catering")):
+        with pytest.raises(ValueError, match="art. 88 ust. 1 pkt 4"):
+            close_month([doc], STATE)
+    r = close_month([dict(hotel, vat_treatment="no_deduction")], STATE)
+    assert r["costs"] == "432.00" and r["jpk_input"]["purchases"] == [] and "P_43" not in r["vat"]
+    resale = close_month([dict(hotel, no_deduction_exception="accommodation_resale")], STATE)
+    assert resale["vat"]["P_43"] == "32"
+    with pytest.raises(ValueError, match="applies to"):
+        close_month([dict(hotel, no_deduction_exception="passenger_meals")], STATE)
+    with pytest.raises(ValueError, match="cost_category must be one of"):
+        close_month([dict(hotel, cost_category="hotel")], STATE)

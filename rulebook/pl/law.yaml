@@ -53,6 +53,11 @@ rules:
     source: VAT art. 109 ust. 3i
     quote: "za ten sam czyn ponosi odpowiedzialność za wykroczenie skarbowe lub przestępstwo skarbowe"
     used_by: [ksiegowy-korekta]
+  - rule_id: vat.no_deduction.accommodation_catering
+    source: VAT art. 88 ust. 1 pkt 4
+    quote: "Obniżenia kwoty lub zwrotu różnicy podatku należnego nie stosuje się do nabywanych przez podatnika: (...) 4) usług noclegowych i gastronomicznych, z wyjątkiem: a) (uchylona) b) nabycia gotowych posiłków przeznaczonych dla pasażerów przez podatników świadczących usługi przewozu osób, c) usług noclegowych nabywanych w celu ich odprzedaży, opodatkowanych u tego podatnika na podstawie art. 8 ust. 2a."
+    checked: 2026-12-14
+    used_by: [ksiegowy-klasyfikuj]
   - rule_id: vat.declaration.due_day
     value: 25
     unit: day_of_month

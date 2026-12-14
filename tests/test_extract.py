@@ -250,3 +250,15 @@ def test_cli_unreadable_input(tmp_path, capsys):
     good.write_text(json.dumps(invoice()), encoding="utf-8")
     assert ex.main(["check", str(good), "--known-ibans", str(bad)]) == 2
     capsys.readouterr()
+
+
+@pytest.mark.regression
+def test_accommodation_or_catering_without_cost_category_is_flagged():
+    rec = {"kind": "invoice_purchase", "seller_name": "Hotel Testowy", "net": "100.00", "vat": "8.00", "gross": "108.00"}
+    assert "no_deduction_candidate" in validate_document(rec)["flags"]
+    food = dict(rec, seller_name="Firma Testowa", description="Usługa gastronomiczna")
+    assert "no_deduction_candidate" in validate_document(food)["flags"]
+    done = validate_document(dict(rec, cost_category="accommodation"))
+    assert done["problems"] == [] and "no_deduction_candidate" not in done["flags"]
+    assert "no_deduction_candidate" not in validate_document(dict(rec, seller_name="Barwa Testowa"))["flags"]
+    assert validate_document(dict(rec, cost_category="hotel"))["problems"]

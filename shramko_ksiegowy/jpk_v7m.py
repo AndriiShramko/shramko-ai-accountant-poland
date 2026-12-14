@@ -343,10 +343,10 @@ def ewidencja_rows(sales: list[dict], purchases: list[dict]) -> tuple[list[_Row]
         if t in _REVERSE_CHARGE:
             m = _REVERSE_CHARGE[t]
             sales_rows.append(_sales_row(e, {"net": m["net"], "vat": m["vat"]}, t, reverse=True))
-            if e.get("deductible", True):
+            if vat.deductible(e):
                 purchase_rows.append(_purchase_row(e, m, t, input_fields=tuple(m["input"])))
         elif t in FIELDS["purchases"]:
-            if e.get("deductible", True):
+            if vat.deductible(e):
                 purchase_rows.append(_purchase_row(e, FIELDS["purchases"][t], t))
         else:
             raise ValueError(f"{e.get('number')}: {t!r} is not a purchase treatment")

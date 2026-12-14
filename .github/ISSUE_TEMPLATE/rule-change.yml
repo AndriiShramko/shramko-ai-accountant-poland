@@ -1,0 +1,61 @@
+name: Rule change
+description: A rate, threshold, deadline or penalty in the rulebook is wrong, outdated or missing
+labels: ["rulebook"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A rule changes only with a quote from the **primary text**: the act in Dziennik Ustaw / Monitor Polski (ELI PDF), or an official table of ZUS or the Ministry of Finance. A blog, forum, newsletter or AI answer is not a source. See [docs/rulebook-policy.md](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/docs/rulebook-policy.md). Never paste real tax data.
+  - type: input
+    id: rule
+    attributes:
+      label: Rule
+      description: The rule_id or the rulebook file and key, e.g. `rulebook/pl/law.yaml` → `vat.declaration.due_day`.
+    validations:
+      required: true
+  - type: input
+    id: article
+    attributes:
+      label: Law article
+      description: Act and article, e.g. "ustawa o VAT, art. 99 ust. 1".
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: Quote from the primary text
+      description: The exact words, in Polish, as they stand in the act or the official table.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the primary source
+      description: ELI PDF of the act (Dziennik Ustaw / Monitor Polski) or the official ZUS / Ministry of Finance page.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: effective
+    attributes:
+      label: Effective from
+      description: The date from which the new value applies.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What changes
+      description: Current value in the rulebook, new value, and which calculations or skills it affects.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: The quote comes from the primary text, not a secondary source.
+          required: true
+        - label: This issue contains no real taxpayer data.
+          required: true

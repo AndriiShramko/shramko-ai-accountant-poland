@@ -1,0 +1,16 @@
+# AGENTS.md — rules for coding agents in this repository
+
+Shramko AI Accountant keeps the books of a Polish sole proprietorship (JDG). A wrong number here becomes a wrong tax payment, so these rules are hard. Setup: [AGENT_SETUP.md](AGENT_SETUP.md). Map: `shramko_ksiegowy/` engine, `rulebook/pl/` rules as data, `.claude/skills/ksiegowy*` skills, `scripts/` privacy gate, watcher and adapters, `tests/` (`python -m pytest -q`).
+
+## Hard rules
+1. **Numbers come from code.** PIT, ZUS, VAT, interest, exchange rates, deadlines and XML are computed by `shramko_ksiegowy`. A model never computes, rounds or retypes an amount; a report quotes the engine output.
+2. **Money is `Decimal`.** Never `float` for money or rates. Rounding goes through `shramko_ksiegowy/money.py`.
+3. **Rates and deadlines live in the rulebook**, not in code or prose. A rule changes only with a quote from the primary text (ELI PDF of the act, an official ZUS or Ministry of Finance table) and its link, a journal line and a test, per [docs/rulebook-policy.md](docs/rulebook-policy.md). A secondary source never overrides a record that rests on the statute. Where the text leaves room, the record goes to `open_questions`.
+4. **Invented data only** in tests, examples, docs, issues and commit messages: no real person, amount, NIP, PESEL, account, address or company. Build identifier-shaped test values at runtime (see `tests/test_privacy_scan.py`).
+5. **Privacy gate before every commit and push**: `git config core.hooksPath .githooks`. Never `--no-verify`, never `--force`. Stage files by name, not `git add -A`.
+6. **Never print secrets.** Tokens, passwords and account numbers are read by pointer from the owner's private files and never echoed, logged, committed or sent to a model in full.
+7. **The agent never signs, pays or authorises.** It prepares files and drafts; the taxpayer signs, pays and sends. It never types passwords, PINs, signing or authorising data for the taxpayer.
+8. **Done = verified.** A final close is refused when a rule it uses is not `verified`; do not weaken that gate. A new test must fail on the old code.
+9. **Sign off every commit** (`git commit -s`, DCO). See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+This is a bookkeeping tool, not tax or legal advice: [docs/warnings.md](docs/warnings.md).

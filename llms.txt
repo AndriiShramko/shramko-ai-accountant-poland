@@ -1,0 +1,52 @@
+# Shramko AI Accountant (AI Księgowy)
+
+> Open-source AI bookkeeping for a Polish sole proprietorship (JDG): Claude Code skills plus a deterministic Python tax engine (Decimal money) for KPiR, monthly PIT advances on the progressive scale, ZUS social and health contributions, VAT with JPK_V7M(3) XML and VAT-UE, KSeF, NBP exchange rates and statutory deadlines. Rates and deadlines live in a versioned rulebook where every rule carries a quote from the primary legal text and a verification status. Not tax advice; the taxpayer signs, pays and files.
+
+The engine computes every number; a language model never does arithmetic. The taxpayer's books, documents and secrets live outside the repository (local SQLite ledger, private config `~/.shramko_ksiegowy.yaml`), and a privacy gate scans every commit for PESEL, NIP, IBAN, card numbers and tokens.
+
+## Start here
+- [README](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/README.md): what the project does, parts, privacy model, quick start
+- [Agent setup](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/AGENT_SETUP.md): install, private config, privacy hook, tests, update, uninstall
+- [Rules for coding agents](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/AGENTS.md): numbers from code, Decimal, sourced rule changes, invented data only, never sign or pay
+- [Warnings](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/docs/warnings.md): not tax advice, who signs and pays, when the agent refuses a final close
+
+## Docs
+- [Privacy model](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/docs/privacy-model.md): public, private and secret zones and the gates between them
+- [Rulebook policy](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/docs/rulebook-policy.md): where each fact lives, how a rule changes, rule statuses
+- [JPK_V7M](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/docs/jpk-v7m.md): generating JPK_V7M(3) XML and validating it against the official XSD
+- [Ledger and dashboard](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/docs/ledger-and-dashboard.md): append-only SQLite books, export with a SHA-256 chain, local tax dashboard
+- [Daily deadline reminder](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/docs/ksiegowy-tick.md): zero-token Telegram reminder before statutory deadlines
+
+## Engine
+- [Monthly close](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/shramko_ksiegowy/close.py): income, PIT advance, health contribution, VAT fields, JPK input
+- [PIT](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/shramko_ksiegowy/pit.py): PIT advances on the progressive scale
+- [ZUS](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/shramko_ksiegowy/zus.py): social and health contributions
+- [VAT](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/shramko_ksiegowy/vat.py): VAT declaration aggregation
+- [JPK_V7M generator](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/shramko_ksiegowy/jpk_v7m.py): XML with KSeF markers and offline XSD validation
+- [Deadline calendar](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/shramko_ksiegowy/calendar_pl.py): statutory deadlines moved for weekends and Polish public holidays
+- [NBP rates](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/shramko_ksiegowy/nbp.py): exchange rate of the working day before the invoice
+- [Ledger](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/shramko_ksiegowy/ledger.py): local append-only SQLite books with period lock
+- [Rulebook loader](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/shramko_ksiegowy/rulebook.py): values on a date, `close_rules` and `not_verified`, the gate that refuses a final close
+- [Rules CLI](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/shramko_ksiegowy/rules.py): `rules show <rule_id>` with its quote, `rules period YYYY-MM`, `rules stale`
+
+## Rulebook
+- [Rates and thresholds 2026](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/rulebook/pl/2026.yaml): PIT, ZUS, VAT values with source and status
+- [Rates and thresholds 2027](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/rulebook/pl/2027.yaml): next year's values
+- [Law](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/rulebook/pl/law.yaml): deadlines, penalties and limits, each with a quote from the primary text
+- [JPK_V7M fields](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/rulebook/pl/jpk_v7m_fields.yaml): which transaction goes to which declaration field
+- [Watch items](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/rulebook/pl/watch_items.yaml): bills and announced changes that are not law yet
+
+## Skills
+- [/ksiegowy](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/.claude/skills/ksiegowy/SKILL.md): router; what to pay, where and by when
+- [/ksiegowy-zamknij](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/.claude/skills/ksiegowy-zamknij/SKILL.md): monthly close
+- [/ksiegowy-deklaracje](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/.claude/skills/ksiegowy-deklaracje/SKILL.md): JPK_V7M, VAT-UE and ZUS DRA
+- [/ksiegowy-przepisy](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/.claude/skills/ksiegowy-przepisy/SKILL.md): triage of law changes into rulebook proposals
+
+## Contributing
+- [Contributing](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/CONTRIBUTING.md): DCO sign-off, privacy gate, sourced rule changes, a ready prompt for your AI agent
+- [Security](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/SECURITY.md): private vulnerability reporting
+
+## Optional
+- [Other skills](https://github.com/AndriiShramko/shramko-ai-accountant-poland/tree/main/.claude/skills): collect, classify, reconcile, correct, review, annual decisions
+- [Privacy scanner](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/scripts/privacy_scan.py): the commit and push gate
+- [Synthetic examples](https://github.com/AndriiShramko/shramko-ai-accountant-poland/tree/main/examples): invented taxpayer and month for the JPK generator

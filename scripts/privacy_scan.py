@@ -13,7 +13,11 @@ to publish, e.g. the author's public contact e-mail) are ignored.
 
 Usage:
   python scripts/privacy_scan.py            # scan staged changes (pre-commit)
-  python scripts/privacy_scan.py --all      # scan every tracked file (pre-push / CI)
+  python scripts/privacy_scan.py --all      # scan every tracked file (pre-push)
+  python scripts/privacy_scan.py --all --no-denylist
+                                            # public CI: a runner never holds the private
+                                            # list, so only identifiers, secrets and file
+                                            # types are checked, and the output says so
 Exit code 1 = findings; nothing is printed in full — only a masked preview.
 """
 import os
@@ -202,7 +206,10 @@ def main():
             findings.append((rel, "not valid UTF-8 text — cannot be scanned", "bytes"))
             continue
         findings.extend(scan_text(rel, text, allow, deny))
-    if not deny:
+    if not deny and "--no-denylist" in sys.argv:
+        print("NOTE: --no-denylist: private term check skipped on purpose; identifiers, secrets "
+              "and file types were checked. The owner's pre-push hook runs the full check.", file=sys.stderr)
+    elif not deny:
         print("WARNING: private denylist not found or empty — private term check skipped", file=sys.stderr)
         if full or os.environ.get("CI"):
             print("BLOCK: a full scan without the private denylist is not a real check (set SHRAMKO_PRIVACY_DENYLIST)")

@@ -1,6 +1,6 @@
 # CLAUDE.md — Shramko AI Accountant (keep this file short: it loads every session)
 
-Generic repository, private for now and written to be published through a clean export. The taxpayer's data never enters it.
+Generic public repository (github.com/AndriiShramko/shramko-ai-accountant-poland). The taxpayer's data never enters it: not in code, tests, docs, issues or commit messages. Rules for any coding agent: `AGENTS.md`.
 
 ## Hard rules
 1. **Numbers come from code.** PIT, ZUS, VAT, interest, rates, dates and XML are computed by `shramko_ksiegowy` (Decimal). A model never computes or retypes an amount in a report.

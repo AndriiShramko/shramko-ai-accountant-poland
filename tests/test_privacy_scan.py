@@ -30,6 +30,25 @@ def test_detects_identifiers_and_secrets():
     assert {"PESEL", "NIP", "PL account number", "card number (Luhn)", "github token"} <= found
 
 
+def _full_scan(monkeypatch, tmp_path, text, *flags):
+    """`--all` on a one-file tree, no private denylist, as on a public CI runner."""
+    (tmp_path / "a.md").write_text(text, encoding="utf-8")
+    monkeypatch.setattr(ps, "ROOT", tmp_path)
+    monkeypatch.setattr(ps, "ALLOW", tmp_path / "none.txt")
+    monkeypatch.setattr(ps, "tracked_files", lambda: ["a.md"])
+    monkeypatch.setattr(ps, "denylist_path", lambda: None)
+    monkeypatch.setenv("CI", "true")
+    monkeypatch.setattr(ps.sys, "argv", ["privacy_scan.py", "--all", *flags])
+    return ps.main()
+
+
+def test_public_ci_scan_without_denylist(monkeypatch, tmp_path):
+    clean = "Invented invoice A1/9/2026, 100.00 PLN"
+    assert _full_scan(monkeypatch, tmp_path, clean) == 1                     # owner's push: no list = no check
+    assert _full_scan(monkeypatch, tmp_path, clean, "--no-denylist") == 0    # public CI: said out loud, passes
+    assert _full_scan(monkeypatch, tmp_path, f"nip {NIP}", "--no-denylist") == 1   # identifiers still block
+
+
 def test_denylist_and_clean_text():
     assert "private denylist term" in labels("Faktura dla Kowalski", deny=["kowalski"])
     assert labels("Revenue 12345.67 PLN, invoice A1/9/2026, date 2026-09-02") == set()

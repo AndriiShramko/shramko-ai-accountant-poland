@@ -38,6 +38,14 @@
 ## Privacy model
 Three zones: **public** (this repo: code, generic skills, rulebook, synthetic examples), **private** (your books, documents, taxpayer profile and calibration — outside the repo, mirrored to your own notes vault) and **secrets** (KSeF token, bank PDF password, API keys — in your secrets store, read by pointer, never printed). See [`docs/privacy-model.md`](docs/privacy-model.md).
 
+## For people and AI agents
+- [`AGENT_SETUP.md`](AGENT_SETUP.md): install, private config `~/.shramko_ksiegowy.yaml`, privacy hook, tests, update, uninstall.
+- [`AGENTS.md`](AGENTS.md): hard rules for any coding agent working in this repository.
+- [`llms.txt`](llms.txt): a map of the project for language models.
+- [`docs/warnings.md`](docs/warnings.md): what this tool is not, and what stays your responsibility. Read before you rely on it.
+- [`SECURITY.md`](SECURITY.md): report a vulnerability or a data leak privately.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): DCO sign-off, sourced rule changes, a ready prompt for your AI coding agent.
+
 ## Quick start (engine)
 ```bash
 python -m pip install -r requirements.txt   # pyyaml, lxml, pytest

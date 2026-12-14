@@ -1,0 +1,44 @@
+name: Bug
+description: Something computes, generates or behaves wrong
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste real tax data.** No real name, amount, NIP, PESEL, account number, address, invoice, token or password. Reproduce with invented values. A security problem or a data leak goes to [SECURITY.md](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/SECURITY.md), not here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran and what came out.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: For a wrong number, the expected value and where it comes from (rule_id, law article, official calculator).
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction on invented data
+      description: The command and a minimal synthetic input (register entries, period, config keys with invented paths).
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `git rev-parse --short HEAD`, Python version and OS.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This issue contains no real taxpayer data.
+          required: true

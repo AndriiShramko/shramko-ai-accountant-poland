@@ -11,7 +11,7 @@ The repository must be publishable at any moment without exposing the taxpayer w
 
 ## Gates
 1. `.githooks/pre-commit` → `scripts/privacy_scan.py` on staged files.
-2. `.githooks/pre-push` → `scripts/privacy_scan.py --all` on every tracked file.
+2. `.githooks/pre-push` → `scripts/privacy_scan.py --all` on every tracked file. CI (`.github/workflows/tests.yml`) → `scripts/privacy_scan.py --all --no-denylist`: a public runner never holds the private denylist, so CI checks identifiers, secrets and file types and says that the term check was skipped; the term check stays in the owner's pre-push hook.
 3. The scanner validates checksums (PESEL, NIP, Polish IBAN, Luhn card numbers), detects common token formats and reads a **private denylist** (names, clients, addresses) from a file outside the repo: `SHRAMKO_PRIVACY_DENYLIST` or the pointer file `~/.shramko_privacy_denylist_path`. In a Markdown file only the ```` ```denylist ```` block is read.
 4. Before going public: enable GitHub secret scanning + push protection and a gitleaks job in CI; review the full history (`git log -p`) once by hand.
 

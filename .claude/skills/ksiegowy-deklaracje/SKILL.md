@@ -32,8 +32,8 @@ $KS jpk_v7m --validate JPK_V7M_<YYYY-MM>.xml
    - Carry-over `P_39` = `P_62` from the UPO of the previous period, never from memory.
    - Legal deadline: `vat.declaration.due_day`, the 25th of the following month, shifted to the next working day. Internal target: two working days earlier, to leave time to fix a rejection. An error found after filing starts its own 14 days (/ksiegowy-korekta).
 2. **VAT-UE**: one line per EU customer of art. 28b services (part C), WDT (part A), WNT (part B): VAT-ID and PLN value in full złoty, from `vat_ue` in `close.json`. Due on the 25th for every month in which such a transaction arose; a month without them needs no VAT-UE (`vat.ue.only_months_with_transactions`). Filing late is a petty fiscal offence (`kks.vat_ue_late`).
-3. **ZUS DRA data**: previous-month income, health base, contribution amounts from `zus_this_month`, scheme codes (for example Mały ZUS Plus), RWS month if used. The owner enters them in eZUS, one line for a self-employed person paying only for himself. The DRA is due with the payment (`sus.due_day`), and a missing one shows up in the filing gate of /ksiegowy.
-4. **Owner step, one page**: open the submission page (Klient JPK_WEB at e-mikrofirma.mf.gov.pl/jpk-client, or the e-Urząd Skarbowy form; eZUS for the DRA). The owner picks the file and signs with Profil Zaufany. Then read the status and save the UPO with `$KS ledger file …`.
+3. **ZUS DRA data**: previous-month income, health base, contribution amounts from `zus_this_month`, scheme codes (for example Mały ZUS Plus), RWS month if used. The agent enters them in eZUS after the owner's login, one line for a self-employed person paying only for himself. The DRA is due with the payment (`sus.due_day`), and a missing one shows up in the filing gate of /ksiegowy.
+4. **One login per site, then the agent files**: open the login page of the portal (e-Urząd Skarbowy for JPK_V7M and VAT-UE, eZUS for the DRA) in the owner's visible browser tab; the owner logs in, and confirms a Profil Zaufany signature with his SMS code when the portal asks. Everything else on that site the agent does itself when the task asked for filing: upload the validated XML or fill the form, submit, read the status. Older fallback: Klient JPK_WEB at e-mikrofirma.mf.gov.pl/jpk-client, where the owner picks the file and signs with Profil Zaufany. Then read the status and save the UPO with `$KS ledger file …`.
 5. **Payments**: each transfer with the account from the secrets note (NRB checksum verified), form symbol, period (for example `26M09`) and amount. The owner pays.
 
 ## Check the result
@@ -42,7 +42,7 @@ $KS jpk_v7m --validate JPK_V7M_<YYYY-MM>.xml
 ## Pitfalls
 - A close with `rulebook.draft: true` is a draft: no declaration is prepared from it.
 - The KEDU generator does not exist, so the DRA is entered by hand in eZUS.
-- VAT-UE, PIT-36, JPK_PKPIR and JPK_ST have no generator here; VAT-UE lines are entered in the form by the owner.
+- VAT-UE, PIT-36, JPK_PKPIR and JPK_ST have no generator here; VAT-UE lines are entered in the e-Urząd Skarbowy form by the agent after the owner's login.
 
 ## Files
 - `docs/jpk-v7m.md` in the repository root: read for the input format, markers and treatment table.

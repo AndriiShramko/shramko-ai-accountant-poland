@@ -16,7 +16,7 @@ Entry point of **Shramko AI Accountant** (repo `shramko-ai-accountant-poland`). 
 
 Always:
 - Numbers come from the engine. A model never computes or retypes an amount.
-- The owner pays, signs and sends. The agent prepares the file, opens the page and says in 2–3 lines what to click. E-mail stays a draft until he says «отправь» or «send».
+- The owner logs in and pays; the agent files. All portal work is queued; the owner is called once per site, logs in himself (password, Profil Zaufany, SMS code), and the agent does the rest there: reads balances, uploads, submits when the task asked for filing, saves the UPO. The agent never types credentials or moves money. E-mail stays a draft until he says «отправь» or «send».
 - Never ask for passwords, PESEL or authorising data in chat; he types them into the page or the secrets note.
 
 ## When not to use

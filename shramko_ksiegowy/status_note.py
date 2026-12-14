@@ -49,18 +49,37 @@ def month_notes(years: Path) -> dict:
     return found
 
 
-def form_cell(note_form: dict, filing: dict) -> str:
+LEDGER_FORM = {"ZUS DRA": "DRA", "JPK_V7M": "JPK_V7M", "VAT-UE": "VAT-UE"}
+DEADLINE_OF = {"DRA": "pit_and_zus", "JPK_V7M": "jpk_vat_ue", "VAT-UE": "jpk_vat_ue"}
+
+
+def form_cell(note_form: dict, filing: dict, required=None, deadline: str = None, today: date = None,
+              upo_form: bool = False) -> str:
+    """`required`: True the ledger requires the form, False it does not, None unknown (no close yet).
+    Missing and not required read differently: «❌ не подано, срок …, просрочено N дн.» / «не нужен» / «—»."""
+    note_form = note_form or {}
     parts = []
     if filing:
         parts.append(f"UPO {filing['upo']}")
     for key in ("filed", "upo", "paid"):
-        value = (note_form or {}).get(key, "")
+        value = note_form.get(key, "")
         if value not in DASHES and not (filing and key == "upo"):
             parts.append(value)
-    return "; ".join(parts) or "—"
+    if upo_form and not filing and note_form.get("filed", "") not in DASHES and note_form.get("upo", "") in DASHES:
+        parts.append("⚠ без UPO")
+    if parts:
+        return "; ".join(parts)
+    if required:
+        text = "❌ не подано"
+        if deadline:
+            text += f", срок {deadline}"
+            late = (today - date.fromisoformat(deadline)).days if today else 0
+            text += f", просрочено {late} дн." if late > 0 else ""
+        return text
+    return "не нужен" if required is False else "—"
 
 
-def period_rows(led: Ledger, notes: dict) -> list[str]:
+def period_rows(led: Ledger, notes: dict, today: date = None) -> list[str]:
     rows = []
     periods = sorted(set(notes) | {p for p in led.periods() if led.documents(p, include_void=True)})
     for p in periods:
@@ -69,7 +88,15 @@ def period_rows(led: Ledger, notes: dict) -> list[str]:
         unclassified = sum(1 for x in docs if not (x["data"].get("pit") and "vat_treatment" in x["data"]))
         filings = {f["form"]: f for f in led.filings(p)}
         name = f"[[{note['name']}]]" if note else p
-        cells = [form_cell(note.get("forms", {}).get(f), filings.get(f)) for f in FORMS]
+        close = led.latest_close(p)
+        required = set(led.required_forms(p)) if close else None
+        deadlines = close["result"].get("deadlines", {}) if close else {}
+        cells = []
+        for f in FORMS:
+            form = LEDGER_FORM.get(f)
+            need = None if form is None or required is None else form in required
+            cells.append(form_cell(note.get("forms", {}).get(f), filings.get(form or f), need,
+                                   deadlines.get(DEADLINE_OF.get(form, "")), today, upo_form=form is not None))
         rows.append(f"| {name} | {note.get('responsible') or '—'} | {led.status(p) or note.get('stage') or '—'} | "
                     f"{len(docs)} ({unclassified}) | {len(led.open_decisions(p))} | " + " | ".join(cells) + " |")
     return rows
@@ -98,7 +125,7 @@ def build(led: Ledger, notes: dict, today: date, created: str, now: datetime = N
     lines += ["", "## Периоды", "", "Документы: всего (неразнесено). Вопросы: открытые в ledger.", "",
               "| Период | Ведёт | Стадия | Документы | Вопросы | " + " | ".join(FORMS) + " |",
               "|---|---|---|---|---|---|---|---|---|"]
-    lines += period_rows(led, notes)
+    lines += period_rows(led, notes, today)
     revenue = led.revenue_ytd(today.year)
     missing = ", ".join(revenue["missing"]) or "нет"
     lines += ["", f"## Przychód {today.year}", "",

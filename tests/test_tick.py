@@ -27,7 +27,7 @@ def home(tmp_path, monkeypatch):
 
 
 def test_tiers(tick):
-    assert [tick.tier_of(n) for n in (6, 5, 4, 3, 2, 0, -1)] == [None, 5, 5, 3, 3, 3, None]
+    assert [tick.tier_of(n) for n in (6, 5, 4, 3, 2, 0, -1)] == [None, 5, 5, 3, 3, 3, "overdue"]
 
 
 def test_message_is_russian_and_has_no_amounts(tick):
@@ -78,11 +78,14 @@ def test_what_the_ledger_shows_as_done_is_left_out(tick, home):
         led.add_filing("2026-10", "JPK_V7M", "2026-11-10", "UPO-2")
         pid = led.add_payment("2026-10", "pit", "PIT 10", "100", "2026-11-20", "tax")
         led.mark_paid(pid, "2026-11-10")
-    log = []
-    tick.run(date(2026, 11, 15), {}, home, lambda text: (log.append(text) or True, ""))
+        led.mark_paid(led.add_payment("2026-10", "zus", "ZUS 10", "1500", "2026-11-20", "zus"), "2026-11-10")
+    sent = []
+    tick.run(date(2026, 11, 15), {}, home, lambda text: (sent.append(text) or True, ""))
+    log = [t for t in sent if "ПРОСРОЧЕНО" not in t]              # 2026-09 is overdue: its own messages
     assert len(log) == 1 and "KPiR" in log[0]
     assert "ZUS" not in log[0] and "Аванс" not in log[0]
-    tick.run(date(2026, 11, 20), {}, home, lambda text: (log.append(text) or True, ""))
+    tick.run(date(2026, 11, 20), {}, home, lambda text: (sent.append(text) or True, ""))
+    log = [t for t in sent if "ПРОСРОЧЕНО" not in t]
     assert len(log) == 2 and "KPiR" in log[1] and "JPK" not in log[1]   # the 25th is filed, the 20th keeps KPiR
 
 
@@ -100,3 +103,39 @@ def test_settings_from_the_env_file_and_the_token_stays_out_of_errors(tick, tmp_
     monkeypatch.setattr(tick.urllib.request, "urlopen", refuse)
     ok, reason = tick.telegram("abc", "getMe")
     assert (ok, reason) == (False, "telegram: HTTP 401")
+
+
+@pytest.mark.regression
+def test_vat_ue_vat_payment_and_overdue_are_checked(tick, home):
+    reg = [{"number": "S/1", "issue_date": "2026-10-04", "currency": "PLN", "net": "1000.00", "vat": "230.00",
+            "pit": "revenue", "vat_treatment": "domestic_23"},
+           {"number": "E/1", "issue_date": "2026-10-05", "currency": "PLN", "net": "500.00", "vat": "0",
+            "pit": "revenue", "vat_treatment": "services_eu_28b", "counterparty_vat_id": "BE0999999999",
+            "counterparty_country": "BE"}]
+    jpk, zus = {"code": "jpk", "period": "2026-10"}, {"code": "zus", "period": "2026-10"}
+    with L.Ledger(home, write=True) as led:
+        led.import_register(reg, "2026-10", state={"period": "2026-10", "cumulative_income_before": "0"})
+        led.run_close("2026-10")
+        led.add_filing("2026-10", "JPK_V7M", "2026-11-20", "UPO-1")
+        led.add_filing("2026-10", "DRA", "2026-11-20", "UPO-2")
+        assert not tick.recorded(led, jpk)                          # VAT-UE missing
+        led.add_filing("2026-10", "VAT-UE", "2026-11-20", "UPO-3")
+        assert not tick.recorded(led, jpk)                          # the VAT of 230 is not paid
+        assert not tick.recorded(led, zus)                          # DRA filed, ZUS not paid
+        vat_payment = led.add_payment("2026-10", "vat", "VAT 10", "230", "2026-11-25", "tax")
+    sent = []
+
+    def send(text):
+        sent.append(text)
+        return True, ""
+
+    tick.run(date(2026, 11, 26), {}, home, send)
+    tick.run(date(2026, 11, 27), {}, home, send)
+    late = [t for t in sent if "ПРОСРОЧЕНО" in t and "25.11" in t]
+    assert len(late) == 2 and "JPK_V7M" in late[0]                 # every day after the deadline
+    with L.Ledger(home, write=True) as led:
+        led.mark_paid(vat_payment, "2026-11-27")
+        assert tick.recorded(led, jpk)
+    sent.clear()
+    tick.run(date(2026, 11, 28), {}, home, send)
+    assert not [t for t in sent if "25.11" in t]

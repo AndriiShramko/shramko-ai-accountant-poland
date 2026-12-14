@@ -589,11 +589,18 @@ class Ledger:
         return None, None
 
     def required_forms(self, period: str) -> list[str]:
+        """Forms the period needs, from its latest close: JPK_V7M; VAT-UE with EU lines; DRA for a month
+        whose close computed ZUS (`zus_this_month`)."""
         forms = ["JPK_V7M"]
         c = self.latest_close(period)
         if c and c["result"].get("vat_ue"):
             forms.append("VAT-UE")
+        if c and c["result"].get("zus_this_month"):
+            forms.append("DRA")
         return forms
+
+    def unpaid(self, period: str) -> list[dict]:
+        return [p for p in self.current_payments() if p["period"] == period and not p["paid_on"]]
 
     def add_filing(self, period: str, form: str, submitted_on: str, upo: str, file=None, note=None, p62=None):
         """`p62` (or, for a JPK_V7M file, its P_62 read back) goes into the note as `P_62=<n>`:
@@ -622,6 +629,10 @@ class Ledger:
             raise LedgerError(f"{period} is {self.status(period)!r}; archive only after every declaration has its UPO")
         if self.open_decisions(period):
             raise LedgerError(f"{period} still has open questions")
+        unpaid = self.unpaid(period)
+        if unpaid:
+            raise LedgerError(f"{period} has unpaid payments: " + ", ".join(f"#{p['id']} {p['label']}" for p in unpaid)
+                              + "; record them with `paid <id> --on <date>` first")
         self.set_status(period, "archived", "locked")
 
     def add_decision(self, topic: str, question: str, period=None, doc_id=None, due_date=None) -> int:

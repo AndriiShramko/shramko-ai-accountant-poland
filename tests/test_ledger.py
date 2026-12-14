@@ -183,6 +183,8 @@ def test_filing_upo_archive_and_lock(led):
     with pytest.raises(L.LedgerError, match="UPO"):
         led.add_filing("2026-09", "JPK_V7M", "2026-10-22", "")
     led.add_filing("2026-09", "JPK_V7M", "2026-10-22", "UPO-TEST-1")
+    assert led.status("2026-09") == "closed"                   # a month with ZUS needs its DRA too
+    led.add_filing("2026-09", "DRA", "2026-10-15", "UPO-TEST-DRA")
     assert led.status("2026-09") == "filed"
     led.archive("2026-09")
     assert led.status("2026-09") == "archived"
@@ -203,7 +205,8 @@ def test_filing_upo_archive_and_lock(led):
 def test_vat_ue_needs_its_own_upo(led):
     reg = [{"number": "E/1", "issue_date": "2026-09-02", "currency": "PLN", "net": "500.00", "vat": "0",
             "pit": "revenue", "vat_treatment": "services_eu_28b", "counterparty_vat_id": "BE0999999999"}]
-    led.import_register(reg, "2026-09", state=STATE)
+    no_zus = {k: v for k, v in STATE.items() if k not in ("zus_social_base", "zus_chorobowe", "previous_month_income")}
+    led.import_register(reg, "2026-09", state=no_zus)
     pulled(led.home, "2026-09")
     led.run_close("2026-09", final=True)
     assert led.required_forms("2026-09") == ["JPK_V7M", "VAT-UE"]
@@ -222,6 +225,7 @@ def _full(led):
     led.answer(q, "yes")
     led.run_close("2026-09", final=True)
     led.add_filing("2026-09", "JPK_V7M", "2026-10-22", "UPO-TEST-1")
+    led.add_filing("2026-09", "DRA", "2026-10-15", "UPO-TEST-DRA")
     pid = led.add_payment("2026-09", "zus", "ZUS 09", "1380.84", "2026-10-20", "zus")
     led.mark_paid(pid, "2026-10-20")
     led.import_register(REGISTER[:2], "2026-10", state=dict(STATE, period="2026-10"))
@@ -297,3 +301,19 @@ def test_carryover_must_equal_the_previous_p62(led):
     led.run_close("2026-09", final=True)
     led.add_filing("2026-08", "JPK_V7M", "2026-09-22", "UPO-TEST-8", p62="200")    # what was filed wins
     assert led.previous_p62("2026-09") == (D("200"), "the filed JPK_V7M of 2026-08 (UPO UPO-TEST-8)")
+
+
+@pytest.mark.regression
+def test_dra_is_required_and_archive_waits_for_payments(led):
+    filled(led)                                                   # the state computes ZUS for the month
+    led.run_close("2026-09", final=True)
+    assert led.required_forms("2026-09") == ["JPK_V7M", "DRA"]
+    led.add_filing("2026-09", "JPK_V7M", "2026-10-22", "UPO-1")
+    assert led.status("2026-09") == "closed"
+    led.add_filing("2026-09", "DRA", "2026-10-15", "UPO-2")
+    assert led.status("2026-09") == "filed"
+    pid = led.add_payment("2026-09", "vat", "VAT 09", "1970", "2026-10-26", "tax")
+    with pytest.raises(L.LedgerError, match="unpaid payments: #1 VAT 09"):
+        led.archive("2026-09")
+    led.mark_paid(pid, "2026-10-26")
+    led.archive("2026-09")

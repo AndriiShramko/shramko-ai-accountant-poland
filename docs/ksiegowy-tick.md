@@ -28,6 +28,6 @@ Register-ScheduledTask -TaskName 'ShramkoAIAccountant-Tick' `
 Check: `Start-ScheduledTask -TaskName 'ShramkoAIAccountant-Tick'`, then `Get-ScheduledTaskInfo -TaskName 'ShramkoAIAccountant-Tick'` shows `LastTaskResult` 0, and `<ledger_home>/tick/heartbeat.json` has a fresh time. Remove: `Unregister-ScheduledTask -TaskName 'ShramkoAIAccountant-Tick'`.
 
 ## What counts as done
-The ledger: a filing with a UPO (`JPK_V7M`, `DRA`, `PIT-36`, `JPK_PKPIR`) or a paid PIT payment for the period. Everything else is reminded, KPiR entries among them. Without a ledger every deadline is reminded.
+The ledger: for the 25th, `JPK_V7M`, `VAT-UE` when the close has EU lines, and a paid `vat` payment when the close has VAT to pay; for ZUS, a `DRA` with its UPO and a paid `zus` payment; for PIT, a paid `pit` payment; `PIT-36` and `JPK_PKPIR` by their UPO. Everything else is reminded, KPiR entries among them. Without a ledger every deadline is reminded. After a deadline, an item the ledger can check and does not show as done is reminded every day («ПРОСРОЧЕНО на N дн.») for 60 days; this needs a ledger.
 
 The free ZUS month is added with `--rws <YYYY-MM>` in the task arguments while the application is still open.

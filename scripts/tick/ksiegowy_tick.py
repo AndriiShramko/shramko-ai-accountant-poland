@@ -2,7 +2,10 @@
 
 Windows Task Scheduler runs it once a day. It lists the statutory deadlines and, 5 and
 3 days before one, sends the owner a Telegram message with what is due and what the
-ledger does not show as done. Each message goes out once: a run that was missed is made
+ledger does not show as done: JPK_V7M plus VAT-UE (when the close has EU lines) plus the
+VAT payment (when due); DRA plus the ZUS payment; the PIT payment. After a deadline it
+reminds every day ("ПРОСРОЧЕНО"), for 60 days, until the ledger shows the item done
+(only with a ledger, only for items the ledger can show). Each message goes out once: a run that was missed is made
 up on the next one, a failed delivery is retried on the next run.
 
   python scripts/tick/ksiegowy_tick.py                  the daily run
@@ -22,6 +25,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
+from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -31,12 +35,16 @@ from shramko_ksiegowy import calendar_pl  # noqa: E402
 from shramko_ksiegowy.ledger import Ledger, LedgerError, ledger_home, load_config  # noqa: E402
 
 WEEKDAYS = ("пн", "вт", "ср", "чт", "пт", "сб", "вс")
-FILING_OF = {"jpk": "JPK_V7M", "zus": "DRA", "pit36": "PIT-36", "jpk_pkpir": "JPK_PKPIR"}
+FILING_OF = {"pit36": "PIT-36", "jpk_pkpir": "JPK_PKPIR"}
+CHECKED = ("jpk", "zus", "pit", "pit36", "jpk_pkpir")     # codes the ledger can show as done
+OVERDUE_LOOKBACK_DAYS = 60
 TIMEOUT_S = 25
 
 
 def tier_of(days_left: int):
-    """5 for the first reminder, 3 for the second, None outside the window."""
+    """5 for the first reminder, 3 for the second, "overdue" every day after the deadline, None otherwise."""
+    if days_left < 0:
+        return "overdue"
     if 0 <= days_left <= 3:
         return 3
     if 3 < days_left <= 5:
@@ -48,16 +56,25 @@ def recorded(led, row: dict) -> bool:
     """Does the ledger show this obligation as done? Without a ledger nothing is done."""
     if led is None:
         return False
-    form = FILING_OF.get(row["code"])
-    if form:
-        return any(f["form"] == form for f in led.filings(row["period"]))
-    if row["code"] == "pit":
-        return any(p["period"] == row["period"] and p["kind"] == "pit" and p["paid_on"] for p in led.current_payments())
-    return False
+    period, code = row["period"], row["code"]
+    filed = {f["form"] for f in led.filings(period)}
+    paid = {p["kind"] for p in led.current_payments() if p["period"] == period and p["paid_on"]}
+    if code == "jpk":                       # JPK_V7M, VAT-UE when the close has EU lines, the VAT payment when due
+        close = led.latest_close(period)
+        vat_due = close is not None and Decimal(str(close["result"].get("vat_to_pay") or "0")) > 0
+        return all(f in filed for f in led.required_forms(period) if f != "DRA") and (not vat_due or "vat" in paid)
+    if code == "zus":
+        return "DRA" in filed and "zus" in paid
+    if code == "pit":
+        return "pit" in paid
+    form = FILING_OF.get(code)
+    return form in filed if form else False
 
 
 def message(when: date, days_left: int, rows: list) -> str:
     head = f"Бухгалтерия: {days_left} дн. до срока, {WEEKDAYS[when.weekday()]} {when:%d.%m}"
+    if days_left < 0:
+        head = f"Бухгалтерия: ПРОСРОЧЕНО на {-days_left} дн., срок был {WEEKDAYS[when.weekday()]} {when:%d.%m}"
     lines = [head]
     lines += [f"- {row['what_ru']}" for row in rows]
     lines.append("В ledger не отмечено как сделанное. Дальше: /ksiegowy.")
@@ -73,9 +90,11 @@ def due_messages(rows: list, today: date, sent: dict, led) -> list:
     for when, group in sorted(by_date.items()):
         days_left = (when - today).days
         tier = tier_of(days_left)
-        key = f"{when.isoformat()}|{tier}"
+        key = f"{when.isoformat()}|{tier}" + (f"|{today.isoformat()}" if tier == "overdue" else "")
         if tier is None or key in sent:
             continue
+        if tier == "overdue":               # only with a ledger, and only what it can show as done
+            group = [r for r in group if r["code"] in CHECKED] if led is not None else []
         open_rows = [r for r in group if not recorded(led, r)]
         if open_rows:
             out.append((key, message(when, days_left, open_rows)))
@@ -118,7 +137,7 @@ def telegram(token: str, method: str, **params) -> tuple:
 
 
 def run(today: date, config: dict, home: Path, send, dry_run: bool = False, rws: str = None) -> int:
-    rows = calendar_pl.legal_deadlines(today, today + timedelta(days=5), rws)
+    rows = calendar_pl.legal_deadlines(today - timedelta(days=OVERDUE_LOOKBACK_DAYS), today + timedelta(days=5), rws)
     tick_dir = home / "tick"
     sent = read_json(tick_dir / "sent.json")
     led = None

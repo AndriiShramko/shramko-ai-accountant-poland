@@ -3,7 +3,7 @@ from datetime import date, datetime, timezone
 
 import pytest
 
-from shramko_ksiegowy import ledger as L, status_note as S
+from shramko_ksiegowy import calendar_pl, ledger as L, status_note as S
 
 STATE = {"period": "2026-09", "cumulative_income_before": "0", "advances_due_before": "0"}
 DOC = {"number": "S/1", "issue_date": "2026-09-04", "currency": "PLN", "net": "1000.00", "vat": "230.00",
@@ -55,7 +55,7 @@ def test_build_joins_the_ledger_and_the_notes(tmp_path, led):
     assert "generated: shramko_ksiegowy.status_note" in text
     assert "| 2026-11-20 | ZUS: DRA и оплата за 2026-10 | 14 |" in text
     assert "| [[JDG 2026-10]] | бюро | collected | 0 (0) | 0 | — | подано бюро; оплачено 19.11 | — | — |" in text
-    assert "| 2026-09 | — | filed | 1 (0) | 0 | — | — | UPO UPO-TEST | — |" in text
+    assert "| 2026-09 | — | filed | 1 (0) | 0 | не нужен | — | UPO UPO-TEST | не нужен |" in text
     assert "| 2026-03 | PIT 03 | 100 | 2026-04-20 |" in text
     assert "без закрытия: 2026-01" in text
     assert "heartbeat не найден" in text
@@ -80,3 +80,15 @@ def test_cli_needs_paths(tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("SHRAMKO_KSIEGOWY_CONFIG", str(tmp_path / "no-config.yaml"))
     assert S.main([]) == 1
     assert "finance_years" in capsys.readouterr().err
+
+
+@pytest.mark.regression
+def test_a_missing_form_reads_differently_from_one_not_required(led):
+    led.import_register([dict(DOC, issue_date="2026-08-04")], "2026-08",
+                        state={"period": "2026-08", "cumulative_income_before": "0", "zus_social_base": "3000.00"})
+    led.run_close("2026-08")
+    today = date(2026, 11, 6)
+    row = next(r for r in S.period_rows(led, {}, today) if r.startswith("| 2026-08 |"))
+    dra = calendar_pl.monthly_deadline(2026, 9, 20)
+    assert f"❌ не подано, срок {dra.isoformat()}, просрочено {(today - dra).days} дн." in row
+    assert row.count("❌ не подано") == 2 and row.endswith("| не нужен |")   # JPK_V7M missing, VAT-UE not needed

@@ -32,6 +32,7 @@ Pick the month with the highest saving and check in eZUS that it is unused this 
 
 **December to January: tax form for next year**
 Compare skala, liniowy and ryczałt on actual January–November data plus a forecast, with enacted parameters only (bills marked pending). Include the ZUS consequences (health rules per form), the ryczałt rate by PKWiU of each service (mixed activities need separate records) and the deductions available per form. The owner decides; a change is reported by the 20th of the month after the first revenue of the year (PIT art. 9a ust. 2), shifted to a working day. Spis z natury at the year end (`kpir.spis_z_natury`).
+In December also check the PKD codes in CEIDG: PKD 2007 codes are allowed only until 31.12.2026 (law.yaml `ceidg.pkd2007_until`); a business registered earlier files a free CEIDG change to PKD 2025 codes, which the owner signs.
 
 **Annual filings**
 - **PIT-36** by 30 April (`pit.return_deadline`): income per KPiR, social ZUS deducted (only paid and not in costs), advances, reliefs (children, internet, IKZE). Ask the owner for family facts once a year.

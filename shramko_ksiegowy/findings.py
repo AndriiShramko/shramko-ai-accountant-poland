@@ -18,6 +18,10 @@ What a finding must carry (YAML or JSON, a list under `findings`):
                 with the counterparty when `counterparty` is set. «Nothing found» is
                 an answer; a missing search is not.
   money         who paid and who bears the amount, for a verdict of error with amounts
+  action        for a verdict of error: `required` (yes, no or choice), `if_nothing`
+                (what happens when the owner does nothing: arrears, interest, a penalty,
+                or nothing) and `law`. «You can get the money back» read as «you must
+                pay it back» once; a fix that is only an option is written as one.
   amounts       each value with its source: `cmd` (an engine command, re-run here,
                 the value must appear in its output) or `file` + `path` (a JSON file
                 written by the engine, the value must be equal)
@@ -40,6 +44,7 @@ from pathlib import Path
 VERDICTS = {"error_ours", "error_bureau", "error_document", "error_both", "interpretation", "consequence",
             "match", "open"}
 SEVERITIES = {"S1", "S2", "S3"}
+ACTION_REQUIRED = {"yes", "no", "choice"}
 ENGINE_MODULES = {"calendar_pl", "close", "interest", "jpk_v7m", "ledger", "nbp", "pit", "rules",
                   "thresholds", "vat", "zus"}
 REPO = Path(__file__).resolve().parents[1]
@@ -138,6 +143,14 @@ def check_finding(f: dict, rerun: bool = True) -> list[str]:
         money = f.get("money") or {}
         if not money.get("who_paid") or not money.get("who_bears"):
             problems.append("money: who paid and who bears the amount")
+    if _is_error(verdict):
+        action = f.get("action") or {}
+        if action.get("required") not in ACTION_REQUIRED:
+            problems.append("action: required must be yes, no or choice (is a fix an obligation or an option)")
+        if not str(action.get("if_nothing", "")).strip():
+            problems.append("action: if_nothing, what happens when the owner does nothing")
+        if not action.get("law"):
+            problems.append("action: law, the articles that make the fix an obligation or an option")
     if f.get("severity") == "S1" and verdict not in ("match", "open"):
         refuted = f.get("refuted") or {}
         if refuted.get("result") not in ("stands", "changed", "fell"):

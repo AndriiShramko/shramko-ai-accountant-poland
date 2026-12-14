@@ -24,6 +24,9 @@ sources:
   PP: https://api.sejm.gov.pl/eli/acts/DU/2025/1480/text.pdf
   BROSZ: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
   KSEF-E: https://ksef.podatki.gov.pl/etapy-wdrozenia-ksef/
+  KSEF-R: https://api.sejm.gov.pl/eli/acts/DU/2025/1815/text.pdf
+  KSEF-R-Z169: https://api.sejm.gov.pl/eli/acts/DU/2026/169/text.pdf
+  PKD: https://api.sejm.gov.pl/eli/acts/DU/2024/1936/text.pdf
 
 defaults: {status: verified, checked: 2026-11-06}
 
@@ -88,6 +91,41 @@ rules:
     unit: date
     source: KSEF-E
     quote: "1 kwietnia 2026 r. KSeF obowiązkowy dla pozostałych przedsiębiorstw"
+    used_by: []
+  - rule_id: ksef.cash_register_invoices_until
+    value: 2026-12-31
+    unit: date
+    source: VAT art. 145n ust. 1 pkt 1-2
+    quote: "do dnia 31 grudnia 2026 r. podatnicy obowiązani do wystawiania faktur ustrukturyzowanych mogą wystawiać"
+    checked: 2026-12-14
+    used_by: []
+  - rule_id: ksef.token_auth_until
+    value: 2026-12-31
+    unit: date
+    source: KSEF-R § 13 ust. 1 pkt 1 (KSEF-R-Z169 changed only pkt 2)
+    quote: "dnia 31 grudnia 2026 r. do uwierzytelniania się podmiotów korzystających z Krajowego Systemu e-Faktur może służyć ciąg znaków alfanumerycznych"
+    checked: 2026-12-14
+    used_by: [ksiegowy-zbierz]
+  - rule_id: ksef.certificate_valid_2y
+    value: 2
+    unit: years
+    source: KSEF-R § 6 ust. 1 pkt 4 and ust. 2
+    quote: "Pobrany certyfikat KSeF jest ważny nie dłużej niż 2 lata"
+    checked: 2026-12-14
+    used_by: [ksiegowy-zbierz]
+  - rule_id: vat.ksef_number_in_transfer
+    value: 2027-01-01
+    unit: date
+    source: VAT art. 108g ust. 1 and ust. 4; art. 17 pkt 2 of the amending act, printed with the consolidated text
+    quote: "obowiązany do podania numeru identyfikującego te faktury w Krajowym Systemie e-Faktur lub identyfikatora zbiorczego"
+    checked: 2026-12-14
+    used_by: [ksiegowy-uzgodnij]
+  - rule_id: ceidg.pkd2007_until
+    value: 2026-12-31
+    unit: date
+    source: PKD § 2 ust. 1
+    quote: "można stosować klasyfikację PKD 2007 do działalności oznaczonej zgodnie z tą klasyfikacją przed dniem wejścia w życie niniejszego rozporządzenia, jednak nie dłużej niż do dnia 31 grudnia 2026 r."
+    checked: 2026-12-14
     used_by: []
   - rule_id: ordynacja.deadline_shift
     source: Ordynacja art. 12 §5

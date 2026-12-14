@@ -31,3 +31,11 @@ items:
     expected: "postal tariff for 2027"
     then: "set late_payment_interest.not_charged_up_to and its status from the tariff"
     checked: 2026-11-06
+  - id: ksef-token-extension
+    what: "Tokens issued before 2027 valid until 30.11.2027, new tokens capped at 365 days (would amend KSEF-R § 13)"
+    bill: "RCL draft of 27.10.2026, project 12416152 (secondary sources)"
+    check: https://api.sejm.gov.pl/eli/acts/DU/2025/1815
+    status: "not published on 14.12.2026: ELI lists one amending act (Dz.U. 2026 poz. 169), which changed only § 13 ust. 1 pkt 2"
+    expected: "before 1.01.2027 or never"
+    then: "change ksef.token_auth_until in law.yaml from the published text"
+    checked: 2026-12-14

@@ -26,7 +26,10 @@ The owner signs and submits. The agent prepares the files, opens the page, reads
 ```bash
 $KS jpk_v7m --input jpk_month.json --taxpayer <private taxpayer file> --out JPK_V7M_<YYYY-MM>.xml
 $KS jpk_v7m --validate JPK_V7M_<YYYY-MM>.xml
+$KS presubmit check --xml JPK_V7M_<YYYY-MM>.xml --period <YYYY-MM> [--previous <filed XML>] --out presubmit-<YYYY-MM>.json
+$KS presubmit same --xml JPK_V7M_<YYYY-MM>.xml --report presubmit-<YYYY-MM>.json   # right before upload
 ```
+   - `presubmit check` reads the file back against the close and the ledger. Exit 4 stops the filing: a P_ field differs from the close, another period, an empty file while the books have documents, or a first filing (CelZlozenia 1) when the period already has a UPO, which needs a correction instead. Exit 3 (a correction with no filing on record) is checked in e-Urząd Skarbowy first. With `--previous` the owner sees which fields change. `presubmit same` proves the uploaded file is the checked one.
    - The taxpayer file (name, birth date, e-mail, tax office code) is generated at run time from the secrets note into the ledger home and deleted after the build. The XML stays in `<ledger_home>/<YYYY>/<MM>/`, outside git, since it holds personal data.
    - `KodUrzedu`: the office from the taxpayer profile; after a change of address the competent office follows Ordynacja art. 18 and 18a, and the accountant confirms the period of the change.
    - Carry-over `P_39` = `P_62` from the UPO of the previous period, never from memory.

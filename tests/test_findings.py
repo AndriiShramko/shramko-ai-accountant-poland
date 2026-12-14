@@ -58,6 +58,8 @@ def _good(tmp_path):
             {"where": "mail with the counterparty", "found": "the client paid the gross amount"},
         ],
         "money": {"who_paid": "the client paid the tax on top", "who_bears": "decided with the client"},
+        "action": {"required": "choice", "if_nothing": "nothing: the tax shown was paid, no arrears",
+                   "law": ["VAT art. 108 ust. 2", "VAT art. 106j ust. 1"]},
         "amounts": [{"label": "tax on the invoice", "value": "123.45",
                      "source": {"file": str(src), "path": "sample.total"}}],
         "refuted": {"by": "independent agent", "result": "stands"},
@@ -79,6 +81,21 @@ def test_error_without_context_search_is_blocked(tmp_path):
     assert "knowledge base" in problems
     assert "counterparty" in problems
     assert "who paid" in problems
+
+
+@pytest.mark.regression
+def test_error_needs_action_with_if_nothing(tmp_path):
+    # «A correction gives the money back» was read by the owner as «we must return the
+    # 23 %». An error states whether the fix is an obligation and what doing nothing costs.
+    f = _good(tmp_path)
+    del f["action"]
+    problems = " ".join(findings.check_finding(f))
+    assert "action: required" in problems and "if_nothing" in problems
+    f["action"] = {"required": "maybe", "if_nothing": "", "law": []}
+    problems = " ".join(findings.check_finding(f))
+    assert "yes, no or choice" in problems and "if_nothing" in problems and "action: law" in problems
+    open_f = {"id": "F9", "claim": "x", "verdict": "open", "severity": "S2"}
+    assert not any("action" in p for p in findings.check_finding(open_f))
 
 
 def test_hand_typed_number_is_blocked(tmp_path):

@@ -31,6 +31,7 @@ Cheapest first:
 - Rate (PIT art. 11a, VAT art. 31a): NBP table A, last working day before the event; a correction for an error uses the rate of the corrected invoice (`rate_date`).
 - Corrections (art. 14 ust. 1m): error or obvious mistake → original period; later events → period of the correcting invoice.
 - Import of services: K_29/K_30 only for art. 28b services bought from a VAT taxpayer of another EU Member State; every other import of services → K_27/K_28 (`vat.jpk.k29_only_eu_vat_taxpayers`). In the register: `import_services_eu_28b` and `import_services_non_eu`.
+- Every line that feeds VAT-UE (`services_eu_28b`, WDT, WNT, `import_services_eu_28b`) needs `counterparty_vat_id`: the EU VAT ID with its two-letter prefix (EL for Greece, XI for Northern Ireland) matching `counterparty_country`. The close stops without it.
 - A transaction with no output tax shows «0.00» in the tax field (`vat.jpk.zero_output_tax`): register flag `exempt_reverse_charge: true`, the accountant confirms the exemption.
 - Foreign invoice in JPK: marker per the MF table (BFK for invoices outside KSeF, DI only without an invoice). The generator reads `rulebook/pl/jpk_v7m_fields.yaml`.
 - GTU_12: intangible services, listed by PKWiU in the MF brochure (advisory, management, marketing and advertising 73.1, research and development 72, and others). Own sales of training or consulting need the code checked against the list. Reverse-charge rows carry no GTU.

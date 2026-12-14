@@ -18,6 +18,7 @@ Register entry (one document), JSON:
   exempt_reverse_charge   true: an import of services exempt from VAT, so the tax field stays "0.00" instead of the
                  standard rate (MF brochure JPK_VAT, K_27/K_29; the treatment of each such service is the accountant's call)
   counterparty_name, counterparty_vat_id, counterparty_country, ksef_number, ksef_marker   (passed to JPK)
+                 a treatment that feeds VAT-UE needs a well-formed EU VAT ID matching the country (vat.check_eu_vat_id)
 
 Year state, YAML:
   period: "2026-09"
@@ -110,6 +111,7 @@ def close_month(register: list[dict], state: dict, final: bool = False) -> dict:
         gross = net + vat_amt
         mode = e.get("pit", "exclude")
         vat.check_cost_category(e)
+        vat.check_eu_vat_id(e)
         if mode == "revenue":
             revenue += net
         elif mode == "cost":

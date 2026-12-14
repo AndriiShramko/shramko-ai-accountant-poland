@@ -109,3 +109,18 @@ def test_accommodation_and_catering_vat_is_never_deducted():
         close_month([dict(hotel, no_deduction_exception="passenger_meals")], STATE)
     with pytest.raises(ValueError, match="cost_category must be one of"):
         close_month([dict(hotel, cost_category="hotel")], STATE)
+
+
+@pytest.mark.regression
+def test_eu_lines_need_a_well_formed_eu_vat_id():
+    sale = {"number": "E/1", "issue_date": "2026-09-02", "currency": "PLN", "net": "500.00", "vat": "0",
+            "pit": "revenue", "vat_treatment": "services_eu_28b", "counterparty_country": "DE"}
+    for bad in (None, "", "123456789", "DE12", "PL1234563218", "US123456789"):
+        with pytest.raises(ValueError, match="EU VAT ID"):
+            close_month([dict(sale, counterparty_vat_id=bad)], STATE)
+    with pytest.raises(ValueError, match="does not match counterparty_country DE"):
+        close_month([dict(sale, counterparty_vat_id="FR12345678901")], STATE)
+    r = close_month([dict(sale, counterparty_vat_id="DE 123 456 789")], STATE)
+    assert len(r["vat_ue"]) == 1
+    greek = dict(sale, counterparty_country="GR", counterparty_vat_id="EL123456789")
+    assert len(close_month([greek], STATE)["vat_ue"]) == 1

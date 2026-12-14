@@ -228,6 +228,10 @@ def main(argv=None) -> int:
             manifest = ksef_pull.load_manifest(ksef_pull.manifest_path(led.home / year / month, a.period))
             inputs_now = None                    # the ledger compares the close row with the books itself
             extra = led.close_staleness(a.period, row)
+            p62, origin = led.previous_p62(a.period)
+            p39 = (close_result.get("vat") or {}).get("P_39")
+            if p62 is not None and _num(p39) != p62:
+                extra.append(f"carry-over: P_39 {p39} differs from P_62 {p62} of {origin}")
         previous = a.previous.read_bytes() if a.previous else None
         period = close_result.get("period") or a.period
         ksef_result = ksef_pull.compare(manifest, register, period) if period and ksef_pull.required(period) else None

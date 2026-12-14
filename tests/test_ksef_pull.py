@@ -122,7 +122,8 @@ def test_cli_build_and_check(pull_dir, tmp_path):
 def test_final_close_is_refused_without_a_pull(tmp_path, monkeypatch):
     monkeypatch.setenv("SHRAMKO_KSIEGOWY_CONFIG", str(tmp_path / "no-config.yaml"))
     monkeypatch.delenv("SHRAMKO_LEDGER_HOME", raising=False)
-    state = {"period": "2026-09", "cumulative_income_before": "0", "vat_carryover": "0"}
+    state = {"period": "2026-09", "cumulative_income_before": "0", "vat_carryover": "0", "advances_due_before": "0",
+             "depreciation_month": "0", "vat_carryover_source": "assumed 0: synthetic test"}
     doc = {"number": "S/1", "issue_date": "2026-09-04", "currency": "PLN", "net": "100.00", "vat": "0.00",
            "pit": "revenue", "vat_treatment": "services_outside_pl"}
     with L.Ledger(tmp_path / "ledger", write=True) as led:

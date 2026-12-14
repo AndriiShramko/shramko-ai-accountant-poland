@@ -20,7 +20,11 @@ Year state, YAML:
   advances_due_before: sum of PIT advances due for earlier months of the year
   social_deduction: social ZUS contributions paid this year and deductible from income (confirmed only)
   depreciation_month: monthly depreciation write-off (from the fixed-asset register)
-  vat_carryover: P_62 of the previous JPK_V7M
+  vat_carryover: P_62 of the previous JPK_V7M; vat_carryover_source: where it comes from (free text,
+                 e.g. "UPO <id> P_62", "previous final close", "assumed 0: <reason>")
+  A final close refuses defaults: vat_carryover, vat_carryover_source, depreciation_month,
+  advances_due_before and, with zus_social_base, zus_chorobowe must be written out ("0" is fine).
+  A draft uses 0 / true and lists the key in `defaults_used` ("DRAFT, default used: <key>").
   social_paid_this_month: social contributions paid in this month (for next month's health base)
   optional, for the ZUS due for THIS month (paid by the 20th of the next one):
   zus_social_base: base of the social contributions (e.g. the Mały ZUS Plus base); zus_chorobowe: true/false
@@ -45,6 +49,7 @@ from .money import ZERO, d
 
 SALES_TREATMENTS = set(vat.FIELDS["sales"])
 HEALTH_QUESTION = "OQ-HEALTH-LOSS"
+FINAL_STATE_KEYS = ("vat_carryover", "vat_carryover_source", "depreciation_month", "advances_due_before")
 
 
 def to_pln(entry, field):
@@ -76,8 +81,20 @@ def health_next_month(state: dict, income, cumulative, next_month: date):
     return monthly, basis
 
 
+def missing_state_keys(state: dict) -> list[str]:
+    """State keys a final close needs written out: a default here would put a silent zero into P_39, PIT or ZUS."""
+    keys = list(FINAL_STATE_KEYS) + (["zus_chorobowe"] if state.get("zus_social_base") is not None else [])
+    return [k for k in keys if state.get(k) is None or str(state[k]).strip() == ""]
+
+
 def close_month(register: list[dict], state: dict, final: bool = False) -> dict:
-    """`final` marks the result `mode: final`; only the ledger runs a final close, after its gates."""
+    """`final` marks the result `mode: final` and refuses defaults for the keys of `missing_state_keys`;
+    only the ledger runs a final close, after its own gates."""
+    missing = missing_state_keys(state)
+    if final and missing:
+        raise ValueError("final close needs these state keys given explicitly: " + ", ".join(missing)
+                         + " (vat_carryover_source: e.g. 'UPO <id> P_62', 'previous final close', 'assumed 0: <reason>')")
+    defaults_used = [k for k in missing if k != "vat_carryover_source"]
     year, month = map(int, state["period"].split("-"))
     vat_rate = rulebook.standard_vat_rate(date(year, month, 1))
     revenue = cost = ZERO
@@ -155,6 +172,7 @@ def close_month(register: list[dict], state: dict, final: bool = False) -> dict:
         "vat_to_pay": str(declaration.to_pay), "vat_carry_forward": str(declaration.carry_forward),
         "vat_ue": [{**x, "net_pln": str(x["net_pln"])} for x in declaration.vat_ue],
         "deadlines": deadlines,
+        "defaults_used": defaults_used, "vat_carryover_source": state.get("vat_carryover_source"),
         "rulebook": {"draft": bool(blocked), "not_verified": [f"{r['rule']} {r['year']}: {r['status']}" for r in blocked]},
         **({"revenue_counter": counter} if counter is not None else {}),
         **({"zus_this_month": zus_this_month} if zus_this_month is not None else {}),
@@ -191,6 +209,8 @@ def main(argv=None):
         print("revenue_counter:", result["revenue_counter"])
     if result["rulebook"]["draft"]:
         print("DRAFT, rules not verified:", "; ".join(result["rulebook"]["not_verified"]))
+    for key in result["defaults_used"]:
+        print("DRAFT, default used:", key)
     for line in (result.get("ksef_pull") or {}).get("problems", []):
         print("DRAFT,", line)
     for line in (result.get("ksef_pull") or {}).get("warnings", []):

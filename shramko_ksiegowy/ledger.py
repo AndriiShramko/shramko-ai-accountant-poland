@@ -41,7 +41,7 @@ from pathlib import Path
 import yaml
 
 from . import thresholds
-from .money import ZERO, d
+from .money import ZERO, d, full_zloty
 from .rulebook import close_rules, not_verified
 
 DB_NAME = "ledger.sqlite"
@@ -52,6 +52,7 @@ STATUSES = ("collected", "classified", "closed", "filed", "archived")
 FINAL_STATUSES = ("closed", "filed")          # the period has a final close; an archived one is locked anyway
 PIT_MODES = ("revenue", "cost", "cost_gross", "exclude")
 MONEY_FIELDS = ("net", "vat", "gross")
+P62_NOTE = re.compile(r"\bP_62=(-?\d+(?:\.\d+)?)")
 PERIOD_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 # Export order: parents before children, period status events last (so an
 # archived period is locked only after its rows are back in place).
@@ -553,7 +554,14 @@ class Ledger:
                 raise LedgerError(f"final close needs verified rules; not verified: {names}")
             if self.open_decisions(period):
                 raise LedgerError("final close needs the open questions of the period answered")
-        result = close_month(register, state, final=final)
+        if final and state.get("vat_carryover") is not None:
+            p62, origin = self.previous_p62(period)
+            if p62 is not None and full_zloty(d(state["vat_carryover"])) != p62:
+                raise LedgerError(f"vat_carryover {state['vat_carryover']} differs from P_62 {p62} of {origin}")
+        try:
+            result = close_month(register, state, final=final)
+        except ValueError as e:
+            raise LedgerError(str(e)) from e
         if ksef is not None:
             result["ksef_pull"] = ksef
         result["inputs"] = {"register_sha256": self.register_sha256(period), "state_id": state_id,
@@ -566,6 +574,20 @@ class Ledger:
                 self._advance(period, "closed")
         return result
 
+    def previous_p62(self, period: str):
+        """(P_62, where from) of the previous period: the latest filed JPK_V7M that recorded its P_62,
+        else the latest final close; (None, None) when the ledger holds neither."""
+        year, month = map(int, period.split("-"))
+        prev = f"{year - 1}-12" if month == 1 else f"{year}-{month - 1:02d}"
+        for f in reversed(self.filings(prev)):
+            found = P62_NOTE.search(f.get("note") or "") if f["form"] == "JPK_V7M" else None
+            if found:
+                return d(found.group(1)), f"the filed JPK_V7M of {prev} (UPO {f['upo']})"
+        rows = self.rows("SELECT result FROM closes WHERE period = ? AND mode = 'final' ORDER BY id DESC LIMIT 1", (prev,))
+        if rows:
+            return d(json.loads(rows[0]["result"])["vat"].get("P_62", "0")), f"the final close of {prev}"
+        return None, None
+
     def required_forms(self, period: str) -> list[str]:
         forms = ["JPK_V7M"]
         c = self.latest_close(period)
@@ -573,11 +595,21 @@ class Ledger:
             forms.append("VAT-UE")
         return forms
 
-    def add_filing(self, period: str, form: str, submitted_on: str, upo: str, file=None, note=None):
+    def add_filing(self, period: str, form: str, submitted_on: str, upo: str, file=None, note=None, p62=None):
+        """`p62` (or, for a JPK_V7M file, its P_62 read back) goes into the note as `P_62=<n>`:
+        the next period's carry-over is checked against it."""
         if not upo:
             raise LedgerError("a filing is recorded only with its UPO (urzędowe poświadczenie odbioru)")
         date.fromisoformat(submitted_on)
         file_sha = hashlib.sha256(Path(file).read_bytes()).hexdigest() if file else None
+        if form == "JPK_V7M" and file and p62 is None:
+            from .presubmit import read_back
+            try:
+                p62 = read_back(Path(file).read_bytes())["fields"].get("P_62")
+            except Exception:                      # not a JPK_V7M XML: nothing to read back
+                p62 = None
+        if p62 is not None:
+            note = f"{note}; P_62={money_text(p62)}" if note else f"P_62={money_text(p62)}"
         with self.tx():
             self._insert("filings", {"period": check_period(period), "form": form, "submitted_on": submitted_on, "upo": upo,
                                      "file_sha256": file_sha, "note": note, "created_at": now()})
@@ -742,6 +774,7 @@ def main(argv=None):
     s.add_argument("--upo", required=True)
     s.add_argument("--file", help="the submitted file (only its SHA-256 is stored)")
     s.add_argument("--note")
+    s.add_argument("--p62", help="JPK_V7M without --file: its P_62 (next month's carry-over is checked against it)")
     s = sub.add_parser("archive", help="lock a filed period")
     s.add_argument("--period", required=True)
     s = sub.add_parser("question", help="record an open question")
@@ -807,13 +840,15 @@ def main(argv=None):
                     print("revenue_counter:", result["revenue_counter"])
                 if result["rulebook"]["draft"]:
                     print("DRAFT, rules not verified:", "; ".join(result["rulebook"]["not_verified"]))
+                for key in result["defaults_used"]:
+                    print("DRAFT, default used:", key)
                 for line in (result.get("ksef_pull") or {}).get("problems", []):
                     print("DRAFT,", line)
                 for line in (result.get("ksef_pull") or {}).get("warnings", []):
                     print("CHECK,", line)
                 print("deadlines:", result["deadlines"], "| mode:", "final" if a.final else "draft")
             elif a.cmd == "file":
-                led.add_filing(a.period, a.form, a.submitted_on, a.upo, a.file, a.note)
+                led.add_filing(a.period, a.form, a.submitted_on, a.upo, a.file, a.note, a.p62)
                 print(f"{a.period}: {led.status(a.period)}")
             elif a.cmd == "archive":
                 led.archive(a.period)

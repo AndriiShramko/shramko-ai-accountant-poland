@@ -15,7 +15,8 @@ from tests.ksef_helpers import pulled
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = {"period": "2026-09", "cumulative_income_before": "0", "advances_due_before": "0",
-         "social_deduction": "0", "depreciation_month": "0", "vat_carryover": "0"}
+         "social_deduction": "0", "depreciation_month": "0", "vat_carryover": "0",
+         "vat_carryover_source": "assumed 0: synthetic test"}
 
 
 def revenue_doc(net="8000.00", number="S/1", day="2026-09-04"):

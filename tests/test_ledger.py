@@ -21,7 +21,8 @@ REGISTER = [
 ]
 STATE = {"period": "2026-09", "cumulative_income_before": "40000", "advances_due_before": "1200",
          "social_deduction": "1000", "depreciation_month": "500", "vat_carryover": "100",
-         "social_paid_this_month": "0", "zus_social_base": "3000.00", "previous_month_income": "-500"}
+         "social_paid_this_month": "0", "zus_social_base": "3000.00", "previous_month_income": "-500",
+         "vat_carryover_source": "synthetic test: UPO of the previous period", "zus_chorobowe": True}
 
 
 @pytest.fixture
@@ -280,3 +281,19 @@ def test_cli_import_close_export(home, tmp_path, capsys):
     assert L.main(base + ["status"]) == 0
     assert "2026-09: classified" in capsys.readouterr().out
     assert L.main(base + ["archive", "--period", "2026-09"]) == 1          # not filed: refused, exit 1
+
+
+@pytest.mark.regression
+def test_carryover_must_equal_the_previous_p62(led):
+    aug = [{"number": "K/8", "issue_date": "2026-08-10", "currency": "PLN", "net": "1000.00", "vat": "230.00",
+            "pit": "cost", "vat_treatment": "other"}]
+    led.import_register(aug, "2026-08", state=dict(STATE, period="2026-08", vat_carryover="0"))
+    pulled(led.home, "2026-08")
+    assert led.run_close("2026-08", final=True)["vat"]["P_62"] == "230"
+    filled(led)                                                   # its state says vat_carryover 100
+    with pytest.raises(L.LedgerError, match="differs from P_62 230 of the final close of 2026-08"):
+        led.run_close("2026-09", final=True)
+    led.add_state("2026-09", dict(STATE, vat_carryover="230"), "carry-over from the final close of 2026-08")
+    led.run_close("2026-09", final=True)
+    led.add_filing("2026-08", "JPK_V7M", "2026-09-22", "UPO-TEST-8", p62="200")    # what was filed wins
+    assert led.previous_p62("2026-09") == (D("200"), "the filed JPK_V7M of 2026-08 (UPO UPO-TEST-8)")

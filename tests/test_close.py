@@ -1,6 +1,10 @@
 """Monthly close on a synthetic month (PLN only, so no network)."""
+import json
 from decimal import Decimal as D
 
+import pytest
+
+from shramko_ksiegowy import close as C
 from shramko_ksiegowy.close import close_month
 
 REGISTER = [
@@ -50,3 +54,29 @@ def test_import_of_services_with_zero_vat_on_invoice():
     r = close_month(reg, dict(STATE, vat_carryover="0"))
     assert [p["vat_pln"] for p in r["jpk_input"]["purchases"]] == ["23.00", "46.00"]
     assert r["vat_to_pay"] == "0"
+
+
+@pytest.mark.regression
+def test_final_close_refuses_silent_defaults():
+    bare = {"period": "2026-09", "cumulative_income_before": "0", "zus_social_base": "3000.00"}
+    with pytest.raises(ValueError) as e:
+        close_month(REGISTER, bare, final=True)
+    for key in ("vat_carryover", "vat_carryover_source", "depreciation_month", "advances_due_before", "zus_chorobowe"):
+        assert key in str(e.value)
+    draft = close_month(REGISTER, bare)
+    assert draft["mode"] == "draft"
+    assert draft["defaults_used"] == ["vat_carryover", "depreciation_month", "advances_due_before", "zus_chorobowe"]
+    given = dict(bare, vat_carryover="0", vat_carryover_source="assumed 0: first VAT month of a test business",
+                 depreciation_month="0", advances_due_before="0", zus_chorobowe=False)
+    r = close_month(REGISTER, given, final=True)
+    assert r["mode"] == "final" and r["defaults_used"] == []
+
+
+@pytest.mark.regression
+def test_draft_close_prints_the_defaults_it_used(tmp_path, capsys):
+    reg, st = tmp_path / "register.json", tmp_path / "state.yaml"
+    reg.write_text(json.dumps(REGISTER), encoding="utf-8")
+    st.write_text("period: '2026-09'\ncumulative_income_before: '0'\n", encoding="utf-8")
+    assert C.main(["--register", str(reg), "--state", str(st)]) == 0
+    out = capsys.readouterr().out
+    assert "DRAFT, default used: vat_carryover" in out and "DRAFT, default used: advances_due_before" in out

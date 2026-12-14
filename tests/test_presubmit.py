@@ -201,3 +201,12 @@ def test_close_json_against_a_changed_register_is_stale(books, tmp_path):
     assert presubmit.main(args) == 4
     assert "stale close: the register" in files["r.json"].read_text(encoding="utf-8")
     assert presubmit.main(args[:-2]) == 4                      # no register: the close cannot be shown current
+
+
+@pytest.mark.regression
+def test_a_carryover_other_than_the_previous_p62_cannot_file(books, tmp_path):
+    assert ledger_check(books, tmp_path, final=True)[1]["problems"] == []
+    with L.Ledger(books, write=True) as led:
+        led.add_filing("2026-08", "JPK_V7M", "2026-09-22", "UPO-TEST-8", p62="230")
+    code, report = ledger_check(books, tmp_path)
+    assert code == 4 and any(p.startswith("carry-over: P_39 0 differs from P_62 230") for p in report["problems"]), report

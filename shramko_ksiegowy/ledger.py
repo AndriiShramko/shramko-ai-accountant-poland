@@ -49,6 +49,7 @@ SCHEMA_VERSION = "1"
 EXPORT_FORMAT = "shramko-ledger-jsonl/1"
 GENESIS = "0" * 64
 STATUSES = ("collected", "classified", "closed", "filed", "archived")
+FINAL_STATUSES = ("closed", "filed")          # the period has a final close; an archived one is locked anyway
 PIT_MODES = ("revenue", "cost", "cost_gross", "exclude")
 MONEY_FIELDS = ("net", "vat", "gross")
 PERIOD_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
@@ -431,8 +432,29 @@ class Ledger:
         _, cur = self.latest_state(period)
         if cur == state:
             return None
+        reopen = self.status(period) in FINAL_STATUSES
         with self.tx():
-            return self._insert("states", {"period": period, "data": canonical(state), "reason": reason, "created_at": now()})
+            state_id = self._insert("states", {"period": period, "data": canonical(state), "reason": reason, "created_at": now()})
+            if reopen:
+                self._reopen(period, f"final close stale: year state changed ({reason})")
+            return state_id
+
+    def _reopen(self, period: str, note: str):
+        """A final close no longer matches the books: the period steps back, so a new final close is needed."""
+        docs = self.register(period)
+        status = "classified" if docs and all(is_classified(e) for e in docs) else "collected"
+        self._insert("periods", {"period": period, "status": status, "note": note, "created_at": now()})
+
+    def close_staleness(self, period: str, row: dict) -> list[str]:
+        """Why a stored close no longer matches the current register and state of the period (empty: current)."""
+        out = []
+        if row["register_sha256"] != self.register_sha256(period):
+            out.append(f"stale close: the register of {period} changed after the close of {row['created_at']}; "
+                       "run the final close again")
+        if row["state_id"] != self.latest_state(period)[0]:
+            out.append(f"stale close: the year state of {period} changed after the close of {row['created_at']}; "
+                       "run the final close again")
+        return out
 
     def _counterparty(self, entry: dict, reason: str):
         cp = counterparty_of(entry)
@@ -461,6 +483,11 @@ class Ledger:
         if (changed or (missing and void_missing)) and not reason:
             raise LedgerError(f"{len(changed) + len(missing) * void_missing} document(s) change; "
                               "a change needs --reason (the ledger keeps every revision)")
+        added = [k for k in keys if f"{period}/{k}" not in current]
+        reopen = bool(added or changed or (missing and void_missing)) and self.status(period) in FINAL_STATUSES
+        if reopen and not reason:
+            raise LedgerError(f"{period} is {self.status(period)!r} (it has a final close): a late document needs "
+                              "--reason, and the period then needs a new final close")
         summary = {"added": 0, "revised": 0, "unchanged": 0, "voided": 0, "missing": [] if void_missing else missing}
         first_reason = reason or (f"imported from {source}" if source else "imported")
         with self.tx():
@@ -491,6 +518,8 @@ class Ledger:
             docs = self.register(period)
             if docs and all(is_classified(e) for e in docs):
                 self._advance(period, "classified")
+            if reopen:
+                self._reopen(period, f"final close stale: documents changed ({reason})")
         if state is not None:
             self.add_state(period, state, reason or first_reason)
         return summary
@@ -524,9 +553,11 @@ class Ledger:
                 raise LedgerError(f"final close needs verified rules; not verified: {names}")
             if self.open_decisions(period):
                 raise LedgerError("final close needs the open questions of the period answered")
-        result = close_month(register, state)
+        result = close_month(register, state, final=final)
         if ksef is not None:
             result["ksef_pull"] = ksef
+        result["inputs"] = {"register_sha256": self.register_sha256(period), "state_id": state_id,
+                            "state_sha256": sha256(canonical(state))}
         with self.tx():
             self._insert("closes", {"period": period, "mode": "final" if final else "draft",
                                     "register_sha256": self.register_sha256(period), "state_id": state_id,

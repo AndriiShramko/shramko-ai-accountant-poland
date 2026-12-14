@@ -12,7 +12,7 @@ metadata:
 
 # /ksiegowy-deklaracje: files ready to sign
 
-The owner signs and submits. The agent prepares the files, opens the page, reads the status and records the UPO. It never types authorising data (NIP, birth date, previous-year income) and never stores it. A period counts as filed only with a UPO (status 200): XSD-valid is not accepted.
+The owner logs in once per site and confirms the signature when the portal asks; the agent prepares the files, submits them (step 4), reads the status and records the UPO. It never types authorising data (NIP, birth date, previous-year income) and never stores it. A period counts as filed only with a UPO (status 200): XSD-valid is not accepted.
 
 ## When not to use
 - Numbers not final: /ksiegowy-zamknij.
@@ -29,7 +29,7 @@ $KS jpk_v7m --validate JPK_V7M_<YYYY-MM>.xml
 $KS presubmit check --xml JPK_V7M_<YYYY-MM>.xml --period <YYYY-MM> [--previous <filed XML>] --out presubmit-<YYYY-MM>.json
 $KS presubmit same --xml JPK_V7M_<YYYY-MM>.xml --report presubmit-<YYYY-MM>.json   # right before upload
 ```
-   - `presubmit check` reads the file back against the close and the ledger. Exit 4 stops the filing: no KSeF pull of the period on record or a KSeF invoice missing from the register (with `--close` give `--ksef-pull` and `--register`), a P_ field differs from the close, another period, an empty file while the books have documents, or a first filing (CelZlozenia 1) when the period already has a UPO, which needs a correction instead. Exit 3 (a correction with no filing on record) is checked in e-Urząd Skarbowy first. With `--previous` the owner sees which fields change. `presubmit same` proves the uploaded file is the checked one.
+   - `presubmit check` reads the file back against the close and the ledger. Exit 4 stops the filing: the close is not `mode: final` or has `rulebook.draft: true`; the close is stale (the register or the year state changed after it; with `--close` give `--register`, optionally `--state`); no KSeF pull of the period on record or a KSeF invoice missing from the register (with `--close` give `--ksef-pull` and `--register`), a P_ field differs from the close, another period, an empty file while the books have documents, or a first filing (CelZlozenia 1) when the period already has a UPO, which needs a correction instead. Exit 3 (a correction with no filing on record) is checked in e-Urząd Skarbowy first. With `--previous` the owner sees which fields change. `presubmit same` proves the uploaded file is the checked one.
    - The taxpayer file (name, birth date, e-mail, tax office code) is generated at run time from the secrets note into the ledger home and deleted after the build. The XML stays in `<ledger_home>/<YYYY>/<MM>/`, outside git, since it holds personal data.
    - `KodUrzedu`: the office from the taxpayer profile; after a change of address the competent office follows Ordynacja art. 18 and 18a, and the accountant confirms the period of the change.
    - Carry-over `P_39` = `P_62` from the UPO of the previous period, never from memory.
@@ -43,7 +43,7 @@ $KS presubmit same --xml JPK_V7M_<YYYY-MM>.xml --report presubmit-<YYYY-MM>.json
 `$KS jpk_v7m --validate` passes, and after submission `$KS ledger status` shows the UPO for JPK_V7M and, with EU lines, for VAT-UE. The UPO check runs 2 days before the deadline.
 
 ## Pitfalls
-- A close with `rulebook.draft: true` is a draft: no declaration is prepared from it.
+- A close with `rulebook.draft: true` or `mode: draft` is a draft: no declaration is prepared from it, and `presubmit` refuses it (exit 4). Only `ledger close --final` writes `mode: final`; the standalone `close.py` is always a draft.
 - The KEDU generator does not exist, so the DRA is entered by hand in eZUS.
 - VAT-UE, PIT-36, JPK_PKPIR and JPK_ST have no generator here; VAT-UE lines are entered in the e-Urząd Skarbowy form by the agent after the owner's login.
 

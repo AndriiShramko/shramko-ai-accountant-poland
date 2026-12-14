@@ -154,6 +154,7 @@ def test_close_from_ledger_equals_engine(led):
     filled(led)
     r = led.run_close("2026-09")
     assert r.pop("ksef_pull")["problems"] == []
+    assert r.pop("inputs")["register_sha256"] == led.register_sha256("2026-09")
     assert r == close_month(REGISTER, STATE)
     assert r["income"] == "8377.00" and r["vat_to_pay"] == "1970"
     # ZUS for the month itself: social on the base (no Fundusz Pracy below the minimum wage) + minimum health

@@ -16,7 +16,11 @@ invoices. This command reads the file back and compares it with the engine and t
   6. Changes against the previous filed file, when it is given (a list, not a verdict).
   7. KSeF: from the start of mandatory receiving, the month's invoices must have been pulled from KSeF and every
      one of them found in the register (`ksef_pull.compare`); no pull on record blocks the filing.
-  8. The SHA-256 of the checked file goes into the report. `same` compares the file that is
+  8. The close itself: `mode: final` and no unverified rule (`rulebook.draft` false); a draft close never files.
+  9. Current: the register hash and the state the close recorded equal the current register and state
+     (the ledger row, or with `--close` the `inputs` of close.json against `--register` / `--state`).
+     A document booked after the final close makes the close stale.
+  10. The SHA-256 of the checked file goes into the report. `same` compares the file that is
      about to be submitted with that hash, so the owner signs exactly the file that was checked.
 
 Exit codes: 0 nothing found; 3 warnings only; 4 a blocking problem (do not submit);
@@ -34,6 +38,7 @@ from pathlib import Path
 from lxml import etree
 
 from . import jpk_v7m, ksef_pull
+from .ledger import LedgerError
 
 TEXT_FIELDS = {"P_ORDZU", "P_61"}
 
@@ -72,15 +77,48 @@ def _numeric(fields: dict) -> dict:
     return out
 
 
+def close_mode_problems(close_result: dict) -> list[str]:
+    """A declaration goes out only from a final close whose rules are all verified."""
+    out = []
+    if close_result.get("mode") != "final":
+        out.append(f"close: mode is {close_result.get('mode') or 'not recorded'}, not final; "
+                   "a declaration goes only from `ledger close --final`")
+    book = close_result.get("rulebook") or {}
+    if book.get("draft"):
+        out.append("close: DRAFT, rules not verified: " + "; ".join(book.get("not_verified") or []))
+    return out
+
+
+def stale_inputs(had: dict, now: dict) -> list[str]:
+    """Compare the inputs a close recorded (`inputs` of close.json) with the current register and state."""
+    out = []
+    if not now.get("register_sha256"):
+        out.append("stale check: the current register is unknown (with --close give --register)")
+    for key, what in (("register_sha256", "register"), ("state_id", "year state"), ("state_sha256", "year state")):
+        if now.get(key) is None:
+            continue
+        if had.get(key) is None:
+            out.append(f"stale check: the close records no {key}; run `ledger close --final` again")
+        elif had[key] != now[key]:
+            out.append(f"stale close: the {what} changed after the close ({key}); run `ledger close --final` again")
+    return out
+
+
 def check(xml_bytes: bytes, close_result: dict, filings: list[dict], previous_xml: bytes | None = None,
-          ksef_result: dict | None = None) -> dict:
+          ksef_result: dict | None = None, inputs_now: dict | None = None,
+          extra_problems: list[str] | None = None) -> dict:
     """Return {problems, warnings, changes, sha256, purpose, period}; problems block the submission.
-    `ksef_result` is `ksef_pull.compare` for the period; the command line always supplies it."""
+    `ksef_result` is `ksef_pull.compare` for the period and `inputs_now` the hash of the current register
+    (and the id or hash of the current state); the command line always supplies both."""
     problems: list[str] = [f"XSD: {e}" for e in jpk_v7m.validate(xml_bytes)]
     warnings: list[str] = []
     if problems:
         return {"problems": problems, "warnings": warnings, "changes": [],
                 "sha256": hashlib.sha256(xml_bytes).hexdigest(), "purpose": None, "period": None}
+    problems += close_mode_problems(close_result)
+    if inputs_now is not None:
+        problems += stale_inputs(close_result.get("inputs") or {}, inputs_now)
+    problems += extra_problems or []
     problems += [f"sums: {i}" for i in jpk_v7m.consistency_issues(xml_bytes)]
     got = read_back(xml_bytes)
 
@@ -146,7 +184,9 @@ def main(argv=None) -> int:
     c.add_argument("--filings", type=Path, help="JSON list of filings instead of the ledger")
     c.add_argument("--previous", type=Path, help="the JPK_V7M filed before, to list what changes")
     c.add_argument("--ksef-pull", type=Path, help="with --close: the KSeF pull manifest of the period (ksef_pull build)")
-    c.add_argument("--register", type=Path, help="with --close: the register JSON of the period")
+    c.add_argument("--register", type=Path, help="with --close: the register JSON of the period (needed: "
+                   "the close must have been made from this register)")
+    c.add_argument("--state", type=Path, help="with --close: the year state YAML; compared with the close's state hash")
     c.add_argument("--out", type=Path, help="write the report here (the hash is needed by `same`)")
     s = sub.add_parser("same", help="is this the file that was checked?")
     s.add_argument("--xml", type=Path, required=True)
@@ -159,11 +199,19 @@ def main(argv=None) -> int:
             ok = same_file(xml, json.loads(a.report.read_text(encoding="utf-8")))
             print("same file as checked" if ok else "DIFFERENT file: check it again before signing")
             return 0 if ok else 4
+        extra = []
         if a.close is not None:
+            from .ledger import canonical, normalize_entry, read_json, sha256
             close_result = json.loads(a.close.read_text(encoding="utf-8"))
             filings = json.loads(a.filings.read_text(encoding="utf-8")) if a.filings else []
-            register = json.loads(a.register.read_text(encoding="utf-8")) if a.register else []
+            register = [normalize_entry(e) for e in read_json(a.register)] if a.register else []
             manifest = ksef_pull.load_manifest(a.ksef_pull) if a.ksef_pull else None
+            inputs_now = {"register_sha256": sha256(canonical(register)) if a.register else None}
+            if a.state:
+                import yaml
+                from .ledger import _plain
+                state = _plain(yaml.safe_load(a.state.read_text(encoding="utf-8")))
+                inputs_now["state_sha256"] = sha256(canonical(state))
         else:
             if not a.period:
                 ap.error("--period is needed when the close comes from the ledger")
@@ -173,17 +221,18 @@ def main(argv=None) -> int:
             if not row:
                 print(f"ERROR: no close for {a.period} in the ledger", file=sys.stderr)
                 return 2
-            close_result, filings = row["result"], led.filings(a.period)
+            close_result = dict(row["result"], mode=row["mode"])
+            filings = led.filings(a.period)
             register = led.register(a.period)
             year, month = a.period.split("-")
             manifest = ksef_pull.load_manifest(ksef_pull.manifest_path(led.home / year / month, a.period))
-            if row.get("mode") != "final":
-                print("WARNING: the latest close of the period is a draft", file=sys.stderr)
+            inputs_now = None                    # the ledger compares the close row with the books itself
+            extra = led.close_staleness(a.period, row)
         previous = a.previous.read_bytes() if a.previous else None
         period = close_result.get("period") or a.period
         ksef_result = ksef_pull.compare(manifest, register, period) if period and ksef_pull.required(period) else None
-        result = check(xml, close_result, filings, previous, ksef_result)
-    except (OSError, ValueError, KeyError, etree.XMLSyntaxError) as exc:
+        result = check(xml, close_result, filings, previous, ksef_result, inputs_now, extra)
+    except (OSError, ValueError, KeyError, TypeError, LedgerError, etree.XMLSyntaxError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
     text = json.dumps(result, ensure_ascii=False, indent=2)

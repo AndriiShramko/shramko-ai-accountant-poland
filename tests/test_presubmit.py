@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from shramko_ksiegowy import jpk_v7m, presubmit, vat
+from shramko_ksiegowy import jpk_v7m, ledger as L, presubmit, vat
 from tests.ksef_helpers import pulled
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -25,8 +25,10 @@ def close_for(month=None):
     """What the engine's close holds for the same month: the period, the VAT fields, the documents."""
     m = month or MONTH
     fields = vat.declaration(jpk_v7m.declaration_entries(m["sales"], m["purchases"]), m.get("carryover_from_previous", "0")).fields
-    return {"period": m["period"], "vat": {k: str(v) for k, v in fields.items()},
-            "jpk_input": {"sales": m["sales"], "purchases": m["purchases"]}}
+    return {"period": m["period"], "mode": "final", "rulebook": {"draft": False, "not_verified": []},
+            "vat": {k: str(v) for k, v in fields.items()},
+            "jpk_input": {"sales": m["sales"], "purchases": m["purchases"]},
+            "inputs": {"register_sha256": L.sha256(L.canonical([]))}}
 
 
 def correction_month():
@@ -114,3 +116,88 @@ def test_cli_check_and_same(tmp_path):
     xml_path.write_bytes(xml_path.read_bytes().replace(b"</JPK>", b"</JPK>\n"))
     assert presubmit.main(["same", "--xml", str(xml_path), "--report", str(report)]) == 4
     assert presubmit.main(["check", "--xml", str(tmp_path / "missing.xml"), "--close", str(close_path)]) == 2
+
+
+SALE = {"number": "S/1", "issue_date": "2026-09-04", "currency": "PLN", "net": "1000.00", "vat": "230.00",
+        "pit": "revenue", "vat_treatment": "domestic_23", "counterparty_name": "Klient Testowy",
+        "counterparty_vat_id": "1234563218", "counterparty_country": "PL", "ksef_marker": "OFF"}
+LSTATE = {"period": "2026-09", "cumulative_income_before": "0", "advances_due_before": "0", "depreciation_month": "0",
+          "vat_carryover": "0", "vat_carryover_source": "assumed 0: first VAT month of a synthetic test business"}
+
+
+@pytest.fixture
+def books(tmp_path, monkeypatch):
+    monkeypatch.setenv("SHRAMKO_KSIEGOWY_CONFIG", str(tmp_path / "no-config.yaml"))
+    monkeypatch.delenv("SHRAMKO_LEDGER_HOME", raising=False)
+    home = tmp_path / "ledger"
+    with L.Ledger(home, write=True) as led:
+        led.import_register([SALE], "2026-09", state=LSTATE)
+    pulled(home, "2026-09")
+    return home
+
+
+def ledger_check(home, tmp_path, final=None):
+    """Optionally close the period in the ledger and build its file, then run `presubmit check --period`."""
+    xml = tmp_path / "f.xml"
+    if final is not None:
+        with L.Ledger(home, write=True) as led:
+            result = led.run_close("2026-09", final=final)
+        xml.write_bytes(build(result["jpk_input"]))
+    out = tmp_path / "r.json"
+    code = presubmit.main(["check", "--xml", str(xml), "--period", "2026-09", "--home", str(home), "--out", str(out)])
+    return code, json.loads(out.read_text(encoding="utf-8"))
+
+
+@pytest.mark.regression
+def test_a_draft_close_cannot_file(books, tmp_path):
+    code, report = ledger_check(books, tmp_path, final=False)
+    assert code == 4 and any(p.startswith("close: mode is draft") for p in report["problems"]), report
+    code, report = ledger_check(books, tmp_path, final=True)
+    assert report["problems"] == [], report["problems"]
+
+
+@pytest.mark.regression
+def test_a_close_with_unverified_rules_or_without_mode_cannot_file():
+    close = close_for()
+    close["rulebook"] = {"draft": True, "not_verified": ["zus 2027: pending"]}
+    r = presubmit.check(build(), close, [])
+    assert any(p.startswith("close: DRAFT") for p in r["problems"]) and presubmit._exit_code(r) == 4
+    close = close_for()
+    del close["mode"]                                    # a close.json from the standalone engine
+    assert any(p.startswith("close: mode is not recorded") for p in presubmit.check(build(), close, [])["problems"])
+
+
+@pytest.mark.regression
+def test_a_late_document_or_state_makes_the_final_close_stale(books, tmp_path):
+    assert ledger_check(books, tmp_path, final=True)[1]["problems"] == []
+    late = dict(SALE, number="S/2", net="500.00", vat="115.00")
+    with L.Ledger(books, write=True) as led:
+        with pytest.raises(L.LedgerError, match="--reason"):
+            led.import_register([SALE, late], "2026-09")
+        led.import_register([SALE, late], "2026-09", reason="late invoice found in KSeF")
+        assert led.status("2026-09") == "classified"           # a new final close is needed
+    code, report = ledger_check(books, tmp_path)               # the old file, the old close
+    assert code == 4 and any(p.startswith("stale close: the register") for p in report["problems"]), report
+    assert ledger_check(books, tmp_path, final=True)[1]["problems"] == []
+    with L.Ledger(books, write=True) as led:
+        led.add_state("2026-09", dict(LSTATE, cumulative_income_before="100"), "corrected opening income")
+        assert led.status("2026-09") == "classified"
+    code, report = ledger_check(books, tmp_path)
+    assert code == 4 and any(p.startswith("stale close: the year state") for p in report["problems"]), report
+
+
+@pytest.mark.regression
+def test_close_json_against_a_changed_register_is_stale(books, tmp_path):
+    with L.Ledger(books, write=True) as led:
+        result = led.run_close("2026-09", final=True)
+    files = {n: tmp_path / n for n in ("f.xml", "close.json", "register.json", "r.json")}
+    files["f.xml"].write_bytes(build(result["jpk_input"]))
+    files["close.json"].write_text(json.dumps(result), encoding="utf-8")
+    args = ["check", "--xml", str(files["f.xml"]), "--close", str(files["close.json"]), "--out", str(files["r.json"]),
+            "--ksef-pull", str(books / "2026" / "09" / "ksef-pull-2026-09.json"), "--register", str(files["register.json"])]
+    files["register.json"].write_text(json.dumps([SALE]), encoding="utf-8")
+    assert presubmit.main(args) != 4
+    files["register.json"].write_text(json.dumps([SALE, dict(SALE, number="S/2")]), encoding="utf-8")
+    assert presubmit.main(args) == 4
+    assert "stale close: the register" in files["r.json"].read_text(encoding="utf-8")
+    assert presubmit.main(args[:-2]) == 4                      # no register: the close cannot be shown current

@@ -76,7 +76,8 @@ def health_next_month(state: dict, income, cumulative, next_month: date):
     return monthly, basis
 
 
-def close_month(register: list[dict], state: dict) -> dict:
+def close_month(register: list[dict], state: dict, final: bool = False) -> dict:
+    """`final` marks the result `mode: final`; only the ledger runs a final close, after its gates."""
     year, month = map(int, state["period"].split("-"))
     vat_rate = rulebook.standard_vat_rate(date(year, month, 1))
     revenue = cost = ZERO
@@ -143,7 +144,7 @@ def close_month(register: list[dict], state: dict) -> dict:
     if state.get("revenue_ytd_before") is not None:
         counter = thresholds.revenue_status(d(state["revenue_ytd_before"]) + revenue, year, state.get("days_in_business"))
     return {
-        "period": state["period"],
+        "period": state["period"], "mode": "final" if final else "draft",
         "revenue": str(revenue), "costs": str(cost), "depreciation": str(depreciation),
         "income": str(income), "cumulative_income": str(cumulative),
         "pit_advance_without_social_deduction": str(without.advance_due),

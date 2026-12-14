@@ -327,15 +327,14 @@ def test_skip_vies_is_refused_outside_test(tmp_path, seller_env, monkeypatch):
         ks.cmd_send(args, {})
 
 
-@pytest.mark.parametrize("not_after, expected", [
-    (dt.datetime(2028, 12, 14, 20, 34, tzinfo=UTC), dt.datetime(2028, 12, 14, 23, 0, tzinfo=UTC)),   # winter
-    (dt.datetime(2028, 12, 14, 23, 30, tzinfo=UTC), dt.datetime(2028, 12, 15, 23, 0, tzinfo=UTC)),   # 00:30 PL
-    (dt.datetime(2028, 7, 10, 10, 0, tzinfo=UTC), dt.datetime(2028, 7, 10, 22, 0, tzinfo=UTC)),      # summer
-    (dt.datetime(2028, 3, 25, 12, 0, tzinfo=UTC), dt.datetime(2028, 3, 25, 23, 0, tzinfo=UTC)),      # DST next day
-    (dt.datetime(2028, 10, 28, 12, 0, tzinfo=UTC), dt.datetime(2028, 10, 28, 22, 0, tzinfo=UTC)),    # DST ends
+@pytest.mark.parametrize("not_after", [
+    dt.datetime(2028, 12, 14, 20, 34, 5, 123456, tzinfo=UTC),   # winter, with microseconds
+    dt.datetime(2028, 7, 10, 10, 0, tzinfo=UTC),                # summer
+    dt.datetime(2028, 3, 26, 1, 30, tzinfo=UTC),                # DST change in Poland
 ])
-def test_successor_starts_at_polish_midnight_the_day_after_expiry(not_after, expected):
-    assert ks.successor_valid_from(not_after) == expected
+def test_successor_overlaps_the_old_certificate_so_there_is_no_gap(not_after):
+    start = ks.successor_valid_from(not_after)
+    assert start < not_after and not_after - start <= dt.timedelta(days=1, seconds=1) and start.microsecond == 0
 
 
 def test_renewal_is_due_within_30_days():

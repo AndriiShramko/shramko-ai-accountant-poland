@@ -506,10 +506,9 @@ def _warsaw_offset(t: dt.datetime) -> dt.timedelta:
 
 
 def successor_valid_from(not_after: dt.datetime) -> dt.datetime:
-    """00:00 Polish time of the day after the day on which the old certificate expires (UTC result)."""
-    local_day = (not_after + _warsaw_offset(not_after)).date()
-    midnight = dt.datetime.combine(local_day + dt.timedelta(days=1), dt.time(0), dt.timezone.utc)
-    return midnight - _warsaw_offset(midnight - dt.timedelta(hours=2))
+    """One day before the old certificate expires (UTC, whole seconds): the two overlap for a day,
+    so there is never a moment without a valid certificate, whatever the clocks or time zones."""
+    return (not_after - dt.timedelta(days=1)).astimezone(dt.timezone.utc).replace(microsecond=0)
 
 
 def renew_due(not_after: dt.datetime, now: dt.datetime, within: int = RENEW_WITHIN_DAYS) -> bool:

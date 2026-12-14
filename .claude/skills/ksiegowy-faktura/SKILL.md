@@ -80,7 +80,7 @@ The sale goes into the register of the month of the tax point with `number`, `is
 
 ### 8. Certificate upkeep
 - `$KS ksef_send cert status --env prod --prod` lists the local pairs (validity, days left, no subject) and the KSeF list. `--local` skips the login.
-- `$KS ksef_send cert renew --env prod --prod`: within 30 days of expiry it enrolls a successor from a certificate session, `validFrom` = 00:00 Polish time of the day after expiry, key made locally under the same password, written as `<name>.from-YYYY-MM-DD.crt/.key` next to the old pair (never overwritten). Every command then uses whichever pair is valid now; the config does not change. Between the old expiry instant and that midnight (up to a day) no pair is valid: send before or after, or use offline24.
+- `$KS ksef_send cert renew --env prod --prod`: within 30 days of expiry it enrolls a successor from a certificate session, `validFrom` = one day before the old expiry (the two overlap, so no moment is without a valid certificate), key made locally under the same password, written as `<name>.from-YYYY-MM-DD.crt/.key` next to the old pair (never overwritten). Every command then uses a pair that is valid now; the config does not change.
 - Run `cert status` at least monthly; `renewal_due: true` → `cert renew` the same day.
 - Expired without a successor, key or password lost: only the owner can take a new certificate in Aplikacja Podatnika (Certyfikaty → Wnioskuj o certyfikat). Suspected key leak: the owner revokes it there (or `POST /certificates/{serial}/revoke`).
 

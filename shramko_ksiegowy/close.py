@@ -40,7 +40,7 @@ from pathlib import Path
 
 import yaml
 
-from . import calendar_pl, money, nbp, pit, rulebook, thresholds, vat, zus
+from . import calendar_pl, ksef_pull, money, nbp, pit, rulebook, thresholds, vat, zus
 from .money import ZERO, d
 
 SALES_TREATMENTS = set(vat.FIELDS["sales"])
@@ -169,10 +169,14 @@ def main(argv=None):
     ap.add_argument("--state", required=True, help="YAML year state (private)")
     ap.add_argument("--out", help="write the full result JSON here (private location)")
     ap.add_argument("--jpk-input", help="also write the JPK_V7M month.json here")
+    ap.add_argument("--ksef-pull", help="KSeF pull manifest (default: ksef-pull-<period>.json next to the register)")
     a = ap.parse_args(argv)
     register = json.loads(Path(a.register).read_text(encoding="utf-8"))
     state = yaml.safe_load(Path(a.state).read_text(encoding="utf-8"))
     result = close_month(register, state)
+    if ksef_pull.required(state["period"]):
+        where = Path(a.ksef_pull) if a.ksef_pull else ksef_pull.manifest_path(Path(a.register).parent, state["period"])
+        result["ksef_pull"] = ksef_pull.compare(ksef_pull.load_manifest(where), register, state["period"])
     if a.out:
         Path(a.out).write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     if a.jpk_input:
@@ -186,6 +190,10 @@ def main(argv=None):
         print("revenue_counter:", result["revenue_counter"])
     if result["rulebook"]["draft"]:
         print("DRAFT, rules not verified:", "; ".join(result["rulebook"]["not_verified"]))
+    for line in (result.get("ksef_pull") or {}).get("problems", []):
+        print("DRAFT,", line)
+    for line in (result.get("ksef_pull") or {}).get("warnings", []):
+        print("CHECK,", line)
     print("deadlines:", result["deadlines"])
     return 0
 

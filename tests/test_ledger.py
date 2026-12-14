@@ -8,6 +8,7 @@ import pytest
 
 from shramko_ksiegowy import ledger as L
 from shramko_ksiegowy.close import close_month
+from tests.ksef_helpers import pulled
 
 REGISTER = [
     {"number": "S/1", "issue_date": "2026-09-04", "currency": "PLN", "net": "10000.00", "vat": "2300.00",
@@ -38,6 +39,7 @@ def led(home):
 
 def filled(led):
     led.import_register(REGISTER, "2026-09", state=STATE)
+    pulled(led.home, "2026-09")
     return led
 
 
@@ -151,6 +153,7 @@ def test_reader_is_read_only(led, home):
 def test_close_from_ledger_equals_engine(led):
     filled(led)
     r = led.run_close("2026-09")
+    assert r.pop("ksef_pull")["problems"] == []
     assert r == close_month(REGISTER, STATE)
     assert r["income"] == "8377.00" and r["vat_to_pay"] == "1970"
     # ZUS for the month itself: social on the base (no Fundusz Pracy below the minimum wage) + minimum health
@@ -199,6 +202,7 @@ def test_vat_ue_needs_its_own_upo(led):
     reg = [{"number": "E/1", "issue_date": "2026-09-02", "currency": "PLN", "net": "500.00", "vat": "0",
             "pit": "revenue", "vat_treatment": "services_eu_28b", "counterparty_vat_id": "BE0999999999"}]
     led.import_register(reg, "2026-09", state=STATE)
+    pulled(led.home, "2026-09")
     led.run_close("2026-09", final=True)
     assert led.required_forms("2026-09") == ["JPK_V7M", "VAT-UE"]
     led.add_filing("2026-09", "JPK_V7M", "2026-10-22", "UPO-1")

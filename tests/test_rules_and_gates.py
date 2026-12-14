@@ -11,6 +11,7 @@ import yaml
 
 from shramko_ksiegowy import interest, ledger as L, pit, rulebook, thresholds, zus
 from shramko_ksiegowy.close import close_month
+from tests.ksef_helpers import pulled
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = {"period": "2026-09", "cumulative_income_before": "0", "advances_due_before": "0",
@@ -207,6 +208,7 @@ def test_draft_is_marked_and_final_is_refused_for_pending_rules(led):
     assert r["rulebook"]["draft"] is True
     assert "pit.skala 2027: pending" in r["rulebook"]["not_verified"]
     led.import_register([revenue_doc(day="2027-01-04")], period, state=state)
+    pulled(led.home, period)
     led.run_close(period)
     with pytest.raises(L.LedgerError, match="not verified: pit.skala 2027"):
         led.run_close(period, final=True)
@@ -217,6 +219,7 @@ def test_draft_is_marked_and_final_is_refused_for_pending_rules(led):
 def test_negative_control_an_unverified_rule_blocks_a_period_that_was_allowed(led, monkeypatch):
     """Audit 06.11: the skills promised this gate, the code had none."""
     led.import_register([revenue_doc()], "2026-09", state=STATE)
+    pulled(led.home, "2026-09")
     assert close_month([revenue_doc()], STATE)["rulebook"] == {"draft": False, "not_verified": []}
     monkeypatch.setitem(rulebook.load(2026)["vat"], "status", "unverified")
     with pytest.raises(L.LedgerError, match="vat 2026"):

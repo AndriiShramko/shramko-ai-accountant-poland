@@ -24,6 +24,7 @@ The **ledger** is the source of truth: SQLite at `<ledger_home>/ledger.sqlite` (
 
 1. Inputs, both private:
    - `register.json` from /ksiegowy-klasyfikuj (`number` or `id`, dates, `currency`, `net`, `vat` as strings, `pit`, `vat_treatment`, counterparty fields). Every collected document goes in, excluded ones with `pit: exclude` and a note, so nothing is left out silently.
+   - `ksef-pull-<YYYY-MM>.json` in the month folder, from /ksiegowy-zbierz step 0. Without it, or with a KSeF invoice missing from the register, `close` prints `DRAFT, KSeF: …` and `close --final` is refused.
    - `state.yaml`: `period`, `cumulative_income_before`, `advances_due_before`, `social_deduction` (social ZUS paid this year, confirmed by the official balance, not booked as costs), `depreciation_month` (fixed-asset register), `vat_carryover` (P_62 of the previous JPK, from its UPO), `social_paid_this_month`; for the ZUS of the month `zus_social_base`, `zus_chorobowe`, `previous_month_income`, `social_paid_previous_month`; for the counters `revenue_ytd_before`. Optional for the cumulative health reading: `health_established_before`, `social_paid_ytd`, `social_deducted_before`, `health_cumulative`.
 2. Load and compute:
 ```bash
@@ -34,7 +35,7 @@ $KS ledger status
 $KS dashboard --out <ledger_home>/dashboard                                        # refresh the owner's page
 ```
 3. **Draft**, around the 8th: `close`, the numbers and open questions go to /ksiegowy-przeglad.
-4. **Final**, 16th–17th: `close --final`. The ledger refuses it while a document is unclassified, a question of the period is open, or a rule the period reads is not `verified`. Remarks of the reviewer are resolved first and `$KS test -m regression` is green.
+4. **Final**, 16th–17th: `close --final`. The ledger refuses it while the KSeF pull is missing or does not match the register, a document is unclassified, a question of the period is open, or a rule the period reads is not `verified`. Remarks of the reviewer are resolved first and `$KS test -m regression` is green.
 5. **Filed**: after submission record each UPO: `file --period … --form JPK_V7M --submitted-on … --upo … --file <xml>`, and `VAT-UE` when there are EU lines. Payments: `payment … --account tax|zus`, then `paid <id> --on <date>`.
 6. **Archive**: `archive --period …`, only when every required form has a UPO and no question is open; the database then refuses any further write for the period. Then `export-jsonl --period … --out <ledger_home>/export` (SHA-256 chain and MANIFEST), write the month to the vault at the detail level the owner chose in the taxpayer profile (personal identifiers never: they stay in the secrets note), update the month note `JDG <YYYY-MM>` and regenerate the status note with `$KS status_note`.
 
@@ -51,7 +52,7 @@ At every draft and 3 days before each deadline, list the filings and payments du
 - Deadlines (shifted), accounts from the secrets note (the dashboard masks them to the last 4 digits), what is confirmed and what is suspected.
 
 ## Check the result
-- `close` prints the numbers and, for a draft with unverified rules, the line `DRAFT, rules not verified`.
+- `close` prints the numbers and, for a draft with unverified rules, the line `DRAFT, rules not verified`; while the KSeF pull is missing or incomplete, the lines `DRAFT, KSeF: …`. A number from such a draft is never reported to the owner as final.
 - `ledger status` shows the period at the expected stage.
 - Negative control once per release: a deliberately wrong register must change the result.
 - Once a quarter restore the export into an empty ledger (`import-jsonl`) and compare.

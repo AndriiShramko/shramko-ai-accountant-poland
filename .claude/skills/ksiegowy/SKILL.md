@@ -16,6 +16,8 @@ Entry point of **Shramko AI Accountant** (repo `shramko-ai-accountant-poland`). 
 
 Always:
 - Numbers come from the engine. A model never computes or retypes an amount.
+- No number of a month before its KSeF pull (/ksiegowy-zbierz step 0); the engine marks such a close DRAFT and refuses to file it.
+- Every report opens with the filings of the period: form, status (filed with UPO / ready / not started), and why not. A blocker that clears moves its filing in the same turn.
 - The owner logs in and pays; the agent files. All portal work is queued; the owner is called once per site, logs in himself (password, Profil Zaufany, SMS code), and the agent does the rest there: reads balances, uploads, submits when the task asked for filing, saves the UPO. The agent never types credentials or moves money. E-mail stays a draft until he says «отправь» or «send».
 - Never ask for passwords, PESEL or authorising data in chat; he types them into the page or the secrets note.
 

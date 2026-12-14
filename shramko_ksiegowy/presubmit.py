@@ -14,7 +14,9 @@ invoices. This command reads the file back and compares it with the engine and t
      is refused (a second original is read as a correction); CelZlozenia 2 with no filing on
      record is a warning.
   6. Changes against the previous filed file, when it is given (a list, not a verdict).
-  7. The SHA-256 of the checked file goes into the report. `same` compares the file that is
+  7. KSeF: from the start of mandatory receiving, the month's invoices must have been pulled from KSeF and every
+     one of them found in the register (`ksef_pull.compare`); no pull on record blocks the filing.
+  8. The SHA-256 of the checked file goes into the report. `same` compares the file that is
      about to be submitted with that hash, so the owner signs exactly the file that was checked.
 
 Exit codes: 0 nothing found; 3 warnings only; 4 a blocking problem (do not submit);
@@ -31,7 +33,7 @@ from pathlib import Path
 
 from lxml import etree
 
-from . import jpk_v7m
+from . import jpk_v7m, ksef_pull
 
 TEXT_FIELDS = {"P_ORDZU", "P_61"}
 
@@ -70,8 +72,10 @@ def _numeric(fields: dict) -> dict:
     return out
 
 
-def check(xml_bytes: bytes, close_result: dict, filings: list[dict], previous_xml: bytes | None = None) -> dict:
-    """Return {problems, warnings, changes, sha256, purpose, period}; problems block the submission."""
+def check(xml_bytes: bytes, close_result: dict, filings: list[dict], previous_xml: bytes | None = None,
+          ksef_result: dict | None = None) -> dict:
+    """Return {problems, warnings, changes, sha256, purpose, period}; problems block the submission.
+    `ksef_result` is `ksef_pull.compare` for the period; the command line always supplies it."""
     problems: list[str] = [f"XSD: {e}" for e in jpk_v7m.validate(xml_bytes)]
     warnings: list[str] = []
     if problems:
@@ -103,6 +107,10 @@ def check(xml_bytes: bytes, close_result: dict, filings: list[dict], previous_xm
     if got["purpose"] == 2 and not filed:
         warnings.append("purpose: a correction, but the ledger holds no filed JPK_V7M for this period "
                         "(filed by someone else? check e-Urząd Skarbowy)")
+
+    if ksef_result is not None:
+        problems += ksef_result["problems"]
+        warnings += ksef_result["warnings"]
 
     changes = []
     if previous_xml is not None:
@@ -137,6 +145,8 @@ def main(argv=None) -> int:
     c.add_argument("--close", type=Path, help="close.json instead of the ledger")
     c.add_argument("--filings", type=Path, help="JSON list of filings instead of the ledger")
     c.add_argument("--previous", type=Path, help="the JPK_V7M filed before, to list what changes")
+    c.add_argument("--ksef-pull", type=Path, help="with --close: the KSeF pull manifest of the period (ksef_pull build)")
+    c.add_argument("--register", type=Path, help="with --close: the register JSON of the period")
     c.add_argument("--out", type=Path, help="write the report here (the hash is needed by `same`)")
     s = sub.add_parser("same", help="is this the file that was checked?")
     s.add_argument("--xml", type=Path, required=True)
@@ -152,6 +162,8 @@ def main(argv=None) -> int:
         if a.close is not None:
             close_result = json.loads(a.close.read_text(encoding="utf-8"))
             filings = json.loads(a.filings.read_text(encoding="utf-8")) if a.filings else []
+            register = json.loads(a.register.read_text(encoding="utf-8")) if a.register else []
+            manifest = ksef_pull.load_manifest(a.ksef_pull) if a.ksef_pull else None
         else:
             if not a.period:
                 ap.error("--period is needed when the close comes from the ledger")
@@ -162,10 +174,15 @@ def main(argv=None) -> int:
                 print(f"ERROR: no close for {a.period} in the ledger", file=sys.stderr)
                 return 2
             close_result, filings = row["result"], led.filings(a.period)
+            register = led.register(a.period)
+            year, month = a.period.split("-")
+            manifest = ksef_pull.load_manifest(ksef_pull.manifest_path(led.home / year / month, a.period))
             if row.get("mode") != "final":
                 print("WARNING: the latest close of the period is a draft", file=sys.stderr)
         previous = a.previous.read_bytes() if a.previous else None
-        result = check(xml, close_result, filings, previous)
+        period = close_result.get("period") or a.period
+        ksef_result = ksef_pull.compare(manifest, register, period) if period and ksef_pull.required(period) else None
+        result = check(xml, close_result, filings, previous, ksef_result)
     except (OSError, ValueError, KeyError, etree.XMLSyntaxError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2

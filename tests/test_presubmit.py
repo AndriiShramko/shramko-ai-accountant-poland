@@ -8,6 +8,7 @@ import pytest
 import yaml
 
 from shramko_ksiegowy import jpk_v7m, presubmit, vat
+from tests.ksef_helpers import pulled
 
 ROOT = Path(__file__).resolve().parent.parent
 MONTH = json.loads((ROOT / "examples" / "jpk_v7m_month.example.json").read_text(encoding="utf-8"), parse_float=D)
@@ -98,7 +99,14 @@ def test_cli_check_and_same(tmp_path):
     xml_path.write_bytes(build())
     close_path.write_text(json.dumps(close_for(), default=str), encoding="utf-8")
     filings_path.write_text("[]", encoding="utf-8")
-    args = ["check", "--xml", str(xml_path), "--close", str(close_path), "--filings", str(filings_path), "--out", str(report)]
+    base = ["check", "--xml", str(xml_path), "--close", str(close_path), "--filings", str(filings_path), "--out", str(report)]
+    assert presubmit.main(base) == 4                     # no KSeF pull on record: the filing is blocked
+    assert "KSeF: no pull on record" in report.read_text(encoding="utf-8")
+    m = pulled(tmp_path, MONTH["period"])
+    register_path = tmp_path / "register.json"
+    register_path.write_text("[]", encoding="utf-8")
+    y, mo = MONTH["period"].split("-")
+    args = base + ["--ksef-pull", str(tmp_path / y / mo / f"ksef-pull-{MONTH['period']}.json"), "--register", str(register_path)]
     assert presubmit.main(args) == 0
     assert presubmit.main(["same", "--xml", str(xml_path), "--report", str(report)]) == 0
     filings_path.write_text(json.dumps(FILED), encoding="utf-8")

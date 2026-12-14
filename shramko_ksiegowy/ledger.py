@@ -495,12 +495,25 @@ class Ledger:
             self.add_state(period, state, reason or first_reason)
         return summary
 
+    def ksef_check(self, period: str, register: list[dict] | None = None):
+        """`ksef_pull.compare` of the period against its KSeF pull manifest; None before mandatory receiving."""
+        from . import ksef_pull
+        if not ksef_pull.required(period):
+            return None
+        year, month = period.split("-")
+        manifest = ksef_pull.load_manifest(ksef_pull.manifest_path(self.home / year / month, period))
+        return ksef_pull.compare(manifest, self.register(period) if register is None else register, period)
+
     def run_close(self, period: str, final: bool = False) -> dict:
         from .close import close_month
         state_id, state = self.latest_state(period)
         if state is None:
             raise LedgerError(f"no year state for {period}; add one with `state` or `import-register --state`")
         register = self.register(period)
+        ksef = self.ksef_check(period, register)
+        if final and ksef and ksef["problems"]:
+            raise LedgerError("final close needs the KSeF pull of the period, every invoice in the register: "
+                              + "; ".join(ksef["problems"]))
         if final:
             if not all(is_classified(e) for e in register):
                 raise LedgerError("final close needs every document classified")
@@ -512,6 +525,8 @@ class Ledger:
             if self.open_decisions(period):
                 raise LedgerError("final close needs the open questions of the period answered")
         result = close_month(register, state)
+        if ksef is not None:
+            result["ksef_pull"] = ksef
         with self.tx():
             self._insert("closes", {"period": period, "mode": "final" if final else "draft",
                                     "register_sha256": self.register_sha256(period), "state_id": state_id,
@@ -761,6 +776,10 @@ def main(argv=None):
                     print("revenue_counter:", result["revenue_counter"])
                 if result["rulebook"]["draft"]:
                     print("DRAFT, rules not verified:", "; ".join(result["rulebook"]["not_verified"]))
+                for line in (result.get("ksef_pull") or {}).get("problems", []):
+                    print("DRAFT,", line)
+                for line in (result.get("ksef_pull") or {}).get("warnings", []):
+                    print("CHECK,", line)
                 print("deadlines:", result["deadlines"], "| mode:", "final" if a.final else "draft")
             elif a.cmd == "file":
                 led.add_filing(a.period, a.form, a.submitted_on, a.upo, a.file, a.note)

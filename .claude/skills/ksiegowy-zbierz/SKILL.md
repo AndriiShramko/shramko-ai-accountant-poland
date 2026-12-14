@@ -19,12 +19,24 @@ Output: `<ledger_home>/<YYYY>/<MM>/register.collect.json`, one record per docume
 - Issuing sales invoices: no skill yet, the plan is in the project hub.
 
 ## Steps
-Run at most 3 adapters in parallel; each is idempotent and can be repeated.
+**Step 0, KSeF, always first.** Receiving invoices through KSeF is mandatory, so a purchase invoice may exist only there (rail tickets bought with the firm's NIP, accommodation booked through a portal, any supplier that does not e-mail). Nothing is classified, computed or filed before the pull, and the agent does it itself:
+1. Aplikacja Podatnika KSeF (`ap.ksef.mf.gov.pl/web`) in the owner's Chrome → «Zaloguj przez login.gov.pl» (a live e-Urząd Skarbowy session logs in without the owner; otherwise he logs in once in his visible tab) → the firm's NIP as context.
+2. Faktury → Lista faktur → Filtrowanie: «Data zapisania w KSeF» from the 1st of the month to today, pulled after the month has ended.
+3. Each of the four lists, also when it shows «Brak wyników»: sales (Podmiot1), purchases (Podmiot2), Podmiot3, authorised entity. Select all rows → Pobierz → XML (a zip). Chrome may open a Save-as window: that is the owner's one click; meanwhile read each invoice in «Przejdź do podglądu faktury».
+4. Unzip into a new empty folder `<ledger>/<YYYY>/<MM>/src/ksef/` (files are named by KSeF number), then:
+```bash
+$KS ksef_pull build --dir <ledger>/<YYYY>/<MM>/src/ksef --period <YYYY-MM> --own-nip <NIP> --saved-from <YYYY-MM>-01 \
+    --saved-to <pull day> --subjects sales,purchases,third_party,authorised --out <ledger>/<YYYY>/<MM>/ksef-pull-<YYYY-MM>.json
+$KS ksef_pull check --manifest <ledger>/<YYYY>/<MM>/ksef-pull-<YYYY-MM>.json --register <register of the month>
+```
+   Exit 4: an invoice of the month is only in KSeF, or its gross differs from the register. Add or fix the record before anything else; a ticket or booking marked «no invoice» is checked against the pull first. Invoices issued next month wait for that month (`next_period`).
+
+Then the other sources. Run at most 3 adapters in parallel; each is idempotent and can be repeated.
 
 | Source | How | Notes |
 |---|---|---|
 | Bank statements | Gmail search from the bank (`zestawienie operacji`, card statements) → `get_message` RAW (a big result lands in a file) → `python scripts/collect/bank_statement_pdf.py RAW.json --out <ledger>/<YYYY>/<MM>/bank --secrets-md <secrets_note> --match "<statement_password_match>"` | the password is never printed; statements arrive around the 5th (accounts) and the 21st (credit card) |
-| KSeF | no client yet: the owner exports the invoices from the KSeF app, the file goes to the month folder. A token gets only `InvoiceRead`, lives only in the secrets note and never goes to a third-party server. A token logs in only until `ksef.token_auth_until`; after that a client needs a KSeF certificate, which the owner makes after logging in with Profil Zaufany or a qualified signature, valid for at most `ksef.certificate_valid_2y`. The owner's own export from the KSeF app keeps working | incremental by `acquisitionDate` once a client exists; check Latarnia KSeF for outages |
+| KSeF | step 0 above, by the agent in the KSeF app. An API client is not built yet: a token would get only `InvoiceRead`, live only in the secrets note and never go to a third-party server; it logs in only until `ksef.token_auth_until`, after that a client needs a KSeF certificate (`ksef.certificate_valid_2y`) | check Latarnia KSeF for outages; an outage moves the pull, it never skips it |
 | Gmail | queries per vendor and `faktura OR invoice OR rachunek OR receipt OR Rechnung has:attachment after:<1st> before:<+1 month>`; platform payouts (Stripe, PayPal, stock sites) | a late invoice dated next month that concerns this month: record the ISSUE date |
 | Drive | the owner's monthly folder (the profile says which); read every file | sales invoices as PDF |
 | NBP | `shramko_ksiegowy.nbp.rate_for(code, event_day)` | cached; last working day before the event |
@@ -40,10 +52,10 @@ Rules:
 - Agents get only paths and summaries back; documents stay files.
 
 ## Check the result
-The register is written, with counts per source, the list of missing documents and the list of doubtful private or business items. The files of the month sit under `<ledger_home>/<YYYY>/<MM>/`.
+The register is written, with counts per source, the list of missing documents and the list of doubtful private or business items. `ksef-pull-<YYYY-MM>.json` exists and `ksef_pull check` exits 0, or 3 with each warning explained. The files of the month sit under `<ledger_home>/<YYYY>/<MM>/`.
 
 ## Pitfalls
-- Receiving through KSeF is mandatory, so an invoice missing from Gmail may exist only there. Without a client the check is manual.
+- No pull, no numbers: `close` prints `DRAFT, KSeF: …`, and the final close and `presubmit check` refuse the period until the pull manifest exists and every invoice in it is in the register. «The owner exports it» is never a reason to skip: the agent logs into the KSeF app itself.
 - Corrections and late invoices belong to the month of their rule, not of arrival: /ksiegowy-klasyfikuj decides.
 
 ## Files

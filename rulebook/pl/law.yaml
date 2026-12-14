@@ -274,3 +274,24 @@ open_questions:
     default: "Monthly method in the engine; the cumulative result is shown next to it when the state has the data; `health_cumulative: true` switches it on."
     who_decides: "the accountant, or the ZUS calculator on a test case"
     affects: [shramko_ksiegowy.zus.health_base_cumulative, shramko_ksiegowy.close]
+  - id: OQ-FISCAL-HOST
+    topic: PIT
+    question: "Is money on the balance of a collective at a foreign fiscal host (Open Source Europe, BE) revenue of the taxpayer or of the JDG before the host pays his approved invoice (PIT art. 11 ust. 1, art. 14 ust. 1 and 1c)?"
+    why_open: "Donors give to the host and a payout needs the host's approval, so the money is not «postawione do dyspozycji» of the taxpayer (KIS 0115-KDIT1.4011.524.2026.2.ASZ on «dyspozycja»). If he is the only admin and approves his own payouts, Ordynacja art. 199a (the parties' intent) may treat the host as an intermediary. No KIS ruling on a foreign fiscal host was found (research 09.12.2026)."
+    default: "Not revenue. Only his own Invoice paid by the host is a sale (art. 28b, odwrotne obciążenie, K_11 and K_12, VAT-UE C for the Belgian host); a second admin approves any payment to him, and none is made while there is no second admin."
+    who_decides: "the accountant; an individual interpretation (Ordynacja art. 14b) if the accountant advises it"
+    affects: [scripts.collect.fiscal_host_oc, ksiegowy-klasyfikuj]
+  - id: OQ-DONATION-DIRECT
+    topic: PIT
+    question: "Is a donation sent straight to the taxpayer (PayPal, bank) for his free AGPL program a gift (SD), revenue from other sources, or revenue of the JDG?"
+    why_open: "KIS treats contributions from people known by name as gifts and contributions under a nickname or e-mail as revenue, for a registered business as business revenue (0113-KDIPT2-1.4011.489.2026.3.KD, 22.09.2026); NSA III FSK 113/26 (07.07.2026) held that anonymity alone does not rule out a gift. A promise in return (a feature, early access) makes it payment for a service with VAT."
+    default: "A question row per document (`donation`), never revenue by default; nothing is promised to donors; the direct link is retired once the fund at the host is open."
+    who_decides: "the accountant"
+    affects: [ksiegowy-zbierz, ksiegowy-klasyfikuj]
+  - id: OQ-HOST-REIMBURSEMENT
+    topic: PIT
+    question: "Is a fiscal host's Receipt reimbursement for equipment bought for the project revenue of the taxpayer?"
+    why_open: "PIT art. 14 ust. 2 pkt 2 makes a reimbursement of costs business revenue, and ust. 3 pkt 3a excludes only reimbursed expenses that were not costs. Outside the business, a reimbursement for an item that stays his own may be his gain. No KIS ruling on a foreign host's reimbursement was found (research 09.12.2026)."
+    default: "Bought privately, not in KPiR, no VAT deduction; the item belongs to the collective and is on its public list; the reimbursement is not booked."
+    who_decides: "the accountant"
+    affects: [ksiegowy-klasyfikuj]

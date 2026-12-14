@@ -4,7 +4,7 @@ description: "Пакет живому бухгалтеру и его замеч�
 metadata:
   owner: andrii
   status: active
-  version: "0.2.0"
+  version: "0.3.0"
   last_verified: "none"
   verify_result: "none"
   tested_models: "none"
@@ -24,7 +24,7 @@ In the first months every period is reviewed by a qualified person (doradca poda
 1. **Review pack**, day 8–9, one folder and one note:
    - the month report from the /ksiegowy-zamknij draft: KPiR summary, PIT advance with the fork, health base, VAT fields, VAT-UE lines;
    - every judgement call of the month (open questions, new counterparties, corrections, mixed-use items) as numbered questions with our proposed answer and the article;
-   - open systemic questions, such as the platform revenue date rule or OQ-HEALTH-LOSS in `rulebook/pl/law.yaml`.
+   - open systemic questions, such as the platform revenue date rule, OQ-HEALTH-LOSS and the donation questions (OQ-FISCAL-HOST, OQ-DONATION-DIRECT, OQ-HOST-REIMBURSEMENT) in `rulebook/pl/law.yaml`; for donations the pack is the section «На przegląd» of the vault note «Донаты — прозрачная касса (решение и план)».
 2. **Remark intake**: each remark gets `REM-YYYYMM-NN` in `<ledger_home>/reviews.yaml`: text verbatim, severity (S1 money, S2 filing, S3 form), affected periods.
 3. **Place of the fix**: rulebook value (a new entry, with the primary quote), classifier rule (counterparty card or skill text), or engine code.
 4. **Regression test**: a synthetic test that reproduces the mistake, marked `@pytest.mark.regression`, fails on the old logic and passes after the fix.

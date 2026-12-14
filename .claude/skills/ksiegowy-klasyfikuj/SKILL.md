@@ -4,7 +4,7 @@ description: "Разнести документы JDG: PIT, режим VAT дл�
 metadata:
   owner: andrii
   status: active
-  version: "0.2.0"
+  version: "0.3.0"
   last_verified: "none"
   verify_result: "none"
   tested_models: "none"
@@ -36,6 +36,7 @@ Cheapest first:
 - GTU_12: intangible services, listed by PKWiU in the MF brochure (advisory, management, marketing and advertising 73.1, research and development 72, and others). Own sales of training or consulting need the code checked against the list. Reverse-charge rows carry no GTU.
 - No buyer NIP on a domestic invoice → no VAT deduction; PIT cost at gross only if the business purpose is documented.
 - Platform income (Stripe, stock sites, marketplaces) is business revenue regardless of channel; date by the platform sales report, else the payout date.
+- Fiscal host (Open Collective, record kinds from /ksiegowy-zbierz): the collective's balance and bounties paid to others are not the taxpayer's. `sales_invoice_fiscal_host` is his own sale to the host: for the Belgian host `europe` art. 28b, reverse charge, K_11 and K_12, VAT-UE C (card in Контрагенты). `reimbursement_fiscal_host` is not booked if the item was bought privately; an item already in KPiR makes the reimbursement revenue, so a question row. A donation that reached him directly (`donation`) is a question row, never revenue by default. Open questions OQ-FISCAL-HOST, OQ-DONATION-DIRECT, OQ-HOST-REIMBURSEMENT in `rulebook/pl/law.yaml`.
 - Private use (home internet, mixed subscriptions): default from the profile; never invent a business share.
 
 ## Check the result

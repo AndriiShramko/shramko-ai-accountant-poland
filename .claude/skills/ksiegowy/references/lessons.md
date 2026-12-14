@@ -7,3 +7,4 @@
 - 2026-11-06: the contour had no scheduled start, so a deadline report was missed; a zero-token gate (`scripts/tick/ksiegowy_tick.py`) wakes it.
 
 - 2026-12-02: Перед подачей любой формы в US (VAT-R, NIP, ZAP, pismo) сначала проверить, не подано ли уже: biznes.gov.pl «Moje sprawy» (CEIDG-заявка несёт VAT-R/NIP вложением), e-US «Wysłane», Gmail `from:biznes.gov.pl OR from:ceidg`. 02.12 VAT-R подан повторно через e-US, хотя ушёл с CEIDG 06.11 (№ 002249626/2026); US позвонил, пришлось отзывать. Андрей: «Почему ты не проверил, что мы там складали уже, а что нет?»
+- 2026-12-09: questions about donations and the projects' fund had no route; they go to /ksiegowy-klasyfikuj and the vault plan «Донаты — прозрачная касса (решение и план)».

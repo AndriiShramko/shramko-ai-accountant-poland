@@ -16,3 +16,8 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 .venv/
+# KSeF certificates and keys live outside the repo (config ksef.cert / ksef.key)
+*.key
+*.crt
+*.pem
+*.p12

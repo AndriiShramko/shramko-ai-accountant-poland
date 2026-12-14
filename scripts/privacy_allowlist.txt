@@ -2,3 +2,5 @@
 zmei116@gmail.com
 # Invented NIP used in synthetic examples and tests (valid checksum on purpose, belongs to nobody).
 1234563218
+# Digits inside the pinned SHA-256 of an MF XSD (scripts/fetch_fa3_xsd.py), not a card number.
+7851440095932

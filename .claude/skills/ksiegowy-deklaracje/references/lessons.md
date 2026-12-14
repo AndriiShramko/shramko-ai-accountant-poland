@@ -3,3 +3,7 @@
 Сырые уроки: сначала сюда, в SKILL.md только обобщённо и с вытеснением старого. Одна строка, дата, дословно. При обычной работе не читать.
 
 - 2026-11-06: a note «confirm with the accountant before skipping VAT-UE» stayed after VAT art. 100 ust. 3 settled the matter. Caveats go when the primary text is read.
+- 2026-12-14: e-Urząd Skarbowy keeps one session per browser: a second tab, or clicking a menu link found before the menu expanded, logged the owner out and cost him a second login. Work in one tab, re-read refs after every menu change.
+- 2026-12-14: e-Urząd Skarbowy does not show the content of a JPK_V7M filed by a bureau (only date, period, office). P_62 of the previous month, which becomes P_39, must come from the bureau's XML or UPO; ask for it before taking over a month, not on the deadline.
+- 2026-12-14: PIT advances have no declaration, so e-US shows a month only after a payment lands («Zaliczka na podatek» paired with «Wpłata»). A missing month in Rozliczenia PIT means unpaid, and «Nie masz zaległości» in Raport podatnika does not prove the opposite.
+- 2026-12-14: ePłatnik DRA by hand: Dokumenty → Dodaj dokument → ZUS DRA → «Utwórz dokument ręcznie»; the form sits in a frame, fill it, Sprawdź, then Zapisz; the session lasts 15 minutes. A first attempt that broke off left an empty draft (status «Brak») in Dokumenty robocze: delete it, so exactly one DRA per period waits for Zatwierdź and the owner's signature.

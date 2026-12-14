@@ -97,7 +97,7 @@ def test_each_law_rule_has_a_source_and_a_quote_and_is_not_stale():
     book = rules.law()
     for rule in rules.law_rules():
         assert rule["status"] in rulebook.STATUSES
-        assert rule.get("source") and rule.get("quote"), rule["rule_id"]
+        assert rule.get("source") and (rule.get("quote") or rule.get("kind") == "policy"), rule["rule_id"]
     assert rules.stale(date.today()) == []
     stale_later = rules.stale(date.today() + timedelta(days=rules.MAX_AGE_DAYS + 1))
     assert stale_later, "negative control: a rule older than a year must show up"
@@ -145,3 +145,19 @@ def test_deadlines_of_november_and_the_early_months_of_next_year():
 def test_no_jpk_pkpir_deadline_before_2027():
     rows = calendar_pl.legal_deadlines(date(2026, 4, 1), date(2026, 4, 30))
     assert "jpk_pkpir" not in {r["code"] for r in rows}
+
+
+@pytest.mark.regression
+def test_policy_rules_name_their_basis_and_link_the_statute():
+    """A policy rule has no quote (no statute says it), a basis and links to existing rules; the counterparty
+    checks cite 282/2011 art. 18 for customers and the white-list policy for deducted VAT."""
+    by_id = {r["rule_id"]: r for r in rules.law_rules()}
+    policies = [r for r in by_id.values() if r.get("kind") == "policy"]
+    assert {r["rule_id"] for r in policies} >= {"vat.supplier_status.white_list"}
+    for r in policies:
+        assert not r.get("quote") and r.get("basis") and "policy" in r["source"], r["rule_id"]
+        assert set(r.get("see_also", [])) <= set(by_id), r["rule_id"]
+    assert {r.get("kind") for r in by_id.values()} <= {None, "policy"}
+    assert "pit.art22p.white_list_until_2026" in by_id["vat.supplier_status.white_list"]["see_also"]
+    assert "Article 31 of Council Regulation (EC) No 904/2010" in by_id["vat.customer_status.vies"]["quote"]
+    assert by_id["vat.customer_status.non_eu"]["source"].endswith("art. 18 ust. 3 lit. b")

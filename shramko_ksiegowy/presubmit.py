@@ -20,7 +20,12 @@ invoices. This command reads the file back and compares it with the engine and t
   9. Current: the register hash and the state the close recorded equal the current register and state
      (the ledger row, or with `--close` the `inputs` of close.json against `--register` / `--state`).
      A document booked after the final close makes the close stale.
-  10. The SHA-256 of the checked file goes into the report. `same` compares the file that is
+  10. Counterparties (`counterparty_check.evaluate` against checks/counterparty-checks-<period>.json of the
+     period folder, with `--close` next to `--register` or `--checks`): a VAT-UE line without a VIES record
+     valid at the time of the sale, or a deducted domestic purchase without a white-list record of the seller
+     showing `Czynny` on the issue date (unless `vat_status_override` names a reason), blocks; a VIES
+     confirmation dated after the sale is a warning.
+  11. The SHA-256 of the checked file goes into the report. `same` compares the file that is
      about to be submitted with that hash, so the owner signs exactly the file that was checked.
 
 Exit codes: 0 nothing found; 3 warnings only; 4 a blocking problem (do not submit);
@@ -37,7 +42,7 @@ from pathlib import Path
 
 from lxml import etree
 
-from . import jpk_v7m, ksef_pull
+from . import counterparty_check, jpk_v7m, ksef_pull
 from .ledger import LedgerError
 
 TEXT_FIELDS = {"P_ORDZU", "P_61"}
@@ -106,12 +111,12 @@ def stale_inputs(had: dict, now: dict) -> list[str]:
 
 def check(xml_bytes: bytes, close_result: dict, filings: list[dict], previous_xml: bytes | None = None,
           ksef_result: dict | None = None, inputs_now: dict | None = None,
-          extra_problems: list[str] | None = None) -> dict:
+          extra_problems: list[str] | None = None, extra_warnings: list[str] | None = None) -> dict:
     """Return {problems, warnings, changes, sha256, purpose, period}; problems block the submission.
     `ksef_result` is `ksef_pull.compare` for the period and `inputs_now` the hash of the current register
     (and the id or hash of the current state); the command line always supplies both."""
     problems: list[str] = [f"XSD: {e}" for e in jpk_v7m.validate(xml_bytes)]
-    warnings: list[str] = []
+    warnings: list[str] = list(extra_warnings or [])
     if problems:
         return {"problems": problems, "warnings": warnings, "changes": [],
                 "sha256": hashlib.sha256(xml_bytes).hexdigest(), "purpose": None, "period": None}
@@ -187,6 +192,8 @@ def main(argv=None) -> int:
     c.add_argument("--register", type=Path, help="with --close: the register JSON of the period (needed: "
                    "the close must have been made from this register)")
     c.add_argument("--state", type=Path, help="with --close: the year state YAML; compared with the close's state hash")
+    c.add_argument("--checks", type=Path, help="counterparty evidence file (default: checks/counterparty-checks-<period>.json "
+                   "of the period folder, with --close next to --register)")
     c.add_argument("--out", type=Path, help="write the report here (the hash is needed by `same`)")
     s = sub.add_parser("same", help="is this the file that was checked?")
     s.add_argument("--xml", type=Path, required=True)
@@ -235,7 +242,11 @@ def main(argv=None) -> int:
         previous = a.previous.read_bytes() if a.previous else None
         period = close_result.get("period") or a.period
         ksef_result = ksef_pull.compare(manifest, register, period) if period and ksef_pull.required(period) else None
-        result = check(xml, close_result, filings, previous, ksef_result, inputs_now, extra)
+        folder = (a.register.parent if a.register else None) if a.close is not None else led.home / year / month
+        checks_file = a.checks or (counterparty_check.checks_path(folder, period) if folder and period else None)
+        gaps = counterparty_check.evaluate(register, counterparty_check.load(checks_file) if checks_file else {})
+        result = check(xml, close_result, filings, previous, ksef_result, inputs_now, extra + gaps["problems"],
+                       gaps["warnings"])
     except (OSError, ValueError, KeyError, TypeError, LedgerError, etree.XMLSyntaxError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2

@@ -19,6 +19,10 @@ Register entry (one document), JSON:
                  standard rate (MF brochure JPK_VAT, K_27/K_29; the treatment of each such service is the accountant's call)
   counterparty_name, counterparty_vat_id, counterparty_country, ksef_number, ksef_marker   (passed to JPK)
                  a treatment that feeds VAT-UE needs a well-formed EU VAT ID matching the country (vat.check_eu_vat_id)
+  payment_date, payment_account   optional: the payment of a cost over 15 000 zł to a Polish counterparty (account check)
+  vat_status_override             {reason: ...}: a deducted purchase accepted without a Czynny white-list record
+                 (counterparty_check: a VAT-UE line needs a VIES record valid at the time of the sale, a deducted
+                 domestic purchase the seller's NIP and a white-list record on the issue date; a final close refuses gaps)
 
 Year state, YAML:
   period: "2026-09"
@@ -93,13 +97,22 @@ def missing_state_keys(state: dict) -> list[str]:
     return [k for k in keys if state.get(k) is None or str(state[k]).strip() == ""]
 
 
-def close_month(register: list[dict], state: dict, final: bool = False) -> dict:
+def close_month(register: list[dict], state: dict, final: bool = False, checks: dict | None = None) -> dict:
     """`final` marks the result `mode: final` and refuses defaults for the keys of `missing_state_keys`;
-    only the ledger runs a final close, after its own gates."""
+    only the ledger runs a final close, after its own gates. `checks` is the counterparty evidence file
+    of the period (counterparty_check); given, its gaps go into `counterparty_checks` and a final close
+    refuses them the way it refuses missing state keys."""
     missing = missing_state_keys(state)
     if final and missing:
         raise ValueError("final close needs these state keys given explicitly: " + ", ".join(missing)
                          + " (vat_carryover_source: e.g. 'UPO <id> P_62', 'previous final close', 'assumed 0: <reason>')")
+    gaps = None
+    if checks is not None:
+        from .counterparty_check import evaluate
+        gaps = evaluate(register, checks)
+        if final and gaps["problems"]:
+            raise ValueError(f"final close needs the counterparty checks (run `counterparty_check period {state['period']}`): "
+                             + "; ".join(gaps["problems"]))
     defaults_used = [k for k in missing if k != "vat_carryover_source"]
     year, month = map(int, state["period"].split("-"))
     vat_rate = rulebook.standard_vat_rate(date(year, month, 1))
@@ -184,6 +197,7 @@ def close_month(register: list[dict], state: dict, final: bool = False) -> dict:
         "rulebook": {"draft": bool(blocked), "not_verified": [f"{r['rule']} {r['year']}: {r['status']}" for r in blocked]},
         **({"revenue_counter": counter} if counter is not None else {}),
         **({"zus_this_month": zus_this_month} if zus_this_month is not None else {}),
+        **({"counterparty_checks": gaps} if gaps is not None else {}),
         "lines": lines,
         "jpk_input": {"period": state["period"], "carryover_from_previous": str(d(state.get("vat_carryover", "0"))),
                       "sales": sales, "purchases": purchases},
@@ -197,10 +211,12 @@ def main(argv=None):
     ap.add_argument("--out", help="write the full result JSON here (private location)")
     ap.add_argument("--jpk-input", help="also write the JPK_V7M month.json here")
     ap.add_argument("--ksef-pull", help="KSeF pull manifest (default: ksef-pull-<period>.json next to the register)")
+    ap.add_argument("--checks", help="counterparty evidence (default: checks/counterparty-checks-<period>.json next to the register)")
     a = ap.parse_args(argv)
+    from .counterparty_check import checks_path, load
     register = json.loads(Path(a.register).read_text(encoding="utf-8"))
     state = yaml.safe_load(Path(a.state).read_text(encoding="utf-8"))
-    result = close_month(register, state)
+    result = close_month(register, state, checks=load(a.checks or checks_path(Path(a.register).parent, state["period"])))
     if ksef_pull.required(state["period"]):
         where = Path(a.ksef_pull) if a.ksef_pull else ksef_pull.manifest_path(Path(a.register).parent, state["period"])
         result["ksef_pull"] = ksef_pull.compare(ksef_pull.load_manifest(where), register, state["period"])
@@ -222,6 +238,10 @@ def main(argv=None):
     for line in (result.get("ksef_pull") or {}).get("problems", []):
         print("DRAFT,", line)
     for line in (result.get("ksef_pull") or {}).get("warnings", []):
+        print("CHECK,", line)
+    for line in (result.get("counterparty_checks") or {}).get("problems", []):
+        print("DRAFT, check missing:", line)
+    for line in (result.get("counterparty_checks") or {}).get("warnings", []):
         print("CHECK,", line)
     print("deadlines:", result["deadlines"])
     return 0

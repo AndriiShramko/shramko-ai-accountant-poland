@@ -8,14 +8,17 @@ import pytest
 
 from shramko_ksiegowy import ledger as L
 from shramko_ksiegowy.close import close_month
-from tests.ksef_helpers import pulled
+from tests.ksef_helpers import checked, pulled, synthetic_nip
+
+SELLER_NIP = synthetic_nip("111222333")
 
 REGISTER = [
     {"number": "S/1", "issue_date": "2026-09-04", "currency": "PLN", "net": "10000.00", "vat": "2300.00",
      "pit": "revenue", "vat_treatment": "domestic_23", "counterparty_name": "Klient Testowy",
      "counterparty_vat_id": "1234563218"},
     {"number": "K/1", "issue_date": "2026-09-08", "currency": "PLN", "net": "1000.00", "vat": "230.00",
-     "pit": "cost", "vat_treatment": "other", "counterparty_name": "Dostawca Testowy"},
+     "pit": "cost", "vat_treatment": "other", "counterparty_name": "Dostawca Testowy",
+     "counterparty_vat_id": SELLER_NIP},
     {"number": "K/2", "issue_date": "2026-09-09", "currency": "PLN", "net": "100.00", "vat": "23.00",
      "pit": "cost", "vat_treatment": "other", "deductible": False},
 ]
@@ -41,6 +44,7 @@ def led(home):
 def filled(led):
     led.import_register(REGISTER, "2026-09", state=STATE)
     pulled(led.home, "2026-09")
+    checked(led.home, "2026-09", REGISTER)
     return led
 
 
@@ -68,7 +72,7 @@ def test_import_status_and_counterparties(led):
     assert led.status("2026-09") == "classified"
     assert [h["status"] for h in led.status_history("2026-09")] == ["collected", "classified"]
     assert led.register("2026-09") == REGISTER
-    assert {r["key"] for r in led.rows("SELECT key FROM counterparties")} == {"1234563218", "DOSTAWCATESTOWY"}
+    assert {r["key"] for r in led.rows("SELECT key FROM counterparties")} == {"1234563218", SELLER_NIP}
     # same register again: nothing new
     assert led.import_register(REGISTER, "2026-09")["unchanged"] == 3
     assert len(led.rows("SELECT * FROM revisions")) == 3
@@ -156,6 +160,7 @@ def test_close_from_ledger_equals_engine(led):
     r = led.run_close("2026-09")
     assert r.pop("ksef_pull")["problems"] == []
     assert r.pop("inputs")["register_sha256"] == led.register_sha256("2026-09")
+    assert r.pop("counterparty_checks") == {"problems": [], "warnings": [], "notes": []}
     assert r == close_month(REGISTER, STATE)
     assert r["income"] == "8377.00" and r["vat_to_pay"] == "1970"
     # ZUS for the month itself: social on the base (no Fundusz Pracy below the minimum wage) + minimum health
@@ -208,6 +213,7 @@ def test_vat_ue_needs_its_own_upo(led):
     no_zus = {k: v for k, v in STATE.items() if k not in ("zus_social_base", "zus_chorobowe", "previous_month_income")}
     led.import_register(reg, "2026-09", state=no_zus)
     pulled(led.home, "2026-09")
+    checked(led.home, "2026-09", reg)
     led.run_close("2026-09", final=True)
     assert led.required_forms("2026-09") == ["JPK_V7M", "VAT-UE"]
     led.add_filing("2026-09", "JPK_V7M", "2026-10-22", "UPO-1")
@@ -290,9 +296,10 @@ def test_cli_import_close_export(home, tmp_path, capsys):
 @pytest.mark.regression
 def test_carryover_must_equal_the_previous_p62(led):
     aug = [{"number": "K/8", "issue_date": "2026-08-10", "currency": "PLN", "net": "1000.00", "vat": "230.00",
-            "pit": "cost", "vat_treatment": "other"}]
+            "pit": "cost", "vat_treatment": "other", "counterparty_vat_id": SELLER_NIP}]
     led.import_register(aug, "2026-08", state=dict(STATE, period="2026-08", vat_carryover="0"))
     pulled(led.home, "2026-08")
+    checked(led.home, "2026-08", aug)
     assert led.run_close("2026-08", final=True)["vat"]["P_62"] == "230"
     filled(led)                                                   # its state says vat_carryover 100
     with pytest.raises(L.LedgerError, match="differs from P_62 230 of the final close of 2026-08"):

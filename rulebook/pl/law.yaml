@@ -3,6 +3,9 @@
 # skills cite live here. A SKILL.md names the rule_id or a value that exists here or in the
 # year file (tests/test_rulebook_policy.py checks it).
 #
+# A rule of this engine that no statute states (`kind: policy`) carries `source` naming it a policy,
+# `basis` saying what it requires and no quote; `see_also` links the statutory rules it leans on.
+#
 # Self-update rule (docs/rulebook-policy.md):
 #   a rule changes only with a quote from the primary text; a secondary source never
 #   overrides a record of this file. Each change: a journal line, a test, a commit in one go.
@@ -27,6 +30,7 @@ sources:
   KSEF-R: https://api.sejm.gov.pl/eli/acts/DU/2025/1815/text.pdf
   KSEF-R-Z169: https://api.sejm.gov.pl/eli/acts/DU/2026/169/text.pdf
   PKD: https://api.sejm.gov.pl/eli/acts/DU/2024/1936/text.pdf
+  EU-282-2011: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R0282
 
 defaults: {status: verified, checked: 2026-11-06}
 
@@ -288,6 +292,23 @@ rules:
     source: PIT art. 22p ust. 1 pkt 2 until PIT-Z1371, art. 3 ust. 2
     quote: "Do płatności wynikającej z faktury wystawionej przed dniem 1 stycznia 2027 r."
     used_by: [ksiegowy-rok]
+  - rule_id: vat.customer_status.vies
+    checked: 2026-12-14
+    source: Rozporządzenie wykonawcze Rady (UE) 282/2011 art. 18 ust. 1 lit. a
+    quote: "Unless he has information to the contrary, the supplier may regard a customer established within the Community as a taxable person: (a) where the customer has communicated his individual VAT identification number to him, and the supplier obtains confirmation of the validity of that identification number and of the associated name and address in accordance with Article 31 of Council Regulation (EC) No 904/2010"
+    used_by: [ksiegowy-klasyfikuj]
+  - rule_id: vat.customer_status.non_eu
+    checked: 2026-12-14
+    source: Rozporządzenie wykonawcze Rady (UE) 282/2011 art. 18 ust. 3 lit. b
+    quote: "where the customer does not possess that certificate, if the supplier has the VAT number, or a similar number attributed to the customer by the country of establishment and used to identify businesses"
+    used_by: [ksiegowy-klasyfikuj]
+  - rule_id: vat.supplier_status.white_list
+    kind: policy
+    checked: 2026-12-14
+    source: policy of this engine, not a statute (shramko_ksiegowy.counterparty_check)
+    basis: "Input VAT is deducted from a Polish seller only with a white-list record (wykaz podatników VAT) of the seller's NIP on the invoice's issue date showing statusVat Czynny, or with vat_status_override naming a reason. The account check of payments over the cash limit is pit.art22p.white_list_until_2026."
+    see_also: [pit.art22p.white_list_until_2026, pit.art22p.cash_limit]
+    used_by: [ksiegowy-klasyfikuj]
   - rule_id: kpir.entries_due
     value: 20
     unit: day_of_month

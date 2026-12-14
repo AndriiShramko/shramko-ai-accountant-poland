@@ -24,11 +24,13 @@ The owner logs in once per site and confirms the signature when the portal asks;
 
 1. **JPK_V7M(3)**
 ```bash
+$KS counterparty_check period <YYYY-MM>   # VIES and white list, before the final close and presubmit
 $KS jpk_v7m --input jpk_month.json --taxpayer <private taxpayer file> --out JPK_V7M_<YYYY-MM>.xml
 $KS jpk_v7m --validate JPK_V7M_<YYYY-MM>.xml
 $KS presubmit check --xml JPK_V7M_<YYYY-MM>.xml --period <YYYY-MM> [--previous <filed XML>] --out presubmit-<YYYY-MM>.json
 $KS presubmit same --xml JPK_V7M_<YYYY-MM>.xml --report presubmit-<YYYY-MM>.json   # right before upload
 ```
+   - `counterparty_check period` asks VIES for every VAT-UE line and the white list for every deducted Polish purchase, only what the evidence file does not hold yet, and appends the answers. `presubmit check` gives exit 4 when a VAT-UE line has no VIES record valid at the time of the sale or a deducted purchase has no `Czynny` record on its issue date (no `vat_status_override` with a reason); a VIES record made after the sale is a warning: check at the time of the sale next time.
    - `presubmit check` reads the file back against the close and the ledger. Exit 4 stops the filing: the close is not `mode: final` or has `rulebook.draft: true`; the close is stale (the register or the year state changed after it; with `--close` give `--register`, optionally `--state`); no KSeF pull of the period on record or a KSeF invoice missing from the register (with `--close` give `--ksef-pull` and `--register`), a P_ field differs from the close, another period, an empty file while the books have documents, or a first filing (CelZlozenia 1) when the period already has a UPO, which needs a correction instead. Exit 3 (a correction with no filing on record) is checked in e-Urząd Skarbowy first. With `--previous` the owner sees which fields change. `presubmit same` proves the uploaded file is the checked one.
    - The taxpayer file (name, birth date, e-mail, tax office code) is generated at run time from the secrets note into the ledger home and deleted after the build. The XML stays in `<ledger_home>/<YYYY>/<MM>/`, outside git, since it holds personal data.
    - `KodUrzedu`: the office from the taxpayer profile; after a change of address the competent office follows Ordynacja art. 18 and 18a, and the accountant confirms the period of the change.

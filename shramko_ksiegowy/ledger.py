@@ -558,8 +558,10 @@ class Ledger:
             p62, origin = self.previous_p62(period)
             if p62 is not None and full_zloty(d(state["vat_carryover"])) != p62:
                 raise LedgerError(f"vat_carryover {state['vat_carryover']} differs from P_62 {p62} of {origin}")
+        from .counterparty_check import checks_path, load as load_checks
+        checks = load_checks(checks_path(self.home / period[:4] / period[5:7], period))
         try:
-            result = close_month(register, state, final=final)
+            result = close_month(register, state, final=final, checks=checks)
         except ValueError as e:
             raise LedgerError(str(e)) from e
         if ksef is not None:
@@ -856,6 +858,10 @@ def main(argv=None):
                 for line in (result.get("ksef_pull") or {}).get("problems", []):
                     print("DRAFT,", line)
                 for line in (result.get("ksef_pull") or {}).get("warnings", []):
+                    print("CHECK,", line)
+                for line in (result.get("counterparty_checks") or {}).get("problems", []):
+                    print("DRAFT, check missing:", line)
+                for line in (result.get("counterparty_checks") or {}).get("warnings", []):
                     print("CHECK,", line)
                 print("deadlines:", result["deadlines"], "| mode:", "final" if a.final else "draft")
             elif a.cmd == "file":

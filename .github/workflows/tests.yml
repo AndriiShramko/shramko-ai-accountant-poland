@@ -30,7 +30,7 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
       - name: Install requirements
-        run: python -m pip install -r requirements.txt
+        run: python -m pip install -r requirements.txt ".[ksef,pdf]"
       - name: Tests
         run: python -m pytest -q
       - name: Use the scanner from the base commit (a PR must not weaken its own check)

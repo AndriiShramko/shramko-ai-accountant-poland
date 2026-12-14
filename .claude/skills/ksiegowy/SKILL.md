@@ -52,6 +52,7 @@ The owner is not an accountant and will not catch a wrong verdict; the agent cat
 | ready to compute | /ksiegowy-zamknij draft, /ksiegowy-przeglad, final |
 | final numbers | /ksiegowy-deklaracje (JPK_V7M, VAT-UE, DRA data) |
 | error in a filed period | /ksiegowy-korekta |
+| issue a sales invoice, «выставь фактуру», KSeF certificate | /ksiegowy-faktura |
 | law or rate changed | /ksiegowy-przepisy |
 | December, January, April, thresholds | /ksiegowy-rok |
 | donations, Open Collective, fiscal host, «донаты», «касса проекта» | /ksiegowy-klasyfikuj (rule «Fiscal host»); the plan and the questions for the accountant: vault «Донаты — прозрачная касса (решение и план)» |

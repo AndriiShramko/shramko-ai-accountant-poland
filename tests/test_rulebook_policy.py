@@ -59,7 +59,7 @@ def body(path) -> str:
 
 
 def test_the_family_is_found():
-    assert len(SKILLS) == 10
+    assert len(SKILLS) == 11
 
 
 @pytest.mark.parametrize("path", SKILLS, ids=lambda p: p.parent.name)

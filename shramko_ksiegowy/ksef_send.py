@@ -581,7 +581,8 @@ def describe(pair: dict, now: dt.datetime) -> dict:
     """What can be shown of a local pair: no subject (it carries a PESEL or NIP)."""
     key = pair["key"]
     kind = f"EC {key.curve.name}" if isinstance(key, ec.EllipticCurvePrivateKey) else f"RSA {key.key_size}"
-    return {"cert_file": pair["cert_file"].name, "serial": format(pair["cert"].serial_number, "X"),
+    serial = format(pair["cert"].serial_number, "X")
+    return {"cert_file": pair["cert_file"].name, "serial": serial.zfill(len(serial) + len(serial) % 2),
             "valid_from": iso(pair["not_before"]), "valid_to": iso(pair["not_after"]),
             "days_left": (pair["not_after"] - now).days, "valid_now": pair["not_before"] <= now < pair["not_after"],
             "key": kind}
@@ -650,6 +651,7 @@ def render_pdf(xml_bytes: bytes, ksef_number: str, env: str, out: Path) -> dict:
     line(f"Data sprzedaży / Date of supply: {info['sale_date']}")
     line(f"Waluta / Currency: {info['currency']}")
     line(f"Numer KSeF / KSeF number: {ksef_number}", dy=24)
+    y = min(y, H - 50 - side - 22)                 # the parties start below the QR and its caption
     top = y
     s, b = info["seller"], info["buyer"]
     line("Sprzedawca / Seller", 11, True)

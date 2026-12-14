@@ -194,6 +194,8 @@ def _sub(parent, tag, text=None):
 
 
 def _address(parent, addr, what: str, default_country=None):
+    if isinstance(addr, str):       # "street, 00-000 City" written as one line in the spec
+        addr = {"line1": addr}
     addr = addr or {}
     country = str(addr.get("country") or default_country or "").upper()
     if not re.fullmatch(r"[A-Z]{2}", country):

@@ -75,6 +75,13 @@ def test_eu_business_gets_np_ii_reverse_charge_and_passes_the_xsd():
 
 
 @needs_xsd
+def test_a_one_line_address_in_the_spec_is_accepted():
+    buyer = dict(EU_BUYER, address="10 Rue Exemple, 75001 Paris", country="FR")
+    xml = fa3.build(spec(buyer, [{"description": "Montaż", "quantity": "1", "unit_price": "10"}], "USD"), created=CREATED)
+    assert fa3.validate(xml, XSD) == []
+    assert text(tree(xml), "f:Podmiot2/f:Adres/f:AdresL1") == "10 Rue Exemple, 75001 Paris"
+
+@needs_xsd
 @pytest.mark.parametrize("tax_id", ["98-7654321", None])
 def test_non_eu_business_gets_np_i_with_nrid_or_brakid_and_passes_the_xsd(tax_id):
     buyer = {"kind": "non_eu", "country": "US", "name": "Example Media LLC (fictitious)", "reverse_charge": False,

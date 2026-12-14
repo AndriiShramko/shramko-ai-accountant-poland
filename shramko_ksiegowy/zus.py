@@ -2,6 +2,7 @@
 contribution for the progressive scale (skala podatkowa) and the Mały ZUS Plus base.
 
   python -m shramko_ksiegowy.zus mzp --income 60000 --days 365 --year 2027
+  python -m shramko_ksiegowy.zus compare --now-base 2000.00 --now-date 2026-11-01 --next-date 2027-01-01
 """
 import argparse
 import sys
@@ -112,6 +113,35 @@ def mzp_base(annual_income, days_in_business: int, year: int, social_in_costs=ZE
     return min(max(base, floor), ceiling)
 
 
+def standard_base(on: date) -> Decimal:
+    """The full (standard) social base of a JDG owner: 60 % of the forecast average wage
+    of the year (SUS art. 18 ust. 8)."""
+    rules = load(on.year)["zus"]
+    return grosze(forecast_average_wage(on) * d(rules["standard_base_share_of_forecast_wage"]))
+
+
+def compare(now_base, now: date, next_base, then: date) -> list[dict]:
+    """Social contributions now and later, like for like: one row with voluntary
+    chorobowe and one without, Fundusz Pracy in every cell where the base reaches the
+    minimum wage of that date. A comparison assembled by hand from two engine calls
+    once set a figure without chorobowe against one with it; this function is the
+    only place such a comparison is made."""
+    rows = []
+    for chorobowe in (True, False):
+        a = social(now_base, now, chorobowe)
+        b = social(next_base, then, chorobowe)
+        rows.append({
+            "chorobowe": chorobowe,
+            "now": {"date": now.isoformat(), "base": str(a.base), "total": str(a.total),
+                    "fundusz_pracy": str(a.fundusz_pracy)},
+            "next": {"date": then.isoformat(), "base": str(b.base), "total": str(b.total),
+                     "fundusz_pracy": str(b.fundusz_pracy)},
+            "delta_month": str(b.total - a.total),
+            "delta_year": str((b.total - a.total) * 12),
+        })
+    return rows
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="ZUS calculations.")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -120,8 +150,27 @@ def main(argv=None):
     s.add_argument("--days", type=int, required=True, help="calendar days in business in the previous year")
     s.add_argument("--year", type=int, required=True)
     s.add_argument("--social-in-costs", default="0", help="social contributions booked as costs in the previous year")
+    c = sub.add_parser("compare", help="social contributions now against a later base, with and without chorobowe")
+    c.add_argument("--now-base", required=True, help="the social base paid now")
+    c.add_argument("--now-date", required=True, help="a day of the month paid now, YYYY-MM-DD")
+    c.add_argument("--next-base", help="the later base; default: the standard base on --next-date")
+    c.add_argument("--next-date", required=True, help="a day of the later month, YYYY-MM-DD")
+    c.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
-    print(mzp_base(a.income, a.days, a.year, a.social_in_costs))
+    if a.cmd == "mzp":
+        print(mzp_base(a.income, a.days, a.year, a.social_in_costs))
+        return 0
+    now, then = date.fromisoformat(a.now_date), date.fromisoformat(a.next_date)
+    rows = compare(a.now_base, now, a.next_base or standard_base(then), then)
+    if a.json:
+        import json
+        print(json.dumps(rows, indent=1))
+        return 0
+    print("chorobowe | now (base, total, of it FP) | next (base, total, of it FP) | +month | +year")
+    for r in rows:
+        n, x = r["now"], r["next"]
+        print(f"{'yes' if r['chorobowe'] else 'no '}       | {n['base']} {n['total']} FP {n['fundusz_pracy']}"
+              f" | {x['base']} {x['total']} FP {x['fundusz_pracy']} | {r['delta_month']} | {r['delta_year']}")
     return 0
 
 

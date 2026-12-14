@@ -80,7 +80,7 @@ def test_vat_declaration_carryover_and_reverse_charge():
     assert f["P_38"] == D("276")            # 230 + 46
     assert f["P_48"] == D("219")            # 150 + 23 + 46
     assert r.to_pay == D("57") and r.carry_forward == D("0")
-    assert r.vat_ue == [{"part": "C", "vat_id": "DE123", "net_pln": D("5000.40")}]
+    assert r.vat_ue == [{"part": "E", "vat_id": "DE123", "net_pln": D("5000.40")}]
 
 
 def test_late_interest():

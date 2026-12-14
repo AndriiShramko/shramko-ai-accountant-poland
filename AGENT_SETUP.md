@@ -44,6 +44,7 @@ finance_status: /path/to/notes/Finance/Status.md   # status note generated from 
 # Read by the skills (the model reads this file), not by the engine:
 taxpayer_profile: /path/to/notes/Finance/Taxpayer profile.md   # tax form, VAT period, ZUS scheme, decisions
 finance_start_note: /path/to/notes/Finance/Start.md
+knowledge_search: python /path/to/notes-search.py   # command that searches the owner's own notes (clients, agreements, decisions); run before any verdict of error
 ```
 
 Environment variables that override or add to it:

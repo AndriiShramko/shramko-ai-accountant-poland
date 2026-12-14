@@ -4,7 +4,7 @@ description: "Пакет живому бухгалтеру и его замеч�
 metadata:
   owner: andrii
   status: active
-  version: "0.3.0"
+  version: "0.4.0"
   last_verified: "none"
   verify_result: "none"
   tested_models: "none"
@@ -32,11 +32,14 @@ In the first months every period is reviewed by a qualified person (doradca poda
 6. Update the skill canon in the repository, a line in `references/lessons.md` of that skill, and a line in the law journal in the vault when a rule changed.
 
 **Calibration against a professional's history**: recompute past months with the engine and tabulate the differences against the accountant's figures (field, ours, theirs, difference, hypothesis, status). An unexplained difference blocks «done». Example patterns: a constant offset → a manual deduction; health off by 9 % of social → a wrong health base.
+- The recompute is an engine run that writes a JSON file; every figure of the note points into it. Constants typed into a helper script are not a source.
+- Each difference becomes a finding in `<ledger_home>/<year>/findings.yaml` and passes `$KS findings check` (see /ksiegowy «Self-check before the owner»). Who is wrong is decided only after the owner's notes and the mail of that period were searched: an accountant or a client may have agreed something the documents do not show, and a refund may belong to the client who paid the tax.
+- The note to the owner says per finding: verdict, how sure and why, what the money means for him, and what is still open.
 
 **Stop rule**: two S1 remarks in one month, or the same S1 twice → the month is not closed by the agent alone; escalate to the owner with options.
 
 ## Check the result
-Each remark has an id and a closed fix, `$KS test -m regression` is green, and the calibration table has no unexplained line.
+Each remark has an id and a closed fix, `$KS test -m regression` is green, the calibration table has no unexplained line, and `$KS findings check` passes on the findings file.
 
 ## Pitfalls
 - The pack holds the owner's data: it goes only to the reviewer under a data processing agreement (RODO art. 28), never to the repository.

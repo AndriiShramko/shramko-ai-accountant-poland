@@ -3,7 +3,7 @@
 Shramko AI Accountant keeps the books of a Polish sole proprietorship (JDG). A wrong number here becomes a wrong tax payment, so these rules are hard. Setup: [AGENT_SETUP.md](AGENT_SETUP.md). Map: `shramko_ksiegowy/` engine, `rulebook/pl/` rules as data, `.claude/skills/ksiegowy*` skills, `scripts/` privacy gate, watcher and adapters, `tests/` (`python -m pytest -q`).
 
 ## Hard rules
-1. **Numbers come from code.** PIT, ZUS, VAT, interest, exchange rates, deadlines and XML are computed by `shramko_ksiegowy`. A model never computes, rounds or retypes an amount; a report quotes the engine output.
+1. **Numbers come from code.** PIT, ZUS, VAT, interest, exchange rates, deadlines and XML are computed by `shramko_ksiegowy`. A model never computes, rounds or retypes an amount; a report quotes the engine output. A comparison of two amounts is one engine output too, and a finding reaches the owner only through `python -m shramko_ksiegowy.findings check`.
 2. **Money is `Decimal`.** Never `float` for money or rates. Rounding goes through `shramko_ksiegowy/money.py`.
 3. **Rates and deadlines live in the rulebook**, not in code or prose. A rule changes only with a quote from the primary text (ELI PDF of the act, an official ZUS or Ministry of Finance table) and its link, a journal line and a test, per [docs/rulebook-policy.md](docs/rulebook-policy.md). A secondary source never overrides a record that rests on the statute. Where the text leaves room, the record goes to `open_questions`.
 4. **Invented data only** in tests, examples, docs, issues and commit messages: no real person, amount, NIP, PESEL, account, address or company. Build identifier-shaped test values at runtime (see `tests/test_privacy_scan.py`).

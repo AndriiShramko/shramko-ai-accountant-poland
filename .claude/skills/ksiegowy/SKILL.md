@@ -4,7 +4,7 @@ description: "Что платить и сдавать по JDG сейчас: ZUS
 metadata:
   owner: andrii
   status: active
-  version: "0.4.1"
+  version: "0.5.0"
   last_verified: "none"
   verify_result: "none"
   tested_models: "none"
@@ -18,6 +18,15 @@ Always:
 - Numbers come from the engine. A model never computes or retypes an amount.
 - The owner logs in and pays; the agent files. All portal work is queued; the owner is called once per site, logs in himself (password, Profil Zaufany, SMS code), and the agent does the rest there: reads balances, uploads, submits when the task asked for filing, saves the UPO. The agent never types credentials or moves money. E-mail stays a draft until he says «отправь» or «send».
 - Never ask for passwords, PESEL or authorising data in chat; he types them into the page or the secrets note.
+
+## Self-check before the owner
+The owner is not an accountant and will not catch a wrong verdict; the agent catches it before he reads the report.
+1. **One number, one engine output.** Each amount carries the command or engine file it came from. A comparison (now against next year, ours against the bureau) is one engine output (`$KS zus compare`, the recompute file), never two figures set side by side by hand. No command exists: add it with a test first; an ad hoc script with typed constants does not count.
+2. **History before a verdict.** Before calling anything an error (ours, the bureau's, a document's), search the owner's history for that period: his notes (`knowledge_search` in the config), the mail with the bureau, the mail with the counterparty, the decision journal. What was agreed, who paid what. Quote what was found, or write «nothing found» and where it was searched.
+3. **The gate.** Every finding goes into `findings.yaml` of the period and passes `$KS findings check <file>`: law, documents, other readings ruled out, history searched, who paid and who bears it, each amount re-run from its source, and for S1 an independent check. A finding that fails stays out of the report.
+4. **Independent check for S1.** One fresh agent gets the documents and the law, not our verdict, and tries to break it; its objections are checked before they are applied. Result `stands`, `changed` or `fell` goes into the finding.
+5. **A lesson is not a fix.** A miss is closed by a check in code or a step in a SKILL.md in the same commit; `lessons.md` only records it.
+6. **A letter is a set of claims.** Before a draft to the accountant, a client or an office is shown, each date, amount, invoice number, form name and statement about the relationship in it is checked against a source read in this task; the whole thread with that person is read first (an old notice or agreement changes the letter). A claim without a source is removed.
 
 ## When not to use
 - A known step: call it directly (table in step 6).

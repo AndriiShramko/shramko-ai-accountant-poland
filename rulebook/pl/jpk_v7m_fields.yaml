@@ -3,18 +3,21 @@
 # "broszura informacyjna dotycząca struktury JPK_VAT z deklaracją" of the Ministry of Finance.
 status: verified   # every P_xx / K_xx name exists in the official JPK_V7M(3) XSD (tests/test_jpk_v7m.py checks it); legal mapping per the MF brochure for periods from 1.02.2026
 schema: "JPK_V7M(3)"
+# vat_ue: the part of the VAT-UE(5) form (Dz.U. 2020 poz. 1138, https://eli.gov.pl/eli/DU/2020/1138/ogl/pol/pdf, p. 2):
+# «C. INFORMACJA O WEWNĄTRZWSPÓLNOTOWYCH DOSTAWACH TOWARÓW», «D. … NABYCIACH TOWARÓW»,
+# «E. INFORMACJA O WEWNĄTRZWSPÓLNOTOWYM ŚWIADCZENIU USŁUG». A and B are the place of filing and the taxpayer.
 sales:
   domestic_23: {net: P_19, vat: P_20}
   domestic_8:  {net: P_17, vat: P_18}
   domestic_5:  {net: P_15, vat: P_16}
   domestic_0:  {net: P_13}
   exempt:      {net: P_10}
-  services_eu_28b:        {net: [P_11, P_12], vat_ue: C}   # art. 28b to an EU business, also in VAT-UE part C
+  services_eu_28b:        {net: [P_11, P_12], vat_ue: E}   # art. 28b to an EU business, also in VAT-UE part E
   services_outside_pl:    {net: P_11}                      # art. 28b to non-EU business
-  wdt:                    {net: P_21, vat_ue: A}
+  wdt:                    {net: P_21, vat_ue: C}
   export_goods:           {net: P_22}
 reverse_charge_purchases:            # output VAT due by the buyer and, if deductible, the same amount as input VAT
-  wnt:                    {net: P_23, vat: P_24, input: [P_42, P_43], vat_ue: B}
+  wnt:                    {net: P_23, vat: P_24, input: [P_42, P_43], vat_ue: D}
   import_goods_33a:       {net: P_25, vat: P_26, input: [P_42, P_43]}
   import_services_non_eu: {net: P_27, vat: P_28, input: [P_42, P_43]}   # every import of services except the line below (e.g. US, UK)
   import_services_eu_28b: {net: P_29, vat: P_30, input: [P_42, P_43]}   # art. 28b services from a VAT taxpayer of another EU Member State

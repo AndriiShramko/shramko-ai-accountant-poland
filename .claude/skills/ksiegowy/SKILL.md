@@ -79,6 +79,8 @@ Filing gate, 3 days before each deadline: is the UPO for JPK_V7M and VAT-UE reco
 
 ## Owner involvement
 When a step needs the owner (bank, eZUS, e-Urząd Skarbowy, KSeF token, signature), open exactly that page and queue the rest. One page at a time.
+- The page goes in front of all windows (`.claude/tools/windows/front_login.ps1 -Url` or `-Front` in the owner's vault) and a screenshot proves it before the owner hears about it.
+- An approval in a phone app (bank basket, login) is one line: on the phone, which app, what and how much; plus one push. The bank request lives about 10 minutes: send it while the page is already in front of him, not into an empty room.
 
 ## Check the result
 The report is done when every amount has a source and a rule, `$KS rules period` was read, and the first line says either «ТРЕБУЕТ ВНИМАНИЯ» with the step or that nothing is due.

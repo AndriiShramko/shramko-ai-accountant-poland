@@ -158,6 +158,7 @@ SAID = [
     ("refund.tax_set_against note", "tax comes back without one", ("Wniosku o zwrot zwykle nie trzeba", "Usually no application", "зазвичай не потрібна", "обычно не нужно")),
     ("pit.revenue_day.done note", "December work, January invoice", ("przychód grudnia", "revenue of December", "виручка грудня", "выручка декабря")),
     ("vat.prepayment_day note", "VAT although no revenue yet", ("w PIT przychodu jeszcze nie ma", "no revenue in PIT yet", "в PIT виручки ще немає", "в PIT выручки ещё нет")),
+    ("refund.vat_days note", "no taxed sale, a longer wait", ("Bez żadnej opodatkowanej sprzedaży", "Without any taxed sale", "Без жодного оподаткованого продажу", "Без единой облагаемой продажи")),
     ("correct-an-invoice a", "outside KSeF only after the confirmation", ("po potwierdzeniu odbioru", "receipt is confirmed", "після підтвердження отримання", "после подтверждения получения")),
 ]
 

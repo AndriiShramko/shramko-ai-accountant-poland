@@ -1,6 +1,7 @@
 # Bills, announced changes and published acts whose day is still far: not in force, so not in the year files.
 # /ksiegowy-przepisy moves an item into <year>.yaml or law.yaml only after publication in Dziennik Ustaw.
-# The status text is a dated snapshot; `check` says where to look next.
+# The status text is a dated snapshot; `check` says where to look next. `due`: days on which the detector
+# (scripts/watch/detect_changes.py) reports the item once, unless `checked` is that day or later.
 items:
   - id: pit-scale-2027
     what: "New PIT scale from 1.01.2027: 12 % to 130 000 zł, 24 % to 150 000 zł, 32 % above; art. 30h 5 %; ryczałt limit and rate changes"
@@ -13,8 +14,9 @@ items:
   - id: zus-table-2027
     what: "ZUS table of contributions 2027 and the rates of wypadkowe and Fundusz Pracy"
     check: https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/skladki/wysokosc-skladek-na-ubezpieczenia-spoleczne
-    status: "not published on 28.12.2026; wypadkowe 1.67 stands until 31.03.2027 (half of 3.33, Dz.U. 2026 poz. 1773), Fundusz Pracy waits for the budget act 2027"
+    status: "not published on 28.12.2026; wypadkowe 1.67 stands until 31.03.2027 (half of 3.33, Dz.U. 2026 poz. 1773), Fundusz Pracy waits for the budget act 2027 (print 3150), sent to the President for signature on 21.12.2026"
     expected: "January 2027; a new regulation on wypadkowe may start on 1.04.2027"
+    due: [2027-01-11, 2027-04-01]
     then: "in 2027.yaml: the value and `verified` for zus.social_rates_percent.fundusz_pracy (both funds together), the row of 1.04.2027 for wypadkowe and the four of zus.monthly; the answer zus-2027 in kb/answers.yaml"
     checked: 2026-12-28
   - id: pit-threshold-2027
@@ -49,12 +51,13 @@ items:
     expected: "1.01.2028"
     then: "no record changes (sus.rws.* cite other paragraphs); the steps of the RWS skill do"
     checked: 2026-12-28
-  - id: postal-fee-2027
-    what: "Registered-letter fee behind the tax interest threshold (Ordynacja art. 54 §1 pkt 5)"
-    status: "the 8.70 zł value in the year files has status unverified"
-    expected: "postal tariff for 2027"
-    then: "set late_payment_interest.not_charged_up_to and its status from the tariff"
-    checked: 2026-11-06
+  - id: postal-fee-next
+    what: "A new tariff of Poczta Polska: the fee for treating a letter as registered, times three, is the threshold of tax interest (Ordynacja art. 54 §1 pkt 5)"
+    check: https://www.poczta-polska.pl/cenniki/
+    status: "2.90 zł in the tariff until 31.12.2026 and in the one from 1.01.2027, so 8.70 zł in both year files; Poczta Polska is the designated operator for 2026-2035 (UKE)"
+    expected: "no date; a tariff can change within a year"
+    then: "a new value of late_payment_interest.not_charged_up_to and its first day"
+    checked: 2026-12-28
   - id: ryczalt-limit-2028
     what: "Revenue limit of ryczałt in zł for 2028: 2 000 000 euro at the NBP average rate of the first working day of October 2027"
     check: https://api.nbp.pl/api/exchangerates/rates/a/eur/2027-10-01/

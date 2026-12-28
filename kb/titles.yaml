@@ -5,7 +5,8 @@
 # tests/test_kb.py: every rule and every year value has a title in four languages, no id is unknown, no value is forgotten.
 # The knowledge base of https://skills.flyreelstudio.eu is built from this file and the rulebook of one commit.
 
-topics: [vat-jpk, ksef, vat-ue, pit, zus, kpir, corrections, deadlines, parameters]
+topics: [vat-jpk, ksef, vat-ue, pit, zus, kpir, corrections, deadlines, parameters,
+         invoice-correction, suspension, unpaid-invoices, late, no-sales, oss, quarterly, refunds, revenue-day]
 
 # First words of `source` in law.yaml -> key of `sources` there, for the link. A rule whose quote stands in another text names it in `quote_in`.
 source_keys:
@@ -1851,7 +1852,7 @@ rules:
 
   # Correcting an invoice
   vat.correction.when:
-    topic: corrections
+    topic: invoice-correction
     title:
       pl: "Faktura korygująca: zmiana ceny lub VAT, zwrot towaru lub zapłaty, każda pomyłka"
       en: "A correcting invoice: a changed price or VAT, returned goods or money, any slip"
@@ -1863,7 +1864,7 @@ rules:
       uk: "Її виставляє продавець, також при помилці в адресі. Закон не називає помилок, які можна не виправляти. Покупець сам фактуру не виправляє: коригувальної ноти вже немає (art. 106k скасовано). Не потребує коригування файл, який KSeF відхилив, бо це не фактура: надсилають виправлений. Коли фактура правильна, а помилка лише в JPK_V7M, виправляють JPK: vat.jpk.correction_14d. Фактура в KSeF на чужий NIP покупця: Міністерство фінансів у своїх відповідях про KSeF каже виставити коригування до нуля і нову фактуру: https://ksef.podatki.gov.pl/pytania-i-odpowiedzi-ksef-20"
       ru: "Её выставляет продавец, в том числе при ошибке в адресе. Закон не называет ошибок, которые можно не исправлять. Покупатель сам фактуру не исправляет: корректирующей ноты больше нет (art. 106k отменён). Не требует корректировки файл, который KSeF отклонил, потому что это не фактура: отправляют исправленный. Когда фактура верна, а ошибка только в JPK_V7M, исправляют JPK: vat.jpk.correction_14d. Фактура в KSeF на чужой NIP покупателя: Министерство финансов в своих ответах о KSeF велит выставить корректировку до нуля и новую фактуру: https://ksef.podatki.gov.pl/pytania-i-odpowiedzi-ksef-20"
   vat.correction.in_ksef:
-    topic: corrections
+    topic: invoice-correction
     title:
       pl: "Korekta faktury z KSeF: także w KSeF, z numerem KSeF poprawianej faktury"
       en: "Correcting an invoice from KSeF: also in KSeF, with the KSeF number of that invoice"
@@ -1875,7 +1876,7 @@ rules:
       uk: "Так само, коли покупець приватна особа, а фактура була в KSeF. Можна скористатися режимом офлайн: ksef.offline_send_by. Для фактури, виставленої до KSeF, яка номера KSeF не має, цей номер не вказують. Хто має обов'язок KSeF і не користується ksef.outside_limit_2026, виставляє в KSeF і таке коригування для фірми (це прочитання art. 106ga ust. 1; Міністерство фінансів підтверджує, що система це дозволяє)."
       ru: "Так же, когда покупатель частное лицо, а фактура была в KSeF. Можно использовать режим офлайн: ksef.offline_send_by. Для фактуры, выставленной до KSeF, у которой номера KSeF нет, этот номер не указывают. У кого есть обязанность KSeF и кто не пользуется ksef.outside_limit_2026, выставляет в KSeF и такую корректировку для фирмы (это прочтение art. 106ga ust. 1; Министерство финансов подтверждает, что система это позволяет)."
   vat.correction.seller_less_ksef:
-    topic: corrections
+    topic: invoice-correction
     title:
       pl: "Korekta w dół w KSeF: sprzedawca zmniejsza VAT za okres, w którym ją wystawił"
       en: "A correction downwards in KSeF: the seller lowers VAT for the period when it was issued"
@@ -1887,7 +1888,7 @@ rules:
       uk: "При знижці, поверненні товару чи авансу і при завищеному VAT у фактурі (ust. 14). Підтвердження отримання не потрібне. Коригування, виставлене офлайн: період, у якому його надіслали до KSeF (ust. 13b і 13c)."
       ru: "При скидке, возврате товара или аванса и при завышенном VAT в фактуре (ust. 14). Подтверждение получения не нужно. Корректировка, выставленная офлайн: период, когда её отправили в KSeF (ust. 13b и 13c)."
   vat.correction.seller_less_outside:
-    topic: corrections
+    topic: invoice-correction
     title:
       pl: "Korekta w dół poza KSeF: okres, w którym przyszło potwierdzenie jej odbioru"
       en: "A correction downwards outside KSeF: the period when its receipt was confirmed"
@@ -1899,7 +1900,7 @@ rules:
       uk: "Наприклад, фактура для приватної особи. Підтвердження не потрібне, зокрема, для експорту, постачання товарів фірмам з ЄС, продажу, оподаткованого за кордоном, електрики, газу і телекомунікацій. Також коли спроба вручення задокументована, а з документів видно, що покупець знає умови коригування (ust. 15 pkt 6): тоді не раніше, ніж за період, у якому виконано обидві умови (ust. 15b)."
       ru: "Например, фактура для частного лица. Подтверждение не нужно, в частности, для экспорта, поставки товаров фирмам из ЕС, продаж, облагаемых за границей, электричества, газа и телекоммуникаций. Также когда попытка вручения подтверждена документами и из них видно, что покупатель знает условия корректировки (ust. 15 pkt 6): тогда не раньше, чем за период, в котором выполнены оба условия (ust. 15b)."
   vat.correction.seller_more:
-    topic: corrections
+    topic: invoice-correction
     title:
       pl: "Korekta w górę: sprzedawca zwiększa VAT za okres, w którym powstała jej przyczyna"
       en: "A correction upwards: the seller raises VAT for the period when its cause arose"
@@ -1911,7 +1912,7 @@ rules:
       uk: "Як цю норму зазвичай читають: ціна, підвищена пізніше, це період підвищення; сума, занижена від початку через помилку, це період продажу, тому виправляють JPK_V7M за той період і доплачують VAT з пенею. Для експорту і постачання товарів фірмам з ЄС не раніше періоду, у якому їх показали (ust. 18)."
       ru: "Как эту норму обычно читают: цена, повышенная позже, это период повышения; сумма, заниженная с самого начала по ошибке, это период продажи, поэтому исправляют JPK_V7M за тот период и доплачивают VAT с пеней. Для экспорта и поставки товаров фирмам из ЕС не раньше периода, в котором их показали (ust. 18)."
   vat.correction.buyer_less:
-    topic: corrections
+    topic: invoice-correction
     title:
       pl: "Korekta w dół u kupującego: mniej VAT do odliczenia w okresie jej otrzymania"
       en: "A correction downwards at the buyer: less input VAT in the period it was received"
@@ -1923,7 +1924,7 @@ rules:
       uk: "Коригування з KSeF вважають отриманим у день надання йому номера KSeF, навіть коли його ще ніхто не відкрив. Хто VAT з цієї фактури ще не відрахував, враховує коригування при відрахуванні. Коригування на збільшення дає право на відрахування найраніше в періоді отримання (ust. 10b). Послуга, куплена за кордоном: період, коли виникла причина зменшення (art. 29a ust. 15a)."
       ru: "Корректировку из KSeF считают полученной в день присвоения ей номера KSeF, даже если её ещё никто не открыл. Кто VAT из этой фактуры ещё не вычел, учитывает корректировку при вычете. Корректировка на увеличение даёт право на вычет не раньше периода её получения (ust. 10b). Услуга, купленная за границей: период, когда возникла причина уменьшения (art. 29a ust. 15a)."
   pit.correction.revenue:
-    topic: corrections
+    topic: invoice-correction
     title:
       pl: "Korekta przychodu w PIT: okres wystawienia korekty, a przy pomyłce okres sprzedaży"
       en: "Correcting revenue in PIT: the period of the correction, for a slip that of the sale"
@@ -1935,7 +1936,7 @@ rules:
       uk: "Знижка, повернення товару, пізніша зміна ціни: період виставлення коригування, а коли фактури не було, іншого документа, який підтверджує причину. Арифметична чи інша очевидна помилка: повертаються до періоду, у якому виручку показали. Коли виручки в періоді замало, решту додають до витрат (ust. 1n). Після закриття фірми чи переходу на ryczałt: останній період перед зміною (ust. 1p). Не стосується зобов'язань, за якими минула давність, і трансфертних цін (ust. 1o). На ryczałt період визначають так само, бо закон про ryczałt посилається на ту саму виручку (art. 6 ust. 1)."
       ru: "Скидка, возврат товара, изменение цены позже: период выставления корректировки, а когда фактуры не было, другого документа, который подтверждает причину. Арифметическая или другая очевидная ошибка: возвращаются к периоду, в котором выручку показали. Когда выручки в периоде мало, остаток прибавляют к расходам (ust. 1n). После закрытия фирмы или перехода на ryczałt: последний период перед изменением (ust. 1p). Не относится к обязательствам с истёкшей давностью и трансфертным ценам (ust. 1o). На ryczałt период определяют так же, потому что закон о ryczałt ссылается на ту же выручку (art. 6 ust. 1)."
   pit.correction.cost:
-    topic: corrections
+    topic: invoice-correction
     title:
       pl: "Korekta kosztu w PIT: okres otrzymania korekty, a przy pomyłce okres kosztu"
       en: "Correcting a cost in PIT: the period the correction came, for a slip that of the cost"
@@ -1949,7 +1950,7 @@ rules:
 
   # Suspending the business
   suspension.who:
-    topic: deadlines
+    topic: suspension
     title:
       pl: "Zawieszenie firmy: kto nie zatrudnia pracowników (są wyjątki)"
       en: "Suspending the business: whoever has no employees (there are exceptions)"
@@ -1961,7 +1962,7 @@ rules:
       uk: "Можна й тоді, коли всі працівники у відпустці по вагітності й пологах, батьківській, для догляду за дитиною або для опіки і ніхто з них не поєднує батьківську відпустку з роботою в цій фірмі. Норма говорить про працівників, а не про людей на umowa zlecenia. У цивільному товаристві призупиняють усі партнери."
       ru: "Можно и тогда, когда все работники в отпуске по беременности и родам, родительском, по уходу за ребёнком или для ухода за близкими и никто из них не совмещает родительский отпуск с работой в этой фирме. Норма говорит о работниках, а не о людях на umowa zlecenia. В гражданском товариществе приостанавливают все партнёры."
   suspension.shortest:
-    topic: deadlines
+    topic: suspension
     title:
       pl: "Najkrótsze zawieszenie firmy z CEIDG; najdłuższego ustawa nie wyznacza"
       en: "The shortest suspension of a business in CEIDG; the act sets no longest one"
@@ -1973,7 +1974,7 @@ rules:
       uk: "Виняток: повний лютий, хоч він і коротший. Призупиняють на визначений або невизначений час. Окремий порядок на час особистого догляду за дитиною має свої умови та межі: закон про систему соціального страхування, art. 36aa."
       ru: "Исключение: полный февраль, хотя он короче. Приостанавливают на определённое или неопределённое время. Отдельный порядок на время личного ухода за ребёнком имеет свои условия и пределы: закон о системе социального страхования, art. 36aa."
   suspension.start_and_end:
-    topic: deadlines
+    topic: suspension
     quote_in: PP
     title:
       pl: "Zawieszenie działa od dnia wpisanego we wniosku do CEIDG do dnia wznowienia"
@@ -1986,7 +1987,7 @@ rules:
       uk: "Перший день може бути раніший, ніж день подання заяви: так пише урядовий портал https://www.biznes.gov.pl/pl/portal/00141, а закон забороняє це лише фірмам із KRS (art. 24 ust. 3). Але від цього дня фірма має справді не працювати (прочитання art. 25 ust. 1). Коли в заяві вказано останній день призупинення, CEIDG сама вписує відновлення з наступного дня, хіба що підприємець подасть заяву про відновлення з іншим днем. Коли його не вказано, відновлення вписують за заявою підприємця."
       ru: "Первый день может быть раньше дня подачи заявления: так пишет правительственный портал https://www.biznes.gov.pl/pl/portal/00141, а закон запрещает это только фирмам из KRS (art. 24 ust. 3). Но с этого дня фирма должна действительно не работать (прочтение art. 25 ust. 1). Когда в заявлении указан последний день приостановки, CEIDG сама вносит возобновление со следующего дня, если предприниматель не подаст заявление о возобновлении с другим днём. Когда он не указан, возобновление вносят по заявлению предпринимателя."
   suspension.allowed:
-    topic: deadlines
+    topic: suspension
     title:
       pl: "W zawieszeniu nie sprzedajesz; stare należności wolno odebrać, stare długi trzeba płacić"
       en: "While suspended: no new sales; old receivables may come in, old debts must be paid"
@@ -1998,7 +1999,7 @@ rules:
       uk: "Йдеться про суми з часу до призупинення. Можна також продати власні основні засоби й обладнання, захищати джерело виручки, розривати попередні договори і мати фінансову виручку. Обов'язки, встановлені законом, треба виконувати, а перевірка можлива. Нова послуга чи новий продаж заборонені."
       ru: "Речь о суммах, возникших до приостановки. Можно также продать свои основные средства и оборудование, защищать источник выручки, расторгать прежние договоры и иметь финансовую выручку. Обязанности, установленные законом, надо выполнять, а проверка возможна. Новая услуга или новая продажа запрещены."
   suspension.zus:
-    topic: zus
+    topic: suspension
     title:
       pl: "Zawieszona firma: bez składek społecznych i bez DRA za okres zawieszenia"
       en: "A suspended business: no social contributions and no DRA for the suspended time"
@@ -2010,7 +2011,7 @@ rules:
       uk: "Без DRA, коли людина платить ZUS лише за себе. Пенсійні внески і внески на випадок інвалідності можна платити добровільно, на випадок хвороби й від нещасних випадків не можна. Місяць, призупинений лише частково: suspension.zus_part_month. Стартової пільги і пільгових внесків призупинення не подовжує, їхні місяці йдуть далі, як пише урядовий портал: https://www.biznes.gov.pl/pl/portal/00285 (стартова пільга) і https://www.biznes.gov.pl/pl/portal/00286 (пільгові внески)."
       ru: "Без DRA, когда человек платит ZUS только за себя. Пенсионные взносы и взносы на случай инвалидности можно платить добровольно, на случай болезни и от несчастных случаев нельзя. Месяц, приостановленный только частично: suspension.zus_part_month. Стартовую льготу и льготные взносы приостановка не продлевает, их месяцы идут дальше, как пишет правительственный портал: https://www.biznes.gov.pl/pl/portal/00285 (стартовая льгота) и https://www.biznes.gov.pl/pl/portal/00286 (льготные взносы)."
   suspension.zus_part_month:
-    topic: zus
+    topic: suspension
     quote_in: SUS
     title:
       pl: "Miesiąc zawieszony w części: składki społeczne za dni pracy firmy, zdrowotna cała"
@@ -2023,7 +2024,7 @@ rules:
       uk: "До днів роботи зменшують найнижчу базу соціальних внесків; хто декларує вищу базу, платить від задекларованої суми (прочитання art. 18 ust. 9). Медичний внесок місячний і неподільний, тому досить одного дня роботи в місяці, щоб він був належний. Хто призупиняє фірму з першого дня місяця на весь місяць, за цей місяць його не платить зовсім."
       ru: "До дней работы уменьшают самую низкую базу социальных взносов; кто декларирует базу выше, платит с задекларированной суммы (прочтение art. 18 ust. 9). Медицинский взнос месячный и неделимый, поэтому достаточно одного дня работы в месяце, чтобы он был положен. Кто приостанавливает фирму с первого дня месяца на весь месяц, за этот месяц его не платит вовсе."
   suspension.health_cover:
-    topic: zus
+    topic: suspension
     title:
       pl: "Leczenie z NFZ po zawieszeniu firmy: tyle dni trwa jeszcze prawo do świadczeń"
       en: "Public health care after suspending the business: how many days it still lasts"
@@ -2035,7 +2036,7 @@ rules:
       uk: "Стосується людини без іншої підстави для страхування. Інша підстава це, наприклад, трудовий договір, реєстрація членом сім'ї через чоловіка чи дружину, статус безробітного або добровільний договір з NFZ."
       ru: "Относится к человеку без другого основания для страхования. Другое основание это, например, трудовой договор, регистрация членом семьи через супруга, статус безработного или добровольный договор с NFZ."
   suspension.vat_return:
-    topic: vat-jpk
+    topic: suspension
     title:
       pl: "JPK_V7M przy zawieszeniu: nie za okresy zawieszone w całości, z wyjątkami"
       en: "JPK_V7M while suspended: not for periods suspended in full, with exceptions"
@@ -2047,7 +2048,7 @@ rules:
       uk: "Файл усе одно потрібен за період, призупинений лише частково (при квартальному розрахунку за квартал), за купівлю послуг чи товарів з-за кордону, з яких VAT розраховує покупець, наприклад підписку, за яку платять далі, за продаж обладнання, а також коли треба виправити відрахований VAT."
       ru: "Файл всё равно нужен за период, приостановленный только частично (при квартальном расчёте за квартал), за покупку услуг или товаров из-за границы, по которым VAT рассчитывает покупатель, например подписку, которую продолжают оплачивать, за продажу оборудования, а также когда надо исправить вычтенный VAT."
   suspension.vat_register:
-    topic: vat-jpk
+    topic: suspension
     title:
       pl: "Od ilu miesięcy zawieszenia urząd wykreśla firmę z rejestru VAT"
       en: "From how many months of suspension the office strikes the business off the VAT register"
@@ -2059,7 +2060,7 @@ rules:
       uk: "Рахують місяці поспіль. Після відновлення фірма повертається до реєстру сама, з тим самим статусом, без нового VAT-R; перед першою фактурою варто перевірити це в білому списку. Хто попри призупинення виконуватиме оподатковувані операції, повідомляє податкову заздалегідь і вказує період, і тоді залишається в реєстрі на цей період. Від 1.01.2027 період вказують датами."
       ru: "Считают месяцы подряд. После возобновления фирма возвращается в реестр сама, с тем же статусом, без нового VAT-R; перед первой фактурой стоит проверить это в белом списке. Кто, несмотря на приостановку, будет выполнять облагаемые операции, сообщает налоговой заранее и указывает период, и тогда остаётся в реестре на этот период. С 1.01.2027 период указывают датами."
   suspension.pit_advances:
-    topic: pit
+    topic: suspension
     quote_in: PIT
     title:
       pl: "Zaliczek na PIT i ryczałtu nie wpłaca się za okres zawieszenia firmy"
@@ -2072,7 +2073,7 @@ rules:
       uk: "Річну декларацію подають як завжди, також за рік, призупинений повністю. Дохід за час призупинення, наприклад від продажу обладнання, входить у розрахунок після відновлення або в річну декларацію. Аванс за місяць перед призупиненням усе одно належний."
       ru: "Годовую декларацию подают как обычно, в том числе за год, приостановленный целиком. Доход за время приостановки, например от продажи оборудования, входит в расчёт после возобновления или в годовую декларацию. Аванс за месяц перед приостановкой всё равно надо заплатить."
   suspension.depreciation:
-    topic: pit
+    topic: suspension
     title:
       pl: "Rzeczy nieużywanych przez zawieszenie nie amortyzuje się od następnego miesiąca"
       en: "Things not used because of the suspension: no depreciation from the next month"
@@ -2084,7 +2085,7 @@ rules:
       uk: "Стосується активів, якими не користуються внаслідок призупинення. Після відновлення амортизацію продовжують, як пише урядовий портал: https://www.biznes.gov.pl/pl/portal/00141."
       ru: "Относится к активам, которыми не пользуются вследствие приостановки. После возобновления амортизацию продолжают, как пишет правительственный портал: https://www.biznes.gov.pl/pl/portal/00141."
   suspension.resume_zus:
-    topic: zus
+    topic: suspension
     title:
       pl: "Wznowienie firmy: zwykle bez ponownego zgłoszenia do ubezpieczeń społecznych"
       en: "Resuming the business: usually no new registration for social insurance"
@@ -2098,7 +2099,7 @@ rules:
 
   # A client who does not pay: bad debt relief (ulga na złe długi)
   vat.bad_debt.seller_days:
-    topic: vat-jpk
+    topic: unpaid-invoices
     title:
       pl: "Klient nie płaci: po ilu dniach od terminu płatności sprzedawca może odzyskać VAT"
       en: "A client does not pay: days after the due date before the seller may take VAT back"
@@ -2110,7 +2111,7 @@ rules:
       uk: "Це право, а не обов'язок. VAT зменшують у JPK_V7M за період, у якому минув цей час, якщо до дня надсилання файлу ніхто не заплатив і вимогу не продали. Коли заплатили частину, коригування стосується решти. Для продажу в Польщі. Умови: vat.bad_debt.seller_conditions."
       ru: "Это право, а не обязанность. VAT уменьшают в JPK_V7M за период, в котором прошло это время, если до дня отправки файла никто не заплатил и требование не продали. Когда заплатили часть, корректировка касается остатка. Для продаж в Польше. Условия: vat.bad_debt.seller_conditions."
   vat.bad_debt.seller_conditions:
-    topic: vat-jpk
+    topic: unpaid-invoices
     title:
       pl: "Ulga na złe długi w VAT: przez ile lat od końca roku wystawienia faktury"
       en: "Bad debt relief in VAT: for how many years from the end of the year of the invoice"
@@ -2122,7 +2123,7 @@ rules:
       uk: "За день до надсилання декларації продавець має бути активним платником VAT. Коли покупець ним не є, наприклад приватна особа чи фірма, звільнена від VAT, потрібне ще одне з трьох: остаточне рішення суду і передача на примусове стягнення, запис у загальнопольському реєстрі боргів або споживче банкрутство боржника."
       ru: "За день до отправки декларации продавец должен быть активным плательщиком VAT. Когда покупатель им не является, например частное лицо или фирма, освобождённая от VAT, нужно ещё одно из трёх: вступившее в силу решение суда и передача на принудительное взыскание, запись в общенациональном реестре долгов или потребительское банкротство должника."
   vat.bad_debt.paid_later:
-    topic: vat-jpk
+    topic: unpaid-invoices
     title:
       pl: "Klient zapłacił po uldze na złe długi: VAT trzeba znowu wykazać, w okresie zapłaty"
       en: "The client paid after the bad debt relief: the VAT is due again"
@@ -2134,7 +2135,7 @@ rules:
       uk: "Вирішує період, у якому клієнт заплатив. Так само при продажу вимоги, наприклад колекторській фірмі. Оплата частини: VAT з цієї частини."
       ru: "Решает период, в котором клиент заплатил. Так же при продаже требования, например коллекторской фирме. Оплата части: VAT с этой части."
   vat.bad_debt.small_taxpayer_cash_2027:
-    topic: vat-jpk
+    topic: unpaid-invoices
     title:
       pl: "Ulga na złe długi przy metodzie kasowej VAT: nie przed powstaniem obowiązku podatkowego"
       en: "Bad debt relief on the VAT cash method: not before the tax point arises"
@@ -2146,7 +2147,7 @@ rules:
       uk: "Стосується малих платників, які обрали касовий метод у VAT і продають також покупцям без статусу активного платника VAT."
       ru: "Относится к малым плательщикам, которые выбрали кассовый метод в VAT и продают также покупателям без статуса активного плательщика VAT."
   vat.bad_debt.buyer_days:
-    topic: vat-jpk
+    topic: unpaid-invoices
     title:
       pl: "Ty nie zapłaciłeś faktury: po ilu dniach od terminu oddaje się odliczony VAT"
       en: "You did not pay an invoice: days after the due date when deducted VAT is given back"
@@ -2158,7 +2159,7 @@ rules:
       uk: "Це обов'язок, також коли продавець пільгою не користується. Його немає, якщо заплатиш до останнього дня періоду, у якому минув цей час. Коли заплачено частину, стосується решти. Після оплати відраховуєш VAT знову, у періоді оплати. Для покупок у Польщі, з яких VAT відрахували."
       ru: "Это обязанность, в том числе когда продавец льготой не пользуется. Её нет, если заплатишь до последнего дня периода, в котором прошло это время. Когда заплачена часть, касается остатка. После оплаты вычитаешь VAT снова, в периоде оплаты. Для покупок в Польше, с которых VAT вычли."
   pit.bad_debt.seller_days:
-    topic: pit
+    topic: unpaid-invoices
     title:
       pl: "Klient nie płaci: po ilu dniach od terminu płatności można obniżyć podstawę PIT"
       en: "A client does not pay: days after the due date before the PIT base may be lowered"
@@ -2170,7 +2171,7 @@ rules:
       uk: "У декларації за рік, у якому минув цей час, якщо до дня її подання ніхто не заплатив і вимогу не продали. При збитку його можна збільшити. Коли база замала, решту відраховують у наступні 3 роки. Клієнт заплатив пізніше: сума повертається до бази в році оплати. Уже протягом року: pit.bad_debt.advances. Умови: pit.bad_debt.conditions."
       ru: "В декларации за год, в котором прошло это время, если до дня её подачи никто не заплатил и требование не продали. При убытке его можно увеличить. Когда база мала, остаток вычитают в следующие 3 года. Клиент заплатил позже: сумма возвращается в базу в году оплаты. Уже в течение года: pit.bad_debt.advances. Условия: pit.bad_debt.conditions."
   pit.bad_debt.advances:
-    topic: pit
+    topic: unpaid-invoices
     title:
       pl: "Ulga na złe długi już w zaliczce na PIT: od okresu, w którym minęło 90 dni"
       en: "Bad debt relief already in the PIT advance: from the period in which 90 days passed"
@@ -2182,7 +2183,7 @@ rules:
       uk: "Кредитор може так зменшити дохід для авансу, якщо до дня його сплати ніхто не заплатив. Боржник мусить збільшити дохід на неоплачені витрати, якщо до дня сплати авансу сам їх не оплатив, а після оплати зменшує його назад."
       ru: "Кредитор может так уменьшить доход для аванса, если до дня его уплаты никто не заплатил. Должник обязан увеличить доход на неоплаченный расход, если до дня уплаты аванса сам его не оплатил, а после оплаты уменьшает его обратно."
   pit.bad_debt.conditions:
-    topic: pit
+    topic: unpaid-invoices
     title:
       pl: "Ulga na złe długi w PIT: przez ile lat od końca roku faktury lub umowy"
       en: "PIT bad debt relief: how many years from the end of the year of the invoice or contract"
@@ -2194,7 +2195,7 @@ rules:
       uk: "Вирішує рік пізнішої з двох дат: фактури або договору. Лише між фірмами, дохід яких оподатковують у Польщі: не при продажу приватній особі чи пов'язаній фірмі і не тоді, коли боржник у банкрутстві, реструктуризації чи ліквідації. Не стосується сум, які за касовим PIT рахують у день оплати, бо вони виручкою ще не були."
       ru: "Решает год более поздней из двух дат: фактуры или договора. Только между фирмами, доход которых облагается в Польше: не при продаже частному лицу или связанной фирме и не когда должник в банкротстве, реструктуризации или ликвидации. Не относится к суммам, которые по кассовому PIT учитывают в день оплаты, потому что выручкой они ещё не были."
   pit.bad_debt.buyer:
-    topic: pit
+    topic: unpaid-invoices
     title:
       pl: "Ty nie zapłaciłeś faktury: niezapłacony koszt zwiększa podstawę PIT po 90 dniach"
       en: "You did not pay an invoice: the unpaid cost raises the PIT base after 90 days"
@@ -2206,7 +2207,7 @@ rules:
       uk: "Це обов'язок між фірмами, у декларації за рік, у якому минув цей час, якщо до дня її подання витрати досі не оплачені. При збитку зменшують збиток, а перевищення збільшує базу (ust. 2 pkt 2 і ust. 4). Після оплати базу зменшують у році оплати. Умови ті самі, що й у кредитора: pit.bad_debt.conditions."
       ru: "Это обязанность между фирмами, в декларации за год, в котором прошло это время, если до дня её подачи расход всё ещё не оплачен. При убытке уменьшают убыток, а превышение увеличивает базу (ust. 2 pkt 2 и ust. 4). После оплаты базу уменьшают в году оплаты. Условия те же, что у кредитора: pit.bad_debt.conditions."
   pit.bad_debt.ryczalt:
-    topic: pit
+    topic: unpaid-invoices
     title:
       pl: "Ryczałt i klient, który nie płaci: po 90 dniach można zmniejszyć przychód"
       en: "Ryczałt and a client who does not pay: after 90 days the revenue may be lowered"
@@ -2220,7 +2221,7 @@ rules:
 
   # Late papers and late payments
   ordynacja.interest_self_counted:
-    topic: corrections
+    topic: late
     title:
       pl: "Spóźniona zapłata podatku: odsetki liczy się samemu, od dnia po terminie"
       en: "Tax paid late: one counts the interest oneself, from the day after the due date"
@@ -2232,7 +2233,7 @@ rules:
       uk: "Її сплачують разом із податком, не чекаючи листа з податкової. Ставка залежить від дня: interest_rates у реєстрі. Дрібну пеню не нараховують: ordynacja.interest_threshold_tax. Для ZUS правила ті самі, поріг інший (sus.interest_threshold), а зниженої ставки немає (sus.no_art_56a)."
       ru: "Её платят вместе с налогом, не дожидаясь письма из налоговой. Ставка зависит от дня: interest_rates в реестре. Мелкую пеню не начисляют: ordynacja.interest_threshold_tax. Для ZUS правила те же, порог другой (sus.interest_threshold), а сниженной ставки нет (sus.no_art_56a)."
   ordynacja.paid_on:
-    topic: deadlines
+    topic: late
     title:
       pl: "Przelew podatku jest w terminie, gdy rachunek obciążono najpóźniej ostatniego dnia"
       en: "A tax transfer is on time when the account was charged by the last day of the term"
@@ -2244,7 +2245,7 @@ rules:
       uk: "При рахунку в Польщі день, коли гроші дійшли до податкової, не враховують. Переказ, доручений увечері, банк може виконати наступного дня: вирішує день списання. Картка чи інший платіжний інструмент: день підтвердження авторизації. Рахунок у закордонному банку чи платіжній установі без відділення в Польщі: день доручення, але коли гроші прийдуть пізніше, ніж дозволяє закон про платіжні послуги, день надходження до податкової (§ 1a)."
       ru: "При счёте в Польше день, когда деньги дошли до налоговой, не учитывают. Перевод, заданный вечером, банк может выполнить на следующий день: решает день списания. Карта или другой платёжный инструмент: день подтверждения авторизации. Счёт в заграничном банке или платёжной организации без отделения в Польше: день поручения, но когда деньги придут позже, чем позволяет закон о платёжных услугах, день поступления в налоговую (§ 1a)."
   ordynacja.part_payment:
-    topic: corrections
+    topic: late
     title:
       pl: "Spóźniony podatek zapłacony bez odsetek: urząd dzieli wpłatę na podatek i odsetki"
       en: "Late tax paid without the interest: the office splits the payment between the two"
@@ -2256,7 +2257,7 @@ rules:
       uk: "Тоді частина податку лишається несплаченою і пеня на неї йде далі, тому краще одразу сплатити все разом із пенею."
       ru: "Тогда часть налога остаётся неуплаченной и пеня на неё идёт дальше, поэтому лучше сразу заплатить всё вместе с пеней."
   ordynacja.instalments:
-    topic: corrections
+    topic: late
     title:
       pl: "Nie ma z czego zapłacić podatku: można prosić urząd o raty albo późniejszy termin"
       en: "No money for the tax: one may ask the office for instalments or a later date"
@@ -2268,7 +2269,7 @@ rules:
       uk: "Податкова може погодитися, але не зобов'язана; треба описати вагому причину. Підприємцеві податкова дає цю пільгу за правилами державної допомоги, наприклад як допомогу de minimis (art. 67b). До податків державного бюджету додають пролонгаційну плату за зниженою ставкою пені, хіба що причиною було стихійне лихо чи нещасний випадок (art. 57). ZUS має власну розстрочку, у формі договору: sus.instalments."
       ru: "Налоговая может согласиться, но не обязана; надо описать важную причину. Предпринимателю налоговая даёт эту льготу по правилам о государственной помощи, например как помощь de minimis (art. 67b). К налогам государственного бюджета прибавляют пролонгационную плату по сниженной ставке пени, если только причиной не были стихийное бедствие или несчастный случай (art. 57). У ZUS своя рассрочка, в форме договора: sus.instalments."
   sus.instalments:
-    topic: zus
+    topic: late
     title:
       pl: "Zaległe składki ZUS: raty lub późniejszy termin na wniosek, w formie umowy"
       en: "Overdue ZUS contributions: instalments or a later date on application, by a contract"
@@ -2280,7 +2281,7 @@ rules:
       uk: "ZUS може погодитися, але не зобов'язаний. Коли ZUS дає розстрочку, пеню на ці внески не нараховують з наступного дня після надходження заяви, натомість додають пролонгаційну плату; після відмови пеня йде без перерви (прочитання ust. 2). Внесок розстрочки не сплачено вчасно: увесь залишок стає належним одразу, з пенею (ust. 3)."
       ru: "ZUS может согласиться, но не обязан. Когда ZUS даёт рассрочку, пеню на эти взносы не начисляют со дня после поступления заявления, зато прибавляют пролонгационную плату; после отказа пеня идёт без перерыва (прочтение ust. 2). Платёж рассрочки не внесён вовремя: весь остаток становится подлежащим уплате сразу, с пеней (ust. 3)."
   kks.czynny_zal_how:
-    topic: corrections
+    topic: late
     title:
       pl: "Czynny żal: samemu zgłosić spóźnienie, na piśmie, ustnie lub w e-Urzędzie Skarbowym"
       en: "Letter of regret (czynny żal): report the delay oneself, on paper, orally or online"
@@ -2292,7 +2293,7 @@ rules:
       uk: "Пишуть, чого не зробили, чому і що це вже надолужили. Нестачу податку треба сплатити. Звільняє від покарання, не від пені. Діє, доки податкова сама не задокументувала справу (kks.czynny_zal_ineffective), тому найкраще подати його того самого дня, що й прострочений файл. При самому виправленні зазвичай не потрібен: kks.correction_protection."
       ru: "Пишут, чего не сделали, почему и что это уже наверстали. Недостающий налог надо заплатить. Освобождает от наказания, не от пени. Действует, пока налоговая сама не задокументировала дело (kks.czynny_zal_ineffective), поэтому лучше подать его в тот же день, что и просроченный файл. При одном исправлении обычно не нужен: kks.correction_protection."
   kks.jpk_late:
-    topic: corrections
+    topic: late
     title:
       pl: "Ewidencja JPK wysłana po terminie albo z wadami: wykroczenie skarbowe"
       en: "JPK records sent late or with defects: a petty fiscal offence"
@@ -2304,7 +2305,7 @@ rules:
       uk: "Зовсім не надіслати реєстр або надіслати неправдивий це тяжче: штраф до 240 денних ставок, а дрібне порушення лише в менш значному випадку (§ 1 і 2). Надсилання простроченого файлу разом із czynny żal захищає від покарання: kks.czynny_zal_how. Межі штрафу: kks.fine_range."
       ru: "Вовсе не отправить реестр или отправить недостоверный это тяжелее: штраф до 240 дневных ставок, а мелкое нарушение только в менее значительном случае (§ 1 и 2). Отправка просроченного файла вместе с czynny żal защищает от наказания: kks.czynny_zal_how. Пределы штрафа: kks.fine_range."
   kks.return_late:
-    topic: corrections
+    topic: late
     title:
       pl: "Deklaracja podatkowa złożona po terminie: wykroczenie skarbowe"
       en: "A tax return filed late: a petty fiscal offence"
@@ -2316,7 +2317,7 @@ rules:
       uk: "Наприклад, річна декларація і частина JPK_V7M, яка є декларацією. Czynny żal, поданий разом із простроченою декларацією, захищає від покарання: kks.czynny_zal_how."
       ru: "Например, годовая декларация и часть JPK_V7M, которая является декларацией. Czynny żal, поданный вместе с просроченной декларацией, защищает от наказания: kks.czynny_zal_how."
   kks.payment_late:
-    topic: corrections
+    topic: late
     title:
       pl: "Własny podatek zapłacony po terminie: karalne jest dopiero uporczywe niepłacenie"
       en: "One's own tax paid late: only persistent non-payment can be fined"
@@ -2328,7 +2329,7 @@ rules:
       uk: "Одне запізнення, надолужене з пенею, це зазвичай справа самої пені; закон не каже, від скількох разів несплата вперта. Суд може не призначати покарання, коли весь податок сплатили до початку провадження. Інакше з податком, утриманим із працівників і виконавців за umowa zlecenia: за несплату його вчасно можуть покарати й першого разу (art. 77)."
       ru: "Одно опоздание, наверстанное с пеней, это обычно дело одной пени; закон не говорит, со скольких раз неуплата упорная. Суд может не назначать наказание, когда весь налог уплатили до начала производства. Иначе с налогом, удержанным с работников и исполнителей по umowa zlecenia: за неуплату его в срок могут наказать и в первый раз (art. 77)."
   kks.fine_range:
-    topic: corrections
+    topic: late
     title:
       pl: "Grzywna za wykroczenie skarbowe: granice liczone od minimalnego wynagrodzenia"
       en: "The fine for a petty fiscal offence: limits counted from the minimum wage"
@@ -2342,7 +2343,7 @@ rules:
 
   # A month without sales
   vat.declaration.zero:
-    topic: vat-jpk
+    topic: no-sales
     title:
       pl: "Miesiąc bez sprzedaży i zakupów: czynny podatnik VAT wysyła zerowy JPK_V7M"
       en: "A month without sales or purchases: an active VAT payer sends a zero JPK_V7M"
@@ -2354,7 +2355,7 @@ rules:
       uk: "Так пише Міністерство фінансів; декларація належить за кожен місяць (закон про VAT, art. 99 ust. 1). Коли були покупки, файл не нульовий. Виняток: місяць, призупинений повністю, suspension.vat_return."
       ru: "Так пишет Министерство финансов; декларация положена за каждый месяц (закон о VAT, art. 99 ust. 1). Когда были покупки, файл не нулевой. Исключение: месяц, приостановленный целиком, suspension.vat_return."
   vat.declaration.exempt_seller:
-    topic: vat-jpk
+    topic: no-sales
     title:
       pl: "Firma zwolniona z VAT nie wysyła JPK_V7M (są wyjątki)"
       en: "A business exempt from VAT sends no JPK_V7M (there are exceptions)"
@@ -2366,7 +2367,7 @@ rules:
       uk: "Винятки: повернення VAT, виправлення раніше відрахованого VAT і пільга на безнадійні борги з часу, коли фірма була активним платником. Хто купує послуги з-за кордону або товари, з яких VAT розраховує покупець, подає за такий місяць окрему декларацію VAT до 25 числа наступного місяця і платить VAT (ust. 9); так само при купівлі товарів з ЄС понад ліміт або після вибору їх оподаткування (ust. 8). У місяці без такої покупки цієї декларації немає."
       ru: "Исключения: возврат VAT, исправление ранее вычтенного VAT и льгота на безнадёжные долги с того времени, когда фирма была активным плательщиком. Кто покупает услуги из-за границы или товары, с которых VAT рассчитывает покупатель, подаёт за такой месяц отдельную декларацию VAT до 25 числа следующего месяца и платит VAT (ust. 9); так же при покупке товаров из ЕС сверх лимита или после выбора их налогообложения (ust. 8). В месяце без такой покупки этой декларации нет."
   pit.advance_up_to_1000:
-    topic: pit
+    topic: no-sales
     title:
       pl: "Zaliczka na PIT: do jakiej kwoty można jej jeszcze nie wpłacać"
       en: "PIT advance: up to what amount it need not be paid yet"
@@ -2378,7 +2379,7 @@ rules:
       uk: "Рахують податок від початку року мінус уже сплачені аванси. Коли різниця перевищить цю суму, сплачують усю. У місяці без доходу нового податку зазвичай немає, тож немає й авансу; форми для авансу не надсилають. Не стосується спрощених авансів (pit.advance_simplified) і ryczałt."
       ru: "Считают налог с начала года минус уже уплаченные авансы. Когда разница превысит эту сумму, платят всю. В месяце без дохода нового налога обычно нет, значит, нет и аванса; формы для аванса не отправляют. Не относится к упрощённым авансам (pit.advance_simplified) и ryczałt."
   pit.advance_simplified:
-    topic: pit
+    topic: no-sales
     title:
       pl: "Zaliczki uproszczone na PIT: stała kwota co miesiąc, także bez sprzedaży"
       en: "Simplified PIT advances: a fixed amount every month, also without any sales"
@@ -2390,7 +2391,7 @@ rules:
       uk: "Їх рахують від доходу з попередньої річної декларації, тому слабкий місяць їх не зменшує. Обирають їх на цілий рік. Не можна в перший і другий рік фірми (ust. 6e), а також коли ні декларація, подана рік тому, ні подана два роки тому не показує доходу фірми понад 30 000 zł (це 3600 zł, поділені на 12%). При лінійному податку аванс можна зменшити на 19% сплаченого медичного внеску (ust. 6j). Під час призупинення їх немає: suspension.pit_advances."
       ru: "Их считают от дохода из прежней годовой декларации, поэтому слабый месяц их не уменьшает. Выбирают их на весь год. Нельзя в первый и второй год фирмы (ust. 6e), а также когда ни декларация, поданная год назад, ни поданная два года назад не показывает дохода фирмы больше 30 000 zł (это 3600 zł, разделённые на 12%). При линейном налоге аванс можно уменьшить на 19% уплаченного медицинского взноса (ust. 6j). Во время приостановки их нет: suspension.pit_advances."
   sus.dra_every_month:
-    topic: zus
+    topic: no-sales
     title:
       pl: "ZUS za miesiąc bez sprzedaży: DRA i składki jak co miesiąc"
       en: "ZUS for a month without sales: DRA and contributions as in any other month"
@@ -2404,7 +2405,7 @@ rules:
 
   # Selling to consumers in other EU countries: the limit and OSS
   oss.limit:
-    topic: vat-ue
+    topic: oss
     title:
       pl: "Sprzedaż osobom prywatnym w innych krajach UE: do jakiej kwoty wystarcza polski VAT"
       en: "Sales to private persons in other EU countries: up to what amount Polish VAT is enough"
@@ -2416,7 +2417,7 @@ rules:
       uk: "Одна сума на рік без VAT, спільна для всіх країн ЄС разом, її рахують і за попередній рік. До неї входять лише надіслані товари та електронні, телекомунікаційні й мовленнєві послуги: oss.which_sales. Хто має в іншій країні ЄС постійне місце діяльності, цим лімітом не користується. Звільнений від VAT у Польщі нижче ліміту його не додає, але цей продаж входить до ліміту його звільнення."
       ru: "Одна сумма на год без VAT, общая для всех стран ЕС вместе, её считают и за прошлый год. В неё входят только отправленные товары и электронные, телекоммуникационные и вещательные услуги: oss.which_sales. У кого в другой стране ЕС есть постоянное место деятельности, тот этим лимитом не пользуется. Освобождённый от VAT в Польше ниже лимита его не добавляет, но эти продажи входят в лимит его освобождения."
   oss.limit_goods_from_poland_2027:
-    topic: vat-ue
+    topic: oss
     title:
       pl: "Limit sprzedaży do UE od 2027 r.: z towarów liczą się tylko te wysłane z Polski"
       en: "The limit for sales to the EU from 2027: of goods, only those sent from Poland count"
@@ -2428,7 +2429,7 @@ rules:
       uk: "Товар, надісланий приватній особі зі складу в іншій країні ЄС, лімітом не користується і до нього не входить: VAT належить у країні, куди він прямує, від першої одиниці. Електронні, телекомунікаційні та мовні послуги рахують до ліміту, як і досі."
       ru: "Товар, отправленный частному лицу со склада в другой стране ЕС, лимитом не пользуется и в него не входит: VAT положен в стране, куда он идёт, с первой штуки. Электронные, телекоммуникационные и вещательные услуги считают в лимит, как и раньше."
   oss.which_sales:
-    topic: vat-ue
+    topic: oss
     title:
       pl: "Limit do UE dotyczy wysłanych towarów i usług elektronicznych, nie wszystkich usług"
       en: "The EU limit concerns shipped goods and electronic services, not all services"
@@ -2440,7 +2441,7 @@ rules:
       uk: "Електронна послуга це, наприклад, застосунок, файл для завантаження або курс, який працює сам, без участі людини або з невеликою (постанова 282/2011). Інша послуга для приватної особи, наприклад дизайн, консультація чи монтаж фільму, зазвичай має польський VAT, незалежно від країни клієнта. Виняток: урок, навчання чи виступ наживо через інтернет має VAT країни, де живе клієнт, від першого продажу і поза цим лімітом (art. 28g ust. 3; що це стосується й уроків наживо, є прочитанням). Окремі правила мають, зокрема, нерухомість, перевезення людей, вхід на заходи і громадське харчування, а серед товарів нові транспортні засоби й товари з монтажем у клієнта."
       ru: "Электронная услуга это, например, приложение, файл для скачивания или курс, который работает сам, без участия человека или с небольшим (постановление 282/2011). Другая услуга для частного лица, например дизайн, консультация или монтаж фильма, обычно облагается польским VAT, независимо от страны клиента. Исключение: урок, обучение или выступление вживую через интернет облагается VAT страны, где живёт клиент, с первой продажи и вне этого лимита (art. 28g ust. 3; что это касается и уроков вживую, является прочтением). Отдельные правила есть, в частности, для недвижимости, перевозки людей, входа на мероприятия и общественного питания, а среди товаров для новых транспортных средств и товаров с монтажом у клиента."
   oss.over_limit:
-    topic: vat-ue
+    topic: oss
     title:
       pl: "Po przekroczeniu limitu: VAT kraju kupującego, już od tej sprzedaży"
       en: "Once the limit is exceeded: the VAT of the buyer's country, from that very sale"
@@ -2452,7 +2453,7 @@ rules:
       uk: "Ставку беруть із країни покупця. VAT розраховують там або однією декларацією в Польщі, у процедурі OSS: oss.what_it_is. Звільнення від VAT у Польщі цього не змінює, бо охоплює продаж у Польщі (прочитання). Малу фірму, з оборотом у всьому ЄС до 100 000 euro, може звільнити країна покупця, якщо має таке звільнення, а польська податкова надасть фірмі номер EX (art. 113b). Коли ліміт перевищили в попередньому році, VAT країни покупця діє від першого продажу."
       ru: "Ставку берут из страны покупателя. VAT рассчитывают там или одной декларацией в Польше, в процедуре OSS: oss.what_it_is. Освобождение от VAT в Польше этого не меняет, потому что касается продаж в Польше (прочтение). Малую фирму, с оборотом во всём ЕС до 100 000 euro, может освободить страна покупателя, если у неё есть такое освобождение, а польская налоговая присвоит фирме номер EX (art. 113b). Когда лимит превысили в прошлом году, VAT страны покупателя действует с первой продажи."
   oss.what_it_is:
-    topic: vat-ue
+    topic: oss
     title:
       pl: "OSS (procedura unijna): VAT wszystkich krajów UE w jednej deklaracji w Polsce"
       en: "OSS (the Union scheme): the VAT of all EU countries in one return in Poland"
@@ -2464,7 +2465,7 @@ rules:
       uk: "Вона добровільна: замість реєстрації платником VAT у кожній країні. Заяву подають електронно в Польщі. OSS діє від першого дня наступного кварталу; раніший продаж охопить лише тоді, коли заява надійде до 10 числа місяця після першого такого продажу (постанова 282/2011, art. 57d). Хто нею користується, охоплює нею весь такий продаж, а не вибрані країни. Продаж фірмам до OSS не входить, крім товару, надісланого фірмі, яка не розраховує в себе придбання з ЄС (зазвичай вона не має номера VAT ЄС)."
       ru: "Она добровольная: вместо регистрации плательщиком VAT в каждой стране. Заявление подают электронно в Польше. OSS действует с первого дня следующего квартала; более ранние продажи охватит только тогда, когда заявление поступит до 10 числа месяца после первой такой продажи (постановление 282/2011, art. 57d). Кто ею пользуется, охватывает ею все такие продажи, а не выбранные страны. Продажи фирмам в OSS не входят, кроме товара, отправленного фирме, которая не рассчитывает у себя приобретение из ЕС (обычно у неё нет номера VAT ЕС)."
   oss.return:
-    topic: vat-ue
+    topic: oss
     title:
       pl: "Deklaracja OSS: co kwartał, do końca następnego miesiąca, także w weekend i zerowa"
       en: "The OSS return: every quarter, by the end of the next month, weekends too, even zero"
@@ -2476,7 +2477,7 @@ rules:
       uk: "Інакше, ніж з іншими податками, строк не переносять із суботи чи свята. Суми вказують і сплачують у євро, у той самий строк, за країною і ставкою. Хто в OSS, подає її також за квартал без продажу."
       ru: "Иначе, чем с другими налогами, срок не переносят с субботы или праздника. Суммы указывают и платят в евро, в тот же срок, по стране и ставке. Кто в OSS, подаёт её и за квартал без продаж."
   oss.own_choice:
-    topic: vat-ue
+    topic: oss
     title:
       pl: "VAT kraju kupującego z własnego wyboru, przed limitem: na ile lat to wiąże"
       en: "The VAT of the buyer's country by one's own choice, below the limit: binding years"
@@ -2488,7 +2489,7 @@ rules:
       uk: "Рахують від першого продажу з VAT країни покупця. Про вибір повідомляють податкову електронно до 10 числа наступного місяця. Хто надсилає товари і не є в OSS, протягом 30 днів від першої такої поставки показує податковій доказ повідомлення про VAT у тій країні (art. 22a ust. 4). Від 1.01.2027 сам вхід до OSS є таким вибором: oss.registration_is_choice_2027."
       ru: "Считают с первой продажи с VAT страны покупателя. О выборе сообщают налоговой электронно до 10 числа следующего месяца. Кто отправляет товары и не состоит в OSS, в течение 30 дней с первой такой поставки показывает налоговой доказательство уведомления о VAT в той стране (art. 22a ust. 4). С 1.01.2027 сам вход в OSS является таким выбором: oss.registration_is_choice_2027."
   oss.registration_is_choice_2027:
-    topic: vat-ue
+    topic: oss
     title:
       pl: "Od 2027 r. kto jest w OSS, płaci VAT kraju kupującego także poniżej limitu"
       en: "From 2027 whoever is in OSS pays the buyer country's VAT also below the limit"
@@ -2500,7 +2501,7 @@ rules:
       uk: "Стосується товарів і електронних послуг, також для тих, хто увійшов до OSS раніше (прочитання: закон не має для них окремої норми). Змінити це можна найраніше через 2 роки від першого продажу з VAT країни покупця: oss.own_choice. Тому сам вихід з OSS не повертає одразу польського VAT (прочитання ust. 5); про нього повідомляють щонайпізніше за 15 днів до кінця кварталу, і діє він від наступного. Хто увійшов до OSS про запас, а продає мало, обговорює це з бухгалтером."
       ru: "Относится к товарам и электронным услугам, также у тех, кто вошёл в OSS раньше (прочтение: в законе нет для них отдельной нормы). Изменить это можно не раньше чем через 2 года с первой продажи с VAT страны покупателя: oss.own_choice. Поэтому сам выход из OSS не возвращает сразу польский VAT (прочтение ust. 5); о нём сообщают не позже чем за 15 дней до конца квартала, и действует он со следующего. Кто вошёл в OSS про запас, а продаёт мало, обсуждает это с бухгалтером."
   oss.records:
-    topic: vat-ue
+    topic: oss
     title:
       pl: "Ewidencja sprzedaży w OSS: ile lat się ją przechowuje"
       en: "Records of sales in OSS: for how many years they are kept"
@@ -2512,7 +2513,7 @@ rules:
       uk: "Рахують від кінця року продажу. Довше, ніж звичайні податкові документи. Його ведуть електронно, окремо від JPK_V7M."
       ru: "Считают с конца года продажи. Дольше, чем обычные налоговые документы. Его ведут электронно, отдельно от JPK_V7M."
   oss.not_in_jpk:
-    topic: vat-ue
+    topic: oss
     title:
       pl: "Sprzedaż rozliczona w OSS nie wchodzi do pola K_11 w JPK_V7M"
       en: "Sales settled in OSS do not go into field K_11 of JPK_V7M"
@@ -2526,7 +2527,7 @@ rules:
 
   # Quarterly advances and quarterly VAT: who may, how it is chosen, dates
   quarterly.small_taxpayer:
-    topic: pit
+    topic: quarterly
     title:
       pl: "Mały podatnik: kto nim jest i dlaczego to otwiera rozliczenie kwartalne"
       en: "A small taxpayer: who is one, and why it opens quarterly settlement"
@@ -2538,7 +2539,7 @@ rules:
       uk: "Рахують продаж із VAT за попередній рік, за курсом NBP першого робочого дня жовтня того року. Сума на 2027 рік у злотих: quarterly.small_taxpayer_2027. У VAT окремий, нижчий поріг мають, зокрема, агенти й посередники, які отримують комісію."
       ru: "Считают продажи с VAT за прошлый год, по курсу NBP первого рабочего дня октября того года. Сумма на 2027 год в злотых: quarterly.small_taxpayer_2027. В VAT отдельный, более низкий порог есть, в частности, у агентов и посредников, которые получают комиссию."
   quarterly.small_taxpayer_2027:
-    topic: parameters
+    topic: quarterly
     title:
       pl: "Mały podatnik w 2027 r.: największa sprzedaż z VAT w 2026 r."
       en: "A small taxpayer in 2027: the highest sales with VAT in 2026"
@@ -2550,7 +2551,7 @@ rules:
       uk: "Пораховано за курсом NBP від 1.10.2026. Та сама сума в PIT і у VAT. Лише у VAT агенти й посередники, яким платять комісію, мають нижчий поріг: 45 000 euro комісії з VAT, на 2027 рік 197 000 zł, пораховано так само."
       ru: "Посчитано по курсу NBP от 1.10.2026. Та же сумма в PIT и в VAT. Только в VAT у агентов и посредников, которым платят комиссию, порог ниже: 45 000 euro комиссии с VAT, на 2027 год 197 000 zł, посчитано так же."
   quarterly.pit_advances:
-    topic: pit
+    topic: quarterly
     title:
       pl: "Zaliczki na PIT raz na kwartał: mały podatnik i ten, kto zaczyna"
       en: "PIT advances once a quarter: a small taxpayer and one who is starting"
@@ -2562,7 +2563,7 @@ rules:
       uk: "Шкала і лінійний податок. Податкову наперед не повідомляють: вибір записують у річній декларації. Оплата до 20 числа після кварталу, за останній квартал до 20 січня. Той, хто починає, може так робити, якщо цього року і двох попередніх не вів фірми, а за спільного майна не вів її й чоловік чи дружина. Ryczałt має власний поріг: quarterly.ryczalt."
       ru: "Шкала и линейный налог. Налоговую заранее не уведомляют: выбор вписывают в годовую декларацию. Оплата до 20 числа после квартала, за последний квартал до 20 января. Тот, кто начинает, может так делать, если в этом году и в двух предыдущих не вёл фирмы, а при общем имуществе не вёл её и супруг. У ryczałt свой порог: quarterly.ryczalt."
   quarterly.ryczalt:
-    topic: pit
+    topic: quarterly
     title:
       pl: "Ryczałt raz na kwartał: dla kogo i do kiedy"
       en: "Ryczałt once a quarter: for whom and by when"
@@ -2574,7 +2575,7 @@ rules:
       uk: "Поріг це отримана виручка за попередній рік, нижчий, ніж для шкали. Хто тільки починає, може одразу. Вибір записують у PIT-28, без повідомлення наперед. Сума на 2027 рік: quarterly.ryczalt_2027."
       ru: "Порог это полученная выручка за прошлый год, ниже, чем для шкалы. Кто только начинает, может сразу. Выбор вписывают в PIT-28, без уведомления заранее. Сумма на 2027 год: quarterly.ryczalt_2027."
   quarterly.ryczalt_2027:
-    topic: parameters
+    topic: quarterly
     title:
       pl: "Ryczałt co kwartał w 2027 r.: największy przychód w 2026 r."
       en: "Quarterly ryczałt in 2027: the highest revenue in 2026"
@@ -2586,7 +2587,7 @@ rules:
       uk: "Пораховано за курсом NBP від 1.10.2026. Рахують отриману виручку."
       ru: "Посчитано по курсу NBP от 1.10.2026. Считают полученную выручку."
   quarterly.vat_who:
-    topic: vat-jpk
+    topic: quarterly
     title:
       pl: "VAT raz na kwartał: mały podatnik po zawiadomieniu urzędu"
       en: "VAT once a quarter: a small taxpayer after telling the office"
@@ -2598,7 +2599,7 @@ rules:
       uk: "Інакше, ніж у PIT, податкову треба повідомити наперед, письмово: до 25 числа другого місяця першого такого кварталу. Хто вибрав касовий метод у VAT, подає щокварталу. Коли не можна: quarterly.vat_not_for."
       ru: "Иначе, чем в PIT, налоговую нужно уведомить заранее, письменно: до 25 числа второго месяца первого такого квартала. Кто выбрал кассовый метод в VAT, подаёт поквартально. Когда нельзя: quarterly.vat_not_for."
   quarterly.vat_not_for:
-    topic: vat-jpk
+    topic: quarterly
     title:
       pl: "Kwartalny VAT: ile pierwszych miesięcy od rejestracji do VAT trzeba składać co miesiąc"
       en: "Quarterly VAT: for how many first months after registering for VAT one files monthly"
@@ -2610,7 +2611,7 @@ rules:
       uk: "Рахують разом із місяцем реєстрації активним платником VAT, також у старій фірмі. Касовий метод цього не змінює. Не можна й тому, хто в цьому кварталі або в чотирьох попередніх продав у якомусь місяці товари з додатка 15 (наприклад електроніку, сталь, пальне) на понад 50 000 zł без VAT, ні тому, хто в цьому кварталі розрахував імпорт товарів у декларації або в кого виявили відсутність безготівкової оплати попри обов'язок. Після такого імпорту до кварталів повертаються найраніше через 12 місяців, після такого виявлення через 6 (ust. 4a і 4b)."
       ru: "Считают вместе с месяцем регистрации активным плательщиком VAT, также в старой фирме. Кассовый метод этого не меняет. Нельзя и тому, кто в этом квартале или в четырёх предыдущих продал в каком-то месяце товары из приложения 15 (например электронику, сталь, топливо) на сумму больше 50 000 zł без VAT, ни тому, кто в этом квартале рассчитал импорт товаров в декларации или у кого обнаружили отсутствие безналичной оплаты вопреки обязанности. После такого импорта к кварталам возвращаются не раньше чем через 12 месяцев, после такого обнаружения через 6 (ust. 4a и 4b)."
   quarterly.vat_records_monthly:
-    topic: vat-jpk
+    topic: quarterly
     title:
       pl: "Kwartalny VAT: ewidencja JPK_V7K i tak co miesiąc, podatek po kwartale"
       en: "Quarterly VAT: the JPK_V7K records still go every month, the tax after the quarter"
@@ -2622,7 +2623,7 @@ rules:
       uk: "Файлів стільки ж, скільки за щомісячного розрахунку. Вигода в пізнішій оплаті: до 25 числа після кварталу."
       ru: "Файлов столько же, сколько при ежемесячном расчёте. Выгода в более поздней оплате: до 25 числа после квартала."
   quarterly.vat_back_to_monthly:
-    topic: vat-jpk
+    topic: quarterly
     title:
       pl: "Powrót z kwartalnego VAT na miesięczny: po ilu kwartałach z własnej woli"
       en: "Back from quarterly VAT to monthly: after how many quarters by one's own choice"
@@ -2636,7 +2637,7 @@ rules:
 
   # Overpaid ZUS and tax: how it comes back, how long, what it is set against
   refund.tax_set_against:
-    topic: pit
+    topic: refunds
     title:
       pl: "Nadpłata podatku: najpierw na zaległości i bieżący podatek, reszta wraca sama"
       en: "Overpaid tax: first against arrears and current tax, the rest comes back by itself"
@@ -2648,7 +2649,7 @@ rules:
       uk: "Заява про повернення зазвичай не потрібна. Її подають, коли гроші мають лишитися на майбутній податок. Податкова може також зарахувати переплату на деякі інші борги перед бюджетом, а повернення йде на рахунок, який фірма зголосила."
       ru: "Заявление о возврате обычно не нужно. Его подают, когда деньги должны остаться на будущий налог. Налоговая может также зачесть переплату в некоторые другие долги перед бюджетом, а возврат идёт на счёт, который фирма заявила."
   refund.pit_return_days:
-    topic: pit
+    topic: refunds
     title:
       pl: "Nadpłata z rocznego PIT wysłanego elektronicznie: ile dni na zwrot"
       en: "Overpayment from an annual PIT return sent electronically: days for the refund"
@@ -2660,7 +2661,7 @@ rules:
       uk: "Рахують від подання декларації, а надіслану до 15 лютого вважають поданою 15 лютого. Декларація на папері: 3 місяці. Електронне виправлення до кінця строку для декларації: дні рахують від виправлення."
       ru: "Считают от подачи декларации, а отправленную до 15 февраля считают поданной 15 февраля. Декларация на бумаге: 3 месяца. Электронное исправление до конца срока для декларации: дни считают от исправления."
   refund.corrected_return:
-    topic: corrections
+    topic: refunds
     title:
       pl: "Nadpłata, która wyszła z korekty po terminie: ile miesięcy na zwrot"
       en: "An overpayment shown by a correction after the deadline: months for the refund"
@@ -2672,7 +2673,7 @@ rules:
       uk: "Рахують від подання виправлення, але не менше, ніж звичайний строк для самої декларації. Що додати до виправлення: ordynacja.correction_overpayment_justification. Для виправлень, поданих від 1.10.2026; для раніших потрібна була ще заява про підтвердження переплати."
       ru: "Считают от подачи исправления, но не меньше обычного срока для самой декларации. Что приложить к исправлению: ordynacja.correction_overpayment_justification. Для исправлений, поданных с 1.10.2026; для более ранних нужно было ещё заявление о подтверждении переплаты."
   refund.pit_advances:
-    topic: pit
+    topic: refunds
     title:
       pl: "Zaliczki na PIT wyższe niż podatek: wracają po zeznaniu rocznym, nie w ciągu roku"
       en: "PIT advances higher than the tax: back after the annual return, not during the year"
@@ -2684,7 +2685,7 @@ rules:
       uk: "Раніше лише за заявою і з важливої причини, а податкова може відмовити."
       ru: "Раньше только по заявлению и по важной причине, а налоговая может отказать."
   refund.tax_interest:
-    topic: pit
+    topic: refunds
     title:
       pl: "Odsetki od nadpłaty podatku: zwykle tylko wtedy, gdy urząd się spóźni"
       en: "Interest on overpaid tax: usually only when the office is late"
@@ -2696,7 +2697,7 @@ rules:
       uk: "Ставка та сама, що й для боргів. Дуже мала переплата відсотків не дає. Окремі правила є, зокрема, для скасованого рішення податкової та зміненого роз'яснення."
       ru: "Ставка та же, что и для долгов. Очень маленькая переплата процентов не даёт. Отдельные правила есть, в частности, для отменённого решения налоговой и изменённого разъяснения."
   refund.tax_expires:
-    topic: pit
+    topic: refunds
     title:
       pl: "Zwrot nadpłaty podatku: po ilu latach prawo do niego wygasa"
       en: "Refund of overpaid tax: after how many years the right to it ends"
@@ -2708,7 +2709,7 @@ rules:
       uk: "Рахують від кінця року, у якому податкова мала її повернути. Тоді ж зникає право зарахувати її на майбутній податок."
       ru: "Считают от конца года, в котором налоговая должна была её вернуть. Тогда же пропадает право зачесть её в будущий налог."
   refund.vat_days:
-    topic: vat-jpk
+    topic: refunds
     title:
       pl: "Nadwyżka VAT do zwrotu na konto firmowe: ile dni od złożenia JPK"
       en: "Excess VAT refunded to the business account: days from filing the JPK"
@@ -2720,7 +2721,7 @@ rules:
       uk: "У декларації є вибір: перенести на наступний період або повернути. Повернення на рахунок VAT триває 25 днів, а магазини з онлайн-касою й оплатою карткою можуть мати ще коротший строк. Без оподаткованого продажу в Польщі і без продажу за кордон у цьому періоді чекають 180 днів, а за заявою із забезпеченням 60. Хто продає лише за кордон і має право на відрахування, чекає звичайні 40 днів (ust. 5). Коли податкова перевіряє розрахунок, вона може строк продовжити."
       ru: "В декларации есть выбор: перенести на следующий период или вернуть. Возврат на счёт VAT занимает 25 дней, а у магазинов с онлайн-кассой и оплатой картой срок может быть ещё короче. Без облагаемой продажи в Польше и без продажи за границу в этом периоде ждут 180 дней, а по заявлению с обеспечением 60. Кто продаёт только за границу и имеет право на вычет, ждёт обычные 40 дней (ust. 5). Когда налоговая проверяет расчёт, она может срок продлить."
   refund.zus_set_against:
-    topic: zus
+    topic: refunds
     title:
       pl: "Nadpłata w ZUS: idzie na zaległe, bieżące i przyszłe składki, chyba że złożysz wniosek"
       en: "Overpaid ZUS: goes to overdue, current and future contributions unless you apply"
@@ -2732,7 +2733,7 @@ rules:
       uk: "Інакше, ніж із податком, гроші самі не повертаються: потрібна заява про повернення. Так само з медичним внеском, але переплата з його річного розрахунку має власні правила: zdr.refund_application."
       ru: "Иначе, чем с налогом, деньги сами не возвращаются: нужно заявление о возврате. Так же с медицинским взносом, но у переплаты из его годового расчёта свои правила: zdr.refund_application."
   refund.zus_days:
-    topic: zus
+    topic: refunds
     title:
       pl: "Zwrot nadpłaconych składek ZUS: ile dni od wpływu wniosku"
       en: "Refund of overpaid ZUS contributions: days from the arrival of the application"
@@ -2744,7 +2745,7 @@ rules:
       uk: "Лише на рахунок, який ZUS має в себе записаним. Коли ZUS спізниться, належать відсотки від дня подання заяви. Якщо переплата постала з помилки в декларації, спершу виправлення: sus.correction_limit."
       ru: "Только на счёт, который записан в ZUS. Когда ZUS опоздает, положены проценты со дня подачи заявления. Если переплата возникла из-за ошибки в декларации, сначала исправление: sus.correction_limit."
   refund.zus_expires:
-    topic: zus
+    topic: refunds
     title:
       pl: "Nadpłata w ZUS: po ilu latach przepada"
       en: "Overpaid ZUS: after how many years it is lost"
@@ -2758,7 +2759,7 @@ rules:
 
   # The month of a revenue: when it arises in PIT, prepayments, the turn of the month, the cash method
   pit.revenue_day.done:
-    topic: pit
+    topic: revenue-day
     title:
       pl: "Przychód w PIT powstaje w dniu wykonania, a nie w dniu przelewu"
       en: "Revenue in PIT arises on the day the work is done, not the day of the transfer"
@@ -2770,7 +2771,7 @@ rules:
       uk: "Роботу закінчено в грудні, фактура із січня: виручка грудня. Клієнт іще не заплатив: виручка однаково є. Фактура чи оплата, раніша за виконання, переносить день на себе, якщо це не передоплата: pit.revenue_day.prepayment. Послуги, які розраховують періодами: pit.revenue_day.periods. Касовий метод: pit.revenue_day.cash_method. Так само з ryczałt."
       ru: "Работа закончена в декабре, фактура января: выручка декабря. Клиент ещё не заплатил: выручка всё равно есть. Фактура или оплата раньше выполнения переносит день на себя, если это не предоплата: pit.revenue_day.prepayment. Услуги, которые рассчитывают периодами: pit.revenue_day.periods. Кассовый метод: pit.revenue_day.cash_method. Так же с ryczałt."
   pit.revenue_day.no_invoice:
-    topic: pit
+    topic: revenue-day
     title:
       pl: "Zapłata bez faktury też jest przychodem: kiedy powstaje"
       en: "A payment without an invoice is revenue too: when it arises"
@@ -2782,7 +2783,7 @@ rules:
       uk: "Оплата за продаж без фактури: день виконання, щонайпізніше день оплати. Гроші, які не є оплатою за товар, право чи послугу, наприклад отримані від клієнта відсотки: день надходження. Відсутність фактури не переносить виручку на пізніше. Позика і повернення податку, якого не включили до витрат, виручкою не є (art. 14 ust. 3); власні гроші, внесені у фірму, теж ні (прочитання)."
       ru: "Оплата за продажу без фактуры: день выполнения, самое позднее день оплаты. Деньги, которые не являются оплатой за товар, право или услугу, например полученные от клиента проценты: день поступления. Отсутствие фактуры не переносит выручку на более поздний день. Заём и возврат налога, который не включили в расходы, выручкой не являются (art. 14 ust. 3); собственные деньги, внесённые в фирму, тоже нет (прочтение)."
   pit.revenue_day.periods:
-    topic: pit
+    topic: revenue-day
     title:
       pl: "Stała usługa rozliczana okresami: przychód w ostatnim dniu okresu"
       en: "An ongoing service settled in periods: revenue on the last day of the period"
@@ -2794,7 +2795,7 @@ rules:
       uk: "Період має випливати з договору або фактури. Абонемент за грудень із фактурою в січні це виручка грудня; період від середини грудня до середини січня це виручка січня. Фактура чи оплата всередині періоду цього не змінює."
       ru: "Период должен следовать из договора или фактуры. Абонемент за декабрь с фактурой в январе это выручка декабря; период с середины декабря до середины января это выручка января. Фактура или оплата внутри периода этого не меняет."
   pit.revenue_day.prepayment:
-    topic: pit
+    topic: revenue-day
     title:
       pl: "Zaliczka od klienta na przyszłą pracę nie jest jeszcze przychodem w PIT"
       en: "A client's prepayment for future work is not yet revenue in PIT"
@@ -2806,7 +2807,7 @@ rules:
       uk: "Виручка виникає лише після виконання. У VAT навпаки: vat.prepayment_day. Хто пробиває передоплати через касу, може вибрати день оплати, на весь рік. Касовий метод: передоплата є виручкою одразу, pit.revenue_day.cash_method_day."
       ru: "Выручка возникает только после выполнения. В VAT наоборот: vat.prepayment_day. Кто пробивает предоплаты через кассу, может выбрать день оплаты, на весь год. Кассовый метод: предоплата становится выручкой сразу, pit.revenue_day.cash_method_day."
   vat.prepayment_day:
-    topic: vat-jpk
+    topic: revenue-day
     title:
       pl: "Zaliczka od klienta w VAT: podatek już w miesiącu wpływu"
       en: "A client's prepayment in VAT: the tax already in the month it comes in"
@@ -2818,7 +2819,7 @@ rules:
       uk: "Від отриманої суми, хоча в PIT виручки ще немає. Фактуру на передоплату виставляють до 15 числа наступного місяця. Вона не потрібна, коли роботу виконали в тому самому місяці, що й оплату. Винятки це, зокрема, оренда, струм, газ і телекомунікації та товари, надіслані фірмам у ЄС. Хто застосовує касовий метод у VAT або звільнений, має інші правила."
       ru: "С полученной суммы, хотя в PIT выручки ещё нет. Фактуру на предоплату выставляют до 15 числа следующего месяца. Она не нужна, когда работу выполнили в том же месяце, что и оплату. Исключения это, в частности, аренда, электричество, газ и телекоммуникации и товары, отправленные фирмам в ЕС. У того, кто применяет кассовый метод в VAT или освобождён, другие правила."
   pit.revenue_day.cash_method:
-    topic: pit
+    topic: revenue-day
     title:
       pl: "Metoda kasowa w PIT: do jakiego przychodu z poprzedniego roku wolno ją wybrać"
       en: "The cash method in PIT: up to what revenue of the previous year it may be chosen"
@@ -2830,7 +2831,7 @@ rules:
       uk: "Письмова заява до податкової до 20 лютого, а хто починає протягом року, до 20 числа наступного місяця (початок у грудні: до кінця року). Діє й у наступні роки, поки від нього не відмовитися. Лише фірма, яку ведуть самостійно, без повних бухгалтерських книг, і лише продаж іншим фірмам із вчасно виставленою фактурою; не для приватних осіб, пов'язаних осіб і продажу основних засобів. Витрати від інших фірм тоді теж лише після оплати."
       ru: "Письменное заявление в налоговую до 20 февраля, а кто начинает в течение года, до 20 числа следующего месяца (начало в декабре: до конца года). Действует и в следующие годы, пока от него не отказаться. Только фирма, которую ведут самостоятельно, без полных бухгалтерских книг, и только продажи другим фирмам с вовремя выставленной фактурой; не для частных лиц, связанных лиц и продажи основных средств. Расходы от других фирм тогда тоже только после оплаты."
   pit.revenue_day.cash_method_day:
-    topic: pit
+    topic: revenue-day
     title:
       pl: "Metoda kasowa w PIT: przychód w dniu zapłaty, najpóźniej po tylu latach"
       en: "The cash method in PIT: revenue on the day of payment, at the latest after so many years"

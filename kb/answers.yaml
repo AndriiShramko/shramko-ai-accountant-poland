@@ -329,7 +329,7 @@ answers:
       ru: "Лимит это {vat.exemption_limit.2027} продаж за год, без VAT; фирма, основанная в течение года, считает его пропорционально оставшейся части года. VAT нужно уплатить с той продажи, которой превышен лимит, а прежние остаются освобождёнными. Заявление VAT-R подают до дня потери освобождения, поэтому следите за суммой заранее. Вернуться к освобождению можно не раньше чем после полного календарного года, который идёт за годом потери. Некоторые услуги, например юридические и консультационные, не освобождаются ни при какой сумме."
 
   - id: correct-an-invoice
-    topic: corrections
+    topic: invoice-correction
     rules: [vat.correction.when, vat.correction.in_ksef, vat.correction.seller_less_ksef, vat.correction.seller_less_outside, vat.correction.seller_more, vat.correction.buyer_less, pit.correction.revenue, pit.correction.cost, vat.jpk.correction_14d]
     q:
       pl: "Pomyliłem się na fakturze. Jak ją skorygować i w którym miesiącu?"
@@ -343,7 +343,7 @@ answers:
       ru: "Продавец выставляет корректировочную фактуру, в том числе при мелкой ошибке; покупатель её не исправляет. Фактуру из KSeF исправляют в KSeF. Корректировка на уменьшение уменьшает VAT продавца за период, когда её выставили в KSeF, а вне KSeF обычно только после подтверждения получения; покупатель уменьшает вычет в периоде, когда корректировку получил. Корректировка на увеличение относится к периоду, когда возникла её причина: для суммы, заниженной с самого начала, это обычно период продажи. В PIT скидку или возврат товара учитывают в периоде корректировки, а очевидную ошибку в периоде, к которому она относится. Когда ошибка только в JPK_V7M, фактуру не трогают и в течение {vat.jpk.correction_14d} дней с обнаружения исправляют JPK."
 
   - id: suspend-business
-    topic: deadlines
+    topic: suspension
     rules: [suspension.who, suspension.shortest, suspension.start_and_end, suspension.allowed, suspension.zus, suspension.zus_part_month, suspension.health_cover, suspension.vat_return, suspension.vat_register, suspension.pit_advances, suspension.resume_zus]
     q:
       pl: "Jak zawiesić firmę i co wtedy z ZUS, VAT i PIT?"
@@ -357,7 +357,7 @@ answers:
       ru: "Заявлением в CEIDG, со дня, который в нём укажешь (в том числе раньше заявления, если фирма с этого дня действительно не работала), минимум на {suspension.shortest} дней (достаточно одного февраля), а самого долгого срока закон не устанавливает. Нужно не иметь работников, кроме людей в родительских и подобных отпусках. За это время нет взносов ZUS, DRA за себя и авансов PIT. В месяце, приостановленном только частично, медицинский взнос платят целиком. JPK_V7M не подают за периоды, приостановленные целиком, разве что была, например, покупка услуг из-за границы или продажа оборудования. Годовая декларация остаётся. После приостановки минимум на {suspension.vat_register} месяцев подряд налоговая вычёркивает фирму из реестра VAT и возвращает её при возобновлении. Лечение от NFZ без другого основания заканчивается через {suspension.health_cover} дней. Новых продаж тогда вести нельзя, но старые долги клиентов получать можно, а свои старые надо платить."
 
   - id: client-does-not-pay
-    topic: vat-jpk
+    topic: unpaid-invoices
     rules: [vat.bad_debt.seller_days, vat.bad_debt.seller_conditions, vat.bad_debt.paid_later, vat.bad_debt.buyer_days, pit.bad_debt.seller_days, pit.bad_debt.advances, pit.bad_debt.conditions, pit.bad_debt.ryczalt, pit.bad_debt.buyer]
     q:
       pl: "Klient nie płaci faktury. Czy odzyskam VAT i podatek?"
@@ -371,7 +371,7 @@ answers:
       ru: "Да, это льгота на безнадёжные долги. Когда со срока оплаты прошло {vat.bad_debt.seller_days} дней, уменьшаешь VAT в JPK_V7M за период, в котором это время прошло, а в PIT базу в декларации за этот год или уже в авансе; на ryczałt выручку. Для VAT фактура не может быть старше {vat.bad_debt.seller_conditions} лет от конца года выставления, а для PIT {pit.bad_debt.conditions} лет. Когда клиент частное лицо, для VAT нужны ещё, например, решение суда и принудительное взыскание или запись в реестре долгов, а в PIT льготы нет. В VAT речь о продаже в Польше, а в PIT о клиенте, чья фирма платит подоходный налог в Польше и не находится в банкротстве, реструктуризации или ликвидации. Когда клиент заплатит, всё рассчитывают обратно в периоде оплаты. Действует это и в другую сторону: кто сам не заплатил по фактуре другой фирмы, через {vat.bad_debt.buyer_days} дней отдаёт вычтенный VAT, а в PIT увеличивает базу на неоплаченный расход (на ryczałt выручку, но только на неоплаченный товар)."
 
   - id: late-jpk-or-payment
-    topic: corrections
+    topic: late
     rules: [ordynacja.interest_self_counted, ordynacja.interest_threshold_tax, ordynacja.instalments, kks.czynny_zal_how, kks.czynny_zal_ineffective, kks.payment_late, kks.jpk_late]
     q:
       pl: "Spóźniłem się z JPK, deklaracją albo podatkiem. Co teraz zrobić?"
@@ -385,7 +385,7 @@ answers:
       ru: "Спокойно, это навёрстывают. По порядку: отправь недостающий файл или декларацию ещё сегодня и в тот же день подай czynny żal, то есть короткое сообщение, что срок прошёл и опоздание наверстано, проще всего в e-Urząd Skarbowy; заплати налог вместе с пеней, которую считают самостоятельно со дня после срока (мелкую не начисляют). Czynny żal защищает от наказания, если у налоговой дело ещё не было задокументировано, а налог уплачен. Когда опоздала только оплата своего налога, обычно всё кончается пеней: закон наказывает упорную неуплату; налог, удержанный с работников, надо платить всегда в срок. Нечем заплатить: подай заявление о рассрочке."
 
   - id: month-without-sales
-    topic: deadlines
+    topic: no-sales
     rules: [vat.declaration.zero, vat.declaration.exempt_seller, vat.declaration.due_day, vat.ue.only_months_with_transactions, pit.advance_up_to_1000, pit.advance_simplified, sus.dra_every_month, sus.due_day, pit.withheld_due_day, kpir.entries_due, pit.ryczalt.on_revenue]
     q:
       pl: "Nie miałem sprzedaży w tym miesiącu. Co i tak trzeba wysłać i zapłacić?"
@@ -399,7 +399,7 @@ answers:
       ru: "Активный плательщик VAT отправляет JPK_V7M до {vat.declaration.due_day} числа следующего месяца, хотя бы нулевой; фирма, освобождённая от VAT, обычно ничего, разве что купила услугу или товар из-за границы, с которых сама рассчитывает VAT. DRA и взносы ZUS до {sus.due_day} числа, как каждый месяц. Аванса своего PIT обычно нет, потому что налога не прибавилось, и никакой формы не отправляют; исключение это упрощённые авансы, их платят каждый месяц. VAT-UE отправляют только тогда, когда были операции из его списка, например покупка товаров у фирмы из ЕС; одна покупка услуг его не требует. Покупки этого месяца записывает в KPiR тот, кто её ведёт (на ryczałt расходы налог не уменьшают), а в JPK активный плательщик VAT. У кого есть работники, тот платит авансы PIT, удержанные из их зарплаты, до {pit.withheld_due_day} числа и взносы, как каждый месяц."
 
   - id: sell-to-eu-consumers
-    topic: vat-ue
+    topic: oss
     rules: [oss.limit, oss.limit_goods_from_poland_2027, oss.which_sales, oss.over_limit, oss.what_it_is, oss.return, oss.registration_is_choice_2027, oss.not_in_jpk]
     q:
       pl: "Sprzedaję osobom prywatnym w innych krajach UE. Jaki VAT i czy potrzebuję OSS?"
@@ -413,7 +413,7 @@ answers:
       ru: "Пока продажи отправленных товаров и электронных услуг во все страны ЕС вместе не превышают {oss.limit} за год и за прошлый год, достаточно польского VAT (освобождённый от VAT его не прибавляет). С продажи, которая превышает лимит, положен VAT страны покупателя; рассчитаешь его там или одной квартальной декларацией OSS в Польше, до конца месяца после квартала, в евро. Малую фирму, с оборотом во всём ЕС до 100 000 euro, может освободить страна покупателя, когда она получит номер EX. Обычные услуги для частных лиц, например дизайн или консультация, большей частью остаются при польском VAT, но урок или обучение вживую через интернет облагается VAT страны клиента с первой продажи. С {from:oss.limit_goods_from_poland_2027} из товаров в лимит считают только отправленные из Польши (электронные услуги, как и раньше), а с {from:oss.registration_is_choice_2027} кто в OSS, платит VAT страны покупателя и ниже лимита. Продажи из OSS не записывают ни в поле K_11 в JPK_V7M, ни в VAT-UE."
 
   - id: settle-quarterly
-    topic: deadlines
+    topic: quarterly
     rules: [quarterly.small_taxpayer, quarterly.pit_advances, quarterly.ryczalt, quarterly.vat_who, quarterly.vat_not_for, quarterly.vat_records_monthly, sus.dra_every_month, pit.withheld_due_day]
     q:
       pl: "Czy mogę płacić PIT i VAT raz na kwartał zamiast co miesiąc?"
@@ -427,7 +427,7 @@ answers:
       ru: "Обычно да, если продажи с VAT за прошлый год не превысили эквивалента 2 000 000 euro; с ryczałt порог это 200 000 euro выручки. PIT и ryczałt тогда платишь до 20 числа после квартала, за последний квартал до 20 января, а выбор вписываешь только в годовую декларацию. О квартальном VAT уведомляешь налоговую письменно до 25 числа второго месяца квартала, а первые {quarterly.vat_not_for} месяцев после регистрации в VAT нельзя. Реестр в JPK_V7K всё равно отправляешь каждый месяц, ZUS остаётся ежемесячным, а авансы налога, удержанные с работников, тоже."
 
   - id: overpaid-tax-or-zus
-    topic: corrections
+    topic: refunds
     rules: [refund.tax_set_against, refund.pit_return_days, refund.corrected_return, refund.vat_days, refund.zus_set_against, refund.zus_days, refund.tax_expires, refund.zus_expires, pit.return_deadline, zdr.refund_application]
     q:
       pl: "Zapłaciłem za dużo podatku albo ZUS. Jak odzyskać pieniądze?"
@@ -441,7 +441,7 @@ answers:
       ru: "Налог: если нет долгов и текущего налога, которые нужно покрыть, налоговая возвращает переплату сама, из годового PIT, отправленного электронно, в течение {refund.pit_return_days} дней (считая не раньше чем с 15 февраля), а из более позднего исправления обычно в течение {refund.corrected_return} месяцев. Излишек VAT переносишь на следующий период или отмечаешь возврат; на счёт фирмы это занимает {refund.vat_days} дней, а когда в этом периоде не было облагаемой продажи в Польше и продажи за границу, 180 дней; налоговая может продлить проверку. ZUS сам денег не возвращает, а зачитывает их в просроченные, текущие и будущие взносы; по заявлению возвращает в течение {refund.zus_days} дней. У переплаты из годового расчёта медицинского взноса отдельное заявление: его подают электронно в течение месяца после конца срока для декларации PIT, а опоздавшее ZUS не рассмотрит. Право на возврат пропадает через {refund.tax_expires} лет в налогах и {refund.zus_expires} лет в ZUS."
 
   - id: which-month-is-revenue
-    topic: pit
+    topic: revenue-day
     rules: [pit.revenue_day.done, pit.revenue_day.no_invoice, pit.revenue_day.periods, pit.revenue_day.prepayment, vat.prepayment_day, pit.revenue_day.cash_method, pit.revenue_day.cash_method_day]
     q:
       pl: "Do którego miesiąca wpisać przychód: z faktury, z przelewu czy z dnia pracy?"

@@ -154,6 +154,10 @@ SAID = [
     ("quarterly.pit_advances note", "no notice in advance in PIT", ("nie zawiadamia się z góry", "is not told in advance", "наперед не повідомляють", "заранее не уведомляют")),
     ("quarterly.vat_who note", "a notice in advance in VAT", ("trzeba zawiadomić z góry", "must be told in advance", "треба повідомити наперед", "нужно уведомить заранее")),
     ("settle-quarterly a", "ZUS stays monthly", ("ZUS zostaje miesięczny", "ZUS stays monthly", "ZUS лишається щомісячним", "ZUS остаётся ежемесячным")),
+    ("refund.zus_set_against note", "ZUS needs an application", ("trzeba wniosku o zwrot", "an application for a refund is needed", "потрібна заява про повернення", "нужно заявление о возврате")),
+    ("refund.tax_set_against note", "tax comes back without one", ("Wniosku o zwrot zwykle nie trzeba", "Usually no application", "зазвичай не потрібна", "обычно не нужно")),
+    ("pit.revenue_day.done note", "December work, January invoice", ("przychód grudnia", "revenue of December", "виручка грудня", "выручка декабря")),
+    ("vat.prepayment_day note", "VAT although no revenue yet", ("w PIT przychodu jeszcze nie ma", "no revenue in PIT yet", "в PIT виручки ще немає", "в PIT выручки ещё нет")),
     ("correct-an-invoice a", "outside KSeF only after the confirmation", ("po potwierdzeniu odbioru", "receipt is confirmed", "після підтвердження отримання", "после подтверждения получения")),
 ]
 
@@ -192,6 +196,10 @@ def test_negative_control_an_exception_lost_in_one_language_is_caught():
     ("oss.limit_goods_from_poland_2027", "nie posiada stałego miejsca prowadzenia działalności gospodarczej"),
     ("quarterly.vat_not_for", "nie przekroczyła, w żadnym miesiącu z tych okresów, kwoty 50 000 zł"),
     ("quarterly.pit_advances", "o których mowa w art. 22k ust. 11"),
+    ("refund.zus_set_against", "a w razie ich braku – na poczet przyszłych składek, chyba że płatnik składek złoży wniosek o zwrot"),
+    ("refund.vat_days", "może przedłużyć ten termin"),
+    ("pit.revenue_day.cash_method", "wynikają z transakcji między podatnikiem a przedsiębiorcą"),
+    ("pit.revenue_day.done", "albo częściowego wykonania usługi"),
     ("vat.correction.in_ksef", "dla których nie został nadany numer identyfikujący"),
     ("vat.cash_register.paid_by_bank", "na czyją rzecz została dokonana (dane nabywcy, w tym jego adres) 42 Świadczenie usług"),
 ])

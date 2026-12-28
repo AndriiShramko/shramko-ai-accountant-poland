@@ -1196,6 +1196,90 @@ rules:
     source: "Ustawa o VAT, art. 99 ust. 4 i 5 (Dz.U. 2026 poz. 1263)"
     quote: "nie wcześniej jednak niż po upływie 4 kwartałów, za które składali deklaracje kwartalne, po uprzednim zawiadomieniu na piśmie naczelnika urzędu skarbowego (...) Mali podatnicy, u których wartość sprzedaży przekroczyła kwotę określoną w art. 2 pkt 25, składają deklaracje podatkowe za okresy miesięczne począwszy od rozliczenia za pierwszy miesiąc kwartału"
     used_by: []
+  - rule_id: refund.tax_set_against
+    source: "Ordynacja podatkowa, art. 76 § 1 (Dz.U. 2026 poz. 622)"
+    quote: "Nadpłaty wraz z ich oprocentowaniem podlegają zaliczeniu z urzędu na poczet zaległości podatkowych wraz z odsetkami za zwłokę, odsetek za zwłokę od nieuregulowanych w terminie zaliczek na podatek, kosztów upomnienia oraz bieżących zobowiązań podatkowych, a w razie ich braku podlegają zwrotowi z urzędu, chyba że podatnik złoży wniosek o zaliczenie nadpłaty w całości lub w części na poczet przyszłych zobowiązań podatkowych"
+    used_by: []
+  - rule_id: refund.pit_return_days
+    value: 45
+    unit: days
+    source: "Ordynacja podatkowa, art. 77 § 1 pkt 5 i 5a (Dz.U. 2026 poz. 622)"
+    quote: "3 miesięcy od dnia złożenia zeznania lub deklaracji, o których mowa w art. 73 § 2 pkt 1–3, z zastrzeżeniem pkt 5a i § 2; 5a) 45 dni od dnia złożenia za pomocą środków komunikacji elektronicznej zeznania"
+    used_by: []
+  - rule_id: refund.corrected_return
+    value: 2
+    unit: months
+    source: "Ordynacja podatkowa, art. 77 § 1 pkt 6 lit. a i art. 165 § 8a (Dz.U. 2026 poz. 622)"
+    quote: "2 miesięcy od dnia złożenia: a) skorygowanej deklaracji, o której mowa w art. 165 § 8a, b) skorygowanej deklaracji wraz z umową spółki – w przypadku, o którym mowa w art. 81 § 1a – lecz nie wcześniej niż w terminie 3 miesięcy od dnia złożenia zeznania lub deklaracji, o których mowa w art. 73 § 2, albo 45 dni od dnia złożenia za pomocą środków komunikacji elektronicznej zeznania"
+    used_by: []
+  - rule_id: refund.pit_advances
+    source: "Ordynacja podatkowa, art. 73 § 2 pkt 1 i art. 77a (Dz.U. 2026 poz. 622)"
+    quote: "Nadpłata powstaje z dniem złożenia: 1) zeznania rocznego – dla podatników podatku dochodowego (...) Organ podatkowy może, na wniosek podatnika, w przypadkach uzasadnionych jego ważnym interesem, dokonać zwrotu nadwyżki wpłaconych kwot zaliczek na podatek dochodowy"
+    used_by: []
+  - rule_id: refund.tax_interest
+    source: "Ordynacja podatkowa, art. 78 § 1, 2 i 3 (Dz.U. 2026 poz. 622)"
+    quote: "Nadpłaty podlegają oprocentowaniu w wysokości równej wysokości odsetek za zwłokę, o których mowa w art. 56 § 1, pobieranych od zaległości podatkowych. § 2. Nadpłaty, których wysokość nie przekracza dwukrotności kosztów upomnienia w postępowaniu egzekucyjnym, nie podlegają oprocentowaniu"
+    used_by: []
+  - rule_id: refund.tax_expires
+    value: 5
+    unit: years
+    source: "Ordynacja podatkowa, art. 80 § 1 i 2 (Dz.U. 2026 poz. 622)"
+    quote: "Prawo do zwrotu nadpłaty podatku wygasa po upływie 5 lat, licząc od końca roku kalendarzowego, w którym upłynął termin jej zwrotu"
+    used_by: []
+  - rule_id: refund.vat_days
+    value: 40
+    unit: days
+    source: "Ustawa o VAT, art. 87 ust. 1, 2, 6a i 6d (Dz.U. 2026 poz. 1263)"
+    quote: "podatnik ma prawo do obniżenia o tę różnicę kwoty podatku należnego za następne okresy lub do zwrotu różnicy na rachunek bankowy. 2. Zwrot różnicy podatku, z zastrzeżeniem ust. 6, 6a i 6d, następuje w terminie 40 dni od dnia złożenia rozliczenia przez podatnika (...) Jeżeli zasadność zwrotu wymaga dodatkowego zweryfikowania, naczelnik urzędu skarbowego może przedłużyć ten termin (...) na rachunek VAT podatnika w terminie 25 dni, licząc od dnia złożenia rozliczenia"
+    used_by: []
+  - rule_id: refund.zus_set_against
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 24 ust. 6a i 6c (Dz.U. 2026 poz. 199); Ustawa o świadczeniach opieki zdrowotnej, art. 94 ust. 1"
+    quote: "Nienależnie opłacone składki podlegają zaliczeniu przez Zakład z urzędu na poczet zaległych lub bieżących składek, a w razie ich braku – na poczet przyszłych składek, chyba że płatnik składek złoży wniosek o zwrot składek, z zastrzeżeniem ust. 6c, 8 i 8d"
+    used_by: []
+  - rule_id: refund.zus_days
+    value: 30
+    unit: days
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 24 ust. 6d i 6e (Dz.U. 2026 poz. 199)"
+    quote: "Nienależnie opłacone składki podlegają zwrotowi w terminie 30 dni od dnia wpływu wniosku, o którym mowa w ust. 6c. Zwrot następuje w formie bezgotówkowej na rachunek bankowy płatnika składek zewidencjonowany na koncie płatnika składek (...) Jeżeli nienależnie opłacone składki nie zostaną zwrócone w terminie określonym w ust. 6d, podlegają oprocentowaniu"
+    used_by: []
+  - rule_id: refund.zus_expires
+    value: 5
+    unit: years
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 24 ust. 6b, 6g i 6h (Dz.U. 2026 poz. 199)"
+    quote: "Zakład zawiadamia płatnika składek o kwocie nienależnie opłaconych składek, które zgodnie z ust. 6a mogą być zwrócone, jeżeli kwota nienależnie opłaconych składek przekracza dziesięciokrotność kwoty kosztów upomnienia (...) Nienależnie opłacone składki ulegają przedawnieniu po upływie 5 lat, licząc od dnia: 1) otrzymania zawiadomienia, o którym mowa w ust. 6b; 2) opłacenia składek, w przypadku braku zawiadomienia"
+    used_by: []
+  - rule_id: pit.revenue_day.done
+    source: "Ustawa o PIT, art. 14 ust. 1 i 1c (Dz.U. 2026 poz. 592)"
+    quote: "uważa się kwoty należne, choćby nie zostały faktycznie otrzymane (...) dzień wydania rzeczy, zbycia prawa majątkowego lub wykonania usługi, albo częściowego wykonania usługi, nie później niż dzień: 1) wystawienia faktury albo 2) uregulowania należności"
+    used_by: []
+  - rule_id: pit.revenue_day.no_invoice
+    source: "Ustawa o PIT, art. 14 ust. 1c i 1i (Dz.U. 2026 poz. 592)"
+    quote: "W przypadku otrzymania przychodu z działalności gospodarczej, do którego nie stosuje się ust. 1c, 1e i 1h, za datę powstania przychodu uznaje się dzień otrzymania zapłaty"
+    used_by: []
+  - rule_id: pit.revenue_day.periods
+    source: "Ustawa o PIT, art. 14 ust. 1e i 1h (Dz.U. 2026 poz. 592)"
+    quote: "Jeżeli strony ustalą, że usługa jest rozliczana w okresach rozliczeniowych, za datę powstania przychodu uznaje się ostatni dzień okresu rozliczeniowego określonego w umowie lub na wystawionej fakturze, nie rzadziej niż raz w roku"
+    used_by: []
+  - rule_id: pit.revenue_day.prepayment
+    source: "Ustawa o PIT, art. 14 ust. 3 pkt 1 i ust. 1j (Dz.U. 2026 poz. 592)"
+    quote: "Do przychodów, o których mowa w ust. 1 i 2, nie zalicza się: 1) pobranych wpłat lub zarachowanych należności na poczet dostaw towarów i usług, które zostaną wykonane w następnych okresach sprawozdawczych"
+    used_by: []
+  - rule_id: vat.prepayment_day
+    source: "Ustawa o VAT, art. 19a ust. 1 i 8 oraz art. 106i ust. 2 (Dz.U. 2026 poz. 1263)"
+    quote: "Jeżeli przed dokonaniem dostawy towaru lub wykonaniem usługi otrzymano całość lub część zapłaty, w szczególności przedpłatę, zaliczkę, zadatek (...) obowiązek podatkowy powstaje z chwilą jej otrzymania w odniesieniu do otrzymanej kwoty, z wyjątkiem (...) fakturę wystawia się nie później niż 15. dnia miesiąca następującego po miesiącu, w którym otrzymano całość lub część zapłaty od nabywcy"
+    used_by: []
+  - rule_id: pit.revenue_day.cash_method
+    value: 2000000
+    unit: PLN
+    source: "Ustawa o PIT, art. 14c ust. 1, 4–7 i 11 (Dz.U. 2026 poz. 592); Ustawa o zryczałtowanym podatku dochodowym, art. 6 ust. 1g"
+    quote: "nie przekroczyły kwoty 2 000 000 zł (...) złoży właściwemu naczelnikowi urzędu skarbowego sporządzone na piśmie oświadczenie o wyborze metody kasowej rozliczania przychodów w terminie do dnia 20 lutego roku podatkowego (...) Metoda kasowa rozliczania przychodów ma zastosowanie wyłącznie do przychodów, które: 1) wynikają z transakcji między podatnikiem a przedsiębiorcą"
+    used_by: []
+  - rule_id: pit.revenue_day.cash_method_day
+    value: 2
+    unit: years
+    source: "Ustawa o PIT, art. 14c ust. 2, 3 i 8 (Dz.U. 2026 poz. 592)"
+    quote: "za datę powstania przychodu uważa się dzień uregulowania należności, nie późniejszy niż dzień: 1) upływu 2 lat, licząc od dnia wystawienia faktury, albo 2) likwidacji działalności gospodarczej (...) 1) częściowe uregulowanie należności; 2) wpłaty na poczet dostaw towarów i usług, które zostaną wykonane w następnych okresach sprawozdawczych"
+    used_by: []
 
 open_questions:
   - id: OQ-HEALTH-LOSS

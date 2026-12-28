@@ -2622,6 +2622,214 @@ rules:
       uk: "З письмовим повідомленням. Хто протягом року перевищить поріг малого платника, мусить повернутися раніше: від першого місяця цього кварталу, а коли перевищив його в третьому місяці, від наступного кварталу."
       ru: "С письменным уведомлением. Кто в течение года превысит порог малого налогоплательщика, должен вернуться раньше: с первого месяца этого квартала, а когда превысил его в третьем месяце, со следующего квартала."
 
+  # Overpaid ZUS and tax: how it comes back, how long, what it is set against
+  refund.tax_set_against:
+    topic: pit
+    title:
+      pl: "Nadpłata podatku: najpierw na zaległości i bieżący podatek, reszta wraca sama"
+      en: "Overpaid tax: first against arrears and current tax, the rest comes back by itself"
+      uk: "Переплата податку: спершу на борги й поточний податок, решта повертається сама"
+      ru: "Переплата налога: сначала на долги и текущий налог, остальное возвращается само"
+    note:
+      pl: "Wniosku o zwrot zwykle nie trzeba. Wniosek składa się, gdy pieniądze mają zostać na przyszły podatek. Urząd skarbowy może też zaliczyć nadpłatę na niektóre inne należności budżetu, a zwrot idzie na konto, które firma ma zgłoszone."
+      en: "Usually no application for the refund is needed. One applies when the money is to stay for future tax. The tax office may also set the overpayment against some other debts to the budget, and the refund goes to the account the firm has reported."
+      uk: "Заява про повернення зазвичай не потрібна. Її подають, коли гроші мають лишитися на майбутній податок. Податкова може також зарахувати переплату на деякі інші борги перед бюджетом, а повернення йде на рахунок, який фірма зголосила."
+      ru: "Заявление о возврате обычно не нужно. Его подают, когда деньги должны остаться на будущий налог. Налоговая может также зачесть переплату в некоторые другие долги перед бюджетом, а возврат идёт на счёт, который фирма заявила."
+  refund.pit_return_days:
+    topic: pit
+    title:
+      pl: "Nadpłata z rocznego PIT wysłanego elektronicznie: ile dni na zwrot"
+      en: "Overpayment from an annual PIT return sent electronically: days for the refund"
+      uk: "Переплата з річного PIT, надісланого електронно: скільки днів на повернення"
+      ru: "Переплата из годового PIT, отправленного электронно: сколько дней на возврат"
+    note:
+      pl: "Liczy się od złożenia zeznania. Zeznanie na papierze: 3 miesiące."
+      en: "Counted from the filing of the return. A return on paper: 3 months."
+      uk: "Рахують від подання декларації. Декларація на папері: 3 місяці."
+      ru: "Считают от подачи декларации. Декларация на бумаге: 3 месяца."
+  refund.corrected_return:
+    topic: corrections
+    title:
+      pl: "Nadpłata, która wyszła z korekty po terminie: ile miesięcy na zwrot"
+      en: "An overpayment shown by a correction after the deadline: months for the refund"
+      uk: "Переплата, яку показало виправлення після строку: скільки місяців на повернення"
+      ru: "Переплата, которую показало исправление после срока: сколько месяцев на возврат"
+    note:
+      pl: "Liczy się od złożenia korekty, ale nie krócej niż zwykły czas dla samego zeznania. Co dołączyć do korekty: ordynacja.correction_overpayment_justification."
+      en: "Counted from the filing of the correction, but not shorter than the usual time for the return itself. What to attach to the correction: ordynacja.correction_overpayment_justification."
+      uk: "Рахують від подання виправлення, але не менше, ніж звичайний строк для самої декларації. Що додати до виправлення: ordynacja.correction_overpayment_justification."
+      ru: "Считают от подачи исправления, но не меньше обычного срока для самой декларации. Что приложить к исправлению: ordynacja.correction_overpayment_justification."
+  refund.pit_advances:
+    topic: pit
+    title:
+      pl: "Zaliczki na PIT wyższe niż podatek: wracają po zeznaniu rocznym, nie w ciągu roku"
+      en: "PIT advances higher than the tax: back after the annual return, not during the year"
+      uk: "Аванси з PIT, більші за податок: повертають після річної декларації, не протягом року"
+      ru: "Авансы по PIT больше налога: возвращают после годовой декларации, не в течение года"
+    note:
+      pl: "Wcześniej tylko na wniosek i z ważnego powodu, a urząd może odmówić."
+      en: "Earlier only on application and for an important reason, and the office may refuse."
+      uk: "Раніше лише за заявою і з важливої причини, а податкова може відмовити."
+      ru: "Раньше только по заявлению и по важной причине, а налоговая может отказать."
+  refund.tax_interest:
+    topic: pit
+    title:
+      pl: "Odsetki od nadpłaty podatku: zwykle tylko wtedy, gdy urząd się spóźni"
+      en: "Interest on overpaid tax: usually only when the office is late"
+      uk: "Відсотки від переплати податку: зазвичай лише тоді, коли податкова спізниться"
+      ru: "Проценты на переплату налога: обычно только тогда, когда налоговая опоздает"
+    note:
+      pl: "Stawka jest ta sama co przy zaległościach. Bardzo mała nadpłata odsetek nie daje. Osobne zasady są między innymi przy uchylonej decyzji urzędu i zmienionej interpretacji."
+      en: "The rate is the same as for arrears. A very small overpayment earns no interest. There are separate rules, among others, for a decision of the office that was set aside and for a changed ruling."
+      uk: "Ставка та сама, що й для боргів. Дуже мала переплата відсотків не дає. Окремі правила є, зокрема, для скасованого рішення податкової та зміненого роз'яснення."
+      ru: "Ставка та же, что и для долгов. Очень маленькая переплата процентов не даёт. Отдельные правила есть, в частности, для отменённого решения налоговой и изменённого разъяснения."
+  refund.tax_expires:
+    topic: pit
+    title:
+      pl: "Zwrot nadpłaty podatku: po ilu latach prawo do niego wygasa"
+      en: "Refund of overpaid tax: after how many years the right to it ends"
+      uk: "Повернення переплати податку: через скільки років право на нього зникає"
+      ru: "Возврат переплаты налога: через сколько лет право на него пропадает"
+    note:
+      pl: "Liczy się od końca roku, w którym urząd miał ją oddać. Wtedy kończy się też prawo do zaliczenia jej na przyszły podatek."
+      en: "Counted from the end of the year in which the office was to give it back. The right to set it against future tax ends then too."
+      uk: "Рахують від кінця року, у якому податкова мала її повернути. Тоді ж зникає право зарахувати її на майбутній податок."
+      ru: "Считают от конца года, в котором налоговая должна была её вернуть. Тогда же пропадает право зачесть её в будущий налог."
+  refund.vat_days:
+    topic: vat-jpk
+    title:
+      pl: "Nadwyżka VAT do zwrotu na konto firmowe: ile dni od złożenia JPK"
+      en: "Excess VAT refunded to the business account: days from filing the JPK"
+      uk: "Надлишок VAT до повернення на рахунок фірми: скільки днів від подання JPK"
+      ru: "Излишек VAT к возврату на счёт фирмы: сколько дней от подачи JPK"
+    note:
+      pl: "Do wyboru w deklaracji: przeniesienie na następny okres albo zwrot. Zwrot na rachunek VAT trwa 25 dni, a sklepy z kasą online i płatnościami kartą mogą mieć jeszcze krótszy termin. Gdy urząd sprawdza rozliczenie, może termin przedłużyć."
+      en: "There is a choice in the return: carry it over to the next period or take a refund. A refund to the VAT account takes 25 days, and shops with an online cash register and card payments may have an even shorter term. When the office checks the return, it may extend the term."
+      uk: "У декларації є вибір: перенести на наступний період або повернути. Повернення на рахунок VAT триває 25 днів, а магазини з онлайн-касою й оплатою карткою можуть мати ще коротший строк. Коли податкова перевіряє розрахунок, вона може строк продовжити."
+      ru: "В декларации есть выбор: перенести на следующий период или вернуть. Возврат на счёт VAT занимает 25 дней, а у магазинов с онлайн-кассой и оплатой картой срок может быть ещё короче. Когда налоговая проверяет расчёт, она может срок продлить."
+  refund.zus_set_against:
+    topic: zus
+    title:
+      pl: "Nadpłata w ZUS: idzie na zaległe, bieżące i przyszłe składki, chyba że złożysz wniosek"
+      en: "Overpaid ZUS: goes to overdue, current and future contributions unless you apply"
+      uk: "Переплата в ZUS: іде на прострочені, поточні й майбутні внески, якщо не подати заяву"
+      ru: "Переплата в ZUS: идёт на просроченные, текущие и будущие взносы, если не подать заявление"
+    note:
+      pl: "Inaczej niż przy podatku pieniądze same nie wracają: trzeba wniosku o zwrot. Tak samo przy składce zdrowotnej, ale nadpłata z rocznego rozliczenia zdrowotnego ma własne zasady: zdr.refund_application."
+      en: "Unlike with tax the money does not come back by itself: an application for a refund is needed. It is the same for the health contribution, but an overpayment from its annual settlement has its own rules: zdr.refund_application."
+      uk: "Інакше, ніж із податком, гроші самі не повертаються: потрібна заява про повернення. Так само з медичним внеском, але переплата з його річного розрахунку має власні правила: zdr.refund_application."
+      ru: "Иначе, чем с налогом, деньги сами не возвращаются: нужно заявление о возврате. Так же с медицинским взносом, но у переплаты из его годового расчёта свои правила: zdr.refund_application."
+  refund.zus_days:
+    topic: zus
+    title:
+      pl: "Zwrot nadpłaconych składek ZUS: ile dni od wpływu wniosku"
+      en: "Refund of overpaid ZUS contributions: days from the arrival of the application"
+      uk: "Повернення переплачених внесків ZUS: скільки днів від надходження заяви"
+      ru: "Возврат переплаченных взносов ZUS: сколько дней от поступления заявления"
+    note:
+      pl: "Tylko na konto, które ZUS ma zapisane. Gdy ZUS się spóźni, należą się odsetki od dnia złożenia wniosku. Jeżeli nadpłata wyszła z błędu w deklaracji, najpierw korekta: sus.correction_limit."
+      en: "Only to the account that ZUS has on file. When ZUS is late, interest is due from the day of the application. If the overpayment came from a mistake in a declaration, the correction goes first: sus.correction_limit."
+      uk: "Лише на рахунок, який ZUS має в себе записаним. Коли ZUS спізниться, належать відсотки від дня подання заяви. Якщо переплата постала з помилки в декларації, спершу виправлення: sus.correction_limit."
+      ru: "Только на счёт, который записан в ZUS. Когда ZUS опоздает, положены проценты со дня подачи заявления. Если переплата возникла из-за ошибки в декларации, сначала исправление: sus.correction_limit."
+  refund.zus_expires:
+    topic: zus
+    title:
+      pl: "Nadpłata w ZUS: po ilu latach przepada"
+      en: "Overpaid ZUS: after how many years it is lost"
+      uk: "Переплата в ZUS: через скільки років вона пропадає"
+      ru: "Переплата в ZUS: через сколько лет она пропадает"
+    note:
+      pl: "Liczy się od zawiadomienia z ZUS, a bez niego od dnia zapłaty. O małej nadpłacie ZUS nie zawiadamia, więc warto co jakiś czas sprawdzić saldo na PUE/eZUS. Bieg tego czasu może wstrzymać na przykład postępowanie w ZUS."
+      en: "Counted from the notice of ZUS, and without one from the day of payment. ZUS sends no notice about a small overpayment, so it is worth checking the balance on PUE/eZUS from time to time. Proceedings at ZUS, for example, may stop the clock."
+      uk: "Рахують від повідомлення ZUS, а без нього від дня оплати. Про малу переплату ZUS не повідомляє, тож варто час від часу перевіряти сальдо на PUE/eZUS. Цей час може зупинити, наприклад, провадження в ZUS."
+      ru: "Считают от уведомления ZUS, а без него со дня оплаты. О маленькой переплате ZUS не уведомляет, поэтому стоит время от времени проверять сальдо на PUE/eZUS. Этот срок может остановить, например, производство в ZUS."
+
+  # The month of a revenue: when it arises in PIT, prepayments, the turn of the month, the cash method
+  pit.revenue_day.done:
+    topic: pit
+    title:
+      pl: "Przychód w PIT powstaje w dniu wykonania, a nie w dniu przelewu"
+      en: "Revenue in PIT arises on the day the work is done, not the day of the transfer"
+      uk: "Виручка в PIT виникає в день виконання, а не в день переказу"
+      ru: "Выручка в PIT возникает в день выполнения, а не в день перевода"
+    note:
+      pl: "Praca skończona w grudniu, faktura ze stycznia: przychód grudnia. Klient jeszcze nie zapłacił: przychód i tak jest. Faktura lub zapłata wcześniejsza niż wykonanie przesuwa dzień na siebie, chyba że chodzi o zaliczkę: pit.revenue_day.prepayment. Usługi rozliczane okresami: pit.revenue_day.periods. Metoda kasowa: pit.revenue_day.cash_method. Tak samo przy ryczałcie."
+      en: "Work finished in December, invoice of January: revenue of December. The client has not paid yet: the revenue is there all the same. An invoice or a payment earlier than the work moves the day to itself, unless it is a prepayment: pit.revenue_day.prepayment. Services settled in periods: pit.revenue_day.periods. The cash method: pit.revenue_day.cash_method. The same with ryczałt."
+      uk: "Роботу закінчено в грудні, фактура із січня: виручка грудня. Клієнт іще не заплатив: виручка однаково є. Фактура чи оплата, раніша за виконання, переносить день на себе, якщо це не передоплата: pit.revenue_day.prepayment. Послуги, які розраховують періодами: pit.revenue_day.periods. Касовий метод: pit.revenue_day.cash_method. Так само з ryczałt."
+      ru: "Работа закончена в декабре, фактура января: выручка декабря. Клиент ещё не заплатил: выручка всё равно есть. Фактура или оплата раньше выполнения переносит день на себя, если это не предоплата: pit.revenue_day.prepayment. Услуги, которые рассчитывают периодами: pit.revenue_day.periods. Кассовый метод: pit.revenue_day.cash_method. Так же с ryczałt."
+  pit.revenue_day.no_invoice:
+    topic: pit
+    title:
+      pl: "Pieniądze bez faktury też są przychodem: kiedy powstaje"
+      en: "Money without an invoice is revenue too: when it arises"
+      uk: "Гроші без фактури теж виручка: коли вона виникає"
+      ru: "Деньги без фактуры тоже выручка: когда она возникает"
+    note:
+      pl: "Zapłata za sprzedaż bez faktury: dzień wykonania, najpóźniej dzień zapłaty. Pieniądze, które nie są zapłatą za towar, prawo ani usługę, na przykład otrzymane odsetki od klienta: dzień wpływu. Brak faktury nie przesuwa przychodu na później."
+      en: "Payment for a sale without an invoice: the day the work was done, at the latest the day of payment. Money that is not a payment for goods, a right or a service, for example interest received from a client: the day it comes in. A missing invoice does not move the revenue to a later day."
+      uk: "Оплата за продаж без фактури: день виконання, щонайпізніше день оплати. Гроші, які не є оплатою за товар, право чи послугу, наприклад отримані від клієнта відсотки: день надходження. Відсутність фактури не переносить виручку на пізніше."
+      ru: "Оплата за продажу без фактуры: день выполнения, самое позднее день оплаты. Деньги, которые не являются оплатой за товар, право или услугу, например полученные от клиента проценты: день поступления. Отсутствие фактуры не переносит выручку на более поздний день."
+  pit.revenue_day.periods:
+    topic: pit
+    title:
+      pl: "Stała usługa rozliczana okresami: przychód w ostatnim dniu okresu"
+      en: "An ongoing service settled in periods: revenue on the last day of the period"
+      uk: "Постійна послуга з розрахунком за періоди: виручка в останній день періоду"
+      ru: "Постоянная услуга с расчётом по периодам: выручка в последний день периода"
+    note:
+      pl: "Okres musi wynikać z umowy lub z faktury. Abonament za grudzień z fakturą w styczniu to przychód grudnia; okres od połowy grudnia do połowy stycznia to przychód stycznia. Faktura ani zapłata w środku okresu tego nie zmienia."
+      en: "The period must follow from the contract or the invoice. A subscription for December with an invoice in January is revenue of December; a period from the middle of December to the middle of January is revenue of January. An invoice or a payment inside the period does not change it."
+      uk: "Період має випливати з договору або фактури. Абонемент за грудень із фактурою в січні це виручка грудня; період від середини грудня до середини січня це виручка січня. Фактура чи оплата всередині періоду цього не змінює."
+      ru: "Период должен следовать из договора или фактуры. Абонемент за декабрь с фактурой в январе это выручка декабря; период с середины декабря до середины января это выручка января. Фактура или оплата внутри периода этого не меняет."
+  pit.revenue_day.prepayment:
+    topic: pit
+    title:
+      pl: "Zaliczka od klienta na przyszłą pracę nie jest jeszcze przychodem w PIT"
+      en: "A client's prepayment for future work is not yet revenue in PIT"
+      uk: "Передоплата клієнта за майбутню роботу ще не є виручкою в PIT"
+      ru: "Предоплата клиента за будущую работу ещё не является выручкой в PIT"
+    note:
+      pl: "Przychód powstaje dopiero po wykonaniu. W VAT jest odwrotnie: vat.prepayment_day. Kto nabija zaliczki na kasę, może wybrać dzień wpłaty, na cały rok. Metoda kasowa: zaliczka jest przychodem od razu, pit.revenue_day.cash_method_day."
+      en: "Revenue arises only after the work is done. In VAT it is the other way round: vat.prepayment_day. Whoever records prepayments on a cash register may choose the day of payment, for the whole year. The cash method: a prepayment is revenue at once, pit.revenue_day.cash_method_day."
+      uk: "Виручка виникає лише після виконання. У VAT навпаки: vat.prepayment_day. Хто пробиває передоплати через касу, може вибрати день оплати, на весь рік. Касовий метод: передоплата є виручкою одразу, pit.revenue_day.cash_method_day."
+      ru: "Выручка возникает только после выполнения. В VAT наоборот: vat.prepayment_day. Кто пробивает предоплаты через кассу, может выбрать день оплаты, на весь год. Кассовый метод: предоплата становится выручкой сразу, pit.revenue_day.cash_method_day."
+  vat.prepayment_day:
+    topic: vat-jpk
+    title:
+      pl: "Zaliczka od klienta w VAT: podatek już w miesiącu wpływu"
+      en: "A client's prepayment in VAT: the tax already in the month it comes in"
+      uk: "Передоплата клієнта у VAT: податок уже в місяці надходження"
+      ru: "Предоплата клиента в VAT: налог уже в месяце поступления"
+    note:
+      pl: "Od otrzymanej kwoty, choć w PIT przychodu jeszcze nie ma. Fakturę zaliczkową wystawia się do 15. dnia następnego miesiąca. Wyjątki to między innymi najem, prąd, gaz i telekomunikacja oraz towary wysłane do firm w UE. Kto stosuje metodę kasową w VAT albo jest zwolniony, ma inne zasady."
+      en: "On the amount received, although there is no revenue in PIT yet. The prepayment invoice is issued by day 15 of the next month. Exceptions are, among others, rental, electricity, gas and telecommunications, and goods sent to firms in the EU. Whoever uses the cash method in VAT or is exempt has other rules."
+      uk: "Від отриманої суми, хоча в PIT виручки ще немає. Фактуру на передоплату виставляють до 15 числа наступного місяця. Винятки це, зокрема, оренда, струм, газ і телекомунікації та товари, надіслані фірмам у ЄС. Хто застосовує касовий метод у VAT або звільнений, має інші правила."
+      ru: "С полученной суммы, хотя в PIT выручки ещё нет. Фактуру на предоплату выставляют до 15 числа следующего месяца. Исключения это, в частности, аренда, электричество, газ и телекоммуникации и товары, отправленные фирмам в ЕС. У того, кто применяет кассовый метод в VAT или освобождён, другие правила."
+  pit.revenue_day.cash_method:
+    topic: pit
+    title:
+      pl: "Metoda kasowa w PIT: do jakiego przychodu z poprzedniego roku wolno ją wybrać"
+      en: "The cash method in PIT: up to what revenue of the previous year it may be chosen"
+      uk: "Касовий метод у PIT: до якої виручки за попередній рік його можна вибрати"
+      ru: "Кассовый метод в PIT: до какой выручки за прошлый год его можно выбрать"
+    note:
+      pl: "Oświadczenie do urzędu na piśmie do 20 lutego, a kto zaczyna w ciągu roku, do 20. dnia następnego miesiąca (start w grudniu: do końca roku). Działa też w następnych latach, póki się z niej nie zrezygnuje. Tylko firma prowadzona samodzielnie, bez ksiąg rachunkowych, i tylko sprzedaż innym firmom z fakturą wystawioną w terminie; nie dla osób prywatnych, podmiotów powiązanych ani sprzedaży środków trwałych. Koszty od innych firm też wtedy dopiero po zapłacie."
+      en: "A written statement to the office by 20 February, and for one who starts during the year by day 20 of the next month (a start in December: by the end of the year). It works in later years too, until one gives it up. Only a firm run alone, without full accounting books, and only sales to other firms with an invoice issued on time; not for private persons, related parties or the sale of fixed assets. Costs from other firms then also count only after payment."
+      uk: "Письмова заява до податкової до 20 лютого, а хто починає протягом року, до 20 числа наступного місяця (початок у грудні: до кінця року). Діє й у наступні роки, поки від нього не відмовитися. Лише фірма, яку ведуть самостійно, без повних бухгалтерських книг, і лише продаж іншим фірмам із вчасно виставленою фактурою; не для приватних осіб, пов'язаних осіб і продажу основних засобів. Витрати від інших фірм тоді теж лише після оплати."
+      ru: "Письменное заявление в налоговую до 20 февраля, а кто начинает в течение года, до 20 числа следующего месяца (начало в декабре: до конца года). Действует и в следующие годы, пока от него не отказаться. Только фирма, которую ведут самостоятельно, без полных бухгалтерских книг, и только продажи другим фирмам с вовремя выставленной фактурой; не для частных лиц, связанных лиц и продажи основных средств. Расходы от других фирм тогда тоже только после оплаты."
+  pit.revenue_day.cash_method_day:
+    topic: pit
+    title:
+      pl: "Metoda kasowa w PIT: przychód w dniu zapłaty, najpóźniej po tylu latach"
+      en: "The cash method in PIT: revenue on the day of payment, at the latest after so many years"
+      uk: "Касовий метод у PIT: виручка в день оплати, щонайпізніше через стільки років"
+      ru: "Кассовый метод в PIT: выручка в день оплаты, самое позднее через столько лет"
+    note:
+      pl: "Liczy się od wystawienia faktury, a przy likwidacji firmy najpóźniej jej dzień. Część zapłaty daje część przychodu, zaliczka też. Fakturę z roku, w którym metody nie było, rozlicza się po staremu."
+      en: "Counted from the issue of the invoice, and when the firm is closed, that day at the latest. A part of the payment gives a part of the revenue, and so does a prepayment. An invoice from a year without the method is settled the old way."
+      uk: "Рахують від виставлення фактури, а в разі закриття фірми щонайпізніше її день. Частина оплати дає частину виручки, передоплата теж. Фактуру з року, коли методу не було, розраховують по-старому."
+      ru: "Считают от выставления фактуры, а при закрытии фирмы самое позднее её день. Часть оплаты даёт часть выручки, предоплата тоже. Фактуру из года, когда метода не было, рассчитывают по-старому."
+
 year_values:
   minimum_wage:
     topic: parameters

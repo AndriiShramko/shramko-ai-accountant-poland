@@ -30,6 +30,8 @@ The day: `pit.advance_due_day`, also for December (art. 44 ust. 6). No monthly f
 
 ## Which month
 - Revenue: the day the goods were handed over or the service was done, not later than the invoice or the payment (art. 14 ust. 1c).
+- Without an invoice, in periods, a prepayment: `pit.revenue_day.done`, `pit.revenue_day.no_invoice`, `pit.revenue_day.periods`, `pit.revenue_day.prepayment`. VAT on a prepayment comes earlier: `vat.prepayment_day`.
+- Only when paid, if the person chose it in time: `pit.revenue_day.cash_method`, `pit.revenue_day.cash_method_day`.
 - Cost in the KPiR: the day on which the invoice was issued (art. 22 ust. 6b).
 - Foreign currency: `exchange_rates.pit.YYYY`.
 

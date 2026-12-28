@@ -448,7 +448,7 @@ def test_negative_control_an_ended_or_unverified_rule_is_caught():
 FAMILIES_ASKED = [("pit.car.", 11), ("vat.car.", 5), ("pit.form.", 6), ("pit.flat.", 4), ("pit.ryczalt.", 5), ("pit.karta.", 2),
                   ("sus.start_relief.", 4), ("sus.preferential.", 4), ("sus.mzp.", 8), ("sus.code.", 4), ("sus.several.", 10), ("zdr.several.", 5), ("vat.cash_register.", 12),
                   ("vat.exemption_", 8), ("ksef.", 22),
-                  ("vat.correction.", 6), ("pit.correction.", 2), ("suspension.", 12), ("vat.bad_debt.", 5), ("pit.bad_debt.", 5), ("kks.", 9), ("vat.declaration.", 3), ("pit.advance_", 3), ("oss.", 10), ("quarterly.", 9)]
+                  ("vat.correction.", 6), ("pit.correction.", 2), ("suspension.", 12), ("vat.bad_debt.", 5), ("pit.bad_debt.", 5), ("kks.", 9), ("vat.declaration.", 3), ("pit.advance_", 3), ("oss.", 10), ("quarterly.", 9), ("refund.", 10), ("pit.revenue_day.", 6)]
 
 
 @pytest.mark.parametrize("family,least", FAMILIES_ASKED)
@@ -511,3 +511,21 @@ def test_nothing_personal_in_the_base():
         assert not re.search(r"[\w.+-]+@[\w-]+\.\w+", text), f"{name(path)}: an e-mail address"
     done = subprocess.run([sys.executable, "scripts/privacy_scan.py", "--all", "--no-denylist"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
     assert done.returncode == 0, done.stdout[-1500:]
+
+
+UNIT_WORDS = {"days": {"pl": "dni|dnia|dzie", "en": "day", "uk": "дн|день", "ru": "дн|день"},
+              "months": {"pl": "miesi", "en": "month", "uk": "місяц", "ru": "месяц"},
+              "years": {"pl": "lat|rok", "en": "year", "uk": "рок|рік", "ru": "лет|год"}}
+
+
+def test_a_number_of_days_months_or_years_has_its_word_in_the_answer():
+    """The builder writes the bare number: "within 45" without "days" is read by nobody."""
+    units = {key: r.get("unit") for key, r in LAW.items()}
+    bad = []
+    for a in ANSWERS:
+        for lang, text in a["a"].items():
+            for m in re.finditer(r"\{([a-z0-9_.]+)\}([^{]{0,45})", text):
+                words = UNIT_WORDS.get(units.get(m[1]))
+                if words and not re.search(words[lang], m[2]):
+                    bad.append((a["id"], lang, m[1], m[2]))
+    assert not bad, bad

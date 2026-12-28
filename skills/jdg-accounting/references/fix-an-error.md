@@ -57,6 +57,11 @@ You may draft the letter. The person checks it, signs it and sends it.
 
 Give these only when the person asks or decides whether to act. Do not predict what the office will do.
 
+## Paid too much
+- Tax: set against arrears and current tax, the rest comes back by itself: `refund.tax_set_against`. Days: `refund.pit_return_days`, after a correction `refund.corrected_return`, advances `refund.pit_advances`, VAT `refund.vat_days`.
+- ZUS keeps it for later contributions until the person applies: `refund.zus_set_against`, `refund.zus_days`.
+- Late office and lost right: `refund.tax_interest`, `refund.tax_expires`, `refund.zus_expires`.
+
 ## Hand over to a professional
 An inspection (kontrola), proceedings, a summons the person does not understand, several years at once, amounts nobody can explain: a tax adviser (doradca podatkowy) or the accountant, today.
 

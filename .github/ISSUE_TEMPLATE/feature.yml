@@ -1,0 +1,43 @@
+name: Feature
+description: A new capability, form, skill or adapter
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never paste real tax data. A change of a rate or deadline is a **Rule change** issue, not a feature.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What a JDG owner or their accountant cannot do today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What the engine or a skill should do. Name the forms, laws or official documents involved.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: How we know it works
+      description: A test on invented data, an official XSD, a calculator or an example the result must match.
+  - type: dropdown
+    id: help
+    attributes:
+      label: Can you help build it?
+      options:
+        - "Yes, I will open a pull request"
+        - "Yes, with my AI coding agent (CONTRIBUTING.md, path A)"
+        - "I can review or test"
+        - "No"
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This issue contains no real taxpayer data.
+          required: true

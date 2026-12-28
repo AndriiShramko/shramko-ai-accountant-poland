@@ -1,0 +1,41 @@
+# VAT-UE: the list of EU transactions
+
+A separate list sent next to JPK_V7M. When and by which day: `vat.ue.only_months_with_transactions`. Nothing from the next list in a month: nothing is sent, there is no "zero" VAT-UE.
+
+## What goes in (VAT act, art. 100 ust. 1)
+- Services sold to firms in other EU countries, when the buyer accounts for the VAT (art. 28b).
+- Goods sold to firms in other EU countries (WDT).
+- Goods bought from firms in other EU countries (WNT), also in a month without any sales.
+- Less often: triangular transactions and goods moved to a call-off stock.
+
+## What stays out
+- **Services bought from EU firms** (software, advertising). They go only into JPK_V7M. This is the most frequent confusion.
+- Sales to private persons.
+- Anything with firms outside the EU.
+
+## Before the first transaction
+The person registers for EU VAT in the tax office with the form VAT-R, before the first sale or purchase (art. 97). From then on they use the number with the prefix PL. Not sure whether they are registered? They look themselves up in VIES: https://ec.europa.eu/taxation_customs/vies/.
+
+## Check the buyer
+`vat.customer_status.vies`: the number the buyer gave must be confirmed.
+1. The person checks the number on the day of the sale.
+2. They save the confirmation next to the invoice: later nobody can prove what VIES showed that day.
+3. The number is not valid: do not treat the buyer as a firm yet. Ask them to correct it, or take the question to an accountant before the invoice goes out.
+
+## Compare with JPK_V7M
+| VAT-UE | Field in JPK_V7M |
+|---|---|
+| services sold | K_12 |
+| goods sold | K_21 |
+| goods bought | K_23 |
+
+The sums of the month must agree. When they do not, the usual reasons are an invoice in another month, a service booked as goods, or a purchase of services that got into the list by mistake.
+
+## A mistake or a delay
+- A wrong list is corrected with the form VAT-UEK, for the month where the mistake is.
+- A forgotten list is sent as soon as it is found.
+- What the law says about it: `kks.vat_ue_late`, `kks.vat_ue_false`.
+- The order of the steps: [fix-an-error.md](fix-an-error.md).
+
+## Let the engine check
+On the person's computer: `python -m shramko_ksiegowy.counterparty_check` asks VIES and keeps the answer with its date; `python -m shramko_ksiegowy.close` marks which documents of the month belong to VAT-UE.

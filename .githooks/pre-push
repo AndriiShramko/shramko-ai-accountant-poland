@@ -1,0 +1,19 @@
+#!/bin/sh
+export NoDefaultCurrentDirectoryInExePath=1        # Windows: a program `git.exe` in the root of a branch is not git
+# Privacy gate before anything leaves the machine: every tracked file, then, strictly, everything that is being
+# pushed and is not in origin/main yet: the added lines of each commit, its message and its author.
+# A copy of this file and of the scanner runs from the git folder, see pre-commit.
+scan=$(dirname "$0")/privacy/privacy_scan.py
+if [ ! -f "$scan" ]; then
+  echo "WARNING: git runs the hooks of the checked-out branch. On main: python -I scripts/install_hooks.py" >&2
+  scan=scripts/privacy_scan.py
+elif ! git show refs/remotes/origin/main:scripts/privacy_scan.py | cmp -s - "$scan"; then
+  echo "NOTE: origin/main has another scanner than the installed one. On main: python -I scripts/install_hooks.py" >&2
+fi
+python -I "$scan" --root . --all || exit 1
+# git writes one line for each branch: <local ref> <local commit> <remote ref> <remote commit>
+while read -r _ commit _ _; do
+  case "$commit" in
+    *[!0]*) python -I "$scan" --root . --added origin/main --head "$commit" </dev/null || exit 1 ;;
+  esac                                                      # only zeros: a branch is deleted, nothing is sent
+done

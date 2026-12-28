@@ -1,0 +1,79 @@
+# Bills, announced changes and published acts whose day is still far: not in force, so not in the year files.
+# /ksiegowy-przepisy moves an item into <year>.yaml or law.yaml only after publication in Dziennik Ustaw.
+# The status text is a dated snapshot; `check` says where to look next.
+items:
+  - id: pit-scale-2027
+    what: "New PIT scale from 1.01.2027: 12 % to 130 000 zł, 24 % to 150 000 zł, 32 % above; art. 30h 5 %; ryczałt limit and rate changes"
+    bill: "Sejm print 3293; the President's veto is print 3418"
+    check: https://api.sejm.gov.pl/sejm/term10/processes/3293
+    status: "passed 5.11.2026, vetoed 22.11.2026, the veto sent to the committee 1.12.2026, no vote by 28.12.2026; pit.skala in 2027.yaml stays the scale in force"
+    expected: "a vote of the Sejm on the veto, no date"
+    then: "only when the Sejm votes the veto down and the act is in Dz.U.: a new pit.skala from the published text and its first day"
+    checked: 2026-12-28
+  - id: zus-table-2027
+    what: "ZUS table of contributions 2027 and the rates of wypadkowe and Fundusz Pracy"
+    check: https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/skladki/wysokosc-skladek-na-ubezpieczenia-spoleczne
+    status: "not published on 28.12.2026; wypadkowe 1.67 stands until 31.03.2027 (half of 3.33, Dz.U. 2026 poz. 1773), Fundusz Pracy waits for the budget act 2027"
+    expected: "January 2027; a new regulation on wypadkowe may start on 1.04.2027"
+    then: "in 2027.yaml: the value and `verified` for zus.social_rates_percent.fundusz_pracy (both funds together), the row of 1.04.2027 for wypadkowe and the four of zus.monthly; the answer zus-2027 in kb/answers.yaml"
+    checked: 2026-12-28
+  - id: pit-threshold-2027
+    what: "PIT scale threshold raised from 120 000 to 200 000 zł for income from 1.01.2027"
+    bill: "bill of members of the Sejm, print 3500 of 3.12.2026"
+    check: https://api.sejm.gov.pl/sejm/term10/processes/3500
+    status: "received by the Sejm on 3.12.2026, no reading by 28.12.2026; not law"
+    expected: "no date"
+    then: "only after publication in Dz.U.: the brackets of pit.skala in 2027.yaml"
+    checked: 2026-12-28
+  - id: jpk-vat-penalty-end
+    what: "End of the fine per error in the JPK records (VAT art. 109 ust. 3h); a correction becomes a right, not a duty within 14 days (ust. 3e)"
+    bill: "bill adopted by the Government, announced on 23.12.2026; no Sejm print by 28.12.2026 (newest print of 18.12.2026)"
+    check: https://podatki.gov.pl/aktualnosci/rzad-przyjal-projekt-znoszacy-kary-za-nieumyslne-bledy-w-jpk-vat
+    status: "not law on 28.12.2026; the 14 days and the fine stay in force"
+    expected: "2027"
+    then: "after publication change vat.jpk.correction_14d, vat.jpk.summons_14d, vat.jpk.penalty_per_error and vat.jpk.penalty_not_with_kks"
+    checked: 2026-12-28
+  - id: vat-ue-words-2028
+    what: "New words of VAT art. 100 ust. 3; the 25th day and the months with transactions stay, call-off stock leaves VAT-UE"
+    act: "Dz.U. 2026 poz. 1509, art. 1 pkt 9"
+    check: https://api.sejm.gov.pl/eli/acts/DU/2026/1509/text.pdf
+    status: "law, in force from 1.07.2028"
+    expected: "1.07.2028"
+    then: "replace the quote of vat.ue.only_months_with_transactions, the value stays"
+    checked: 2026-12-28
+  - id: rws-form-2028
+    what: "The application for the free ZUS month no longer carries the statement on de minimis aid (SUS art. 36d ust. 2 pkt 4 repealed)"
+    act: "Dz.U. 2026 poz. 1605, art. 4"
+    check: https://api.sejm.gov.pl/eli/acts/DU/2026/1605/text.pdf
+    status: "law, in force from 1.01.2028"
+    expected: "1.01.2028"
+    then: "no record changes (sus.rws.* cite other paragraphs); the steps of the RWS skill do"
+    checked: 2026-12-28
+  - id: postal-fee-2027
+    what: "Registered-letter fee behind the tax interest threshold (Ordynacja art. 54 §1 pkt 5)"
+    status: "the 8.70 zł value in the year files has status unverified"
+    expected: "postal tariff for 2027"
+    then: "set late_payment_interest.not_charged_up_to and its status from the tariff"
+    checked: 2026-11-06
+  - id: ryczalt-limit-2028
+    what: "Revenue limit of ryczałt in zł for 2028: 2 000 000 euro at the NBP average rate of the first working day of October 2027"
+    check: https://api.nbp.pl/api/exchangerates/rates/a/eur/2027-10-01/
+    status: "8 754 000 zł for 2027 is counted from the rate of 1.10.2026"
+    expected: "1.10.2027"
+    then: "a new record pit.ryczalt.revenue_limit_2028; the record of 2027 ends by itself"
+    checked: 2026-12-28
+  - id: flat-tax-health-limit-2028
+    what: "Yearly limit of the health contribution deducted on the flat tax (PIT art. 30c ust. 2c)"
+    check: https://api.sejm.gov.pl/eli/acts/MP/2027
+    status: "15 100 zł for 2027, M.P. 2026 poz. 1163"
+    expected: "November or December 2027, Monitor Polski"
+    then: "a new record pit.flat.health_deduction_limit_2028"
+    checked: 2026-12-28
+  - id: cash-register-decree-2028
+    what: "The exemptions from the cash register end on 31.12.2027 with the decree Dz.U. 2024 poz. 1902"
+    act: "Dz.U. 2024 poz. 1902"
+    check: https://www.gov.pl/web/finanse/projekty-aktow-prawnych
+    status: "in force until 31.12.2027"
+    expected: "a new decree in the fourth quarter of 2027"
+    then: "new records of the family vat.cash_register; the old ones end by themselves"
+    checked: 2026-12-28

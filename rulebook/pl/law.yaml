@@ -1,0 +1,914 @@
+# Law facts the skills rely on: one record per rule, with a short quote from the primary text.
+# Numbers the engine computes with live in <year>.yaml; deadlines, penalties and limits the
+# skills cite live here. A SKILL.md names the rule_id or a value that exists here or in the
+# year file (tests/test_rulebook_policy.py checks it).
+#
+# A rule of this engine that no statute states (`kind: policy`) carries `source` naming it a policy,
+# `basis` saying what it requires and no quote; `see_also` links the statutory rules it leans on.
+# A value the act orders to count (`kind: counted`: an amount in euro at the rate of a named day) has its quote and, in `basis`, the factors.
+#
+# Self-update rule (docs/rulebook-policy.md):
+#   a rule changes only with a quote from the primary text; a secondary source never
+#   overrides a record of this file. Each change: a journal line, a test, a commit in one go.
+#
+# `source` is read by people: the Polish name of the act, the article, the place in Dziennik Ustaw. The keys of `sources` below are for the
+# links only (kb/titles.yaml, `source_keys` and `quote_in`) and never stand in a `source` (tests/test_kb.py).
+#
+# Sources. An act of parliament: the consolidated text that the Sejm keeps up to date (text/U/), read on 2026-12-28. The day of each text:
+#   VAT 2026-12-21, SUS 2026-12-21, ORD 2026-12-15, PP 2026-12-15, EDOR 2026-12-10, KKS 2026-11-26, PIT 2026-09-16, RYC 2026-08-26, ZDR 2026-08-03.
+# An act that changes one of them and was published after its day was read on its own.
+# A change that is not in force yet, and a regulation: the PDF of Dziennik Ustaw.
+sources:
+  VAT: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text/U/D20261263Lj.pdf
+  VAT-Z1745: https://api.sejm.gov.pl/eli/acts/DU/2026/1745/text.pdf
+  PIT: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text/U/D20260592Lj.pdf
+  PIT-Z779: https://api.sejm.gov.pl/eli/acts/DU/2026/779/text.pdf
+  PIT-Z1371: https://api.sejm.gov.pl/eli/acts/DU/2026/1371/text.pdf
+  PIT-Z1695: https://api.sejm.gov.pl/eli/acts/DU/2026/1695/text.pdf
+  ORD: https://api.sejm.gov.pl/eli/acts/DU/2026/622/text/U/D20260622Lj.pdf
+  SUS: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text/U/D20261474Lj.pdf
+  ZDR: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text/U/D20251461Lj.pdf
+  ZDR-Z1713: https://api.sejm.gov.pl/eli/acts/DU/2026/1713/text.pdf
+  KKS: https://api.sejm.gov.pl/eli/acts/DU/2025/633/text/U/D20250633Lj.pdf
+  KPIR: https://api.sejm.gov.pl/eli/acts/DU/2025/1299/text.pdf
+  EDOR: https://api.sejm.gov.pl/eli/acts/DU/2026/3/text/U/D20260003Lj.pdf
+  JPK-PD: https://podatki.gov.pl/podatki-firmowe/jednolity-plik-kontrolny/jpk_pd/pytania-i-odpowiedzi-jpk_pd
+  PP: https://api.sejm.gov.pl/eli/acts/DU/2026/1484/text/U/D20261484Lj.pdf
+  BROSZ: https://podatki.gov.pl/media/wgbkrejs/broszura-jpk_vat-z-deklaracj%C4%85-od-1-lutego-2026-r.pdf
+  KSEF-R: https://api.sejm.gov.pl/eli/acts/DU/2025/1815/text.pdf
+  KSEF-R-Z169: https://api.sejm.gov.pl/eli/acts/DU/2026/169/text.pdf
+  KSEF-R-Z1771: https://api.sejm.gov.pl/eli/acts/DU/2026/1771/text.pdf
+  PKD: https://api.sejm.gov.pl/eli/acts/DU/2024/1936/text.pdf
+  EU-282-2011: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R0282
+  PIT-Z1585: https://api.sejm.gov.pl/eli/acts/DU/2026/1585/text.pdf
+  PIT-T163: https://api.sejm.gov.pl/eli/acts/DU/2025/163/text.pdf
+  ELM-Z2269: https://api.sejm.gov.pl/eli/acts/DU/2021/2269/text.pdf
+  RYC: https://api.sejm.gov.pl/eli/acts/DU/2025/843/text/U/D20250843Lj.pdf
+  MP-1163: https://api.sejm.gov.pl/eli/acts/MP/2026/1163/text.pdf
+  ZUS-KODY: https://api.sejm.gov.pl/eli/acts/DU/2026/518/text.pdf
+  KASY-ZW: https://api.sejm.gov.pl/eli/acts/DU/2024/1902/text.pdf
+  KSEF-WYJ: https://api.sejm.gov.pl/eli/acts/DU/2025/1740/text.pdf
+
+defaults: {status: verified, checked: 2026-12-28}
+
+rules:
+  - rule_id: vat.jpk.correction_14d
+    value: 14
+    unit: days
+    source: "Ustawa o VAT, art. 109 ust. 3e (Dz.U. 2026 poz. 1263)"
+    quote: "W terminie 14 dni od dnia: 1) stwierdzenia przez podatnika, że przesłana ewidencja zawiera błędy"
+    used_by: [ksiegowy-korekta]
+  - rule_id: vat.jpk.summons_14d
+    value: 14
+    unit: days
+    source: "Ustawa o VAT, art. 109 ust. 3g (Dz.U. 2026 poz. 1263)"
+    quote: "Podatnik w terminie 14 dni od dnia doręczenia wezwania"
+    used_by: [ksiegowy-korekta]
+  - rule_id: vat.jpk.penalty_per_error
+    value: 500
+    unit: PLN
+    source: "Ustawa o VAT, art. 109 ust. 3h (Dz.U. 2026 poz. 1263)"
+    quote: "karę pieniężną w wysokości 500 zł za każdy błąd"
+    used_by: [ksiegowy-korekta]
+  - rule_id: vat.jpk.penalty_not_with_kks
+    source: "Ustawa o VAT, art. 109 ust. 3i (Dz.U. 2026 poz. 1263)"
+    quote: "za ten sam czyn ponosi odpowiedzialność za wykroczenie skarbowe lub przestępstwo skarbowe"
+    used_by: [ksiegowy-korekta]
+  - rule_id: vat.no_deduction.accommodation_catering
+    source: "Ustawa o VAT, art. 88 ust. 1 pkt 4 (Dz.U. 2026 poz. 1263)"
+    quote: "Obniżenia kwoty lub zwrotu różnicy podatku należnego nie stosuje się do nabywanych przez podatnika: (...) 4) usług noclegowych i gastronomicznych, z wyjątkiem: a) (uchylona) b) nabycia gotowych posiłków przeznaczonych dla pasażerów przez podatników świadczących usługi przewozu osób, c) usług noclegowych nabywanych w celu ich odprzedaży, opodatkowanych u tego podatnika na podstawie art. 8 ust. 2a."
+    used_by: [ksiegowy-klasyfikuj]
+  - rule_id: vat.declaration.due_day
+    value: 25
+    unit: day_of_month
+    source: "Ustawa o VAT, art. 99 ust. 1 (Dz.U. 2026 poz. 1263)"
+    quote: "w terminie do 25. dnia miesiąca następującego po każdym kolejnym miesiącu"
+    used_by: [ksiegowy-deklaracje]
+  - rule_id: vat.payment_due_day
+    value: 25
+    unit: day_of_month
+    source: "Ustawa o VAT, art. 103 ust. 1 (Dz.U. 2026 poz. 1263)"
+    quote: "do obliczania i wpłacania podatku za okresy miesięczne w terminie do 25. dnia miesiąca następującego po miesiącu, w którym powstał obowiązek podatkowy"
+    used_by: []
+  - rule_id: vat.ue.only_months_with_transactions
+    value: 25
+    unit: day_of_month
+    source: "Ustawa o VAT, art. 100 ust. 1 i 3 (Dz.U. 2026 poz. 1263)"
+    quote: "w terminie do 25. dnia miesiąca następującego po miesiącu, w którym: 1) powstał obowiązek podatkowy z tytułu dokonania transakcji, o których mowa w ust. 1 pkt 1–4"
+    used_by: [ksiegowy-deklaracje]
+  - rule_id: vat.exemption_started_during_year
+    source: "Ustawa o VAT, art. 113 ust. 9 (Dz.U. 2026 poz. 1263)"
+    quote: "rozpoczynającego w trakcie roku podatkowego wykonywanie czynności określonych w art. 5, jeżeli przewidywana przez niego wartość sprzedaży nie przekroczy, w proporcji do okresu prowadzonej działalności gospodarczej w roku podatkowym, kwoty określonej w ust. 1"
+    used_by: []
+  - rule_id: vat.exemption_not_for
+    source: "Ustawa o VAT, art. 113 ust. 13 (Dz.U. 2026 poz. 1263)"
+    quote: "Zwolnień, o których mowa w ust. 1 i 9, nie stosuje się do podatników: 1) dokonujących dostaw: (...) 2) świadczących usługi: a) prawnicze, b) w zakresie doradztwa, z wyjątkiem doradztwa rolniczego"
+    used_by: []
+  - rule_id: vat.jpk.k29_only_eu_vat_taxpayers
+    source: "Broszura informacyjna Ministerstwa Finansów o JPK_VAT z deklaracją (od 1.02.2026), pola K_27 i K_29"
+    quote: "nabywanych od podatników podatku od wartości dodanej, do których stosuje się art. 28b"
+    used_by: [ksiegowy-klasyfikuj]
+  - rule_id: vat.jpk.zero_output_tax
+    source: "Broszura informacyjna Ministerstwa Finansów o JPK_VAT z deklaracją (od 1.02.2026), pola K_27 i K_29"
+    quote: "w których podatek należny nie występuje, w polu należy wykazać „0.00”"
+    used_by: [ksiegowy-klasyfikuj]
+  - rule_id: ksef.outside_limit_2026
+    value: 10000
+    unit: PLN
+    effective_to: 2026-12-31
+    source: "Ustawa o VAT, art. 145m ust. 1 i 2 (Dz.U. 2026 poz. 1263)"
+    quote: "jest mniejsza lub równa 10 000 zł"
+    used_by: []
+  - rule_id: ksef.mandatory_all
+    value: 2027-01-01
+    unit: date
+    source: "Ustawa o VAT, art. 106ga ust. 1 i art. 145m ust. 1 (Dz.U. 2026 poz. 1263)"
+    quote: "Podatnicy są obowiązani wystawiać faktury ustrukturyzowane przy użyciu Krajowego Systemu e-Faktur. (...) W okresie od dnia 1 kwietnia 2026 r. do dnia 31 grudnia 2026 r. podatnicy obowiązani do wystawiania faktur ustrukturyzowanych mogą wystawiać faktury elektroniczne lub faktury w postaci papierowej"
+    used_by: []
+  - rule_id: ksef.mandatory_others
+    value: 2026-04-01
+    unit: date
+    source: "Ustawa o VAT, art. 106ga ust. 1 i art. 145l (Dz.U. 2026 poz. 1263)"
+    quote: "Podatnicy są obowiązani wystawiać faktury ustrukturyzowane przy użyciu Krajowego Systemu e-Faktur. (...) W okresie od dnia 1 lutego 2026 r. do dnia 31 marca 2026 r. podatnicy obowiązani do wystawiania faktur ustrukturyzowanych mogą wystawiać faktury elektroniczne lub faktury w postaci papierowej"
+    used_by: []
+  - rule_id: ksef.duty_exceptions
+    source: "Ustawa o VAT, art. 106ga ust. 2 (Dz.U. 2026 poz. 1263)"
+    quote: "Obowiązek, o którym mowa w ust. 1, nie dotyczy wystawiania faktur: (...) 4) na rzecz nabywcy towarów lub usług będącego osobą fizyczną nieprowadzącą działalności gospodarczej"
+    used_by: []
+  - rule_id: ksef.cash_register_invoices_until
+    value: 2026-12-31
+    unit: date
+    source: "Ustawa o VAT, art. 145n ust. 1 pkt 1 i 2 (Dz.U. 2026 poz. 1263)"
+    quote: "do dnia 31 grudnia 2026 r. podatnicy obowiązani do wystawiania faktur ustrukturyzowanych mogą wystawiać"
+    used_by: []
+  - rule_id: ksef.token_auth_until
+    value: 2027-12-29
+    unit: date
+    effective_from: 2026-12-31
+    source: "Rozporządzenie w sprawie korzystania z KSeF, § 13 ust. 1 pkt 1 (Dz.U. 2025 poz. 1815, zm. 2026 poz. 1771)"
+    quote: "w ust. 1 w pkt 1 wyrazy „31 grudnia 2026 r.” zastępuje się wyrazami „29 grudnia 2027 r.”"
+    used_by: [ksiegowy-zbierz]
+  - rule_id: ksef.token_made_before_2027
+    value: 2027-11-30
+    unit: date
+    effective_from: 2026-12-31
+    source: "Rozporządzenie w sprawie korzystania z KSeF, § 13 ust. 3 pkt 1 (Dz.U. 2025 poz. 1815, zm. 2026 poz. 1771)"
+    quote: "przed dniem 1 stycznia 2027 r. jest ważny do dnia 30 listopada 2027 r."
+    used_by: []
+  - rule_id: ksef.token_days_max
+    value: 365
+    unit: days
+    effective_from: 2027-01-01
+    source: "Rozporządzenie w sprawie korzystania z KSeF, § 6 ust. 1 pkt 5 i ust. 2d (Dz.U. 2025 poz. 1815, zm. 2026 poz. 1771)"
+    quote: "Token KSeF jest ważny przez okres wskazany przez podmiot, który go wytworzył, jednak niedłużej niż 365 dni od dnia jego wytworzenia lub od wskazanej przez ten podmiot daty początkowej jego ważności."
+    used_by: [ksiegowy-zbierz]
+  - rule_id: ksef.token_days_default
+    value: 90
+    unit: days
+    effective_from: 2027-01-01
+    source: "Rozporządzenie w sprawie korzystania z KSeF, § 6 ust. 2d (Dz.U. 2025 poz. 1815, zm. 2026 poz. 1771)"
+    quote: "W przypadku braku wskazania przez podmiot, który wytworzył token KSeF, okresu ważności tego tokena jest on ważny przez 90 dni od dnia jego wytworzenia."
+    used_by: []
+  - rule_id: ksef.certificate_valid_2y
+    value: 2
+    unit: years
+    effective_from: 2027-01-01
+    source: "Rozporządzenie w sprawie korzystania z KSeF, § 6 ust. 1 pkt 4 i ust. 2 (Dz.U. 2025 poz. 1815, zm. 2026 poz. 1771)"
+    quote: "2 lata od daty jego wytworzenia lub od wskazanej przez podmiot, który go wytworzył, daty początkowej jego ważności"
+    used_by: [ksiegowy-zbierz]
+  - rule_id: ksef.penalties_from
+    value: 2028-01-01
+    unit: date
+    effective_from: 2026-12-31
+    source: "Ustawa o VAT, art. 106ni ust. 1–3 i 5–7; termin: Dz.U. 2026 poz. 1745, art. 2 pkt 2 lit. b"
+    quote: "art. 1 pkt 24 w zakresie art. 106ni ust. 1–3 i 5–7, który wchodzi w życie z dniem 1 stycznia 2028 r."
+    used_by: []
+  - rule_id: ksef.penalty_max
+    value: 100
+    unit: percent
+    effective_from: 2028-01-01
+    source: "Ustawa o VAT, art. 106ni ust. 1 (Dz.U. 2026 poz. 1263)"
+    quote: "karę pieniężną w wysokości do 100 % kwoty podatku wykazanego na tej fakturze wystawionej poza Krajowym Systemem e-Faktur, a w przypadku faktury bez wykazanego podatku – karę pieniężną w wysokości do 18,7 % kwoty należności ogółem wykazanej na tej fakturze wystawionej poza Krajowym Systemem e-Faktur"
+    used_by: []
+  - rule_id: vat.ksef_number_in_transfer
+    value: 2027-01-01
+    unit: date
+    source: "Ustawa o VAT, art. 108g ust. 1 i 4 (Dz.U. 2026 poz. 1263)"
+    quote: "obowiązany do podania numeru identyfikującego te faktury w Krajowym Systemie e-Faktur lub identyfikatora zbiorczego"
+    used_by: [ksiegowy-uzgodnij]
+  - rule_id: ceidg.pkd2007_until
+    value: 2026-12-31
+    unit: date
+    source: "Rozporządzenie w sprawie Polskiej Klasyfikacji Działalności (PKD 2025), § 2 ust. 1 (Dz.U. 2024 poz. 1936)"
+    quote: "można stosować klasyfikację PKD 2007 do działalności oznaczonej zgodnie z tą klasyfikacją przed dniem wejścia w życie niniejszego rozporządzenia, jednak nie dłużej niż do dnia 31 grudnia 2026 r."
+    used_by: []
+  - rule_id: ordynacja.deadline_shift
+    source: "Ordynacja podatkowa, art. 12 § 5 (Dz.U. 2026 poz. 622, zm. poz. 846)"
+    quote: "ostatni dzień terminu do wykonania czynności przypada"
+    used_by: []
+  - rule_id: ordynacja.reduced_interest_share
+    value: 50
+    unit: percent
+    source: "Ordynacja podatkowa, art. 56a § 1 (Dz.U. 2026 poz. 622)"
+    quote: "w wysokości 50 % stawki odsetek za zwłokę"
+    used_by: [ksiegowy-korekta]
+  - rule_id: ordynacja.reduced_interest_correction_months
+    value: 6
+    unit: months
+    source: "Ordynacja podatkowa, art. 56a § 1 pkt 1 (Dz.U. 2026 poz. 622)"
+    quote: "niepóźniej niż w terminie 6 miesięcy od dnia upływu terminu do złożenia deklaracji"
+    used_by: []
+  - rule_id: ordynacja.reduced_interest_payment_days
+    value: 7
+    unit: days
+    source: "Ordynacja podatkowa, art. 56a § 1 pkt 2 (Dz.U. 2026 poz. 622)"
+    quote: "zapłaty zaległości podatkowej w ciągu 7 dni od dnia złożenia korekty"
+    used_by: []
+  - rule_id: ordynacja.reduced_interest_exclusions
+    source: "Ordynacja podatkowa, art. 56a § 3 (Dz.U. 2026 poz. 622)"
+    quote: "dokonanej w wyniku czynności sprawdzających"
+    used_by: [ksiegowy-korekta]
+  - rule_id: ordynacja.correction_overpayment_justification
+    value: 10000
+    unit: PLN
+    effective_from: 2026-10-01
+    source: "Ordynacja podatkowa, art. 81 § 2b (Dz.U. 2026 poz. 622, zm. poz. 846)"
+    quote: "Korektę deklaracji, z której wynika nadpłata w wysokości większej niż 10 000 zł"
+    used_by: [ksiegowy-korekta]
+  - rule_id: ordynacja.interest_threshold_tax
+    source: "Ordynacja podatkowa, art. 54 § 1 pkt 5 (Dz.U. 2026 poz. 622)"
+    quote: "nie przekraczałaby trzykrotności wartości opłaty"
+    used_by: [ksiegowy-korekta, ksiegowy-uzgodnij]
+  - rule_id: ordynacja.retention
+    value: 5
+    unit: years
+    source: "Ordynacja podatkowa, art. 86 § 1 i art. 70 § 1–8 (Dz.U. 2026 poz. 622); ustawa o VAT, art. 112 (Dz.U. 2026 poz. 1263)"
+    quote: "przechowują księgi i związane z ich prowadzeniem dokumenty do czasu upływu okresu przedawnienia zobowiązania podatkowego (...) przedawnia się z upływem 5 lat, licząc od końca roku kalendarzowego"
+    used_by: [ksiegowy-rok]
+  - rule_id: vat.ksef.retention
+    value: 10
+    unit: years
+    source: "Ustawa o VAT, art. 112aa ust. 1 (Dz.U. 2026 poz. 1263)"
+    quote: "przez okres 10 lat, licząc od końca roku, w którym zostały wystawione"
+    used_by: [ksiegowy-rok]
+  - rule_id: kks.correction_protection
+    source: "Kodeks karny skarbowy, art. 16a (Dz.U. 2025 poz. 633)"
+    quote: "została złożona organowi podatkowemu prawnie skuteczna korekta deklaracji lub księgi"
+    used_by: [ksiegowy-korekta]
+  - rule_id: kks.czynny_zal_ineffective
+    source: "Kodeks karny skarbowy, art. 16 § 2 i 5 (Dz.U. 2025 poz. 633)"
+    quote: "Zawiadomienie jest bezskuteczne, jeżeli zostało złożone: 1) w czasie, kiedy organ ścigania miał już wyraźnie udokumentowaną wiadomość (...) 2) po rozpoczęciu przez organ ścigania czynności służbowej, w szczególności przeszukania, czynności sprawdzającej lub kontroli"
+    used_by: [ksiegowy-korekta]
+  - rule_id: kks.vat_ue_late
+    source: "Kodeks karny skarbowy, art. 80a § 2 (Dz.U. 2025 poz. 633)"
+    quote: "nie składa w terminie właściwemu organowi informacji podsumowującej"
+    used_by: [ksiegowy-deklaracje, ksiegowy-korekta]
+  - rule_id: kks.vat_ue_false
+    value: 240
+    unit: daily_rates
+    source: "Kodeks karny skarbowy, art. 80a § 1 (Dz.U. 2025 poz. 633)"
+    quote: "podlega karze grzywny do 240 stawek dziennych"
+    used_by: [ksiegowy-korekta]
+  - rule_id: sus.due_day
+    value: 20
+    unit: day_of_month
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 47 ust. 1 pkt 4 (Dz.U. 2026 poz. 1474)"
+    quote: "do 20 dnia następnego miesiąca – dla pozostałych płatników składek"
+    used_by: [ksiegowy-deklaracje]
+  - rule_id: sus.interest_threshold
+    value: 1
+    unit: percent_of_minimum_wage
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 23 ust. 1a (Dz.U. 2026 poz. 1474)"
+    quote: "nie przekraczałaby 1 % kwoty minimalnego wynagrodzenia"
+    used_by: [ksiegowy-korekta, ksiegowy-uzgodnij]
+  - rule_id: sus.no_art_56a
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 23 ust. 1 (Dz.U. 2026 poz. 1474)"
+    quote: "z wyłączeniem art. 56a"
+    used_by: [ksiegowy-korekta, ksiegowy-uzgodnij]
+  - rule_id: sus.mzp.formula
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 18c ust. 3 i 4 (Dz.U. 2026 poz. 1474)"
+    quote: "mnożąc przeciętny miesięczny dochód ... przez współczynnik 0,5"
+    used_by: [ksiegowy-rok]
+  - rule_id: sus.mzp.data_in_january_dra
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 18c ust. 9 (Dz.U. 2026 poz. 1474)"
+    quote: "składanych za styczeń danego roku kalendarzowego"
+    used_by: [ksiegowy-rok]
+  - rule_id: sus.mzp.months
+    value: 36
+    unit: months
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 18c ust. 11a (Dz.U. 2026 poz. 1474)"
+    quote: "maksymalnie przez 36 miesięcy kalendarzowych w każdym okresie 60 miesięcy"
+    used_by: [ksiegowy-rok]
+  - rule_id: sus.mzp.registration_in_january
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 36 ust. 14a pkt 1 (Dz.U. 2026 poz. 1474)"
+    quote: "przez złożenie zgłoszenia wyrejestrowania i ponownego zgłoszenia do ubezpieczeń społecznych zawierającego prawidłowe dane w terminie: 1) do końca stycznia danego roku kalendarzowego"
+    used_by: []
+  - rule_id: sus.mzp.min_days_previous_year
+    value: 60
+    unit: days
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 18c ust. 11 pkt 3 (Dz.U. 2026 poz. 1474)"
+    quote: "w poprzednim roku kalendarzowym prowadziły pozarolniczą działalność gospodarczą przez mniej niż 60 dni kalendarzowych"
+    used_by: []
+  - rule_id: sus.rws.one_month_a_year
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 17b ust. 1 (Dz.U. 2026 poz. 1474)"
+    quote: "przysługuje wyłącznie za jeden miesiąc kalendarzowy w danym roku kalendarzowym"
+    used_by: []
+  - rule_id: sus.rws.social_contributions_only
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 17a ust. 1 i 3 (Dz.U. 2026 poz. 1474)"
+    quote: "zwalnia się go z opłacenia należnych składek z tego tytułu na jego własne obowiązkowe ubezpieczenia emerytalne, rentowe i wypadkowe, za wskazany we wniosku miesiąc kalendarzowy"
+    used_by: []
+  - rule_id: sus.rws.filing_month
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 36d ust. 1 i 5 (Dz.U. 2026 poz. 1474)"
+    quote: "w miesiącu poprzedzającym miesiąc kalendarzowy, który ma być objęty zwolnieniem"
+    used_by: [ksiegowy-rok]
+  - rule_id: sus.rws.no_withdrawal
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 36e ust. 3 (Dz.U. 2026 poz. 1474)"
+    quote: "Wniosek rozstrzygnięty przez Zakład nie podlega wycofaniu albo korekcie"
+    used_by: [ksiegowy-rok]
+  - rule_id: sus.rws.decision_when_conditions_fail
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 36e ust. 4 (Dz.U. 2026 poz. 1474)"
+    quote: "nie spełnia warunków, o których mowa w art. 17a lub art. 17b – Zakład wydaje decyzję"
+    used_by: []
+  - rule_id: sus.rws.settlement_documents
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 47 ust. 2fa (Dz.U. 2026 poz. 1474)"
+    quote: "Za miesiąc kalendarzowy objęty zwolnieniem z opłacenia składek"
+    used_by: [ksiegowy-rok]
+  - rule_id: sus.documents_retention
+    value: 5
+    unit: years
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 47 ust. 3c (Dz.U. 2026 poz. 1474)"
+    quote: "przechowywać przez okres 5 lat od dnia ich przekazania"
+    used_by: [ksiegowy-rok]
+  - rule_id: sus.correction_limit
+    value: 5
+    unit: years
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 48d ust. 1 i 5–8 (Dz.U. 2026 poz. 1474); dokumenty do grudnia 2021 r.: Dz.U. 2021 poz. 1621, art. 11"
+    quote: "płatnik składek nie może złożyć po upływie 5 lat od dnia, w którym upłynął termin opłacenia składek"
+    used_by: []
+  - rule_id: zdr.annual_settlement
+    source: "Ustawa o świadczeniach opieki zdrowotnej, art. 81 ust. 2k–2l (Dz.U. 2025 poz. 1461)"
+    quote: "w dokumencie rozliczeniowym składanym za miesiąc, w którym upływa termin złożenia zeznania"
+    used_by: [ksiegowy-rok]
+  - rule_id: zdr.refund_application
+    effective_to: 2027-09-16
+    source: "Ustawa o świadczeniach opieki zdrowotnej, art. 81 ust. 2m–2o i 2qa (Dz.U. 2025 poz. 1461), brzmienie do 16.09.2027"
+    quote: "w terminie miesiąca od upływu terminu do złożenia zeznania"
+    used_by: [ksiegowy-rok]
+  - rule_id: zdr.refund_ex_officio
+    value: 3
+    unit: months
+    effective_from: 2027-09-17   # Dz.U. 2026 poz. 1713 art. 11 pkt 2: 9 months after the day of publication, 16.12.2026
+    source: "Ustawa o świadczeniach opieki zdrowotnej, art. 81 ust. 2m–2s, brzmienie od 17.09.2027 (Dz.U. 2026 poz. 1713, art. 1 pkt 25 i art. 11 pkt 2)"
+    quote: "dokonuje z urzędu Zakład Ubezpieczeń Społecznych pod warunkiem złożenia rozliczenia rocznego przez płatnika składek w terminie ... niepóźniej niż w terminie 3 miesięcy od dnia upływu terminu przewidzianego na złożenie zeznania"
+    used_by: [ksiegowy-rok]
+  - rule_id: pit.return_deadline
+    value: "30 April"
+    unit: date_of_year
+    source: "Ustawa o PIT, art. 45 ust. 1 (Dz.U. 2026 poz. 592)"
+    quote: "w terminie od dnia 15 lutego do dnia 30 kwietnia roku następującego po roku podatkowym"
+    used_by: [ksiegowy-rok]
+  - rule_id: pit.advance_due_day
+    value: 20
+    unit: day_of_month
+    source: "Ustawa o PIT, art. 44 ust. 6 (Dz.U. 2026 poz. 592)"
+    quote: "wpłaca się w terminie do 20 dnia każdego miesiąca za miesiąc poprzedni"
+    used_by: []
+  - rule_id: pit.jpk_pkpir_and_st
+    value: 2026-01-01
+    unit: first_tax_year_start
+    source: "Ustawa o PIT, art. 24a ust. 1e (Dz.U. 2026 poz. 592, zm. poz. 779); pytania i odpowiedzi Ministerstwa Finansów o JPK_PD, nr 10 i 116"
+    quote: "podatników PIT/PPE/PPL obowiązanych przesyłać pliki JPK_V7M"
+    used_by: [ksiegowy-rok]
+  - rule_id: pit.jpk_st.exempt_years   # tax years, first and last: calendar_pl reads them
+    value: "2026–2028"
+    effective_from: 2026-12-16   # no end day: the exemption still counts in April 2029, when 2028 is filed
+    source: "Rozporządzenie Dz.U. 2026 poz. 1695, § 1 pkt 2 (na podstawie ustawy o PIT, art. 24a ust. 8 pkt 2)"
+    quote: "ewidencji środków trwałych oraz wartości niematerialnych i prawnych, o której mowa w art. 22n ust. 2 tej ustawy – za lata 2026–2028"
+    used_by: [ksiegowy-rok]
+  - rule_id: pit.art22p.cash_limit
+    value: 15000
+    unit: PLN
+    source: "Ustawa o PIT, art. 22p ust. 1 (Dz.U. 2026 poz. 592); Prawo przedsiębiorców, art. 19 pkt 2 (Dz.U. 2026 poz. 1484)"
+    quote: "jednorazowa wartość transakcji, bez względu na liczbę wynikających z niej płatności, przekracza 15 000 zł"
+    used_by: [ksiegowy-rok]
+  - rule_id: pit.art22p.white_list_until_2026   # no effective_to: an invoice of 2026 follows it whenever it is paid
+    invoices_issued_until: 2026-12-31
+    source: "Ustawa o PIT, art. 22p ust. 1 pkt 2 w brzmieniu do 31.12.2026 (Dz.U. 2026 poz. 592); Dz.U. 2026 poz. 1371, art. 3 ust. 2"
+    quote: "Do płatności wynikającej z faktury wystawionej przed dniem 1 stycznia 2027 r."
+    used_by: [ksiegowy-rok]
+  - rule_id: vat.customer_status.vies
+    checked: 2026-12-14
+    source: "Rozporządzenie wykonawcze Rady (UE) 282/2011, art. 18 ust. 1 lit. a"
+    quote: "Unless he has information to the contrary, the supplier may regard a customer established within the Community as a taxable person: (a) where the customer has communicated his individual VAT identification number to him, and the supplier obtains confirmation of the validity of that identification number and of the associated name and address in accordance with Article 31 of Council Regulation (EC) No 904/2010"
+    used_by: [ksiegowy-klasyfikuj]
+  - rule_id: vat.customer_status.non_eu
+    checked: 2026-12-14
+    source: "Rozporządzenie wykonawcze Rady (UE) 282/2011, art. 18 ust. 3 lit. b"
+    quote: "where the customer does not possess that certificate, if the supplier has the VAT number, or a similar number attributed to the customer by the country of establishment and used to identify businesses"
+    used_by: [ksiegowy-klasyfikuj]
+  - rule_id: vat.supplier_status.white_list
+    checked: 2026-12-14
+    kind: policy
+    source: "Zasada tego projektu, nie przepis prawa"
+    basis: "Input VAT is deducted from a Polish seller only with a white-list record (wykaz podatników VAT) of the seller's NIP on the invoice's issue date showing statusVat Czynny, or with vat_status_override naming a reason. The account check of payments over the cash limit is pit.art22p.white_list_until_2026."
+    see_also: [pit.art22p.white_list_until_2026, pit.art22p.cash_limit]
+    used_by: [ksiegowy-klasyfikuj]
+  - rule_id: kpir.entries_due
+    value: 20
+    unit: day_of_month
+    source: "Rozporządzenie w sprawie podatkowej księgi przychodów i rozchodów, § 11 ust. 2 (Dz.U. 2025 poz. 1299)"
+    quote: "najpóźniej do 20. dnia każdego miesiąca następującego po miesiącu uzyskania tych przychodów"
+    used_by: []
+  - rule_id: kpir.language_and_currency
+    source: "Rozporządzenie w sprawie podatkowej księgi przychodów i rozchodów, § 6 ust. 1 (Dz.U. 2025 poz. 1299)"
+    quote: "Zapisy w księdze są dokonywane w języku polskim i w walucie polskiej"
+    used_by: [ksiegowy-rok]
+  - rule_id: kpir.spis_z_natury
+    source: "Rozporządzenie w sprawie podatkowej księgi przychodów i rozchodów, § 20 ust. 1 (Dz.U. 2025 poz. 1299)"
+    quote: "na dzień 1 stycznia, na koniec każdego roku podatkowego"
+    used_by: [ksiegowy-rok]
+  - rule_id: edoreczenia.ceidg
+    value: 2026-09-30
+    unit: date
+    source: "Ustawa o doręczeniach elektronicznych, art. 152 ust. 3 (Dz.U. 2026 poz. 3)"
+    quote: "są obowiązane uzyskać wpis adresu do doręczeń elektronicznych do bazy adresów elektronicznych w terminie do dnia 30 września 2026 r."
+    used_by: [ksiegowy-uzgodnij]
+  - rule_id: pit.car.limit_electric
+    value: 225000
+    unit: PLN
+    source: "Ustawa o PIT, art. 23 ust. 1 pkt 4 lit. a i ust. 5e (Dz.U. 2026 poz. 592)"
+    quote: "w części ustalonej od wartości samochodu przewyższającej kwotę: a) 225 000 zł – w przypadku samochodu osobowego będącego pojazdem elektrycznym"
+    used_by: []
+  - rule_id: pit.car.limit_low_emission
+    value: 150000
+    unit: PLN
+    effective_from: 2026-01-01
+    source: "Ustawa o PIT, art. 23 ust. 1 pkt 4 lit. b (Dz.U. 2026 poz. 592, zm. poz. 1585)"
+    quote: "b) 150 000 zł – jeżeli emisja CO2 samochodu osobowego wyposażonego w silnik spalinowy wynosi mniej niż 50 g na kilometr"
+    used_by: []
+  - rule_id: pit.car.limit_other
+    value: 100000
+    unit: PLN
+    effective_from: 2026-01-01
+    source: "Ustawa o PIT, art. 23 ust. 1 pkt 4 lit. c (Dz.U. 2026 poz. 592, zm. poz. 1585)"
+    quote: "c) 100 000 zł – w przypadku samochodu osobowego innego niż określony w lit. a i b"
+    used_by: []
+  - rule_id: pit.car.co2_proof
+    effective_from: 2026-01-01
+    source: "Ustawa o PIT, art. 23 ust. 1 pkt 4 lit. b w brzmieniu Dz.U. 2026 poz. 1585, stosowanym do dochodów od 1.01.2026 (art. 4 ust. 1 pkt 2)"
+    quote: "zgodnie z co najmniej jednym z następujących dowodów: – danymi zawartymi w centralnej ewidencji pojazdów (...) lub – świadectwem zgodności"
+    used_by: []
+  - rule_id: pit.car.limit_before_2026
+    value: 150000
+    unit: PLN
+    source: "Ustawa z 2.12.2021 o zmianie ustawy o elektromobilności, art. 30 (Dz.U. 2021 poz. 2269); dawna kwota: ustawa o PIT, art. 23 ust. 1 pkt 4 lit. b w brzmieniu do 31.12.2025 (Dz.U. 2025 poz. 163)"
+    quote: "Do pojazdów wprowadzonych do ewidencji środków trwałych i wartości niematerialnych i prawnych podatnika przed dniem wejścia w życie (...) stosuje się przepisy (...) w brzmieniu dotychczasowym (...) 150 000 zł – w przypadku pozostałych samochodów osobowych"
+    used_by: []
+  - rule_id: pit.car.lease_limit
+    source: "Ustawa o PIT, art. 23 ust. 1 pkt 47a i ust. 5c–5e (Dz.U. 2026 poz. 592)"
+    quote: "opłat wynikających z umowy leasingu (...) w wysokości przekraczającej ich część ustaloną w takiej proporcji, w jakiej kwota, o której mowa w pkt 4 odpowiednio w lit. b lub c, pozostaje do wartości samochodu osobowego będącego przedmiotem tej umowy (...) została zawarta na okres krótszy niż 6 miesięcy, przez wartość samochodu, o której mowa w ust. 1 pkt 47a, rozumie się wartość przyjętą dla celów ubezpieczenia"
+    used_by: []
+  - rule_id: pit.car.insurance_limit
+    value: 150000
+    unit: PLN
+    source: "Ustawa o PIT, art. 23 ust. 1 pkt 47 (Dz.U. 2026 poz. 592)"
+    quote: "składek na ubezpieczenie samochodu osobowego, innego niż określony w pkt 46, w wysokości przekraczającej ich część ustaloną w takiej proporcji, w jakiej kwota 150 000 zł pozostaje do wartości samochodu przyjętej dla celów ubezpieczenia"
+    used_by: []
+  - rule_id: pit.car.mixed_use_share
+    value: 25
+    unit: percent
+    source: "Ustawa o PIT, art. 23 ust. 1 pkt 46a (Dz.U. 2026 poz. 592)"
+    quote: "25 % poniesionych wydatków, z zastrzeżeniem pkt 36, z tytułu kosztów używania samochodu osobowego, innego niż określony w pkt 46, na potrzeby prowadzonej przez podatnika działalności gospodarczej – jeżeli samochód osobowy jest wykorzystywany również do celów niezwiązanych z działalnością gospodarczą"
+    used_by: []
+  - rule_id: pit.car.private_car_share
+    value: 20
+    unit: percent
+    source: "Ustawa o PIT, art. 23 ust. 1 pkt 46 (Dz.U. 2026 poz. 592)"
+    quote: "stanowiącego własność podatnika prowadzącego działalność gospodarczą, samochodu osobowego niebędącego składnikiem majątku, o którym mowa w art. 14 ust. 2 pkt 1, oraz składek na ubezpieczenie takiego samochodu; te wydatki i składki w wysokości 20 % stanowią jednak koszty uzyskania przychodów"
+    used_by: []
+  - rule_id: pit.car.log_for_full_cost
+    source: "Ustawa o PIT, art. 23 ust. 5f i 5g (Dz.U. 2026 poz. 592)"
+    quote: "W przypadku nieprowadzenia przez podatnika ewidencji, o której mowa w art. 86a ust. 4 ustawy o podatku od towarów i usług, uznaje się, że samochód osobowy jest wykorzystywany również do celów niezwiązanych z działalnością gospodarczą podatnika"
+    used_by: []
+  - rule_id: pit.car.vat_not_deducted
+    source: "Ustawa o PIT, art. 23 ust. 5a (Dz.U. 2026 poz. 592)"
+    quote: "Poniesione wydatki, o których mowa w ust. 1 pkt 46 i 46a, oraz kwota, o której mowa w ust. 1 pkt 47a, obejmują także podatek od towarów i usług"
+    used_by: []
+  - rule_id: vat.car.half
+    value: 50
+    unit: percent
+    source: "Ustawa o VAT, art. 86a ust. 1 i 2 (Dz.U. 2026 poz. 1263)"
+    quote: "W przypadku wydatków związanych z pojazdami samochodowymi kwotę podatku naliczonego, o której mowa w art. 86 ust. 2, stanowi 50 % kwoty podatku"
+    used_by: []
+  - rule_id: vat.car.full
+    source: "Ustawa o VAT, art. 86a ust. 3–5 i 12 (Dz.U. 2026 poz. 1263)"
+    quote: "Pojazdy samochodowe są uznawane za wykorzystywane wyłącznie do działalności gospodarczej podatnika, jeżeli: 1) sposób wykorzystywania tych pojazdów przez podatnika, zwłaszcza określony w ustalonych przez niego zasadach ich używania, dodatkowo potwierdzony prowadzoną przez podatnika dla tych pojazdów ewidencją przebiegu pojazdu, wyklucza ich użycie do celów niezwiązanych z działalnością gospodarczą lub 2) konstrukcja tych pojazdów wyklucza ich użycie do celów niezwiązanych z działalnością gospodarczą (...) Warunku prowadzenia ewidencji przebiegu pojazdu nie stosuje się w przypadku pojazdów samochodowych: 1) przeznaczonych wyłącznie do: a) odprzedaży"
+    used_by: []
+  - rule_id: vat.car.vat26_due
+    value: 25
+    unit: day_of_month
+    source: "Ustawa o VAT, art. 86a ust. 12 (Dz.U. 2026 poz. 1263)"
+    quote: "mają obowiązek złożyć naczelnikowi urzędu skarbowego informację o tych pojazdach w terminie do 25. dnia miesiąca następującego po miesiącu, w którym poniosą pierwszy wydatek związany z tymi pojazdami, nie później jednak niż w dniu przesłania ewidencji, o której mowa w art. 109 ust. 3"
+    used_by: []
+  - rule_id: vat.car.vat26_late
+    source: "Ustawa o VAT, art. 86a ust. 13 (Dz.U. 2026 poz. 1263)"
+    quote: "uznaje się, że pojazd samochodowy jest wykorzystywany wyłącznie do działalności gospodarczej podatnika dopiero od pierwszego dnia miesiąca, w którym podatnik złoży tę informację"
+    used_by: []
+  - rule_id: vat.car.log
+    source: "Ustawa o VAT, art. 86a ust. 6–8 (Dz.U. 2026 poz. 1263)"
+    quote: "Ewidencja przebiegu pojazdu powinna zawierać: 1) numer rejestracyjny pojazdu samochodowego; 2) dzień rozpoczęcia i zakończenia prowadzenia ewidencji; 3) stan licznika przebiegu pojazdu samochodowego na dzień rozpoczęcia prowadzenia ewidencji, na koniec każdego okresu rozliczeniowego oraz na dzień zakończenia prowadzenia ewidencji"
+    used_by: []
+  - rule_id: pit.form.scale_by_default
+    source: "Ustawa o PIT, art. 9a ust. 1 (Dz.U. 2026 poz. 592)"
+    quote: "są opodatkowane na zasadach określonych w art. 27, z zastrzeżeniem ust. 2 i 3, chyba że podatnicy złożą właściwemu naczelnikowi urzędu skarbowego sporządzone na piśmie oświadczenie o zastosowaniu opodatkowania w formie ryczałtu"
+    used_by: []
+  - rule_id: pit.form.flat_due_day
+    value: 20
+    unit: day_of_month
+    source: "Ustawa o PIT, art. 9a ust. 2 (Dz.U. 2026 poz. 592)"
+    quote: "oświadczenia o wyborze tego sposobu opodatkowania do 20. dnia miesiąca następującego po miesiącu, w którym został osiągnięty pierwszy przychód z tego tytułu w roku podatkowym, albo do końca roku podatkowego, jeżeli pierwszy taki przychód został osiągnięty w grudniu tego roku podatkowego"
+    used_by: []
+  - rule_id: pit.form.ryczalt_due_day
+    value: 20
+    unit: day_of_month
+    source: "Ustawa o zryczałtowanym podatku dochodowym, art. 9 ust. 1 (Dz.U. 2025 poz. 843)"
+    quote: "do 20. dnia miesiąca następującego po miesiącu, w którym osiągnął pierwszy przychód z tego tytułu w roku podatkowym, albo do końca roku podatkowego, jeżeli pierwszy taki przychód osiągnął w grudniu roku podatkowego"
+    used_by: []
+  - rule_id: pit.form.change_before_due_day
+    source: "Ustawa o PIT, art. 9a ust. 2a (Dz.U. 2026 poz. 592); ustawa o zryczałtowanym podatku dochodowym, art. 9 ust. 1a (Dz.U. 2025 poz. 843)"
+    quote: "Podatnik może zawiadomić na piśmie o rezygnacji z opodatkowania dochodów z pozarolniczej działalności gospodarczej na zasadach określonych w art. 30c lub złożyć oświadczenie o wyborze opodatkowania w formie ryczałtu od przychodów ewidencjonowanych przed upływem terminu, o którym mowa w ust. 2"
+    used_by: []
+  - rule_id: pit.form.stays_next_years
+    source: "Ustawa o PIT, art. 9a ust. 2b (Dz.U. 2026 poz. 592); ustawa o zryczałtowanym podatku dochodowym, art. 9 ust. 1b (Dz.U. 2025 poz. 843)"
+    quote: "Dokonany wybór sposobu opodatkowania, o którym mowa w ust. 2, dotyczy również lat następnych, chyba że w kolejnych latach podatnik w terminie określonym w ust. 2 zawiadomi na piśmie"
+    used_by: []
+  - rule_id: pit.form.through_ceidg
+    source: "Ustawa o PIT, art. 9a ust. 2c (Dz.U. 2026 poz. 592); ustawa o zryczałtowanym podatku dochodowym, art. 9 ust. 1c (Dz.U. 2025 poz. 843)"
+    quote: "Oświadczenie oraz zawiadomienie, o których mowa w ust. 1–2b, podatnicy mogą złożyć na podstawie przepisów ustawy o CEIDG"
+    used_by: []
+  - rule_id: pit.flat.rate
+    value: 19
+    unit: percent
+    source: "Ustawa o PIT, art. 30c ust. 1 (Dz.U. 2026 poz. 592)"
+    quote: "z zastrzeżeniem art. 29 i art. 30, wynosi 19 % podstawy obliczenia podatku"
+    used_by: []
+  - rule_id: pit.flat.what_lowers_income
+    source: "Ustawa o PIT, art. 30c ust. 2 (Dz.U. 2026 poz. 592)"
+    quote: "Dochód ten podatnicy mogą pomniejszyć o: 1) składki na ubezpieczenia społeczne określone w art. 26 ust. 1 pkt 2 lit. a i pkt 2a; 2) składki na ubezpieczenie zdrowotne zapłacone w roku podatkowym (...) 3) wpłaty na indywidualne konto zabezpieczenia emerytalnego"
+    used_by: []
+  - rule_id: pit.flat.health_deduction_limit_2027
+    value: 15100
+    unit: PLN
+    effective_from: 2027-01-01
+    effective_to: 2027-12-31
+    source: "Obwieszczenie Ministra Finansów i Gospodarki o limicie składek zdrowotnych w 2027 r. (M.P. 2026 poz. 1163); ustawa o PIT, art. 30c ust. 2 pkt 2 i ust. 2b–2c (Dz.U. 2026 poz. 592)"
+    quote: "w roku 2027 nie może przekroczyć 15 100 zł"
+    used_by: []
+  - rule_id: pit.flat.lost_former_employer
+    source: "Ustawa o PIT, art. 9a ust. 3 (Dz.U. 2026 poz. 592)"
+    quote: "przychody ze świadczenia usług na rzecz byłego lub obecnego pracodawcy, odpowiadających czynnościom, które podatnik lub co najmniej jeden ze wspólników: 1) (uchylony) 2) wykonywał lub wykonuje w roku podatkowym – w ramach stosunku pracy lub spółdzielczego stosunku pracy, podatnik ten traci w roku podatkowym prawo do opodatkowania w sposób określony w art. 30c"
+    used_by: []
+  - rule_id: pit.joint_return_not_with
+    source: "Ustawa o PIT, art. 6 ust. 8 (Dz.U. 2026 poz. 592)"
+    quote: "nie ma zastosowania, w przypadku gdy chociażby jeden z małżonków, osoba samotnie wychowująca dziecko lub jej dziecko: 1) stosuje przepisy: a) art. 30c lub b) ustawy o zryczałtowanym podatku dochodowym, z wyjątkiem art. 6 ust. 1a tej ustawy"
+    used_by: []
+  - rule_id: pit.ryczalt.on_revenue
+    source: "Ustawa o zryczałtowanym podatku dochodowym, art. 6 ust. 1 i art. 11 (Dz.U. 2025 poz. 843)"
+    quote: "Opodatkowaniu ryczałtem od przychodów ewidencjonowanych podlegają przychody osób fizycznych lub przedsiębiorstw w spadku z pozarolniczej działalności gospodarczej"
+    used_by: []
+  - rule_id: pit.ryczalt.revenue_limit_2027
+    value: 8754000
+    unit: PLN
+    kind: counted
+    basis: "2 000 000 euro times 4.3770, the NBP average rate of 1.10.2026 (table 191/A/NBP/2026, https://api.nbp.pl/api/exchangerates/rates/a/eur/2026-10-01/)"
+    effective_from: 2027-01-01
+    effective_to: 2027-12-31
+    source: "Ustawa o zryczałtowanym podatku dochodowym, art. 4 ust. 2 i art. 6 ust. 4 pkt 1 (Dz.U. 2025 poz. 843); kurs 4,3770: tabela NBP nr 191/A/NBP/2026 z 1.10.2026"
+    quote: "Kwoty wyrażone w euro przelicza się na walutę polską według średniego kursu euro ogłaszanego przez Narodowy Bank Polski na pierwszy dzień roboczy października roku poprzedzającego rok podatkowy (...) w wysokości nieprzekraczającej 2 000 000 euro"
+    used_by: []
+  - rule_id: pit.ryczalt.not_for
+    source: "Ustawa o zryczałtowanym podatku dochodowym, art. 8 ust. 1 i 3 (Dz.U. 2025 poz. 843)"
+    quote: "osiągających w całości lub w części przychody z tytułu: a) prowadzenia aptek, b) (uchylona) c) działalności w zakresie kupna i sprzedaży wartości dewizowych, d) (uchylona) e) (uchylona) f) działalności w zakresie handlu częściami i akcesoriami do pojazdów mechanicznych; 4) wytwarzających wyroby opodatkowane podatkiem akcyzowym (...) traci w roku podatkowym prawo do opodatkowania w formie ryczałtu od przychodów ewidencjonowanych z dniem uzyskania przychodów z tych rodzajów działalności"
+    used_by: []
+  - rule_id: pit.ryczalt.lost_former_employer
+    source: "Ustawa o zryczałtowanym podatku dochodowym, art. 8 ust. 2 (Dz.U. 2025 poz. 843)"
+    quote: "1) wykonywał w roku poprzedzającym rok podatkowy lub 2) wykonywał lub wykonuje w roku podatkowym – w ramach stosunku pracy lub spółdzielczego stosunku pracy, podatnik ten traci w roku podatkowym prawo do opodatkowania w formie ryczałtu od przychodów ewidencjonowanych i, poczynając od dnia uzyskania tego przychodu do końca roku podatkowego, opłaca podatek dochodowy na ogólnych zasadach"
+    used_by: []
+  - rule_id: pit.ryczalt.related_rent_2027
+    value: 17
+    unit: percent
+    effective_from: 2027-01-01
+    source: "Ustawa o zryczałtowanym podatku dochodowym, art. 12 ust. 1 pkt 1 lit. b (Dz.U. 2025 poz. 843, zm. 2026 poz. 1585)"
+    quote: "1) 17 % przychodów: (...) b) z tytułu umowy najmu, dzierżawy lub umowy o podobnym charakterze, własności intelektualnej i podobnych produktów, z wyłączeniem prac chronionych prawem autorskim, zawartej z podmiotem powiązanym"
+    used_by: []
+  - rule_id: zdr.ryczalt.base_by_revenue
+    source: "Ustawa o świadczeniach opieki zdrowotnej, art. 81 ust. 2e–2g (Dz.U. 2025 poz. 1461)"
+    quote: "1) kwota odpowiadająca 60 % przeciętnego miesięcznego wynagrodzenia w sektorze przedsiębiorstw w czwartym kwartale roku poprzedniego (...) nie przekroczyły kwoty 60 000 zł; 2) kwota przeciętnego miesięcznego wynagrodzenia (...) przekroczyły kwotę 60 000 zł i nie przekroczyły kwoty 300 000 zł; 3) kwota odpowiadająca 180 % przeciętnego miesięcznego wynagrodzenia (...) są pomniejszane o kwoty opłaconych składek na ubezpieczenia emerytalne, rentowe, chorobowe i wypadkowe"
+    used_by: []
+  - rule_id: pit.karta.only_continued
+    source: "Ustawa o zryczałtowanym podatku dochodowym, art. 25 ust. 1 pkt 1 (Dz.U. 2025 poz. 843)"
+    quote: "kontynuują stosowanie opodatkowania w tej formie po dniu 31 grudnia 2021 r. oraz nie zrezygnowali z opodatkowania w tej formie po dniu 31 grudnia 2021 r. i nie utracili prawa do opodatkowania w tej formie po tym dniu"
+    used_by: []
+  - rule_id: pit.karta.leave_by
+    value: "20 January"
+    unit: date_of_year
+    source: "Ustawa o zryczałtowanym podatku dochodowym, art. 29 ust. 1 (Dz.U. 2025 poz. 843)"
+    quote: "Jeżeli do dnia 20 stycznia roku podatkowego podatnik nie zgłosił likwidacji działalności gospodarczej"
+    used_by: []
+  - rule_id: sus.start_relief.months
+    value: 6
+    unit: months
+    source: "Ustawa – Prawo przedsiębiorców, art. 18 ust. 1 (Dz.U. 2026 poz. 1484)"
+    quote: "nie podlega obowiązkowym ubezpieczeniom społecznym przez okres 6 miesięcy od dnia podjęcia działalności gospodarczej"
+    used_by: []
+  - rule_id: sus.start_relief.break_months
+    value: 60
+    unit: months
+    source: "Ustawa – Prawo przedsiębiorców, art. 18 ust. 1 (Dz.U. 2026 poz. 1484)"
+    quote: "podejmuje działalność gospodarczą po raz pierwszy albo podejmuje ją ponownie po upływie co najmniej 60 miesięcy od dnia jej ostatniego zawieszenia lub zakończenia"
+    used_by: []
+  - rule_id: sus.start_relief.not_for_former_employer
+    source: "Ustawa – Prawo przedsiębiorców, art. 18 ust. 1 (Dz.U. 2026 poz. 1484)"
+    quote: "nie wykonuje jej na rzecz byłego pracodawcy, na rzecz którego przed dniem rozpoczęcia działalności gospodarczej w bieżącym lub w poprzednim roku kalendarzowym wykonywał w ramach stosunku pracy lub spółdzielczego stosunku pracy czynności wchodzące w zakres wykonywanej działalności gospodarczej"
+    used_by: []
+  - rule_id: sus.start_relief.give_up
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 18aa ust. 1 i 2 (Dz.U. 2026 poz. 1474); ustawa – Prawo przedsiębiorców, art. 18 ust. 2 (Dz.U. 2026 poz. 1484)"
+    quote: "przez zgłoszenie do ubezpieczeń społecznych na zasadach określonych w art. 18a ust. 1 i art. 36. W takim przypadku okres 24 miesięcy kalendarzowych liczy się od dnia objęcia ubezpieczeniami"
+    used_by: []
+  - rule_id: sus.preferential.months
+    value: 24
+    unit: months
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 18a ust. 1 (Dz.U. 2026 poz. 1474)"
+    quote: "w okresie pierwszych 24 miesięcy kalendarzowych od dnia rozpoczęcia wykonywania działalności gospodarczej stanowi zadeklarowana kwota, nie niższa jednak niż 30 % kwoty minimalnego wynagrodzenia"
+    used_by: []
+  - rule_id: sus.preferential.after_start_relief
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 18aa ust. 3 (Dz.U. 2026 poz. 1474)"
+    quote: "którzy kontynuują działalność gospodarczą po upływie okresu, o którym mowa w art. 18 ust. 1 ustawy z dnia 6 marca 2018 r. – Prawo przedsiębiorców. W takim przypadku okres 24 miesięcy kalendarzowych liczy się od dnia objęcia ubezpieczeniami"
+    used_by: []
+  - rule_id: sus.preferential.break_months
+    value: 60
+    unit: months
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 18a ust. 2 pkt 1 (Dz.U. 2026 poz. 1474)"
+    quote: "prowadzą lub w okresie ostatnich 60 miesięcy kalendarzowych przed dniem rozpoczęcia wykonywania działalności gospodarczej prowadziły pozarolniczą działalność"
+    used_by: []
+  - rule_id: sus.preferential.not_for_former_employer
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 18a ust. 2 pkt 2 (Dz.U. 2026 poz. 1474)"
+    quote: "wykonują działalność gospodarczą na rzecz byłego pracodawcy, na rzecz którego przed dniem rozpoczęcia działalności gospodarczej w bieżącym lub w poprzednim roku kalendarzowym wykonywały w ramach stosunku pracy lub spółdzielczego stosunku pracy czynności wchodzące w zakres wykonywanej działalności gospodarczej"
+    used_by: []
+  - rule_id: sus.mzp.not_while_preferential
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 18c ust. 11 pkt 2 (Dz.U. 2026 poz. 1474)"
+    quote: "Przepisy niniejszego artykułu nie mają zastosowania do osób, które lub do których: (...) 2) spełniają warunki określone w art. 18a"
+    used_by: []
+  - rule_id: sus.mzp.not_for
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 18c ust. 11 pkt 1, 4 i 5 (Dz.U. 2026 poz. 1474)"
+    quote: "4) w poprzednim roku kalendarzowym także prowadziły pozarolniczą działalność, o której mowa w art. 8 ust. 6 pkt 2–5; 5) wykonują pozarolniczą działalność gospodarczą na rzecz byłego pracodawcy"
+    used_by: []
+  - rule_id: sus.mzp.give_up
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 18c ust. 10 (Dz.U. 2026 poz. 1474)"
+    quote: "Rezygnacja oznacza, że za miesiąc, w którym zrezygnował z uprawnienia, oraz pozostałe miesiące kalendarzowe do końca danego roku kalendarzowego ustala podstawę wymiaru składek na ubezpieczenia emerytalne i rentowe na zasadach określonych w art. 18 ust. 8"
+    used_by: []
+  - rule_id: sus.code.start_relief
+    value: "05 40"
+    source: "Rozporządzenie w sprawie określenia wzorów zgłoszeń do ubezpieczeń społecznych, załącznik z kodami tytułu ubezpieczenia (Dz.U. 2026 poz. 518)"
+    quote: "05 40 - osoba niepodlegająca ubezpieczeniom społecznym i podlegająca ubezpieczeniu zdrowotnemu, zgodnie z art. 18 ust. 1 ustawy z dnia 6 marca 2018 r. - Prawo przedsiębiorców"
+    used_by: []
+  - rule_id: sus.code.preferential
+    value: "05 70"
+    source: "Rozporządzenie w sprawie określenia wzorów zgłoszeń do ubezpieczeń społecznych, załącznik z kodami tytułu ubezpieczenia (Dz.U. 2026 poz. 518)"
+    quote: "05 70 - osoba prowadząca pozarolniczą działalność gospodarczą niemająca ustalonego prawa do renty z tytułu niezdolności do pracy, dla której podstawę wymiaru składek na ubezpieczenia społeczne stanowi zadeklarowana kwota nie niższa niż 30 % kwoty minimalnego wynagrodzenia"
+    used_by: []
+  - rule_id: sus.code.mzp
+    value: "05 90"
+    source: "Rozporządzenie w sprawie określenia wzorów zgłoszeń do ubezpieczeń społecznych, załącznik z kodami tytułu ubezpieczenia (Dz.U. 2026 poz. 518)"
+    quote: "05 90 - osoba prowadząca pozarolniczą działalność gospodarczą niemająca ustalonego prawa do renty z tytułu niezdolności do pracy, dla której podstawa wymiaru składek na ubezpieczenia społeczne uzależniona jest od dochodu"
+    used_by: []
+  - rule_id: sus.code.full
+    value: "05 10"
+    source: "Rozporządzenie w sprawie określenia wzorów zgłoszeń do ubezpieczeń społecznych, załącznik z kodami tytułu ubezpieczenia (Dz.U. 2026 poz. 518)"
+    quote: "05 10 - osoba prowadząca pozarolniczą działalność gospodarczą na podstawie przepisów o działalności gospodarczej lub innych przepisów szczególnych niemająca ustalonego prawa do renty z tytułu niezdolności do pracy, dla której podstawę wymiaru składek na ubezpieczenia społeczne stanowi zadeklarowana kwota nie niższa niż 60 % kwoty przeciętnego miesięcznego wynagrodzenia"
+    used_by: []
+  - rule_id: sus.registration_days
+    value: 7
+    unit: days
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 36 ust. 4 (Dz.U. 2026 poz. 1474)"
+    quote: "Zgłoszeń, o których mowa w ust. 2 i 3, dokonuje się w terminie 7 dni od daty powstania obowiązku ubezpieczenia"
+    used_by: []
+  - rule_id: sus.several.job_at_minimum
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 9 ust. 1 i 1a (Dz.U. 2026 poz. 1474)"
+    quote: "spełniające jednocześnie warunki do objęcia ich obowiązkowo ubezpieczeniami emerytalnym i rentowymi z innych tytułów, są obejmowane ubezpieczeniami tylko z tytułu stosunku pracy (...) Mogą one dobrowolnie, na swój wniosek, być objęte ubezpieczeniami emerytalnym i rentowymi również z innych tytułów, z zastrzeżeniem ust. 1a"
+    used_by: []
+  - rule_id: sus.several.job_below_minimum
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 9 ust. 1a (Dz.U. 2026 poz. 1474)"
+    quote: "w przeliczeniu na okres miesiąca jest niższa od określonej w art. 18 ust. 4 pkt 5a, podlegają również obowiązkowo ubezpieczeniom emerytalnemu i rentowym z innych tytułów"
+    used_by: []
+  - rule_id: sus.several.contract
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 9 ust. 2 i 2a oraz art. 8 ust. 2a (Dz.U. 2026 poz. 1474)"
+    quote: "podlega obowiązkowo ubezpieczeniom emerytalnemu i rentowym z tytułu tej działalności, jeżeli z tytułu wykonywania umowy agencyjnej lub umowy zlecenia (...) podstawa wymiaru składek na ubezpieczenia emerytalne i rentowe jest niższa od najniższej podstawy wymiaru składek dla osób prowadzących pozarolniczą działalność, o której mowa w art. 18 ust. 8"
+    used_by: []
+  - rule_id: sus.several.contract_reduced_zus
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 9 ust. 2a i 2c (Dz.U. 2026 poz. 1474)"
+    quote: "o której mowa w art. 18a albo art. 18c, podlega obowiązkowo ubezpieczeniom emerytalnemu i rentowym z obu tytułów, z zastrzeżeniem ust. 2c (...) Zasady tej nie stosuje się, jeżeli łączna podstawa wymiaru składek z tytułu wykonywania pracy na podstawie umowy, o której mowa w art. 6 ust. 1 pkt 4, lub z innych tytułów osiąga kwotę określoną w art. 18 ust. 4 pkt 5a"
+    used_by: []
+  - rule_id: sus.several.two_businesses
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 9 ust. 3 (Dz.U. 2026 poz. 1474)"
+    quote: "Osoba prowadząca kilka rodzajów działalności pozarolniczej jest objęta obowiązkowo ubezpieczeniami emerytalnym i rentowymi z jednego wybranego przez siebie rodzaju działalności"
+    used_by: []
+  - rule_id: sus.several.old_age_pension
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 9 ust. 5 (Dz.U. 2026 poz. 1474)"
+    quote: "mające ustalone prawo do emerytury lub renty podlegają dobrowolnie ubezpieczeniom emerytalnemu i rentowym"
+    used_by: []
+  - rule_id: sus.several.disability_pension
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 9 ust. 4c (Dz.U. 2026 poz. 1474)"
+    quote: "mające ustalone prawo do renty z tytułu niezdolności do pracy podlegają obowiązkowo ubezpieczeniom emerytalnemu i rentowym do czasu ustalenia prawa do emerytury"
+    used_by: []
+  - rule_id: sus.several.student
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 6 ust. 4 (Dz.U. 2026 poz. 1474)"
+    quote: "Osoby określone w ust. 1 pkt 4 nie podlegają obowiązkowo ubezpieczeniom emerytalnemu i rentowym, jeżeli są uczniami szkół ponadpodstawowych lub studentami, do ukończenia 26 lat"
+    used_by: []
+  - rule_id: sus.several.maternity
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 9 ust. 1c (Dz.U. 2026 poz. 1474)"
+    quote: "podlegają obowiązkowo ubezpieczeniom emerytalnemu i rentowym z tytułu pobierania zasiłku macierzyńskiego lub zasiłku w wysokości zasiłku macierzyńskiego. Mogą one jednak dobrowolnie, na swój wniosek, być objęte ubezpieczeniami emerytalnym i rentowymi także z pozostałych"
+    used_by: []
+  - rule_id: sus.several.sickness_voluntary
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 11 ust. 2 (Dz.U. 2026 poz. 1474)"
+    quote: "Dobrowolnie ubezpieczeniu chorobowemu podlegają na swój wniosek osoby objęte obowiązkowo ubezpieczeniami emerytalnym i rentowymi"
+    used_by: []
+  - rule_id: zdr.several.each_title
+    source: "Ustawa o świadczeniach opieki zdrowotnej, art. 82 ust. 1 (Dz.U. 2025 poz. 1461)"
+    quote: "W przypadku gdy ubezpieczony uzyskuje przychody z więcej niż jednego tytułu do objęcia obowiązkiem ubezpieczenia zdrowotnego, o którym mowa w art. 66 ust. 1, składka na ubezpieczenie zdrowotne opłacana jest z każdego z tych tytułów odrębnie"
+    used_by: []
+  - rule_id: zdr.several.two_businesses
+    source: "Ustawa o świadczeniach opieki zdrowotnej, art. 82 ust. 2a i 2b (Dz.U. 2025 poz. 1461)"
+    quote: "Jeżeli ubezpieczony prowadzi więcej niż jedną pozarolniczą działalność, o której mowa w art. 81 ust. 2, składka na ubezpieczenie zdrowotne jest opłacana od sumy dochodów"
+    used_by: []
+  - rule_id: zdr.several.free_small_pension
+    source: "Ustawa o świadczeniach opieki zdrowotnej, art. 82 ust. 8 (Dz.U. 2025 poz. 1461)"
+    quote: "Składka na ubezpieczenie zdrowotne nie jest opłacana przez osobę, której świadczenie emerytalne lub rentowe nie przekracza miesięcznie kwoty minimalnego wynagrodzenia (...) uzyskuje dodatkowe przychody z tego tytułu w wysokości nieprzekraczającej miesięcznie 50 % kwoty najniższej emerytury lub 2) opłaca podatek dochodowy w formie karty podatkowej"
+    used_by: []
+  - rule_id: zdr.several.free_disability
+    source: "Ustawa o świadczeniach opieki zdrowotnej, art. 82 ust. 9 (Dz.U. 2025 poz. 1461)"
+    quote: "Składka na ubezpieczenie zdrowotne nie jest opłacana przez osobę zaliczoną do umiarkowanego lub znacznego stopnia niepełnosprawności (...) uzyskuje przychody z tego tytułu w wysokości nieprzekraczającej miesięcznie 50 % kwoty najniższej emerytury lub 2) opłaca podatek dochodowy w formie karty podatkowej"
+    used_by: []
+  - rule_id: zdr.several.free_minimum_wage_job
+    source: "Ustawa o świadczeniach opieki zdrowotnej, art. 82 ust. 9b (Dz.U. 2025 poz. 1461)"
+    quote: "1) uzyskuje dodatkowe przychody z tego tytułu w wysokości nie wyższej niż 50 % minimalnego wynagrodzenia obowiązującego w dniu 1 stycznia danego roku oraz 2) opłaca od tych przychodów podatek dochodowy w formie ryczałtu od przychodów ewidencjonowanych"
+    used_by: []
+  - rule_id: vat.cash_register.duty
+    source: "Ustawa o VAT, art. 111 ust. 1 (Dz.U. 2026 poz. 1263)"
+    quote: "Podatnicy dokonujący sprzedaży na rzecz osób fizycznych nieprowadzących działalności gospodarczej oraz rolników ryczałtowych są obowiązani prowadzić ewidencję sprzedaży przy zastosowaniu kas rejestrujących"
+    used_by: []
+  - rule_id: vat.cash_register.exempt_up_to
+    value: 20000
+    unit: PLN
+    effective_to: 2027-12-31
+    source: "Rozporządzenie w sprawie zwolnień z obowiązku prowadzenia ewidencji sprzedaży przy zastosowaniu kas rejestrujących, § 3 ust. 1 pkt 1 i 2 (Dz.U. 2024 poz. 1902, zm. 2026 poz. 420)"
+    quote: "nie dłużej jednak niż do dnia 31 grudnia 2027 r.: 1) podatników, u których wartość sprzedaży dokonanej na rzecz osób fizycznych nieprowadzących działalności gospodarczej oraz rolników ryczałtowych w poprzednim roku podatkowym nie przekroczyła kwoty 20 000 zł"
+    used_by: []
+  - rule_id: vat.cash_register.months_after_crossing
+    value: 2
+    unit: months
+    effective_to: 2027-12-31
+    source: "Rozporządzenie w sprawie zwolnień z obowiązku prowadzenia ewidencji sprzedaży przy zastosowaniu kas rejestrujących, § 5 ust. 1 pkt 1 i 2 (Dz.U. 2024 poz. 1902)"
+    quote: "zwolnienie to traci moc po upływie dwóch miesięcy następujących po miesiącu, w którym wartość sprzedaży podatnika dokonanej na rzecz osób fizycznych nieprowadzących działalności gospodarczej oraz rolników ryczałtowych przekroczyła kwotę 20 000 zł"
+    used_by: []
+  - rule_id: vat.cash_register.lost_at_once
+    effective_to: 2027-12-31
+    source: "Rozporządzenie w sprawie zwolnień z obowiązku prowadzenia ewidencji sprzedaży przy zastosowaniu kas rejestrujących, § 5 ust. 2 (Dz.U. 2024 poz. 1902)"
+    quote: "W przypadku podatników korzystających ze zwolnienia, o którym mowa w § 3 ust. 1, zwolnienie to traci moc z chwilą wykonania czynności, o której mowa w § 4 ust. 1"
+    used_by: []
+  - rule_id: vat.cash_register.first_sale_goods
+    effective_to: 2027-12-31
+    source: "Rozporządzenie w sprawie zwolnień z obowiązku prowadzenia ewidencji sprzedaży przy zastosowaniu kas rejestrujących, § 4 ust. 1 pkt 1 i ust. 3 pkt 1 (Dz.U. 2024 poz. 1902)"
+    quote: "Zwolnień, o których mowa w § 2 i § 3, nie stosuje się w przypadku: 1) dostawy: a) gazu płynnego, b) części do silników (...) h) komputerów stacjonarnych i przenośnych, w tym laptopów i tabletów, oraz urządzeń peryferyjnych do nich, konsol do gier, części do komputerów i konsol, i) wyrobów elektronicznych (...) l) sprzętu fotograficznego (...) m) wyrobów z metali szlachetnych lub z udziałem tych metali, których dostawa nie może korzystać ze zwolnienia od podatku, o którym mowa w art. 113 ust. 1 i 9"
+    used_by: []
+  - rule_id: vat.cash_register.first_sale_services
+    effective_to: 2027-12-31
+    source: "Rozporządzenie w sprawie zwolnień z obowiązku prowadzenia ewidencji sprzedaży przy zastosowaniu kas rejestrujących, § 4 ust. 1 pkt 2 i ust. 3 pkt 2 (Dz.U. 2024 poz. 1902)"
+    quote: "2) świadczenia usług: a) przewozów pasażerskich w samochodowej komunikacji (...) b) taksówek (...) c) naprawy pojazdów silnikowych oraz motorowerów, w tym naprawy opon (...) h) doradztwa podatkowego, i) związanych z wyżywieniem (...) j) fryzjerskich, kosmetycznych i kosmetologicznych"
+    used_by: []
+  - rule_id: vat.cash_register.paid_by_bank
+    effective_to: 2027-12-31
+    source: "Rozporządzenie w sprawie zwolnień z obowiązku prowadzenia ewidencji sprzedaży przy zastosowaniu kas rejestrujących, § 2 i załącznik, poz. 41 i 42 (Dz.U. 2024 poz. 1902)"
+    quote: "Dostawa towarów w systemie wysyłkowym (pocztą lub przesyłkami kurierskimi), jeżeli dostawca towaru otrzyma w całości zapłatę (...) jakiej konkretnie czynności dotyczyła i na czyją rzecz została dokonana (dane nabywcy, w tym jego adres) 42 Świadczenie usług (...) jeżeli świadczący usługę otrzyma w całości zapłatę za wykonaną czynność za pośrednictwem poczty, banku (...) wynika, jakiej konkretnie czynności dotyczyła"
+    used_by: []
+  - rule_id: vat.cash_register.no_return_after_duty
+    effective_to: 2027-12-31
+    source: "Rozporządzenie w sprawie zwolnień z obowiązku prowadzenia ewidencji sprzedaży przy zastosowaniu kas rejestrujących, § 3 ust. 2 (Dz.U. 2024 poz. 1902)"
+    quote: "nie stosuje się do podatników, którzy w poprzednim roku podatkowym byli obowiązani do prowadzenia ewidencji lub przestali spełniać warunki do zwolnienia z obowiązku prowadzenia ewidencji"
+    used_by: []
+  - rule_id: vat.cash_register.penalty_input_vat
+    value: 30
+    unit: percent
+    source: "Ustawa o VAT, art. 111 ust. 2 (Dz.U. 2026 poz. 1263)"
+    quote: "dodatkowe zobowiązanie podatkowe w wysokości odpowiadającej 30 % kwoty podatku naliczonego przy nabyciu towarów i usług. W stosunku do osób fizycznych, które za ten sam czyn ponoszą odpowiedzialność za wykroczenie skarbowe albo za przestępstwo skarbowe, dodatkowego zobowiązania podatkowego nie ustala się"
+    used_by: []
+  - rule_id: vat.cash_register.receipt_only_2027
+    effective_from: 2027-01-01
+    source: "Ustawa o VAT, art. 111 ust. 3a pkt 1, brzmienie od 1.01.2027 (Dz.U. 2026 poz. 1263)"
+    quote: "wystawić i wydać nabywcy paragon fiskalny z każdej sprzedaży"
+    used_by: []
+  - rule_id: vat.cash_register.invoice_needs_nip_on_receipt
+    source: "Ustawa o VAT, art. 106b ust. 5 (Dz.U. 2026 poz. 1263)"
+    quote: "lub podatku od wartości dodanej wystawia się wyłącznie, jeżeli paragon potwierdzający dokonanie tej sprzedaży zawiera numer, za pomocą którego nabywca towarów lub usług jest zidentyfikowany na potrzeby podatku lub podatku od wartości dodanej"
+    used_by: []
+  - rule_id: ksef.outside_limit_crossed
+    effective_to: 2026-12-31
+    source: "Ustawa o VAT, art. 145m ust. 2 (Dz.U. 2026 poz. 1263)"
+    quote: "traci prawo do wystawiania faktur elektronicznych oraz faktur w postaci papierowej począwszy od faktury, którą przekroczono wartość, o której mowa w ust. 1"
+    used_by: []
+  - rule_id: ksef.private_buyer
+    source: "Ustawa o VAT, art. 106ga ust. 2 pkt 4, ust. 3 i 4 (Dz.U. 2026 poz. 1263)"
+    quote: "4) na rzecz nabywcy towarów lub usług będącego osobą fizyczną nieprowadzącą działalności gospodarczej (...) W przypadku, o którym mowa w ust. 2 pkt 1, 2 i 4, podatnicy mogą wystawiać faktury ustrukturyzowane"
+    used_by: []
+  - rule_id: ksef.foreign_buyer
+    source: "Ustawa o VAT, art. 106gb ust. 4 pkt 1–3 i ust. 5 (Dz.U. 2026 poz. 1263)"
+    quote: "2) nabywcą jest podmiot nieposiadający siedziby działalności gospodarczej ani stałego miejsca prowadzenia działalności gospodarczej na terytorium kraju (...) faktura ustrukturyzowana jest udostępniana nabywcy w sposób z nim uzgodniony"
+    used_by: []
+  - rule_id: ksef.foreign_seller
+    source: "Ustawa o VAT, art. 106ga ust. 2 pkt 1 i 2 oraz ust. 4 (Dz.U. 2026 poz. 1263)"
+    quote: "1) przez podatnika nieposiadającego siedziby działalności gospodarczej ani stałego miejsca prowadzenia działalności gospodarczej na terytorium kraju"
+    used_by: []
+  - rule_id: ksef.vat_exempt_seller
+    source: "Ustawa o VAT, art. 106ga ust. 1 i ust. 2 pkt 6 (Dz.U. 2026 poz. 1263)"
+    quote: "Podatnicy są obowiązani wystawiać faktury ustrukturyzowane przy użyciu Krajowego Systemu e-Faktur. (...) 6) przez podatnika korzystającego ze zwolnienia, o którym mowa w art. 113a ust. 1"
+    used_by: []
+  - rule_id: ksef.exceptions_by_decree
+    source: "Rozporządzenie w sprawie przypadków, w których nie ma obowiązku wystawiania faktur ustrukturyzowanych, § 2 (Dz.U. 2025 poz. 1740)"
+    quote: "Obowiązku wystawiania faktur ustrukturyzowanych nie ma w przypadku: 1) świadczenia usług przejazdu autostradą płatną (...) 2) świadczenia usług przewozu osób na dowolną odległość (...) udokumentowanych fakturami w formie biletu jednorazowego (...) 5) dostawy towarów i świadczenia usług, udokumentowanych fakturami wystawianymi przez nabywcę towarów lub usług zgodnie z art. 106d ust. 1 ustawy"
+    used_by: []
+  - rule_id: ksef.offline_send_by
+    source: "Ustawa o VAT, art. 106nda ust. 1, 2 i 7 (Dz.U. 2026 poz. 1263)"
+    quote: "jest obowiązany niezwłocznie, niepóźniej niż w następnym dniu roboczym po dniu jej wystawienia, przesłać tę fakturę do Krajowego Systemu e-Faktur (...) Podatnik jest obowiązany pobrać z Krajowego Systemu e-Faktur certyfikat umożliwiający potwierdzenie tożsamości wystawcy"
+    used_by: []
+  - rule_id: ksef.break_send_by
+    source: "Ustawa o VAT, art. 106nh ust. 2 (Dz.U. 2026 poz. 1263)"
+    quote: "niepóźniej niż w następnym dniu roboczym po dniu zakończenia okresu trwania niedostępności Krajowego Systemu e-Faktur"
+    used_by: []
+  - rule_id: ksef.failure_send_days
+    value: 7
+    unit: working_days
+    source: "Ustawa o VAT, art. 106nf ust. 4 (Dz.U. 2026 poz. 1263)"
+    quote: "W terminie 7 dni roboczych od dnia zakończenia awarii Krajowego Systemu e-Faktur"
+    used_by: []
+  - rule_id: ksef.total_failure
+    source: "Ustawa o VAT, art. 106ne ust. 3, art. 106nf ust. 7, art. 106ng i art. 106nha pkt 2 (Dz.U. 2026 poz. 1263)"
+    quote: "W przypadku, o którym mowa w art. 106ne ust. 3, podatnik w okresie trwania awarii wystawia faktury w postaci papierowej lub faktury elektroniczne. (...) podatnik nie przesyła tej faktury do Krajowego Systemu e-Faktur"
+    used_by: []
+  - rule_id: vat.exemption_lost_from
+    source: "Ustawa o VAT, art. 113 ust. 5 i 10 (Dz.U. 2026 poz. 1263)"
+    quote: "zwolnienie traci moc począwszy od czynności, którą przekroczono tę kwotę"
+    used_by: []
+  - rule_id: vat.exemption_register_before
+    source: "Ustawa o VAT, art. 96 ust. 5 (Dz.U. 2026 poz. 1263)"
+    quote: "2) przed dniem, w którym podatnik traci prawo do zwolnienia, o którym mowa w art. 113 ust. 1 i 9, w przypadku utraty tego prawa; 3) przed początkiem miesiąca, w którym podatnik rezygnuje ze zwolnienia"
+    used_by: []
+  - rule_id: vat.exemption_give_up
+    source: "Ustawa o VAT, art. 113 ust. 4 (Dz.U. 2026 poz. 1263)"
+    quote: "pod warunkiem zawiadomienia na piśmie o tym zamiarze naczelnika urzędu skarbowego przed początkiem miesiąca, w którym rezygnują ze zwolnienia, a w przypadku podatników rozpoczynających w trakcie roku podatkowego wykonywanie czynności określonych w art. 5, którzy chcą zrezygnować ze zwolnienia od pierwszej wykonanej czynności – przed dniem wykonania tej czynności"
+    used_by: []
+  - rule_id: vat.exemption_return_after
+    source: "Ustawa o VAT, art. 113 ust. 11 i 11a (Dz.U. 2026 poz. 1263)"
+    quote: "może, niewcześniej niż po upływie roku, licząc od końca roku, w którym utracił prawo do zwolnienia lub zrezygnował z tego zwolnienia, ponownie skorzystać ze zwolnienia określonego w ust. 1"
+    used_by: []
+  - rule_id: vat.exemption_not_counted
+    source: "Ustawa o VAT, art. 113 ust. 2 (Dz.U. 2026 poz. 1263)"
+    quote: "Do wartości sprzedaży, o której mowa w ust. 1, nie wlicza się: (...) 2) odpłatnej dostawy towarów i odpłatnego świadczenia usług, zwolnionych od podatku na podstawie art. 43 ust. 1 lub przepisów wydanych na podstawie art. 82 ust. 3, z wyjątkiem: (...) 3) odpłatnej dostawy towarów, które na podstawie przepisów o podatku dochodowym są zaliczane przez podatnika do środków trwałych"
+    used_by: []
+  - rule_id: vat.exemption_own_goods_abroad_2027
+    effective_from: 2027-01-01
+    source: "Ustawa o VAT, art. 113 ust. 1a, dodany od 1.01.2027 (Dz.U. 2026 poz. 1263, zm. 2026 poz. 1270)"
+    quote: "Do wartości sprzedaży, o której mowa w ust. 1, wlicza się również czynności, o których mowa w art. 13 ust. 3, dokonywane przez podatnika, u którego sprzedaż jest zwolniona od podatku na podstawie ust. 1 lub 9"
+    used_by: []
+  - rule_id: pit.child_relief_scale_only
+    source: "Ustawa o PIT, art. 27f ust. 1 (Dz.U. 2026 poz. 592)"
+    quote: "Od podatku dochodowego obliczonego zgodnie z art. 27 podatnik ma prawo odliczyć kwotę obliczoną zgodnie z ust. 2 na każde małoletnie dziecko"
+    used_by: []
+  - rule_id: pit.solidarity_levy
+    value: 4
+    unit: percent
+    source: "Ustawa o PIT, art. 30h ust. 1, 2 i 4 (Dz.U. 2026 poz. 592, zm. 2026 poz. 1585)"
+    quote: "Osoby fizyczne są obowiązane do zapłaty daniny solidarnościowej w wysokości 4 % podstawy obliczenia tej daniny. (...) nadwyżka ponad 1 000 000 zł sumy dochodów podlegających opodatkowaniu na zasadach określonych w art. 27 ust. 1, 9 i 9a, art. 30b, art. 30c oraz art. 30f"
+    used_by: []
+  - rule_id: vat.cash_register.exempt_kinds
+    value: 80
+    unit: percent
+    effective_to: 2027-12-31
+    source: "Rozporządzenie w sprawie zwolnień z obowiązku prowadzenia ewidencji sprzedaży przy zastosowaniu kas rejestrujących, § 2 ust. 1, § 3 ust. 1 pkt 3 i 4 oraz załącznik (Dz.U. 2024 poz. 1902)"
+    quote: "czynności wymienione w załączniku do rozporządzenia. (...) w poprzednim roku podatkowym był wyższy niż 80 %"
+    used_by: []
+
+open_questions:
+  - id: OQ-HEALTH-LOSS
+    topic: ZUS
+    question: "Does a loss month lower the health base of later months (health act art. 81 ust. 2c pkt 3-4)?"
+    why_open: "The act speaks of the sum of incomes established for earlier months and does not say whether a loss month counts as a negative income or as zero. The ZUS page does not settle it. It is an interpretation."
+    default: "Monthly method in the engine; the cumulative result is shown next to it when the state has the data; `health_cumulative: true` switches it on."
+    who_decides: "the accountant, or the ZUS calculator on a test case"
+    affects: [shramko_ksiegowy.zus.health_base_cumulative, shramko_ksiegowy.close, shramko_ksiegowy.crosscheck]
+  - id: OQ-CAR-LEASE-BEFORE-2026
+    topic: PIT
+    question: "Does a car leased under a contract signed before 1.01.2026 keep the earlier cost limit (pit.car.limit_before_2026)?"
+    why_open: "Art. 30 of the act of 2.12.2021 (Dz.U. 2021 poz. 2269) keeps the earlier wording of art. 23 ust. 1 pkt 4 and 47a for vehicles entered in the taxpayer's register of fixed assets before that day. Pkt 47a is about leased cars, but in an operating lease the user does not enter the car in that register. By its letter the transition does not cover such a car."
+    default: "The new limits (pit.car.limit_low_emission, pit.car.limit_other) for the payments of 2026 and later."
+    who_decides: "an individual tax ruling, or the accountant"
+    affects: [pit.car.lease_limit]

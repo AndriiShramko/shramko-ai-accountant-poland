@@ -1,0 +1,29 @@
+# Who is asked to look before a change is merged: everything has one owner, and a new file has him too.
+*            @AndriiShramko
+# These folders reach the agents of strangers as soon as they are on main ...
+/skills/     @AndriiShramko
+/kb/         @AndriiShramko
+/rulebook/   @AndriiShramko
+/.claude/    @AndriiShramko
+/.claude-plugin/ @AndriiShramko
+/llms.txt    @AndriiShramko
+/AGENTS.md   @AndriiShramko
+# ... these tell people and the owner's agents what to run ...
+/README.md        @AndriiShramko
+/CONTRIBUTING.md  @AndriiShramko
+/AGENT_SETUP.md   @AndriiShramko
+/CLAUDE.md        @AndriiShramko
+/SECURITY.md      @AndriiShramko
+/docs/            @AndriiShramko
+/examples/        @AndriiShramko
+# ... this computes, signs in to KSeF and is installed ...
+/shramko_ksiegowy/ @AndriiShramko
+/requirements-wanted.txt  @AndriiShramko
+/requirements.txt @AndriiShramko
+/pyproject.toml   @AndriiShramko
+/pytest.ini       @AndriiShramko
+# ... and these hold the checks of a pull request. What a reader looks for: docs/privacy-model.md.
+/scripts/    @AndriiShramko
+/tests/      @AndriiShramko
+/.github/    @AndriiShramko
+/.githooks/  @AndriiShramko

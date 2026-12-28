@@ -1,0 +1,38 @@
+# What the pages for people and for the owner's agents may hold beyond the pages that are served (tests/test_served_text.py).
+# place <address>   a link, in the form of served_links.txt
+# line <text>       a whole line that starts something or holds a tag of HTML; any other line of this kind is refused
+# A new line here tells strangers to open or to run something: a maintainer reads it and says in the pull request why.
+
+place =127.0.0.1
+place ap.ksef.mf.gov.pl
+place api-test.ksef.mf.gov.pl
+place biznes.gov.pl
+place =calendar.app.google/Ff729HqGk4RpzPNDA
+place =developercertificate.org/
+place =docs.astral.sh/uv/
+place e-mikrofirma.mf.gov.pl
+place =github.com/AndriiShramko/shramko-ai-accountant-poland.git
+place login.gov.pl
+place wl-api.mf.gov.pl
+place wykazpodatnikowvat-test.mf.gov.pl
+place wykazpodatnikowvat.mf.gov.pl
+place =www.linkedin.com/in/andrii-shramko/
+place zus.pl
+
+line python -m pip install -r requirements.txt
+line 2. Install with `python -m pip install -r requirements.txt` and run
+line python -m venv .venv
+line git clone https://github.com/AndriiShramko/shramko-ai-accountant-poland.git
+line git pull --ff-only
+line claude plugin marketplace add AndriiShramko/shramko-ai-accountant-poland
+line claude plugin install jdg-accounting@shramko-accountant
+line codex plugin marketplace add AndriiShramko/shramko-ai-accountant-poland
+line codex plugin add jdg-accounting@shramko-accountant
+line npx skills add AndriiShramko/shramko-ai-accountant-poland --skill jdg-accounting
+line ```powershell
+line # Windows PowerShell
+line One command in PowerShell, as the user who owns the ledger. It starts daily at 08:00 and catches up after a missed start:
+line <img src="docs/assets/andrii-shramko.webp" alt="Andrii Shramko" width="120" height="120" align="left">
+line <br clear="left">
+line <!-- One topic. What changes, why, and which issue it closes (e.g. Closes #12). -->
+line <!-- Law article, exact quote from the primary text, link to the ELI PDF or official table, effective date. -->

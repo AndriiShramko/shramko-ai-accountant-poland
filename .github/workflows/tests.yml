@@ -1,0 +1,129 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, edited]   # edited: the title and the description are scanned too
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # A job of its own that runs no code of the pull request: no pip install, no tests, nothing they could leave behind.
+  privacy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0                                 # the privacy scan reads every commit of a pull request
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      # A public runner never holds the owner's private denylist: CI checks identifiers, secrets,
+      # contacts and file types; the denylist check runs in the owner's pre-push hook.
+      - name: Privacy scan
+        if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+        run: python -I scripts/privacy_scan.py --all --no-denylist
+      - name: Privacy scan of the pull request, with the scanner of the base commit
+        # The base commit, because a pull request must not weaken its own check.
+        # -I: Python must not take a module that the pull request put next to the scanner, nor PYTHONPATH.
+        # Text of the pull request reaches the script through the environment and files only.
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          scanner_from() {
+            git show "$1:scripts/privacy_scan.py" > scripts/privacy_scan.py
+            git show "$1:scripts/privacy_allowlist.txt" > scripts/privacy_allowlist.txt
+          }
+          for path in scripts scripts/privacy_scan.py scripts/privacy_allowlist.txt; do
+            # A link would lead the scanner of the base commit, or its allowlist, to another place.
+            if [ -L "$path" ]; then echo "::error::$path is a link"; exit 1; fi
+          done
+          failed=0
+          git cat-file -e "$BASE_SHA^{commit}" || git fetch --no-tags origin "$BASE_SHA"
+          scanner_from "$BASE_SHA"
+          python -I scripts/privacy_scan.py --all --no-denylist || failed=1
+          if ! grep -q -e '"--added"' scripts/privacy_scan.py; then
+            # Passes only while a pull request brings --added; when both sides lack it, the check is lost and the step fails.
+            scanner_from HEAD
+            if ! grep -q -e '"--added"' scripts/privacy_scan.py; then
+              echo "::error::privacy_scan.py has no --added: the lines this pull request adds were not checked"
+              exit 1
+            fi
+            echo "::warning::The scanner of the base commit has no --added yet. It ran with --all; the strict check below is the pull request's own version."
+          fi
+          printf '%s\n\n%s\n' "$PR_TITLE" "$PR_BODY" > "$RUNNER_TEMP/title-and-description.txt"
+          git log --format=%B "$BASE_SHA..HEAD" > "$RUNNER_TEMP/commit-messages.txt"
+          python -I scripts/privacy_scan.py --no-denylist --added "$BASE_SHA" \
+            --text "$RUNNER_TEMP/title-and-description.txt" "$RUNNER_TEMP/commit-messages.txt" || failed=1
+          exit "$failed"
+      - name: Files that only a reader can judge
+        # Every check may be green on these, see docs/privacy-model.md, "For maintainers". Warns, never blocks.
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          touched=0
+          for path in tests/read_lines.txt tests/served_links.txt requirements.txt requirements-wanted.txt scripts/install_hooks.py; do
+            if ! git diff --quiet "$BASE_SHA...HEAD" -- "$path"; then
+              touched=1
+              echo "::warning file=$path,title=READ BEFORE THE MERGE::No check can judge a change of $path. A maintainer reads it line by line (docs/privacy-model.md, For maintainers)."
+              echo "- \`$path\`" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+          if [ "$touched" = 1 ]; then
+            echo "**READ BEFORE THE MERGE: no check can judge the files above.** What to look for: docs/privacy-model.md, \"For maintainers\"." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: What people install, by the list of the base commit
+        # A hook, an MCP server or a command in a skill starts a program on the computer of everybody who installs the plugin.
+        if: ${{ !cancelled() }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          list="$RUNNER_TEMP/plugin_check.py"
+          if ! git show "${BASE_SHA:-HEAD}:scripts/plugin_check.py" > "$list"; then
+            # Passes only while a pull request brings the list; when both sides lack it, the step fails.
+            git show HEAD:scripts/plugin_check.py > "$list"
+            echo "::warning::The base commit has no scripts/plugin_check.py yet: this is the list of the pull request itself."
+          fi
+          python -I "$list"
+
+  test:
+    needs: privacy
+    if: ${{ !cancelled() }}                              # runs after a red privacy job too, so that the required checks turn red
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      # First, before any code of the pull request: `test (3.11)` and `test (3.13)` are the checks that `main` requires.
+      - name: The privacy job is green
+        env:
+          RESULT: ${{ needs.privacy.result }}
+        run: |
+          echo "privacy: $RESULT"
+          [ "$RESULT" = success ]
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install requirements
+        run: python -m pip install -r requirements.txt          # exact versions with hashes: requirements-wanted.txt says how to renew them
+      - name: Tests
+        run: python -m pytest -q

@@ -1,0 +1,329 @@
+# Questions people type into a search box, answered only from the rules. The first one is the example on the front page of the site.
+#
+# No value is written here by hand. The builder fills it in, the way each language writes money, per cent and dates, and refuses an
+# answer that stands on a rule which is not `verified`:
+#   {rule id}                       the value of the rule
+#   {from:rule id}, {to:rule id}    its first and its last day
+#   {due:code:period}               the day from the calendar of the engine, already moved from a weekend; codes: `deadlines` in titles.yaml
+answers:
+  - id: jpk-correction-days
+    topic: vat-jpk
+    rules: [vat.jpk.correction_14d, vat.jpk.summons_14d]
+    q:
+      pl: "Ile dni jest na korektę JPK_V7M?"
+      en: "How many days do I have to correct JPK_V7M?"
+      uk: "Скільки днів є на виправлення JPK_V7M?"
+      ru: "Сколько дней есть на исправление JPK_V7M?"
+    a:
+      pl: "{vat.jpk.correction_14d} dni od dnia, w którym podatnik sam stwierdził błąd w ewidencji albo dane się zmieniły. Gdy błąd wskazał urząd w wezwaniu, {vat.jpk.summons_14d} dni od jego doręczenia na poprawioną ewidencję albo wyjaśnienie, że błędu nie ma. Te terminy dotyczą ewidencji VAT, a nie korekt PIT i dokumentów ZUS."
+      en: "{vat.jpk.correction_14d} days from the day the taxpayer finds the error in the records or the data change. If the tax office pointed to the error in a summons, {vat.jpk.summons_14d} days from its delivery to send corrected records or explain that there is no error. These time limits are for VAT records, not for corrections of PIT or ZUS documents."
+      uk: "{vat.jpk.correction_14d} днів від дня, коли платник сам виявив помилку в реєстрі або дані змінилися. Якщо на помилку вказала податкова у вимозі, {vat.jpk.summons_14d} днів від її вручення на виправлений реєстр або пояснення, що помилки немає. Ці строки стосуються реєстру VAT, а не виправлень PIT і документів ZUS."
+      ru: "{vat.jpk.correction_14d} дней со дня, когда налогоплательщик сам нашёл ошибку в реестре или данные изменились. Если на ошибку указала налоговая в требовании, {vat.jpk.summons_14d} дней с его вручения на исправленный реестр или объяснение, что ошибки нет. Эти сроки касаются реестра VAT, а не исправлений PIT и документов ZUS."
+
+  - id: jpk-december-2026
+    topic: deadlines
+    rules: [vat.declaration.due_day, vat.payment_due_day, ordynacja.deadline_shift]
+    q:
+      pl: "Do kiedy JPK_V7M za grudzień 2026?"
+      en: "When is JPK_V7M for December 2026 due?"
+      uk: "До якого числа подати JPK_V7M за грудень 2026?"
+      ru: "До какого числа подать JPK_V7M за декабрь 2026?"
+    a:
+      pl: "Do {due:jpk:2026-12}. W tym samym terminie wpłaca się VAT za grudzień. Zasada ogólna: do {vat.declaration.due_day}. dnia następnego miesiąca, a gdy to sobota lub dzień wolny od pracy, do następnego dnia roboczego. Firmy zwolnione z VAT co do zasady nie składają JPK_V7M."
+      en: "By {due:jpk:2026-12}. The VAT for December is paid by the same day. The general rule is day {vat.declaration.due_day} of the next month, and when that is a Saturday or a day off work, the next working day. Businesses exempt from VAT as a rule do not file JPK_V7M."
+      uk: "До {due:jpk:2026-12}. У цей самий строк сплачують VAT за грудень. Загальне правило: до {vat.declaration.due_day} числа наступного місяця, а якщо це субота чи вихідний, до наступного робочого дня. Фірми, звільнені від VAT, зазвичай JPK_V7M не подають."
+      ru: "До {due:jpk:2026-12}. В этот же срок платят VAT за декабрь. Общее правило: до {vat.declaration.due_day} числа следующего месяца, а если это суббота или выходной, до следующего рабочего дня. Фирмы, освобождённые от VAT, как правило, JPK_V7M не сдают."
+
+  - id: zus-pit-december-2026
+    topic: deadlines
+    rules: [sus.due_day, pit.advance_due_day]
+    q:
+      pl: "Do kiedy zapłacić ZUS i zaliczkę na PIT za grudzień 2026?"
+      en: "When are ZUS and the PIT advance for December 2026 due?"
+      uk: "До якого числа сплатити ZUS і аванс PIT за грудень 2026?"
+      ru: "До какого числа платить ZUS и аванс PIT за декабрь 2026?"
+    a:
+      pl: "Do {due:zus:2026-12}: deklaracja DRA i składki ZUS oraz zaliczka na PIT za grudzień. Oba terminy mijają {sus.due_day}. dnia następnego miesiąca. Zaliczka na PIT nie dotyczy karty podatkowej, a na ryczałcie zamiast niej wpłaca się ryczałt."
+      en: "By {due:zus:2026-12}: the DRA declaration and ZUS contributions, and the PIT advance for December. Both fall on day {sus.due_day} of the next month. The PIT advance does not concern the tax card (karta podatkowa), and on ryczałt the lump-sum tax is paid instead of it."
+      uk: "До {due:zus:2026-12}: декларація DRA і внески ZUS, а також аванс PIT за грудень. Обидва строки минають {sus.due_day} числа наступного місяця. Аванс PIT не стосується податкової картки (karta podatkowa), а на ryczałt замість нього сплачують ryczałt."
+      ru: "До {due:zus:2026-12}: декларация DRA и взносы ZUS, а также аванс PIT за декабрь. Оба срока истекают {sus.due_day} числа следующего месяца. Аванс PIT не касается налоговой карты (karta podatkowa), а на ryczałt вместо него платят ryczałt."
+
+  - id: ksef-duty-2027
+    topic: ksef
+    rules: [ksef.mandatory_all, ksef.duty_exceptions, ksef.outside_limit_2026]
+    q:
+      pl: "Czy muszę mieć KSeF w 2027 roku?"
+      en: "Do I have to use KSeF in 2027?"
+      uk: "Чи обов'язковий для мене KSeF у 2027 році?"
+      ru: "Обязателен ли для меня KSeF в 2027 году?"
+    a:
+      pl: "Od {ksef.mandatory_all} KSeF jest obowiązkowy dla wszystkich przedsiębiorców. Wystawianie faktur poza KSeF, gdy ich łączna wartość brutto nie przekracza {ksef.outside_limit_2026} miesięcznie, jest możliwe tylko do {to:ksef.outside_limit_2026}. Obowiązek nie dotyczy między innymi faktur dla osób prywatnych."
+      en: "From {ksef.mandatory_all} KSeF is mandatory for all businesses. Issuing invoices outside KSeF while they total no more than {ksef.outside_limit_2026} gross a month is possible only until {to:ksef.outside_limit_2026}. The duty does not cover, among others, invoices to private persons."
+      uk: "З {ksef.mandatory_all} KSeF обов'язковий для всіх підприємців. Виставляти фактури поза KSeF, коли їхня загальна сума з VAT не перевищує {ksef.outside_limit_2026} на місяць, можна лише до {to:ksef.outside_limit_2026}. Обов'язок не стосується, зокрема, фактур для приватних осіб."
+      ru: "С {ksef.mandatory_all} KSeF обязателен для всех предпринимателей. Выставлять фактуры вне KSeF, когда их общая сумма с VAT не больше {ksef.outside_limit_2026} в месяц, можно только до {to:ksef.outside_limit_2026}. Обязанность не касается, среди прочего, фактур для частных лиц."
+
+  - id: zus-2027
+    topic: zus
+    rules: [zus.monthly.full_social.2027-01-01, zus.monthly.full_social_with_sickness.2027-01-01, zus.monthly.preferential_social.2027-01-01, zus.monthly.preferential_social_with_sickness.2027-01-01, zus.monthly.health_skala_minimum.2027-01-01, zus.monthly.health_skala_minimum.2027-02-01, zus.health.skala.rate_percent.2027]
+    q:
+      pl: "Ile wynosi ZUS w 2027 roku?"
+      en: "How much is ZUS in 2027?"
+      uk: "Скільки становить ZUS у 2027 році?"
+      ru: "Сколько составляет ZUS в 2027 году?"
+    a:
+      pl: "Pełny ZUS do {to:zus.monthly.full_social.2027-01-01}: składki społeczne {zus.monthly.full_social.2027-01-01} miesięcznie, z dobrowolną chorobową {zus.monthly.full_social_with_sickness.2027-01-01}. Preferencyjny ZUS: {zus.monthly.preferential_social.2027-01-01}, z chorobową {zus.monthly.preferential_social_with_sickness.2027-01-01}. Do tego składka zdrowotna, na skali podatkowej {zus.health.skala.rate_percent.2027} dochodu, najmniej {zus.monthly.health_skala_minimum.2027-01-01}, a od {from:zus.monthly.health_skala_minimum.2027-02-01} {zus.monthly.health_skala_minimum.2027-02-01}. Do pełnego ZUS dochodzą Fundusz Pracy i Fundusz Solidarnościowy, których stopy na 2027 r. jeszcze nie ogłoszono. Kwoty nie dotyczą ulgi na start i Małego ZUS Plus, a składkę zdrowotną podano tylko dla skali podatkowej."
+      en: "Full ZUS until {to:zus.monthly.full_social.2027-01-01}: social contributions of {zus.monthly.full_social.2027-01-01} a month, with the voluntary sickness contribution {zus.monthly.full_social_with_sickness.2027-01-01}. Preferential ZUS: {zus.monthly.preferential_social.2027-01-01}, with sickness {zus.monthly.preferential_social_with_sickness.2027-01-01}. The health contribution comes on top: on the tax scale {zus.health.skala.rate_percent.2027} of income, at least {zus.monthly.health_skala_minimum.2027-01-01}, and from {from:zus.monthly.health_skala_minimum.2027-02-01} {zus.monthly.health_skala_minimum.2027-02-01}. Full ZUS also has Fundusz Pracy and Fundusz Solidarnościowy, whose rates for 2027 are not published yet. The amounts are not for the start relief (ulga na start) or Mały ZUS Plus, and the health contribution is given for the tax scale only."
+      uk: "Повний ZUS до {to:zus.monthly.full_social.2027-01-01}: соціальні внески {zus.monthly.full_social.2027-01-01} на місяць, із добровільною chorobowa {zus.monthly.full_social_with_sickness.2027-01-01}. Пільговий ZUS: {zus.monthly.preferential_social.2027-01-01}, із chorobowa {zus.monthly.preferential_social_with_sickness.2027-01-01}. До цього медичний внесок, на податковій шкалі {zus.health.skala.rate_percent.2027} доходу, щонайменше {zus.monthly.health_skala_minimum.2027-01-01}, а з {from:zus.monthly.health_skala_minimum.2027-02-01} {zus.monthly.health_skala_minimum.2027-02-01}. До повного ZUS додаються Fundusz Pracy і Fundusz Solidarnościowy, ставки яких на 2027 рік ще не оголошено. Суми не стосуються ulga na start і Mały ZUS Plus, а медичний внесок вказано лише для податкової шкали."
+      ru: "Полный ZUS до {to:zus.monthly.full_social.2027-01-01}: социальные взносы {zus.monthly.full_social.2027-01-01} в месяц, с добровольной chorobowa {zus.monthly.full_social_with_sickness.2027-01-01}. Льготный ZUS: {zus.monthly.preferential_social.2027-01-01}, с chorobowa {zus.monthly.preferential_social_with_sickness.2027-01-01}. К этому медицинский взнос, на налоговой шкале {zus.health.skala.rate_percent.2027} дохода, минимум {zus.monthly.health_skala_minimum.2027-01-01}, а с {from:zus.monthly.health_skala_minimum.2027-02-01} {zus.monthly.health_skala_minimum.2027-02-01}. К полному ZUS добавляются Fundusz Pracy и Fundusz Solidarnościowy, ставки которых на 2027 год ещё не объявлены. Суммы не касаются ulga na start и Mały ZUS Plus, а медицинский взнос указан только для налоговой шкалы."
+
+  - id: ksef-number-in-transfer
+    topic: ksef
+    rules: [vat.ksef_number_in_transfer]
+    q:
+      pl: "Czy od 2027 roku trzeba podawać numer KSeF w przelewie?"
+      en: "Do I have to put the KSeF number into a transfer from 2027?"
+      uk: "Чи треба з 2027 року вказувати номер KSeF у переказі?"
+      ru: "Нужно ли с 2027 года указывать номер KSeF в переводе?"
+    a:
+      pl: "Tak, gdy czynny podatnik VAT płaci przelewem innemu czynnemu podatnikowi VAT za fakturę z KSeF. Obowiązek dotyczy płatności dokonanych od {vat.ksef_number_in_transfer}. Zamiast numerów faktur można podać identyfikator zbiorczy nadany przez KSeF. Nie dotyczy to płatności, w których jedna ze stron jest zwolniona z VAT lub jest osobą prywatną."
+      en: "Yes, when an active VAT payer pays another active VAT payer by transfer for an invoice from KSeF. The duty covers payments made from {vat.ksef_number_in_transfer}. A collective identifier given by KSeF may stand instead of the invoice numbers. It does not cover payments where one side is exempt from VAT or is a private person."
+      uk: "Так, коли активний платник VAT платить переказом іншому активному платнику VAT за фактуру з KSeF. Обов'язок стосується платежів, здійснених з {vat.ksef_number_in_transfer}. Замість номерів фактур можна вказати збірний ідентифікатор, наданий KSeF. Це не стосується платежів, де одна зі сторін звільнена від VAT або є приватною особою."
+      ru: "Да, когда активный плательщик VAT платит переводом другому активному плательщику VAT за фактуру из KSeF. Обязанность касается платежей, сделанных с {vat.ksef_number_in_transfer}. Вместо номеров фактур можно указать сводный идентификатор, присвоенный KSeF. Это не касается платежей, где одна из сторон освобождена от VAT или является частным лицом."
+
+  - id: pit-36-2026
+    topic: pit
+    rules: [pit.return_deadline, pit.jpk_pkpir_and_st]
+    q:
+      pl: "Do kiedy PIT-36 za 2026 rok?"
+      en: "When is PIT-36 for 2026 due?"
+      uk: "До якого числа подати PIT-36 за 2026 рік?"
+      ru: "До какого числа подать PIT-36 за 2026 год?"
+    a:
+      pl: "Do {due:pit36:2026}. W tym samym terminie podatnicy PIT składający JPK_V7M przesyłają JPK_PKPIR za 2026 r. PIT-36 jest dla skali podatkowej: na podatku liniowym i ryczałcie składa się inne zeznanie."
+      en: "By {due:pit36:2026}. PIT payers who file JPK_V7M send JPK_PKPIR for 2026 by the same day. PIT-36 is for the tax scale: flat tax and ryczałt have other returns."
+      uk: "До {due:pit36:2026}. У цей самий строк платники PIT, які подають JPK_V7M, надсилають JPK_PKPIR за 2026 рік. PIT-36 призначено для податкової шкали: на лінійному податку і ryczałt подають іншу декларацію."
+      ru: "До {due:pit36:2026}. В этот же срок плательщики PIT, которые сдают JPK_V7M, отправляют JPK_PKPIR за 2026 год. PIT-36 предназначена для налоговой шкалы: на линейном налоге и ryczałt сдают другую декларацию."
+
+  - id: vat-hotel-restaurant
+    topic: vat-jpk
+    rules: [vat.no_deduction.accommodation_catering]
+    q:
+      pl: "Czy można odliczyć VAT z faktury za hotel lub restaurację?"
+      en: "Can I deduct VAT from a hotel or restaurant invoice?"
+      uk: "Чи можна відрахувати VAT з фактури за готель або ресторан?"
+      ru: "Можно ли принять к вычету VAT из фактуры за отель или ресторан?"
+    a:
+      pl: "Nie, VAT od usług noclegowych i gastronomicznych nie podlega odliczeniu. Zakaz nie dotyczy między innymi noclegów nabywanych w celu odprzedaży."
+      en: "No, VAT on accommodation and restaurant (gastronomic) services cannot be deducted. The ban does not cover, among others, accommodation bought for resale."
+      uk: "Ні, VAT з послуг проживання і ресторанних послуг (usługi gastronomiczne) не відраховується. Заборона не стосується, зокрема, проживання, придбаного для перепродажу."
+      ru: "Нет, VAT с услуг проживания и ресторанных услуг (usługi gastronomiczne) к вычету не принимается. Запрет не касается, среди прочего, проживания, купленного для перепродажи."
+
+  - id: vat-ue-every-month
+    topic: vat-ue
+    rules: [vat.ue.only_months_with_transactions]
+    q:
+      pl: "Czy VAT-UE składa się co miesiąc, także bez transakcji z UE?"
+      en: "Is VAT-UE filed every month, even without EU transactions?"
+      uk: "Чи подають VAT-UE щомісяця, навіть без операцій в ЄС?"
+      ru: "Нужно ли сдавать VAT-UE каждый месяц, даже без операций в ЕС?"
+    a:
+      pl: "Nie, tylko za miesiące, w których był zakup towarów od firm z UE (WNT) albo sprzedaż towarów (WDT) lub usług takim firmom. Liczą się też transakcje trójstronne i przemieszczenia do magazynu call-off stock. Termin: do {vat.ue.only_months_with_transactions}. dnia następnego miesiąca, czyli za grudzień 2026 r. do {due:vat_ue:2026-12}. Sam zakup usług z UE, na przykład reklamy, nie wymaga VAT-UE."
+      en: "No, only for months with a purchase of goods from EU firms (WNT) or a sale of goods (WDT) or services to them. Triangular transactions and movements to a call-off stock count too. It is due by day {vat.ue.only_months_with_transactions} of the next month; for December 2026 that is {due:vat_ue:2026-12}. Buying only services from the EU, for example advertising, needs no VAT-UE."
+      uk: "Ні, лише за місяці, у яких була купівля товарів у фірм з ЄС (WNT) або продаж їм товарів (WDT) чи послуг. Враховують також тристоронні операції та переміщення на склад call-off stock. Строк: до {vat.ue.only_months_with_transactions} числа наступного місяця, тобто за грудень 2026 року до {due:vat_ue:2026-12}. Сама лише купівля послуг з ЄС, наприклад реклами, VAT-UE не потребує."
+      ru: "Нет, только за месяцы, в которых была покупка товаров у фирм из ЕС (WNT) или продажа им товаров (WDT) либо услуг. Учитываются также трёхсторонние операции и перемещения на склад call-off stock. Срок: до {vat.ue.only_months_with_transactions} числа следующего месяца, то есть за декабрь 2026 года до {due:vat_ue:2026-12}. Одна только покупка услуг из ЕС, например рекламы, VAT-UE не требует."
+
+  - id: vat-exemption-2027
+    topic: vat-jpk
+    rules: [vat.exemption_limit.2027, vat.exemption_started_during_year, vat.exemption_not_for]
+    q:
+      pl: "Jaki jest limit zwolnienia z VAT w 2027 roku?"
+      en: "What is the VAT exemption limit in 2027?"
+      uk: "Який ліміт звільнення від VAT у 2027 році?"
+      ru: "Какой лимит освобождения от VAT в 2027 году?"
+    a:
+      pl: "{vat.exemption_limit.2027} wartości sprzedaży bez podatku. Limitu nie można przekroczyć ani w poprzednim, ani w bieżącym roku podatkowym. Kto zaczyna w trakcie roku, liczy go w proporcji do okresu działalności. Ze zwolnienia nie skorzystają między innymi doradcy, prawnicy oraz sprzedawcy elektroniki i kosmetyków na odległość."
+      en: "{vat.exemption_limit.2027} of sales, net of VAT. The limit must not be exceeded either in the previous or in the current tax year. Whoever starts during the year counts it in proportion to the part of the year it runs. The exemption is not for, among others, consultants, lawyers and distance sellers of electronics and cosmetics."
+      uk: "{vat.exemption_limit.2027} продажу без податку. Ліміт не можна перевищити ні в попередньому, ні в поточному податковому році. Хто починає серед року, рахує його пропорційно часу діяльності. Звільненням не можуть скористатися, зокрема, консультанти, юристи та дистанційні продавці електроніки і косметики."
+      ru: "{vat.exemption_limit.2027} продаж без налога. Лимит нельзя превысить ни в предыдущем, ни в текущем налоговом году. Кто начинает в течение года, считает его пропорционально оставшейся части года. Освобождением не могут воспользоваться, среди прочего, консультанты, юристы и дистанционные продавцы электроники и косметики."
+
+  - id: maly-zus-plus-2027
+    topic: zus
+    rules: [zus.maly_zus_plus.revenue_limit.2027, sus.mzp.months, sus.mzp.min_days_previous_year, sus.mzp.registration_in_january, sus.mzp.data_in_january_dra]
+    q:
+      pl: "Jaki jest limit przychodu do Małego ZUS Plus w 2027 roku?"
+      en: "What is the revenue limit for Mały ZUS Plus in 2027?"
+      uk: "Який ліміт виручки для Mały ZUS Plus у 2027 році?"
+      ru: "Какой лимит выручки для Mały ZUS Plus в 2027 году?"
+    a:
+      pl: "{zus.maly_zus_plus.revenue_limit.2027} przychodu za 2026 r.; gdy działalność trwała krócej niż cały rok, limit jest odpowiednio niższy, a musiała trwać co najmniej {sus.mzp.min_days_previous_year} dni. Kto przechodzi na Mały ZUS Plus od stycznia, zgłasza się ponownie do ZUS do {due:mzp:2027}; to niedziela, więc lepiej wcześniej. Dane za 2026 r. podaje się w dokumentach za styczeń, do {due:zus:2027-01}. Ulga przysługuje przez {sus.mzp.months} miesięcy w każdym okresie 60 miesięcy. Nie jest dla osób z prawem do preferencyjnego ZUS ani pracujących w ramach firmy dla byłego pracodawcy."
+      en: "{zus.maly_zus_plus.revenue_limit.2027} of revenue in 2026; for a business that ran less than the whole year the limit is lower in proportion, and it had to run at least {sus.mzp.min_days_previous_year} days. Whoever moves to Mały ZUS Plus from January registers with ZUS again by {due:mzp:2027}; that is a Sunday, so do it earlier. The figures for 2026 go into the documents for January, due by {due:zus:2027-01}. The relief lasts {sus.mzp.months} months in every period of 60 months. It is not for people entitled to preferential ZUS or working through their business for a former employer."
+      uk: "{zus.maly_zus_plus.revenue_limit.2027} виручки за 2026 рік; якщо діяльність велася менше ніж рік, ліміт відповідно нижчий, а тривати вона мала щонайменше {sus.mzp.min_days_previous_year} днів. Хто переходить на Mały ZUS Plus із січня, повторно реєструється в ZUS до {due:mzp:2027}; це неділя, тож краще раніше. Дані за 2026 рік подають у документах за січень, до {due:zus:2027-01}. Пільга діє {sus.mzp.months} місяців у кожному періоді з 60 місяців. Вона не для тих, хто має право на пільговий ZUS або працює через свою фірму на колишнього роботодавця."
+      ru: "{zus.maly_zus_plus.revenue_limit.2027} выручки за 2026 год; если деятельность велась меньше года, лимит соответственно ниже, а длиться она должна была минимум {sus.mzp.min_days_previous_year} дней. Кто переходит на Mały ZUS Plus с января, повторно регистрируется в ZUS до {due:mzp:2027}; это воскресенье, поэтому лучше раньше. Данные за 2026 год подают в документах за январь, до {due:zus:2027-01}. Льгота действует {sus.mzp.months} месяцев в каждом периоде из 60 месяцев. Она не для тех, кто имеет право на льготный ZUS или работает через свою фирму на бывшего работодателя."
+
+  - id: rws-when
+    topic: zus
+    rules: [sus.rws.filing_month, sus.rws.one_month_a_year, sus.rws.no_withdrawal, sus.rws.social_contributions_only, sus.rws.settlement_documents]
+    q:
+      pl: "Kiedy złożyć wniosek RWS o wakacje składkowe?"
+      en: "When do I apply for the ZUS contribution holiday (RWS)?"
+      uk: "Коли подати заяву RWS на канікули ZUS (wakacje składkowe)?"
+      ru: "Когда подать заявление RWS на каникулы ZUS (wakacje składkowe)?"
+    a:
+      pl: "W miesiącu poprzedzającym miesiąc zwolnienia: aby objęło ono luty, wniosek składa się w styczniu. Przysługuje jeden miesiąc w roku. Rozstrzygniętego wniosku nie można wycofać ani skorygować. Zwolnienie nie obejmuje składki zdrowotnej, a dokumenty rozliczeniowe składa się także za ten miesiąc. Nie jest dla osób pracujących w ramach firmy dla byłego pracodawcy."
+      en: "In the month before the free month: for February the application is filed in January. One month a year is allowed. A decided application cannot be withdrawn or corrected. The holiday does not cover the health contribution, and settlement documents are filed for that month too. It is not for people who work through their business for a former employer."
+      uk: "У місяці перед звільненим місяцем: щоб звільнення охопило лютий, заяву подають у січні. Дозволено один місяць на рік. Розглянуту заяву не можна відкликати чи виправити. Звільнення не охоплює медичного внеску, а розрахункові документи подають і за цей місяць. Воно не для тих, хто працює через свою фірму на колишнього роботодавця."
+      ru: "В месяце перед свободным месяцем: чтобы освобождение пришлось на февраль, заявление подают в январе. Положен один месяц в году. Решённое заявление нельзя отозвать или исправить. Освобождение не охватывает медицинский взнос, а расчётные документы подают и за этот месяц. Оно не для тех, кто работает через свою фирму на бывшего работодателя."
+
+  - id: car-costs
+    topic: pit
+    rules: [pit.car.limit_electric, pit.car.limit_low_emission, pit.car.limit_other, pit.car.limit_before_2026, pit.car.mixed_use_share, pit.car.private_car_share, pit.car.lease_limit, pit.car.insurance_limit]
+    q:
+      pl: "Ile kosztów samochodu mogę wpisać w koszty firmy?"
+      en: "How much of my car's cost can I deduct as a business expense?"
+      uk: "Скільки витрат на авто можна внести у витрати фірми?"
+      ru: "Сколько расходов на автомобиль можно внести в расходы фирмы?"
+    a:
+      pl: "Auto firmowe amortyzuje się do limitu wartości: {pit.car.limit_electric} dla elektrycznego, {pit.car.limit_low_emission} przy emisji CO2 poniżej 50 g/km, {pit.car.limit_other} dla pozostałych. Auto wpisane do ewidencji środków trwałych przed 2026 r. zachowuje limit {pit.car.limit_before_2026}. Przy leasingu i najmie te same limity działają jako proporcja, według litery ustawy także przy umowie sprzed 2026 r., ale to nie jest rozstrzygnięte. Składka na ubezpieczenie auta wartego więcej niż {pit.car.insurance_limit} jest kosztem tylko w części. Paliwo i serwis: gdy auto firmowe służy także prywatnie, {pit.car.mixed_use_share} wydatków nie jest kosztem. Przy prywatnym aucie spoza majątku firmy kosztem jest {pit.car.private_car_share} wydatków. Dotyczy skali i podatku liniowego, nie ryczałtu."
+      en: "A company car is depreciated up to a limit of its value: {pit.car.limit_electric} for an electric one, {pit.car.limit_low_emission} with CO2 below 50 g/km, {pit.car.limit_other} for the others. A car entered in the register of fixed assets before 2026 keeps the limit of {pit.car.limit_before_2026}. For a lease and a rental the same limits work as a proportion; read literally, the act applies them also to a contract signed before 2026, but this is not settled. The insurance premium of a car worth more than {pit.car.insurance_limit} is a cost only in part. Fuel and service: when a company car is also used privately, {pit.car.mixed_use_share} of the spending is not a cost. For a private car outside the firm's assets {pit.car.private_car_share} of the spending is a cost. This is for the tax scale and the flat tax, not for ryczałt."
+      uk: "Авто фірми амортизують до ліміту вартості: {pit.car.limit_electric} для електричного, {pit.car.limit_low_emission} при викидах CO2 менше 50 г/км, {pit.car.limit_other} для решти. Авто, внесене до реєстру основних засобів до 2026 року, зберігає ліміт {pit.car.limit_before_2026}. Для лізингу й оренди ті самі ліміти діють як пропорція, якщо читати закон буквально, то й за договором до 2026 року, але остаточної ясності немає. Вартість страховки (страхова премія) авто, дорожчого за {pit.car.insurance_limit}, є витратами лише частково. Паливо і сервіс: якщо авто фірми користуються і в особистих цілях, {pit.car.mixed_use_share} трат до витрат не входить. Для приватного авто поза майном фірми у витрати йде {pit.car.private_car_share} трат. Це стосується шкали й лінійного податку, а не ryczałt."
+      ru: "Автомобиль фирмы амортизируют до лимита стоимости: {pit.car.limit_electric} для электрического, {pit.car.limit_low_emission} при выбросе CO2 меньше 50 г/км, {pit.car.limit_other} для остальных. Автомобиль, внесённый в реестр основных средств до 2026 года, сохраняет лимит {pit.car.limit_before_2026}. Для лизинга и аренды те же лимиты работают как пропорция, если читать закон буквально, то и по договору до 2026 года, но окончательной ясности нет. Стоимость страховки (страховая премия) автомобиля дороже {pit.car.insurance_limit} идёт в расходы только частично. Топливо и сервис: если автомобилем фирмы пользуются и в личных целях, {pit.car.mixed_use_share} трат в расходы не идёт. Для личного автомобиля вне имущества фирмы в расходы идёт {pit.car.private_car_share} трат. Это касается шкалы и линейного налога, а не ryczałt."
+
+  - id: car-vat
+    topic: vat-jpk
+    rules: [vat.car.half, vat.car.full, vat.car.vat26_due, vat.car.vat26_late, vat.car.log]
+    q:
+      pl: "Ile VAT odliczę od samochodu i kiedy potrzebny jest VAT-26?"
+      en: "How much VAT can I deduct on a car, and when is VAT-26 needed?"
+      uk: "Скільки VAT можна відрахувати з авто і коли потрібен VAT-26?"
+      ru: "Сколько VAT можно вычесть с автомобиля и когда нужен VAT-26?"
+    a:
+      pl: "Gdy auto służy firmie i prywatnie, odlicza się {vat.car.half} VAT, bez ewidencji i bez VAT-26. Cały VAT odlicza się, gdy auto służy wyłącznie firmie: co do zasady potrzebne są zasady używania, ewidencja przebiegu i VAT-26, złożony do {vat.car.vat26_due}. dnia miesiąca po pierwszym wydatku na auto, a najpóźniej w dniu wysłania JPK za ten miesiąc. Po terminie pełne odliczenie działa dopiero od miesiąca złożenia VAT-26. Firma zwolniona z VAT nie odlicza go wcale."
+      en: "When a car is used both for the business and privately, {vat.car.half} of the VAT is deducted, with no log and no VAT-26. The whole VAT is deducted when the car is used for the business only: as a rule that needs rules of use, a mileage log and VAT-26, filed by day {vat.car.vat26_due} of the month after the first spending on the car, and at the latest on the day JPK for that month is sent. If VAT-26 is filed late, the full deduction applies only from the month of filing. A business exempt from VAT deducts none."
+      uk: "Якщо авто користуються і для фірми, і в особистих цілях, відраховують {vat.car.half} VAT, без журналу і без VAT-26. Увесь VAT відраховують, коли авто користуються лише для фірми: як правило, потрібні правила користування, журнал пробігу і VAT-26, поданий до {vat.car.vat26_due} числа місяця після першої витрати на авто, а найпізніше в день надсилання JPK за цей місяць. Якщо VAT-26 подано із запізненням, повне відрахування діє лише з місяця подання. Фірма, звільнена від VAT, не відраховує його зовсім."
+      ru: "Если автомобилем пользуются и для фирмы, и в личных целях, вычитают {vat.car.half} VAT, без журнала и без VAT-26. Весь VAT вычитают, когда автомобилем пользуются только для фирмы: как правило, нужны правила пользования, журнал пробега и VAT-26, поданный до {vat.car.vat26_due} числа месяца после первой траты на автомобиль, а самое позднее в день отправки JPK за этот месяц. Если VAT-26 подан с опозданием, полный вычет действует только с месяца подачи. Фирма, освобождённая от VAT, не вычитает его совсем."
+
+  - id: tax-form-2027
+    topic: pit
+    rules: [pit.form.flat_due_day, pit.form.ryczalt_due_day, pit.form.change_before_due_day, pit.form.stays_next_years, pit.form.scale_by_default, pit.form.through_ceidg, pit.karta.leave_by, ordynacja.deadline_shift]
+    q:
+      pl: "Do kiedy mogę zmienić formę opodatkowania na 2027 rok?"
+      en: "Until when can I change the form of taxation for 2027?"
+      uk: "До якого числа можна змінити форму оподаткування на 2027 рік?"
+      ru: "До какого числа можно сменить форму налогообложения на 2027 год?"
+    a:
+      pl: "Do {pit.form.flat_due_day}. dnia miesiąca po miesiącu, w którym był pierwszy przychód w 2027 roku, a gdy pierwszy przychód jest w grudniu, do końca roku. Tak samo dla podatku liniowego i dla ryczałtu; gdy ten dzień jest wolny, decyduje następny dzień roboczy. Zmianę zgłasza się przez CEIDG albo pismem do urzędu skarbowego. Bez zgłoszenia zostaje forma z poprzedniego roku, a nowa firma ma skalę. Po terminie zmiana jest możliwa dopiero na następny rok. Z karty podatkowej rezygnuje się do {pit.karta.leave_by}."
+      en: "By day {pit.form.flat_due_day} of the month after the month of the first revenue in 2027, and when the first revenue comes in December, by the end of the year. The same for the flat tax and for ryczałt; when that day is a day off, the next working day counts. The change is reported through CEIDG or in writing to the tax office. Without a report you stay on last year's form, and a new business is taxed by the tax scale. After the deadline a change is possible only for the next year. To leave the tax card, report it by {pit.karta.leave_by}."
+      uk: "До {pit.form.flat_due_day} числа місяця після місяця, коли була перша виручка у 2027 році, а якщо перша виручка у грудні, до кінця року. Так само для лінійного податку і для ryczałt; якщо цей день вихідний, строк переходить на наступний робочий день. Зміну подають через CEIDG або письмово до податкової. Без заяви залишається форма попереднього року, а нова фірма платить за шкалою. Коли строк минув, змінити можна лише на наступний рік. Від податкової картки відмовляються до {pit.karta.leave_by}."
+      ru: "До {pit.form.flat_due_day} числа месяца после месяца, когда была первая выручка в 2027 году, а если первая выручка в декабре, до конца года. Так же для линейного налога и для ryczałt; если этот день выходной, срок переходит на следующий рабочий день. Смену подают через CEIDG или письменно в налоговую. Без заявления остаётся форма прошлого года, а новая фирма платит по шкале. Когда срок прошёл, сменить можно только на следующий год. От налоговой карты отказываются до {pit.karta.leave_by}."
+
+  - id: flat-or-ryczalt-loses
+    topic: pit
+    rules: [pit.flat.rate, pit.flat.what_lowers_income, pit.joint_return_not_with, pit.child_relief_scale_only, pit.ryczalt.on_revenue, pit.flat.lost_former_employer, pit.ryczalt.lost_former_employer, zdr.ryczalt.base_by_revenue]
+    q:
+      pl: "Co tracę, gdy przechodzę ze skali na podatek liniowy albo ryczałt?"
+      en: "What do I lose when I leave the tax scale for the flat tax or ryczałt?"
+      uk: "Що я втрачаю, коли переходжу зі шкали на лінійний податок чи ryczałt?"
+      ru: "Что я теряю, когда перехожу со шкалы на линейный налог или ryczałt?"
+    a:
+      pl: "W obu formach co do zasady nie ma wspólnego rozliczenia z małżonkiem ani jako samotny rodzic. Od podatku z firmy nie odlicza się też ulgi na dzieci i nie ma kwoty zmniejszającej podatek: należą do skali. Podatek liniowy to {pit.flat.rate} dochodu; od dochodu odejmuje się głównie składki społeczne, składkę zdrowotną do limitu i IKZE. Na ryczałcie podatek liczy się od przychodu, a koszty go nie obniżają; składka zdrowotna zależy od progu przychodu po odjęciu składek społecznych. Usługi dla pracodawcy takie same jak na etacie odbierają podatek liniowy (etat w tym roku) albo ryczałt (etat w tym lub poprzednim roku). Co się opłaca, zależy od liczb: policz je z księgowym."
+      en: "In both forms there is as a rule no joint return with a spouse or as a single parent. The child relief is not deducted from the tax of the business either, and there is no tax-reducing amount: they belong to the tax scale. The flat tax is {pit.flat.rate} of income; mostly social contributions, the health contribution up to a limit and IKZE are taken off the income. On ryczałt the tax is counted on revenue and costs do not lower it; the health contribution depends on the revenue bracket after the social contributions are taken off. If you do for your employer the same work as under your employment contract, you lose the flat tax (a contract held this year) or ryczałt (held this or the previous year). Which one pays off depends on the numbers: count them with an accountant."
+      uk: "В обох формах, як правило, немає спільної декларації з подружжям чи як самотній батько або мати. Від податку з фірми не відраховують і пільгу на дітей, і немає суми, що зменшує податок: вони належать до шкали. Лінійний податок це {pit.flat.rate} доходу; з доходу відраховують переважно соціальні внески, медичний внесок до ліміту та IKZE. На ryczałt податок рахують від виручки, витрати його не зменшують; медичний внесок залежить від діапазону виручки після відрахування соціальних внесків. Та сама робота для роботодавця, що й за трудовим договором, позбавляє лінійного податку (договір у цьому році) або ryczałt (у цьому чи попередньому році). Що вигідніше, залежить від чисел: порахуйте з бухгалтером."
+      ru: "В обеих формах, как правило, нет общей декларации с супругом или как у одинокого родителя. К налогу с фирмы не применяют и вычет на детей (ulga na dzieci), и нет суммы, уменьшающей налог: они относятся к шкале. Линейный налог это {pit.flat.rate} дохода; из дохода вычитают в основном социальные взносы, медицинский взнос до лимита и IKZE. На ryczałt налог считают с выручки, расходы его не уменьшают; медицинский взнос зависит от диапазона выручки после вычета социальных взносов. Та же работа для работодателя, что и по трудовому договору, лишает линейного налога (договор в этом году) или ryczałt (в этом или прошлом году). Что выгоднее, зависит от чисел: посчитайте с бухгалтером."
+
+  - id: zus-new-business
+    topic: zus
+    rules: [sus.start_relief.months, sus.start_relief.break_months, sus.start_relief.not_for_former_employer, sus.preferential.months, sus.preferential.after_start_relief, sus.mzp.months, sus.mzp.not_while_preferential, sus.code.start_relief, sus.code.preferential, sus.code.mzp]
+    q:
+      pl: "Jak długo nowa firma płaci niższy ZUS i w jakiej kolejności?"
+      en: "How long does a new business pay lower ZUS, and in what order?"
+      uk: "Як довго нова фірма платить менший ZUS і в якому порядку?"
+      ru: "Как долго новая фирма платит меньший ZUS и в каком порядке?"
+    a:
+      pl: "Najpierw ulga na start: {sus.start_relief.months} miesięcy bez składek społecznych, płaci się tylko zdrowotną (kod {sus.code.start_relief}). Potem {sus.preferential.months} miesiące kalendarzowe preferencyjnego ZUS (kod {sus.code.preferential}). Dalej, przy niskim przychodzie, Mały ZUS Plus do {sus.mzp.months} miesięcy w każdych 60 miesiącach działalności (kod {sus.code.mzp}), a bez niego pełny ZUS. Ulga na start i preferencyjny ZUS są dla pierwszej firmy albo po przerwie {sus.start_relief.break_months} miesięcy, i nie przy tej samej pracy dla byłego pracodawcy."
+      en: "First the start relief: {sus.start_relief.months} months with no social contributions, only the health one is paid (code {sus.code.start_relief}). Then {sus.preferential.months} calendar months of the preferential ZUS (code {sus.code.preferential}). After that, with a low revenue, Mały ZUS Plus for up to {sus.mzp.months} months in every 60 months of business (code {sus.code.mzp}), and without it the full ZUS. The start relief and the preferential ZUS are for a first business or after a break of {sus.start_relief.break_months} months, and not for the same work for a former employer."
+      uk: "Спочатку ulga na start: {sus.start_relief.months} місяців без соціальних внесків, сплачують лише медичний (код {sus.code.start_relief}). Потім пільговий ZUS, {sus.preferential.months} календарні місяці (код {sus.code.preferential}). Далі, при низькій виручці, Mały ZUS Plus до {sus.mzp.months} місяців у кожних 60 місяцях діяльності (код {sus.code.mzp}), а без нього повний ZUS. Ulga na start і пільговий ZUS діють для першої фірми або після перерви {sus.start_relief.break_months} місяців, і не для тієї самої роботи на колишнього роботодавця."
+      ru: "Сначала ulga na start: {sus.start_relief.months} месяцев без социальных взносов, платят только медицинский (код {sus.code.start_relief}). Потом льготный ZUS, {sus.preferential.months} календарных месяца (код {sus.code.preferential}). Дальше, при низкой выручке, Mały ZUS Plus до {sus.mzp.months} месяцев в каждых 60 месяцах деятельности (код {sus.code.mzp}), а без него полный ZUS. Ulga na start и льготный ZUS действуют для первой фирмы или после перерыва {sus.start_relief.break_months} месяцев, и не для той же работы на бывшего работодателя."
+
+  - id: jdg-and-job
+    topic: zus
+    rules: [sus.several.job_at_minimum, sus.several.job_below_minimum, minimum_wage.2027, zdr.several.each_title, zdr.several.free_minimum_wage_job, sus.several.sickness_voluntary]
+    q:
+      pl: "Mam etat i firmę. Jaki ZUS płacę z firmy w 2027 roku?"
+      en: "I have a job under an employment contract (etat) and a JDG. Which ZUS do I pay from the business in 2027?"
+      uk: "У мене робота за трудовим договором (etat) і фірма. Який ZUS платити з фірми у 2027 році?"
+      ru: "У меня работа по трудовому договору (etat) и фирма. Какой ZUS платить с фирмы в 2027 году?"
+    a:
+      pl: "Gdy podstawa składek z etatu to co najmniej płaca minimalna ({minimum_wage.2027} miesięcznie), z firmy obowiązkowa jest tylko składka zdrowotna, a społeczne są dobrowolne. Gdy podstawa z etatu jest niższa, składki społeczne płaci się także z firmy, chyba że trwa ulga na start. Zdrowotnej z firmy nie ma w kilku wyjątkach, między innymi przy etacie za płacę minimalną i małej firmie na ryczałcie. Chorobowego z firmy nie ma, gdy społeczne nie są z niej obowiązkowe."
+      en: "When the contribution base of the employment contract is at least the minimum wage ({minimum_wage.2027} a month), only the health contribution is compulsory from the business, and the social ones are voluntary. When that base is lower, social contributions are paid from the business too, unless the start relief is running. There is no health contribution from the business in a few cases, among them an employment contract at the minimum wage with a small business on ryczałt. There is no sickness insurance from the business when its social contributions are not compulsory."
+      uk: "Якщо база внесків з трудового договору не нижча за мінімальну зарплату ({minimum_wage.2027} на місяць), з фірми обов'язковий лише медичний внесок, а соціальні добровільні. Якщо ця база нижча, соціальні внески платять і з фірми, хіба що діє ulga na start. У кількох випадках медичний внесок з фірми не платять, зокрема при трудовому договорі на мінімальну зарплату і малій фірмі на ryczałt. Через фірму ви не застраховані на випадок хвороби, коли соціальні внески з неї не обов'язкові."
+      ru: "Если база взносов с трудового договора не ниже минимальной зарплаты ({minimum_wage.2027} в месяц), с фирмы обязателен только медицинский взнос, а социальные добровольны. Если эта база ниже, социальные взносы платят и с фирмы, если не действует ulga na start. В нескольких случаях медицинский взнос с фирмы не платят, в том числе при трудовом договоре на минимальную зарплату и маленькой фирме на ryczałt. Через фирму вы не застрахованы на случай болезни, когда социальные взносы с неё не обязательны."
+
+  - id: jdg-pension-student
+    topic: zus
+    rules: [sus.several.old_age_pension, sus.several.disability_pension, sus.several.student, zdr.several.each_title, zdr.several.free_small_pension, zdr.several.free_disability]
+    q:
+      pl: "Jestem emerytem, rencistą albo studentem i mam firmę. Jaki ZUS?"
+      en: "I am retired, on a disability pension or a student, and I have a JDG. Which ZUS?"
+      uk: "Я отримую пенсію за віком чи через непрацездатність або я студент, і маю фірму. Який ZUS?"
+      ru: "Я получаю пенсию по возрасту или по нетрудоспособности либо я студент, и у меня фирма. Какой ZUS?"
+    a:
+      pl: "Emeryt: składki emerytalne i rentowe są dobrowolne. Osoba z rentą z tytułu niezdolności do pracy: obowiązkowe, do ustalenia prawa do emerytury. Student: płaci jak każdy przedsiębiorca, bo zwolnienie do 26 lat dotyczy umowy zlecenia, a nie firmy. Składkę zdrowotną z firmy płaci się osobno. Nie ma jej w dwóch przypadkach: emerytura lub renta nie przekracza płacy minimalnej, albo osoba ma umiarkowany lub znaczny stopień niepełnosprawności. W obu przychód z firmy może wynosić najwyżej 50% najniższej emerytury miesięcznie, chyba że firma jest na karcie podatkowej."
+      en: "Retired: pension and disability contributions are voluntary. A person on a disability pension: compulsory, until the right to an old-age pension is established. A student: pays like any other entrepreneur, because the exemption up to the age of 26 covers a contract of mandate and not a business. The health contribution from the business is paid separately. There is none in two cases: the pension is not above the minimum wage, or the person has a moderate or severe degree of disability. In both the monthly revenue of the business may be at most 50% of the lowest pension, unless the business has the tax card."
+      uk: "Пенсіонер за віком: внески пенсійний і на випадок інвалідності (rentowa) добровільні. Людина на пенсії через непрацездатність: обов'язкові, до встановлення права на пенсію за віком. Студент: платить, як кожен підприємець, бо звільнення до 26 років стосується umowa zlecenia, а не фірми. Медичний внесок з фірми платять окремо. Його немає у двох випадках: пенсія не вища за мінімальну зарплату або людина має помірний чи значний ступінь інвалідності. В обох виручка фірми може бути щонайбільше 50% найнижчої пенсії на місяць, хіба що фірма на податковій картці."
+      ru: "Пенсионер по возрасту: взносы пенсионный и на случай инвалидности (rentowa) добровольны. Человек на пенсии по нетрудоспособности: обязательны, до установления права на пенсию по возрасту. Студент: платит, как любой предприниматель, потому что освобождение до 26 лет касается umowa zlecenia, а не фирмы. Медицинский взнос с фирмы платят отдельно. Его нет в двух случаях: пенсия не выше минимальной зарплаты или у человека умеренная либо значительная степень инвалидности. В обоих выручка фирмы может быть не больше 50% самой низкой пенсии в месяц, если только фирма не на налоговой карте."
+
+  - id: cash-register
+    topic: vat-jpk
+    rules: [vat.cash_register.duty, vat.cash_register.exempt_up_to, vat.cash_register.months_after_crossing, vat.cash_register.lost_at_once, vat.cash_register.first_sale_goods, vat.cash_register.first_sale_services, vat.cash_register.paid_by_bank, vat.cash_register.exempt_kinds]
+    q:
+      pl: "Czy muszę mieć kasę fiskalną?"
+      en: "Do I need a cash register?"
+      uk: "Чи потрібна мені каса?"
+      ru: "Нужна ли мне касса?"
+    a:
+      pl: "Tylko przy sprzedaży osobom prywatnym i rolnikom ryczałtowym. Bez kasy można sprzedawać między innymi, gdy taka sprzedaż w poprzednim roku nie przekroczyła {vat.cash_register.exempt_up_to} (w pierwszym roku proporcjonalnie), gdy usługa lub wysyłka towaru (pocztą lub kurierem) jest w całości opłacona przez bank lub pocztę i wiadomo, za co, a przy wysyłce także kto kupił, albo gdy sam rodzaj sprzedaży jest zwolniony, na przykład usługi finansowe. To nie jest pełna lista: resztę wymienia załącznik do rozporządzenia. Po przekroczeniu kwoty kasa jest potrzebna po {vat.cash_register.months_after_crossing} pełnych miesiącach. Niektóre rzeczy wymagają kasy od pierwszej sprzedaży: między innymi elektronika, części samochodowe, alkohol, perfumy, taksówki, naprawa aut, gastronomia, fryzjer, kosmetyka."
+      en: "Only when selling to private persons and VAT flat-rate farmers. You can sell without one, for example, when such sales in the previous year did not exceed {vat.cash_register.exempt_up_to} (in the first year in proportion), when the service or the goods sent by post or courier are paid wholly through a bank or the post and it is known for what, and for goods also who bought them, or when the kind of sale is exempt itself, for example financial services. This is not the full list: the annex to the regulation names the rest. After the amount is crossed, the cash register is needed after {vat.cash_register.months_after_crossing} full months. Some things need it from the first sale: among others electronics, car parts, alcohol, perfume, taxis, car repair, restaurants, hairdressers, beauty services."
+      uk: "Лише при продажу приватним особам і фермерам, звільненим від VAT (rolnik ryczałtowy). Без каси можна продавати, зокрема, коли такий продаж торік не перевищив {vat.cash_register.exempt_up_to} (у перший рік пропорційно), коли послуга чи товар з доставкою (поштою чи кур'єром) повністю оплачені через банк або пошту і відомо, за що, а для товару також хто купив, або коли звільнений сам вид продажу, наприклад фінансові послуги. Це не повний перелік: решту називає додаток до постанови міністра (rozporządzenie). Після перевищення суми каса потрібна через {vat.cash_register.months_after_crossing} повні місяці. Дещо потребує каси з першого продажу: зокрема електроніка, автозапчастини, алкоголь, парфуми, таксі, ремонт авто, кафе й ресторани, перукар, косметолог."
+      ru: "Только при продаже частным лицам и фермерам, освобождённым от VAT (rolnik ryczałtowy). Без кассы можно продавать, в частности, когда такая продажа в прошлом году не превысила {vat.cash_register.exempt_up_to} (в первый год пропорционально), когда услуга или товар с доставкой (почтой или курьером) полностью оплачены через банк или почту и известно, за что, а для товара также кто купил, или когда освобождён сам вид продажи, например финансовые услуги. Это не полный список: остальное называет приложение к постановлению министра (rozporządzenie). После превышения суммы касса нужна через {vat.cash_register.months_after_crossing} полных месяца. Кое-что требует кассы с первой продажи: в том числе электроника, автозапчасти, алкоголь, духи, такси, ремонт авто, кафе и рестораны, парикмахер, косметолог."
+
+  - id: ksef-who-stays-outside
+    topic: ksef
+    rules: [ksef.mandatory_all, ksef.duty_exceptions, ksef.private_buyer, ksef.foreign_buyer, ksef.foreign_seller, ksef.vat_exempt_seller, ksef.exceptions_by_decree]
+    q:
+      pl: "Kto w 2027 roku nie musi wystawiać faktur w KSeF?"
+      en: "Who does not have to issue invoices in KSeF in 2027?"
+      uk: "Хто у 2027 році не мусить виставляти фактури в KSeF?"
+      ru: "Кто в 2027 году не обязан выставлять фактуры в KSeF?"
+    a:
+      pl: "Od {ksef.mandatory_all} mała sprzedaż nie zwalnia już z KSeF. Poza nim mogą zostać: faktury dla osób prywatnych (dobrowolnie można je tam wysłać), sprzedawcy z zagranicy bez siedziby i stałego miejsca w Polsce, a także między innymi bilety będące fakturami, opłaty za autostradę i faktury, które w imieniu sprzedawcy wystawia nabywca bez NIP. Faktura dla firmy z zagranicy idzie przez KSeF, a klient dostaje ją w uzgodniony sposób. Zwolnienie z VAT małej polskiej firmy nie zwalnia z KSeF."
+      en: "From {ksef.mandatory_all} small sales no longer free anyone from KSeF. These may stay outside it: invoices for private persons (they may be sent there voluntarily), foreign sellers with no seat or fixed establishment in Poland, and among others tickets that are invoices, motorway tolls and invoices that a buyer without a NIP issues in the name of the seller. An invoice for a foreign firm goes through KSeF, and the buyer gets it in an agreed way. The VAT exemption of a small Polish business does not free it from KSeF."
+      uk: "З {ksef.mandatory_all} малі продажі вже не звільняють від KSeF. Поза ним можуть залишитися: фактури для приватних осіб (добровільно їх можна туди надіслати), продавці з-за кордону без місцезнаходження (siedziba) і постійного місця діяльності в Польщі, а також, зокрема, квитки, що є фактурами, плата за автостраду і фактури, які від імені продавця виставляє покупець без NIP. Фактура для фірми з-за кордону йде через KSeF, а клієнт отримує її в узгоджений спосіб. Звільнення малої польської фірми від VAT не звільняє від KSeF."
+      ru: "С {ksef.mandatory_all} малые продажи уже не освобождают от KSeF. Вне его могут остаться: фактуры для частных лиц (добровольно их можно туда отправить), продавцы из-за границы без места нахождения (siedziba) и постоянного места деятельности в Польше, а также, в частности, билеты, которые являются фактурами, плата за автостраду и фактуры, которые от имени продавца выставляет покупатель без NIP. Фактура для фирмы из-за границы идёт через KSeF, а клиент получает её согласованным способом. Освобождение малой польской фирмы от VAT не освобождает от KSeF."
+
+  - id: ksef-does-not-work
+    topic: ksef
+    rules: [ksef.offline_send_by, ksef.break_send_by, ksef.failure_send_days, ksef.total_failure]
+    q:
+      pl: "KSeF nie działa albo nie mam internetu. Jak wystawić fakturę?"
+      en: "KSeF does not work, or I have no internet. How do I issue an invoice?"
+      uk: "KSeF не працює або в мене немає інтернету. Як виставити фактуру?"
+      ru: "KSeF не работает или у меня нет интернета. Как выставить фактуру?"
+    a:
+      pl: "Wystaw fakturę offline w programie, według wzoru KSeF, i wyślij ją później. Potrzebny jest do tego certyfikat KSeF: pobierz go zawczasu. Powód po Twojej stronie: do następnego dnia roboczego po wystawieniu. Zapowiedziana przerwa: do następnego dnia roboczego po jej końcu. Awaria ogłoszona przez ministra: {ksef.failure_send_days} dni roboczych od jej końca. Awaria całkowita, ogłoszona w mediach: zwykła faktura, bez wysyłania do KSeF. Najpierw sprawdź komunikat na stronie KSeF, bo od niego zależy termin."
+      en: "Issue the invoice offline in your invoicing software, in the KSeF format, and send it later. You need a KSeF certificate for this: get it in advance. A reason on your side: by the next working day after the issue. An announced break: by the next working day after its end. A failure announced by the minister: {ksef.failure_send_days} working days from its end. A total failure, announced in the media: an ordinary invoice, not sent to KSeF. First check the message on the KSeF page, because the deadline depends on it."
+      uk: "Виставте фактуру офлайн у програмі, за зразком KSeF, і надішліть її пізніше. Для цього потрібен сертифікат KSeF: отримайте його заздалегідь. Причина на вашому боці: до наступного робочого дня після виставлення. Оголошена перерва: до наступного робочого дня після її кінця. Аварія, оголошена міністром: {ksef.failure_send_days} робочих днів від її кінця. Повна аварія, оголошена в медіа: звичайна фактура, без надсилання до KSeF. Спершу перевірте повідомлення на сторінці KSeF, бо від нього залежить строк."
+      ru: "Выставьте фактуру офлайн в программе, по образцу KSeF, и отправьте её позже. Для этого нужен сертификат KSeF: получите его заранее. Причина на вашей стороне: до следующего рабочего дня после выставления. Объявленный перерыв: до следующего рабочего дня после его конца. Авария, объявленная министром: {ksef.failure_send_days} рабочих дней от её конца. Полная авария, объявленная в СМИ: обычная фактура, без отправки в KSeF. Сначала проверьте сообщение на странице KSeF, потому что от него зависит срок."
+
+  - id: vat-exemption-lost
+    topic: vat-jpk
+    rules: [vat.exemption_limit.2027, vat.exemption_lost_from, vat.exemption_register_before, vat.exemption_started_during_year, vat.exemption_not_for, vat.exemption_return_after]
+    q:
+      pl: "Co się dzieje, gdy w 2027 roku przekroczę limit zwolnienia z VAT?"
+      en: "What happens when I cross the limit of the VAT exemption in 2027?"
+      uk: "Що буде, коли у 2027 році я перевищу ліміт звільнення від VAT?"
+      ru: "Что будет, когда в 2027 году я превышу лимит освобождения от VAT?"
+    a:
+      pl: "Limit to {vat.exemption_limit.2027} sprzedaży w roku, bez VAT; firma założona w ciągu roku liczy go proporcjonalnie do czasu działania. VAT należy się od tej sprzedaży, którą limit przekroczono, a wcześniejsza zostaje zwolniona. Zgłoszenie VAT-R składa się przed dniem utraty zwolnienia, więc obserwuj sumę wcześniej. Powrót do zwolnienia jest możliwy najwcześniej po pełnym roku kalendarzowym następującym po roku utraty. Niektóre usługi, na przykład prawnicze i doradcze, nie mają zwolnienia przy żadnej kwocie."
+      en: "The limit is {vat.exemption_limit.2027} of sales in a year, without VAT; a business started during the year counts it in proportion to the part of the year it runs. VAT is due from the sale that crossed the limit, and the earlier ones stay exempt. The VAT-R registration is filed before the day the exemption is lost, so watch the total in advance. A return to the exemption is possible at the earliest after the full calendar year that follows the year of the loss. Some services, for example legal and advisory ones, have no exemption at any amount."
+      uk: "Ліміт це {vat.exemption_limit.2027} продажів за рік, без VAT; фірма, заснована протягом року, рахує його пропорційно до частини року, що залишилася. VAT належить сплатити з того продажу, яким перевищено ліміт, а попередні залишаються звільненими. Заяву VAT-R подають до дня втрати звільнення, тож стежте за сумою заздалегідь. Повернутися до звільнення можна щонайраніше після повного календарного року, що йде за роком втрати. Деякі послуги, наприклад юридичні та консультаційні, не мають звільнення за жодної суми."
+      ru: "Лимит это {vat.exemption_limit.2027} продаж за год, без VAT; фирма, основанная в течение года, считает его пропорционально оставшейся части года. VAT нужно уплатить с той продажи, которой превышен лимит, а прежние остаются освобождёнными. Заявление VAT-R подают до дня потери освобождения, поэтому следите за суммой заранее. Вернуться к освобождению можно не раньше чем после полного календарного года, который идёт за годом потери. Некоторые услуги, например юридические и консультационные, не освобождаются ни при какой сумме."

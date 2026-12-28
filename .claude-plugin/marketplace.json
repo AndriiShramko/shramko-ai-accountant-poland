@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "shramko-accountant",
+  "owner": { "name": "Andrii Shramko", "url": "https://github.com/AndriiShramko" },
+  "metadata": {
+    "description": "Accounting of a Polish one-person business (JDG) for your AI agent: ZUS, PIT, VAT, JPK_V7M, VAT-UE, KSeF and deadlines, with the official source of every rule"
+  },
+  "plugins": [
+    {
+      "name": "jdg-accounting",
+      "source": "./skills",
+      "description": "Your agent answers the accounting questions of a Polish JDG and walks you through the month and the year. Numbers come from checked rules with their source, never from memory. It never signs, files or pays.",
+      "homepage": "https://skills.flyreelstudio.eu",
+      "repository": "https://github.com/AndriiShramko/shramko-ai-accountant-poland",
+      "license": "CC-BY-4.0",
+      "keywords": ["accounting", "poland", "jdg", "ksiegowosc", "zus", "pit", "vat", "jpk", "ksef", "kpir"]
+    }
+  ]
+}

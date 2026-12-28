@@ -1,0 +1,12 @@
+#!/bin/sh
+export NoDefaultCurrentDirectoryInExePath=1        # Windows: a program `git.exe` in the root of a branch is not git
+# Privacy gate: blocks commits that contain secrets or personal identifiers.
+# scripts/install_hooks.py puts a copy of this file and of the scanner into the git folder: git must not run them from
+# the work tree, where the branch of a stranger could change them.
+# -I: Python must not take a module that a stranger's branch put next to the script.
+scan=$(dirname "$0")/privacy/privacy_scan.py
+if [ ! -f "$scan" ]; then
+  echo "WARNING: git runs the hooks of the checked-out branch. On main: python -I scripts/install_hooks.py" >&2
+  scan=scripts/privacy_scan.py
+fi
+exec python -I "$scan" --root .

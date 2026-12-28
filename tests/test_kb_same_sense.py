@@ -1,0 +1,171 @@
+"""The four languages of a title, a note and an answer say the same: the same numbers and rules, revenue is not income,
+and an exception named in Polish is named in the other three. Each check has its negative control."""
+import re
+from pathlib import Path
+
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+LANGS = ("pl", "en", "uk", "ru")
+
+
+def read(name):
+    return yaml.safe_load((ROOT / name).read_text(encoding="utf-8"))
+
+
+LAW_TEXT = (ROOT / "rulebook" / "pl" / "law.yaml").read_text(encoding="utf-8")
+LAW_FILE = yaml.safe_load(LAW_TEXT)
+LAW = {r["rule_id"]: r for r in LAW_FILE["rules"]}
+TITLES = read("kb/titles.yaml")
+ANSWERS = {a["id"]: a for a in read("kb/answers.yaml")["answers"]}
+
+TEXTS = {f"{key} {part}": entry[part] for group in ("rules", "year_values") for key, entry in TITLES[group].items() for part in ("title", "note") if part in entry}
+TEXTS |= {f"{key} {part}": row[part] for key, row in ANSWERS.items() for part in ("q", "a")}
+
+
+# ---------------- revenue and income ----------------
+
+# "Income tax" is the name of the tax, in each language with a word of its own.
+REVENUE = {"pl": r"przych[oó]d(?!zi\b|zą)", "en": r"\brevenue", "uk": r"виру?ч[кц]", "ru": r"выруч[кц]"}
+INCOME = {"pl": r"doch[oó]d(?!ow(?:y|ego|ym)\b)", "en": r"\bincome\b(?![ -]tax)", "uk": r"дохід|(?<!податок на )(?<!податку на )доход", "ru": r"(?<!по)доход"}
+
+
+def money_words(text):
+    return {lang: (bool(re.search(REVENUE[lang], text[lang], re.I)), bool(re.search(INCOME[lang], text[lang], re.I))) for lang in LANGS}
+
+
+@pytest.mark.parametrize("where", TEXTS)
+def test_revenue_and_income_are_two_words_in_each_language(where):
+    said = money_words(TEXTS[where])
+    assert len(set(said.values())) == 1, f"{where}: (revenue, income) by language: {said}"
+
+
+def test_negative_control_revenue_translated_as_income_is_caught():
+    said = money_words({"pl": "pierwszy przychód w roku", "en": "the first revenue", "uk": "перший дохід у році", "ru": "первый доход в году"})
+    assert said["pl"] == said["en"] == (True, False) and said["uk"] == said["ru"] == (False, True)
+    assert set(money_words({"pl": "podatek dochodowy", "en": "income tax", "uk": "податок на доходи", "ru": "подоходный налог"}).values()) == {(False, False)}
+
+
+# ---------------- numbers and rules ----------------
+
+HOLE = re.compile(r"\{[^{}]+\}")
+RULE_ID = re.compile(r"\b[a-z]\w*(?:\.\w+)+\b")
+
+
+FORMS = re.compile(r"\b(?:PIT|VAT)-\d+\w*|\bJPK_V7M\b|\bK_\d+")          # names: one language may say "it" where another repeats the name
+
+
+def figures(text):
+    """Holes, ids of rules and numbers; 100 000 and 100,000 are the same number, 1.01.2027 and 1 January 2027 the same day."""
+    holes = sorted(HOLE.findall(text))
+    rest = FORMS.sub(" ", HOLE.sub(" ", re.sub(r"https?://[^\s)]+", " ", text)))
+    rest = re.sub(r"\b0?(\d{1,2})\.\d\d\.(\d{4})", r"\1 \2", rest)
+    ids = sorted(m for m in RULE_ID.findall(rest) if m in LAW)
+    for m in ids:
+        rest = rest.replace(m, " ")
+    joined = re.sub(r"(?<=\d)[ \u00a0,](?=\d{3}(?!\d))", "", rest)
+    return holes, ids, sorted(re.findall(r"\d+(?:[.,]\d+)?", joined.replace(",", ".")))
+
+
+@pytest.mark.parametrize("where", TEXTS)
+def test_the_four_languages_hold_the_same_numbers_and_rules(where):
+    said = {lang: figures(TEXTS[where][lang]) for lang in LANGS}
+    assert all(said[lang] == said["pl"] for lang in LANGS), said
+
+
+def test_negative_control_a_number_lost_in_one_language_is_caught():
+    assert figures("ponad 1 000 000 zł, 15%") == figures("above 1,000,000 zł, 15%") != figures("above 1,000,000 zł")
+    assert figures("{pit.flat.rate} i 2027 r.") != figures("{pit.flat.rate}")
+    assert figures("zob. pit.flat.rate") != figures("see the rate")
+    assert figures("od 1.01.2027") == figures("since 1 January 2027") != figures("since 2 January 2027")
+
+
+def test_every_number_has_a_unit():
+    plain = [r["rule_id"] for r in LAW.values() if re.fullmatch(r"-?\d+(\.\d+)?", str(r.get("value", ""))) and not r.get("unit")]
+    assert not plain, "without a unit a program reads working days as days"
+    assert LAW["ksef.failure_send_days"]["unit"] == "working_days"
+
+
+# ---------------- exceptions ----------------
+
+# Where, what, and the word that names it in pl, en, uk, ru. An answer that leaves one out makes somebody pay too much or miss a deadline.
+SAID = [
+    ("pit.car.limit_other note", "a firm that rents cars out", ("wynajem", "renting", "в оренду", "в аренду")),
+    ("pit.car.lease_limit note", "a rental under six months", ("mniej niż 6 miesięcy", "less than 6 months", "менше ніж на 6 місяців", "меньше чем на 6 месяцев")),
+    ("pit.car.lease_limit note", "a contract signed before 2026", ("sprzed 2026", "before 2026", "до 2026", "до 2026")),
+    ("vat.car.full note", "as a rule", ("Zwykle", "As a rule", "Зазвичай", "Обычно")),
+    ("vat.car.full note", "cars for resale", ("odsprzedaży", "resale", "перепродажу", "перепродажи")),
+    ("vat.car.full note", "ten persons", ("10 osób", "10 persons", "10 осіб", "10 человек")),
+    ("vat.car.log note", "the confirmation of another driver's entries", ("potwierdza", "confirms", "підтверджує", "подтверждает")),
+    ("pit.form.flat_due_day title", "a day of the month", ("dzień miesiąca", "day of the month", "день місяця", "день месяца")),
+    ("pit.form.ryczalt_due_day title", "a day of the month", ("dzień miesiąca", "day of the month", "день місяця", "день месяца")),
+    ("pit.form.change_before_due_day note", "revenue that ryczałt excludes", ("pit.ryczalt.not_for",) * 4),
+    ("pit.flat.rate note", "the solidarity levy", ("pit.solidarity_levy",) * 4),
+    ("pit.flat.health_deduction_limit_2027 title", "costs or deduction", ("kosztach lub odliczeniu", "costs or deducted", "витратах чи відрахуванні", "расходах или вычете")),
+    ("pit.ryczalt.not_for note", "lost in the middle of the year", ("ust. 3",) * 4),
+    ("pit.ryczalt.not_for note", "a temporary exemption", ("okresowe zwolnienie", "temporary exemption", "тимчасове звільнення", "временное освобождение")),
+    ("pit.ryczalt.related_rent_2027 note", "accommodation too", ("zakwaterowania", "accommodation", "розміщення гостей", "размещения гостей")),
+    ("zdr.ryczalt.base_by_revenue note", "revenue less the social contributions", ("po odjęciu", "taken off", "після відрахування", "после вычета")),
+    ("sus.start_relief.months note", "who counts from the next month", ("https://www.biznes.gov.pl/pl/portal/00285",) * 4),
+    ("vat.cash_register.paid_by_bank note", "the buyer only for goods sent", ("pocztą lub kurierem także", "by post or courier also", "поштою чи кур'єром, також", "почтой или курьером, также")),
+    ("vat.cash_register.no_return_after_duty title", "only the exemption by amount", ("kwotowego", "by amount", "за сумою", "по сумме")),
+    ("vat.cash_register.no_return_after_duty note", "the bank payment still works", ("vat.cash_register.paid_by_bank",) * 4),
+    ("ksef.exceptions_by_decree note", "self-billing", ("samofakturowanie", "self-billing", "самофактурування", "самофактурирование")),
+    ("ksef.offline_send_by note", "a certificate in advance", ("wcześniej", "in advance", "заздалегідь", "заранее")),
+    ("vat.exemption_return_after title", "losing or giving up", ("utraty lub rezygnacji", "losing or giving it up", "втрати чи відмови", "потери или отказа")),
+    ("vat.exemption_own_goods_abroad_2027 note", "not for the sales of 2026", ("za 2026", "of 2026", "за 2026", "за 2026")),
+    ("car-costs a", "a contract signed before 2026", ("sprzed 2026", "before 2026", "до 2026", "до 2026")),
+    ("car-costs a", "it is not settled", ("nie jest rozstrzygnięte", "not settled", "ясності немає", "ясности нет")),
+    ("car-costs a", "the insurance", ("{pit.car.insurance_limit}",) * 4),
+    ("flat-or-ryczalt-loses a", "the child relief", ("ulgi na dzieci", "child relief", "пільгу на дітей", "вычет на детей")),
+    ("flat-or-ryczalt-loses a", "the tax-reducing amount, on both forms", ("kwoty zmniejszającej podatek: należą do skali", "tax-reducing amount: they belong", "зменшує податок: вони належать", "уменьшающей налог: они относятся")),
+    ("flat-or-ryczalt-loses a", "revenue less the social contributions", ("po odjęciu składek", "after the social contributions", "після відрахування соціальних", "после вычета социальных")),
+    ("jdg-pension-student a", "a disability", ("umiarkowany lub znaczny", "moderate or severe", "помірний чи значний", "умеренная либо значительная")),
+    ("jdg-pension-student a", "the tax card", ("karcie podatkowej", "tax card", "податковій картці", "налоговой карте")),
+    ("cash-register a", "the list is not complete", ("nie jest pełna lista", "not the full list", "не повний перелік", "не полный список")),
+    ("cash-register a", "the buyer only for goods sent", ("przy wysyłce także kto kupił", "for goods also who bought", "для товару також хто купив", "для товара также кто купил")),
+    ("cash-register a", "an exempt kind of sale", ("rodzaj sprzedaży jest zwolniony", "kind of sale is exempt", "звільнений сам вид продажу", "освобождён сам вид продажи")),
+    ("ksef-who-stays-outside a", "self-billing without a NIP", ("bez NIP", "without a NIP", "без NIP", "без NIP")),
+    ("ksef-does-not-work a", "a certificate in advance", ("zawczasu", "in advance", "заздалегідь", "заранее")),
+]
+
+
+def unsaid(where, words, texts=TEXTS):
+    return [lang for lang, word in zip(LANGS, words, strict=True) if word not in texts[where][lang]]
+
+
+@pytest.mark.parametrize("where,what,words", SAID, ids=[f"{w}: {x}" for w, x, _ in SAID])
+def test_an_exception_is_named_in_the_four_languages(where, what, words):
+    assert not unsaid(where, words), what
+
+
+def test_negative_control_an_exception_lost_in_one_language_is_caught():
+    where, _, words = next(s for s in SAID if s[0] == "cash-register a")
+    lost = dict(TEXTS[where], ru=TEXTS[where]["ru"].replace(words[3], ""))
+    assert unsaid(where, words, {where: lost}) == ["ru"]
+
+
+# The provision that holds the exception stands in the quote, so that nobody has to believe the note.
+@pytest.mark.parametrize("rule_id,words", [
+    ("pit.car.lease_limit", "na okres krótszy niż 6 miesięcy"),
+    ("vat.car.full", "przeznaczonych wyłącznie do: a) odprzedaży"),
+    ("pit.ryczalt.not_for", "z dniem uzyskania przychodów z tych rodzajów działalności"),
+    ("zdr.ryczalt.base_by_revenue", "są pomniejszane o kwoty opłaconych składek"),
+    ("ksef.exceptions_by_decree", "wystawianymi przez nabywcę towarów lub usług zgodnie z art. 106d ust. 1"),
+    ("ksef.offline_send_by", "obowiązany pobrać z Krajowego Systemu e-Faktur certyfikat"),
+    ("vat.cash_register.first_sale_goods", "m) wyrobów z metali szlachetnych lub z udziałem tych metali, których dostawa nie może korzystać"),
+    ("vat.cash_register.paid_by_bank", "na czyją rzecz została dokonana (dane nabywcy, w tym jego adres) 42 Świadczenie usług"),
+])
+def test_the_quote_holds_the_exception(rule_id, words):
+    assert words in LAW[rule_id]["quote"]
+
+
+# ---------------- the day of a consolidated text ----------------
+
+def test_every_consolidated_text_has_its_own_day():
+    """One date for all of them was wrong for three: a text of August does not know an act of November."""
+    head = LAW_TEXT[:LAW_TEXT.index("\nsources:")]
+    days = dict(re.findall(r"\b([A-Z]+) (\d{4}-\d\d-\d\d)\b", head))
+    assert set(days) == {key for key, url in LAW_FILE["sources"].items() if "/text/U/" in url}
+    assert all(day <= str(LAW_FILE["defaults"]["checked"]) for day in days.values()) and len(set(days.values())) > 1

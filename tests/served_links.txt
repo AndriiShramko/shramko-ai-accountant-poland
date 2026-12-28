@@ -1,0 +1,34 @@
+# Where a link in the served files may lead (tests/test_served_text.py): a host, or a host with the beginning of the path.
+# Anybody can open a repository on GitHub, and an issue or a pull request in ours, so there the entry goes as far as our own text.
+# A line that begins with "=" is one address: nothing may follow it.
+# A new line here sends the agents of strangers to a new place: a maintainer opens it and says in the pull request why.
+
+# acts and official pages
+api.sejm.gov.pl
+isap.sejm.gov.pl
+dziennikustaw.gov.pl
+eli.gov.pl
+eur-lex.europa.eu
+ec.europa.eu/taxation_customs/vies
+www.gov.pl
+www.biznes.gov.pl
+podatki.gov.pl
+www.podatki.gov.pl
+ksef.podatki.gov.pl
+www.zus.pl
+api.nbp.pl
+crd.gov.pl
+www.w3.org/2001
+
+# this project, and the releases of the KSeF API by the Ministry of Finance
+=github.com/AndriiShramko/shramko-ai-accountant-poland
+=github.com/AndriiShramko/shramko-ai-accountant-poland/issues/new?template=rule-change.yml
+github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main
+github.com/AndriiShramko/shramko-ai-accountant-poland/tree/main
+raw.githubusercontent.com/AndriiShramko/shramko-ai-accountant-poland/main
+skills.flyreelstudio.eu
+=github.com/CIRFMF/ksef-api/releases.atom
+
+# in the plugin: the author, and the schema of its file
+=github.com/AndriiShramko
+=json.schemastore.org/claude-code-marketplace.json

@@ -1,0 +1,10 @@
+{
+  "name": "jdg-accounting",
+  "description": "Your agent answers the accounting questions of a Polish JDG and walks you through the month and the year. Numbers come from checked rules with their source, never from memory. It never signs, files or pays.",
+  "author": { "name": "Andrii Shramko", "url": "https://github.com/AndriiShramko" },
+  "homepage": "https://skills.flyreelstudio.eu",
+  "repository": "https://github.com/AndriiShramko/shramko-ai-accountant-poland",
+  "license": "CC-BY-4.0",
+  "keywords": ["accounting", "poland", "jdg", "ksiegowosc", "zus", "pit", "vat", "jpk", "ksef", "kpir"],
+  "skills": ["./jdg-accounting"]
+}

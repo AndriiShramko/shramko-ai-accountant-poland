@@ -1,0 +1,16 @@
+# Уроки
+
+Only general lessons, one line each, written as a rule for any JDG and not as something that happened. What happened, with the words, names, amounts and days, goes to the owner's private notes, never here. Into SKILL.md a lesson goes only generalised, replacing older text. Not read in ordinary work.
+
+- A caveat in a skill goes away when the primary text has settled it.
+- e-Urząd Skarbowy keeps one session per browser: a second tab, or clicking a menu link found before the menu expanded, logs the taxpayer out, and he has to log in again. Work in one tab, re-read refs after every menu change.
+- e-Urząd Skarbowy does not show the content of a filed JPK_V7M (only date, period, office). P_62 of the previous month, which becomes P_39, comes from the XML or UPO kept by whoever filed it; get it before the month is closed, not on the deadline.
+- PIT advances have no declaration, so e-US shows a month only after a payment lands («Zaliczka na podatek» paired with «Wpłata»). A missing month in Rozliczenia PIT means unpaid, and «Nie masz zaległości» in Raport podatnika does not prove the opposite.
+- ePłatnik DRA by hand: Dokumenty → Dodaj dokument → ZUS DRA → «Utwórz dokument ręcznie»; the form sits in a frame, fill it, Sprawdź, then Zapisz; the session lasts 15 minutes. An attempt that breaks off leaves an empty draft (status «Brak») in Dokumenty robocze: delete it, so exactly one DRA per period waits for Zatwierdź and the owner's signature.
+- On VAT-UE(5) (Dz.U. 2020 poz. 1138) part C is goods supplied, D goods acquired, E services: a service of art. 28b to an EU business goes to E. A regression test holds the map.
+- e-Urząd Skarbowy «Historia deklaracji» lists filed forms with dates but no amounts. It shows whether a period is already filed: check it before filing.
+- The format of a VAT ID proves nothing: VIES is asked for the time of the sale, the white list for the day of the invoice. `counterparty_check` keeps the evidence and presubmit blocks without it.
+- The white-list API is wykazpodatnikowvat.mf.gov.pl (test host wykazpodatnikowvat-test.mf.gov.pl); the older host wl-api.mf.gov.pl does not resolve.
+- JPK_V7M is not among e-Urząd Skarbowy e-Deklaracje (a search for «JPK» gives «Brak wyników»); it goes through Klient JPK_WEB (e-mikrofirma.mf.gov.pl/jpk-client): add the file, Dalej, «Podpisz dokumenty» (Podpis zaufany, kwalifikowany or Kwota przychodu; the owner confirms Profil Zaufany himself), Wyślij, then «Sprawdź status» by the reference number and download the UPO as XML and PDF. Write the reference number down before leaving the summary page: the app warns it cannot be shown again. The UPO field SkrotDokumentu carries the base64 SHA-256 of the file in brackets; compare it with the checked file.
+- Klient JPK_WEB takes the file only as text/xml: «Plik … ma błędny format» for a file that passed the XSD means the type of the upload (validationResult type 4, Extension), not its content.
+- VAT-UE(5) in the e-US wizard: the country field searches Polish names (type the first letters of the Polish name), the VAT number goes without the country prefix, and the first value typed after picking a country can be lost: click the field again and check every row on «Podgląd» before sending.

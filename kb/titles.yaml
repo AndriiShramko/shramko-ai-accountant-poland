@@ -1,0 +1,2297 @@
+# Plain names of the rules, for people and their AI agents: Polish, English, Ukrainian, Russian.
+#
+# The value, the quote and the source stay in rulebook/pl/. Here is only what a rule is about: one sentence of up to 90 characters,
+# taken from the rule, its quote and the article it stands in. Where the value is an answer, the title is its question.
+# tests/test_kb.py: every rule and every year value has a title in four languages, no id is unknown, no value is forgotten.
+# The knowledge base of https://skills.flyreelstudio.eu is built from this file and the rulebook of one commit.
+
+topics: [vat-jpk, ksef, vat-ue, pit, zus, kpir, corrections, deadlines, parameters]
+
+# First words of `source` in law.yaml -> key of `sources` there, for the link. A rule whose quote stands in another text names it in `quote_in`.
+source_keys:
+  "Ustawa o VAT": VAT
+  "Ustawa o PIT": PIT
+  "Ordynacja podatkowa": ORD
+  "Ustawa o systemie ubezpieczeń społecznych": SUS
+  "Ustawa o świadczeniach opieki zdrowotnej": ZDR
+  "Kodeks karny skarbowy": KKS
+  "Rozporządzenie w sprawie podatkowej księgi przychodów i rozchodów": KPIR
+  "Rozporządzenie wykonawcze Rady (UE) 282/2011": EU-282-2011
+  "Ustawa o doręczeniach elektronicznych": EDOR
+  "Broszura informacyjna Ministerstwa Finansów o JPK_VAT": BROSZ
+  "Rozporządzenie w sprawie korzystania z KSeF": KSEF-R
+  "Rozporządzenie w sprawie Polskiej Klasyfikacji Działalności": PKD
+  "Ustawa o zryczałtowanym podatku dochodowym": RYC
+  "Obwieszczenie Ministra Finansów i Gospodarki": MP-1163
+  "Ustawa – Prawo przedsiębiorców": PP
+  "Rozporządzenie w sprawie określenia wzorów zgłoszeń do ubezpieczeń społecznych": ZUS-KODY
+  "Rozporządzenie w sprawie zwolnień z obowiązku prowadzenia ewidencji sprzedaży": KASY-ZW
+  "Rozporządzenie w sprawie przypadków, w których nie ma obowiązku wystawiania faktur ustrukturyzowanych": KSEF-WYJ
+
+rules:
+  # VAT and JPK_V7M
+  vat.jpk.correction_14d:
+    topic: vat-jpk
+    title:
+      pl: "Czas na korektę ewidencji JPK_V7M od dnia, w którym podatnik stwierdził błąd"
+      en: "Time to correct the JPK_V7M records after the taxpayer finds an error"
+      uk: "Строк виправлення реєстру JPK_V7M з дня, коли платник сам виявив помилку"
+      ru: "Срок исправления реестра JPK_V7M со дня, когда налогоплательщик сам нашёл ошибку"
+  vat.jpk.summons_14d:
+    topic: vat-jpk
+    title:
+      pl: "Czas na odpowiedź na wezwanie urzędu w sprawie błędów w ewidencji JPK_V7M"
+      en: "Time to answer the tax office's summons about errors in the JPK_V7M records"
+      uk: "Строк відповіді на вимогу податкової щодо помилок у реєстрі JPK_V7M"
+      ru: "Срок ответа на требование налоговой об ошибках в реестре JPK_V7M"
+  vat.jpk.penalty_per_error:
+    topic: vat-jpk
+    title:
+      pl: "Kara, którą urząd może nałożyć za każdy błąd w JPK_V7M, gdy wezwanie pozostało bez skutku"
+      en: "Penalty the tax office may impose for each JPK_V7M error left after its summons"
+      uk: "Штраф, який податкова може накласти за кожну помилку в JPK_V7M після своєї вимоги"
+      ru: "Штраф, который налоговая может наложить за каждую ошибку в JPK_V7M после требования"
+  vat.jpk.penalty_not_with_kks:
+    topic: vat-jpk
+    title:
+      pl: "Kary za błędy w JPK_V7M nie nakłada się, gdy podatnik odpowiada za ten sam czyn z KKS"
+      en: "No penalty for JPK_V7M errors when a sole trader is liable for the same act under the KKS"
+      uk: "Штрафу за помилки в JPK_V7M немає, якщо підприємець відповідає за те саме за KKS"
+      ru: "Штрафа за ошибки в JPK_V7M нет, если предприниматель отвечает за то же по KKS"
+    note:
+      pl: "Dotyczy podatnika będącego osobą fizyczną. KKS: Kodeks karny skarbowy."
+      en: "Applies to a taxpayer who is a natural person. KKS: the Polish Penal Fiscal Code (Kodeks karny skarbowy)."
+      uk: "Стосується платника, який є фізичною особою. KKS (Kodeks karny skarbowy): польський закон про податкові порушення."
+      ru: "Касается налогоплательщика, который является физическим лицом. KKS (Kodeks karny skarbowy): польский закон о налоговых нарушениях."
+  vat.payment_due_day:
+    topic: vat-jpk
+    title:
+      pl: "Do kiedy wpłacić VAT za miesiąc: dzień następnego miesiąca"
+      en: "When the VAT for a month is paid: day of the next month"
+      uk: "До якого числа сплатити VAT за місяць: день наступного місяця"
+      ru: "До какого числа уплатить VAT за месяц: день следующего месяца"
+  vat.exemption_started_during_year:
+    topic: vat-jpk
+    title:
+      pl: "Zwolnienie z VAT, gdy firma rusza w trakcie roku: limit w proporcji do czasu działalności"
+      en: "VAT exemption, business started during the year: limit in proportion to the rest of it"
+      uk: "Звільнення від VAT, якщо фірма починає серед року: ліміт пропорційно часу діяльності"
+      ru: "Освобождение от VAT для фирмы, начатой в течение года: лимит пропорционально остатку года"
+    note:
+      pl: "Liczy się przewidywana wartość sprzedaży od rozpoczęcia działalności do końca roku. Pełny limit roczny: vat.exemption_limit."
+      en: "What counts is the expected sales from the start of the business to the end of the year. The full yearly limit: vat.exemption_limit."
+      uk: "Враховують очікуваний продаж від початку діяльності до кінця року. Повний річний ліміт: vat.exemption_limit."
+      ru: "Учитываются ожидаемые продажи с начала деятельности до конца года. Полный годовой лимит: vat.exemption_limit."
+  vat.exemption_not_for:
+    topic: vat-jpk
+    title:
+      pl: "Kto nie może korzystać ze zwolnienia z VAT, nawet poniżej limitu sprzedaży"
+      en: "Who cannot use the VAT exemption, even below the sales limit"
+      uk: "Хто не може користуватися звільненням від VAT, навіть якщо продаж нижчий за ліміт"
+      ru: "Кто не может пользоваться освобождением от VAT, даже если продажи ниже лимита"
+    note:
+      pl: "Między innymi: usługi prawnicze, doradztwo (poza rolniczym), usługi jubilerskie, ściąganie długów, sprzedaż na odległość kosmetyków, elektroniki, sprzętu elektrycznego i maszyn, sprzedaż części do pojazdów, wyrobów akcyzowych, nowych budynków i terenów budowlanych. Pełna lista jest w przepisie."
+      en: "Among others: legal services, consulting (except farming), jewellery services, debt collection, distance sales of cosmetics, electronics, electrical equipment and machines, sales of vehicle parts, excise goods, new buildings and building land. The full list is in the act."
+      uk: "Зокрема: юридичні послуги, консалтинг (крім сільськогосподарського), ювелірні послуги, стягнення боргів, дистанційний продаж косметики, електроніки, електрообладнання і машин, продаж запчастин до автомобілів і мотоциклів, підакцизних товарів, нових будівель і ділянок під забудову. Повний список у законі."
+      ru: "Среди прочего: юридические услуги, консалтинг (кроме сельскохозяйственного), ювелирные услуги, взыскание долгов, дистанционная продажа косметики, электроники, электрооборудования и машин, продажа запчастей к автомобилям и мотоциклам, подакцизных товаров, новых зданий и участков под застройку. Полный список в законе."
+  vat.no_deduction.accommodation_catering:
+    topic: vat-jpk
+    title:
+      pl: "Usługi noclegowe i gastronomiczne (hotel, restauracja): VAT bez odliczenia, są wyjątki"
+      en: "Hotel and restaurant (gastronomic) services: VAT cannot be deducted, with exceptions"
+      uk: "Готель і ресторанні послуги (usługi gastronomiczne): VAT не відраховується, є винятки"
+      ru: "Отель и ресторанные услуги (usługi gastronomiczne): VAT к вычету не идёт, есть исключения"
+    note:
+      pl: "Wyjątki: gotowe posiłki dla pasażerów nabywane przez świadczących usługi przewozu osób oraz usługi noclegowe nabywane w celu odprzedaży. Czy catering, czyli dostawa gotowych posiłków, też jest usługą gastronomiczną, ta baza nie rozstrzyga."
+      en: "Exceptions: ready meals for passengers bought by passenger carriers, and accommodation bought for resale. Whether catering, the delivery of ready meals, is a gastronomic service too, this base does not settle."
+      uk: "Винятки: готові страви для пасажирів, які купує перевізник, і проживання, придбане для перепродажу. Чи є кейтеринг, тобто доставка готових страв, теж ресторанною послугою, ця база не вирішує."
+      ru: "Исключения: готовая еда для пассажиров, которую покупает перевозчик, и проживание, купленное для перепродажи. Относится ли кейтеринг, то есть доставка готовой еды, тоже к ресторанным услугам, эта база не решает."
+  vat.declaration.due_day:
+    topic: vat-jpk
+    title:
+      pl: "Do kiedy JPK_V7M za miesiąc (deklaracja VAT): dzień następnego miesiąca"
+      en: "When JPK_V7M for a month (VAT return) is due: day of the next month"
+      uk: "До якого числа JPK_V7M за місяць (декларація VAT): день наступного місяця"
+      ru: "До какого числа JPK_V7M за месяц (декларация VAT): день следующего месяца"
+  vat.jpk.k29_only_eu_vat_taxpayers:
+    topic: vat-jpk
+    title:
+      pl: "Import usług w JPK_V7M: pole K_29 tylko dla usług z art. 28b od podatników VAT z UE"
+      en: "Import of services in JPK_V7M: field K_29 only for art. 28b services from EU VAT payers"
+      uk: "Імпорт послуг у JPK_V7M: поле K_29 лише для послуг за art. 28b від платників VAT з ЄС"
+      ru: "Импорт услуг в JPK_V7M: поле K_29 только для услуг по art. 28b от плательщиков VAT из ЕС"
+    note:
+      pl: "Pozostały import usług wykazuje się w polu K_27."
+      en: "All other import of services goes to field K_27."
+      uk: "Решту імпорту послуг показують у полі K_27."
+      ru: "Остальной импорт услуг показывают в поле K_27."
+  vat.jpk.zero_output_tax:
+    topic: vat-jpk
+    title:
+      pl: "Import usług bez podatku należnego: w polu podatku JPK_V7M wykazuje się „0.00”"
+      en: "Import of services with no output VAT: the JPK_V7M tax field shows “0.00”"
+      uk: "Імпорт послуг без нарахованого VAT: у полі податку JPK_V7M вказують «0.00»"
+      ru: "Импорт услуг без начисленного VAT: в поле налога JPK_V7M указывают «0.00»"
+  vat.customer_status.non_eu:
+    topic: vat-jpk
+    title:
+      pl: "Nabywca spoza UE: status firmy potwierdza numer VAT lub podobny numer z jego kraju"
+      en: "A customer outside the EU: its VAT number or a similar national number shows a business"
+      uk: "Покупець поза ЄС: статус фірми підтверджує номер VAT або подібний номер його країни"
+      ru: "Покупатель вне ЕС: статус фирмы подтверждает номер VAT или похожий номер его страны"
+  vat.supplier_status.white_list:
+    topic: vat-jpk
+    title:
+      pl: "Zasada projektu: przed odliczeniem VAT sprawdza się sprzedawcę na białej liście"
+      en: "Project policy: check the seller on the white list before deducting VAT"
+      uk: "Правило проєкту: перед відрахуванням VAT продавця перевіряють у білому списку"
+      ru: "Правило проекта: перед вычетом VAT продавца проверяют по белому списку"
+    note:
+      pl: "To zasada ostrożności tego projektu, a nie przepis prawa."
+      en: "A cautious policy of this project, not a provision of law."
+      uk: "Це правило обережності цього проєкту, а не норма закону."
+      ru: "Это правило осторожности этого проекта, а не норма закона."
+
+  # VAT-UE
+  vat.ue.only_months_with_transactions:
+    topic: vat-ue
+    title:
+      pl: "VAT-UE: dzień następnego miesiąca, za miesiące z WDT, WNT lub usługami dla firm z UE"
+      en: "VAT-UE: day of the next month, for months with WDT, WNT or services sold to EU firms"
+      uk: "VAT-UE: день наступного місяця, за місяці з WDT, WNT або послугами для фірм з ЄС"
+      ru: "VAT-UE: день следующего месяца, за месяцы с WDT, WNT или услугами для фирм из ЕС"
+    note:
+      pl: "WDT to dostawa towarów do firm z UE, WNT to nabycie towarów od firm z UE. Liczą się też transakcje trójstronne i przemieszczenia do magazynu call-off stock. Sam zakup usług od firm z UE, na przykład reklamy lub subskrypcji, nie wymaga VAT-UE."
+      en: "WDT is a supply of goods to EU firms, WNT is a purchase of goods from EU firms. Triangular transactions and movements to a call-off stock count too. Buying only services from EU firms, for example advertising or subscriptions, needs no VAT-UE."
+      uk: "WDT це постачання товарів фірмам з ЄС, WNT це придбання товарів у фірм з ЄС. Враховують також тристоронні операції та переміщення на склад call-off stock. Сама лише купівля послуг у фірм з ЄС, наприклад реклами чи підписок, VAT-UE не потребує."
+      ru: "WDT это поставка товаров фирмам из ЕС, WNT это покупка товаров у фирм из ЕС. Учитываются также трёхсторонние операции и перемещения на склад call-off stock. Одна только покупка услуг у фирм из ЕС, например рекламы или подписок, VAT-UE не требует."
+  vat.customer_status.vies:
+    topic: vat-ue
+    title:
+      pl: "Nabywcę z UE można uznać za podatnika, gdy podał numer VAT potwierdzony w VIES"
+      en: "An EU customer may be treated as a business once its VAT number is confirmed in VIES"
+      uk: "Покупця з ЄС можна вважати платником VAT, якщо його номер VAT підтверджено у VIES"
+      ru: "Покупателя из ЕС можно считать плательщиком VAT, если его номер VAT подтверждён в VIES"
+  kks.vat_ue_late:
+    topic: vat-ue
+    title:
+      pl: "Niezłożenie informacji VAT-UE w terminie jest wykroczeniem skarbowym"
+      en: "Failing to file VAT-UE on time is a petty fiscal offence"
+      uk: "Неподання VAT-UE у строк є фіскальним проступком (wykroczenie skarbowe)"
+      ru: "Неподача VAT-UE в срок является налоговым проступком (wykroczenie skarbowe)"
+  kks.vat_ue_false:
+    topic: vat-ue
+    title:
+      pl: "Nieprawda w informacji VAT-UE: najwyższa grzywna w stawkach dziennych"
+      en: "False data in VAT-UE: the highest fine, in daily rates"
+      uk: "Неправда у VAT-UE: найвищий штраф у денних ставках"
+      ru: "Ложные данные в VAT-UE: наибольший штраф в дневных ставках"
+
+  # KSeF
+  ksef.duty_exceptions:
+    topic: ksef
+    title:
+      pl: "Których faktur nie trzeba wystawiać w KSeF"
+      en: "Invoices that need not be issued in KSeF"
+      uk: "Які фактури не треба виставляти в KSeF"
+      ru: "Какие фактуры не нужно выставлять в KSeF"
+    note:
+      pl: "Obowiązek nie dotyczy faktur: dla osób fizycznych, które nie prowadzą działalności gospodarczej; w procedurach OSS i IOSS; wystawianych przez podatnika bez siedziby i stałego miejsca prowadzenia działalności w Polsce; oraz przypadków wskazanych w rozporządzeniu. Takie faktury zasadniczo można wystawić w KSeF dobrowolnie."
+      en: "The duty does not cover invoices: to natural persons who run no business; under the OSS and IOSS schemes; issued by a taxpayer with no seat and no fixed establishment in Poland; and cases named in a regulation. As a rule such invoices may be issued in KSeF voluntarily."
+      uk: "Обов'язок не стосується фактур: для фізичних осіб, які не ведуть підприємницької діяльності; за процедурами OSS та IOSS; виставлених платником без місцезнаходження і постійного місця діяльності в Польщі; а також випадків, названих у постанові міністра (rozporządzenie). Такі фактури зазвичай можна виставити в KSeF добровільно."
+      ru: "Обязанность не касается фактур: для физических лиц, которые не ведут предпринимательской деятельности; по процедурам OSS и IOSS; выставленных плательщиком без места нахождения и постоянного места деятельности в Польше; а также случаев, названных в постановлении министра (rozporządzenie). Такие фактуры, как правило, можно выставить в KSeF добровольно."
+  ksef.outside_limit_2026:
+    topic: ksef
+    title:
+      pl: "Faktury poza KSeF do końca 2026 r.: miesięczny limit ich łącznej wartości brutto"
+      en: "Invoices outside KSeF until the end of 2026: monthly limit of their total gross value"
+      uk: "Фактури поза KSeF до кінця 2026 року: місячний ліміт їхньої загальної суми з VAT"
+      ru: "Фактуры вне KSeF до конца 2026 года: месячный лимит их общей суммы с VAT"
+  ksef.mandatory_all:
+    topic: ksef
+    title:
+      pl: "Od kiedy KSeF jest obowiązkowy dla wszystkich przedsiębiorców"
+      en: "Date from which KSeF is mandatory for all businesses"
+      uk: "З якої дати KSeF обов'язковий для всіх підприємців"
+      ru: "С какой даты KSeF обязателен для всех предпринимателей"
+    note:
+      pl: "Nie dotyczy między innymi faktur dla osób prywatnych i sprzedaży w procedurach OSS i IOSS: ksef.duty_exceptions."
+      en: "It does not cover, among others, invoices to private persons and sales under the OSS and IOSS schemes: ksef.duty_exceptions."
+      uk: "Не стосується, зокрема, фактур для приватних осіб і продажу за процедурами OSS та IOSS: ksef.duty_exceptions."
+      ru: "Не касается, среди прочего, фактур для частных лиц и продаж по процедурам OSS и IOSS: ksef.duty_exceptions."
+  ksef.mandatory_others:
+    topic: ksef
+    title:
+      pl: "Od kiedy KSeF jest obowiązkowy dla pozostałych przedsiębiorstw"
+      en: "Date from which KSeF is mandatory for the remaining businesses"
+      uk: "З якої дати KSeF обов'язковий для решти підприємств"
+      ru: "С какой даты KSeF обязателен для остальных предприятий"
+    note:
+      pl: "Do końca 2026 r. działa wyjątek dla niewielkiej sprzedaży: ksef.outside_limit_2026."
+      en: "Until the end of 2026 there is an exception for small sales: ksef.outside_limit_2026."
+      uk: "До кінця 2026 року діє виняток для невеликих продажів: ksef.outside_limit_2026."
+      ru: "До конца 2026 года действует исключение для небольших продаж: ksef.outside_limit_2026."
+  ksef.cash_register_invoices_until:
+    topic: ksef
+    title:
+      pl: "Do kiedy poza KSeF można wystawiać faktury z kasy i paragony uznane za faktury"
+      en: "Last day for cash-register invoices and receipts treated as invoices outside KSeF"
+      uk: "До якої дати поза KSeF можна виставляти фактури з каси та чеки, визнані фактурами"
+      ru: "До какой даты вне KSeF можно выставлять фактуры с кассы и чеки, признанные фактурами"
+  ksef.token_auth_until:
+    topic: ksef
+    title:
+      pl: "Token KSeF starego typu: ostatni dzień, w którym można się nim logować"
+      en: "KSeF token of the old type: the last day it can be used to sign in"
+      uk: "Токен KSeF старого типу: останній день, коли ним можна входити"
+      ru: "Токен KSeF старого типа: последний день, когда по нему можно войти"
+    quote_in: KSEF-R-Z1771
+    note:
+      pl: "Stary typ to token według rozporządzenia z 2021 r. Wytworzony od 1 stycznia do 30 września 2027 r. jest ważny 90 dni. Token wytworzony przed 1 stycznia 2027 r. działa tylko do 30 listopada 2027 r. Nowy token KSeF: ksef.token_days_max."
+      en: "The old type is the token of the 2021 regulation. Made from 1 January to 30 September 2027 it is valid for 90 days. A token made before 1 January 2027 works only until 30 November 2027. The new KSeF token: ksef.token_days_max."
+      uk: "Старий тип: токен за постановою міністра (rozporządzenie) 2021 року. Створений з 1 січня до 30 вересня 2027 року, він діє 90 днів. Токен, створений до 1 січня 2027 року, діє лише до 30 листопада 2027 року. Новий токен KSeF: ksef.token_days_max."
+      ru: "Старый тип: токен по постановлению министра (rozporządzenie) 2021 года. Созданный с 1 января по 30 сентября 2027 года, он действует 90 дней. Токен, созданный до 1 января 2027 года, действует только до 30 ноября 2027 года. Новый токен KSeF: ksef.token_days_max."
+  ksef.token_made_before_2027:
+    topic: ksef
+    title:
+      pl: "Token KSeF wytworzony przed 1 stycznia 2027 r.: do kiedy jest ważny"
+      en: "KSeF token made before 1 January 2027: the last day it is valid"
+      uk: "Токен KSeF, створений до 1 січня 2027 року: до якої дати діє"
+      ru: "Токен KSeF, созданный до 1 января 2027 года: до какой даты действует"
+    quote_in: KSEF-R-Z1771
+  ksef.token_days_max:
+    topic: ksef
+    title:
+      pl: "Nowy token KSeF (od 2027 r.): najdłuższy okres ważności"
+      en: "New KSeF token (from 2027): the longest time it can be valid"
+      uk: "Новий токен KSeF (з 2027 року): найдовший строк дії"
+      ru: "Новый токен KSeF (с 2027 года): самый долгий срок действия"
+    quote_in: KSEF-R-Z1771
+  ksef.token_days_default:
+    topic: ksef
+    title:
+      pl: "Nowy token KSeF bez podanego okresu ważności: ile dni działa"
+      en: "New KSeF token made without naming a period: how many days it works"
+      uk: "Новий токен KSeF без зазначеного строку: скільки днів діє"
+      ru: "Новый токен KSeF без указанного срока: сколько дней действует"
+    quote_in: KSEF-R-Z1771
+  ksef.certificate_valid_2y:
+    topic: ksef
+    title:
+      pl: "Jak długo ważny jest certyfikat KSeF"
+      en: "How long a KSeF certificate is valid"
+      uk: "Скільки діє сертифікат KSeF"
+      ru: "Сколько действует сертификат KSeF"
+    quote_in: KSEF-R-Z1771
+    note:
+      pl: "Dotyczy certyfikatów utworzonych od 1 stycznia 2027 r. Certyfikat utworzony wcześniej jest ważny nie dłużej niż 2 lata: datę końca widać w KSeF."
+      en: "For certificates made from 1 January 2027. A certificate made earlier is valid for at most 2 years: KSeF shows its last day."
+      uk: "Для сертифікатів, створених з 1 січня 2027 року. Сертифікат, створений раніше, діє не довше ніж 2 роки: останній день видно в KSeF."
+      ru: "Для сертификатов, созданных с 1 января 2027 года. Сертификат, созданный раньше, действует не дольше 2 лет: последний день видно в KSeF."
+  ksef.penalties_from:
+    topic: ksef
+    title:
+      pl: "Od kiedy grożą kary pieniężne za faktury wystawione poza KSeF"
+      en: "Date from which there are fines for invoices issued outside KSeF"
+      uk: "З якої дати діють штрафи за фактури, виставлені поза KSeF"
+      ru: "С какой даты действуют штрафы за фактуры, выставленные вне KSeF"
+    quote_in: VAT-Z1745
+    note:
+      pl: "Sam obowiązek zaczyna się wcześniej: ksef.mandatory_others i ksef.mandatory_all."
+      en: "The duty itself starts earlier: ksef.mandatory_others and ksef.mandatory_all."
+      uk: "Сам обов'язок починається раніше: ksef.mandatory_others і ksef.mandatory_all."
+      ru: "Сама обязанность начинается раньше: ksef.mandatory_others и ksef.mandatory_all."
+  ksef.penalty_max:
+    topic: ksef
+    title:
+      pl: "Najwyższa kara za fakturę wystawioną poza KSeF: procent podatku VAT z tej faktury"
+      en: "Highest fine for an invoice issued outside KSeF: percent of the VAT on that invoice"
+      uk: "Найвищий штраф за фактуру, виставлену поза KSeF: відсоток VAT з цієї фактури"
+      ru: "Наибольший штраф за фактуру, выставленную вне KSeF: процент VAT из этой фактуры"
+    note:
+      pl: "Za fakturę bez wykazanego podatku: do 18,7 % kwoty należności ogółem."
+      en: "For an invoice without VAT: up to 18.7% of its total amount."
+      uk: "За фактуру без податку: до 18,7 % її загальної суми."
+      ru: "За фактуру без налога: до 18,7 % её общей суммы."
+  vat.ksef_number_in_transfer:
+    topic: ksef
+    title:
+      pl: "Od kiedy przelew za fakturę między czynnymi podatnikami VAT musi zawierać numer KSeF"
+      en: "Date from which a transfer between active VAT payers must carry the invoice's KSeF number"
+      uk: "З якої дати переказ між активними платниками VAT має містити номер KSeF фактури"
+      ru: "С какой даты перевод между активными плательщиками VAT должен содержать номер KSeF"
+    note:
+      pl: "Dotyczy płatności dokonanych od tej daty. Zamiast numerów faktur można podać identyfikator zbiorczy nadany przez KSeF."
+      en: "Applies to payments made from this date. A collective identifier given by KSeF may stand instead of the invoice numbers."
+      uk: "Стосується платежів, здійснених від цієї дати. Замість номерів фактур можна вказати збірний ідентифікатор, наданий KSeF."
+      ru: "Касается платежей, сделанных с этой даты. Вместо номеров фактур можно указать сводный идентификатор, присвоенный KSeF."
+  vat.ksef.retention:
+    topic: ksef
+    title:
+      pl: "Ile lat faktury są przechowywane w KSeF, licząc od końca roku wystawienia"
+      en: "Years KSeF keeps invoices, counted from the end of the year of issue"
+      uk: "Скільки років фактури зберігаються в KSeF від кінця року виставлення"
+      ru: "Сколько лет фактуры хранятся в KSeF с конца года выставления"
+
+  # Deadlines and one-off dates
+  ordynacja.deadline_shift:
+    topic: deadlines
+    title:
+      pl: "Termin podatkowy w sobotę lub dzień wolny od pracy przechodzi na następny dzień roboczy"
+      en: "A tax deadline on a Saturday or a day off work moves to the next working day"
+      uk: "Податковий строк, що припав на суботу чи вихідний, переходить на наступний робочий день"
+      ru: "Налоговый срок, выпавший на субботу или выходной, переходит на следующий рабочий день"
+  ceidg.pkd2007_until:
+    topic: deadlines
+    title:
+      pl: "Do kiedy można stosować kody PKD 2007 (potem tylko PKD 2025)"
+      en: "Last day PKD 2007 activity codes can be used (only PKD 2025 after that)"
+      uk: "До якої дати можна користуватися кодами PKD 2007 (потім лише PKD 2025)"
+      ru: "До какой даты можно пользоваться кодами PKD 2007 (потом только PKD 2025)"
+  edoreczenia.ceidg:
+    topic: deadlines
+    title:
+      pl: "Do kiedy przedsiębiorca wpisany do CEIDG miał uzyskać adres do e-Doręczeń"
+      en: "Date by which a business in CEIDG had to get an e-Delivery address (e-Doręczenia)"
+      uk: "До якої дати підприємець із CEIDG мав отримати адресу для e-Doręczeń"
+      ru: "До какой даты предприниматель из CEIDG должен был получить адрес для e-Doręczeń"
+    note:
+      pl: "Kto wpisuje się do CEIDG od 1 stycznia 2025 r., podaje dane do utworzenia adresu już we wniosku o wpis (art. 152 ust. 1)."
+      en: "Whoever registers in CEIDG from 1 January 2025 on gives the data for the address in the application itself (art. 152 ust. 1)."
+      uk: "Хто реєструється в CEIDG від 1 січня 2025 року, подає дані для створення адреси вже в заяві (art. 152 ust. 1)."
+      ru: "Кто регистрируется в CEIDG с 1 января 2025 года, указывает данные для создания адреса уже в заявлении (art. 152 ust. 1)."
+
+  # Corrections, interest, penalties
+  ordynacja.reduced_interest_share:
+    topic: corrections
+    title:
+      pl: "Obniżone odsetki po korekcie deklaracji: jaka część stawki odsetek za zwłokę"
+      en: "Reduced interest after correcting a return: share of the late-payment rate"
+      uk: "Знижені відсотки після виправлення декларації: частка ставки за прострочення"
+      ru: "Сниженные проценты после исправления декларации: доля ставки за просрочку"
+  ordynacja.reduced_interest_correction_months:
+    topic: corrections
+    title:
+      pl: "Obniżone odsetki: ile miesięcy od terminu deklaracji jest na złożenie korekty"
+      en: "Reduced interest: months after the return's deadline to file the correction"
+      uk: "Знижені відсотки: скільки місяців після строку декларації є на виправлення"
+      ru: "Сниженные проценты: сколько месяцев после срока декларации есть на исправление"
+  ordynacja.reduced_interest_payment_days:
+    topic: corrections
+    title:
+      pl: "Obniżone odsetki: ile dni od złożenia korekty jest na zapłatę zaległości"
+      en: "Reduced interest: days after filing the correction to pay the arrears"
+      uk: "Знижені відсотки: скільки днів після подання виправлення є на сплату боргу"
+      ru: "Сниженные проценты: сколько дней после подачи исправления есть на уплату долга"
+  ordynacja.reduced_interest_exclusions:
+    topic: corrections
+    title:
+      pl: "Obniżonych odsetek nie stosuje się m.in. do korekty w wyniku czynności sprawdzających"
+      en: "No reduced interest, among others, when the correction results from the office's checks"
+      uk: "Знижених відсотків немає, зокрема, коли виправлення зроблено через перевірку податкової"
+      ru: "Сниженных процентов нет, например, когда исправление сделано из-за проверки налоговой"
+    note:
+      pl: "Pełna lista wyłączeń: art. 56a § 3 Ordynacji podatkowej."
+      en: "Full list of exclusions: Tax Ordinance (Ordynacja podatkowa), art. 56a § 3."
+      uk: "Повний перелік винятків: Ordynacja podatkowa, art. 56a § 3."
+      ru: "Полный список исключений: Ordynacja podatkowa, art. 56a § 3."
+  ordynacja.correction_overpayment_justification:
+    topic: corrections
+    title:
+      pl: "Nadpłata wynikająca z korekty, powyżej której wymagane jest pisemne uzasadnienie"
+      en: "Overpayment shown by a correction above which written reasons are required"
+      uk: "Переплата за виправленою декларацією, понад яку потрібне письмове обґрунтування"
+      ru: "Переплата по исправленной декларации, выше которой нужно письменное обоснование"
+  ordynacja.interest_threshold_tax:
+    topic: corrections
+    title:
+      pl: "Odsetek od podatku nie nalicza się do trzykrotności opłaty za polecenie listu"
+      en: "Interest on tax is not charged up to three times the fee for registering a letter"
+      uk: "Відсотки за податком не нараховують до потрійної доплати за рекомендування листа"
+      ru: "Проценты по налогу не начисляют до тройной доплаты за оформление письма заказным"
+  kks.correction_protection:
+    topic: corrections
+    title:
+      pl: "Prawnie skuteczna korekta deklaracji lub księgi chroni przed karą skarbową (są warunki)"
+      en: "A legally effective correction of a return or book protects from a fiscal penalty"
+      uk: "Юридично дієве виправлення декларації чи книги захищає від фіскального покарання"
+      ru: "Юридически действительное исправление декларации или книги защищает от наказания"
+    note:
+      pl: "Uszczuploną należność trzeba niezwłocznie wpłacić (§ 2); korekta nie chroni, gdy wcześniej wszczęto postępowanie o ten czyn (§ 3)."
+      en: "The missing amount must be paid at once (§ 2); a correction does not protect once proceedings about the act have started (§ 3)."
+      uk: "Недоплачену суму треба негайно сплатити (§ 2); виправлення не захищає, якщо провадження щодо цього діяння вже почато (§ 3)."
+      ru: "Недоплаченную сумму нужно сразу уплатить (§ 2); исправление не защищает, если производство по этому деянию уже начато (§ 3)."
+  kks.czynny_zal_ineffective:
+    topic: corrections
+    title:
+      pl: "Czynny żal (zawiadomienie organu o własnym naruszeniu): kiedy jest bezskuteczny"
+      en: "Czynny żal (voluntary disclosure of your own violation): when it has no effect"
+      uk: "Czynny żal (дійове каяття: добровільне повідомлення про порушення): коли не діє"
+      ru: "Czynny żal (деятельное раскаяние: добровольное сообщение о нарушении): когда не действует"
+    note:
+      pl: "Nie działa, gdy organ miał już udokumentowaną wiadomość o czynie albo rozpoczął czynności, na przykład przeszukanie, czynność sprawdzającą lub kontrolę, chyba że nie dały one podstaw do wszczęcia postępowania. Działa tylko wtedy, gdy należny podatek zostanie zapłacony w terminie wyznaczonym przez organ."
+      en: "It fails once the authority has documented knowledge of the act or has begun an action, for example a search, a check or an audit, unless that gave no grounds for proceedings. It works only if the tax due is paid by the day the authority sets."
+      uk: "Не діє, якщо орган уже мав задокументовані відомості про порушення або почав дії, наприклад обшук, перевірку чи контроль, хіба що вони не дали підстав для провадження. Діє лише тоді, коли належний податок сплачено у строк, який визначив орган."
+      ru: "Не действует, если у органа уже были документальные сведения о нарушении или он начал действия, например обыск, проверку или контроль, разве что они не дали оснований для производства. Действует только тогда, когда причитающийся налог уплачен в срок, который назначил орган."
+
+  # ZUS
+  sus.due_day:
+    topic: zus
+    title:
+      pl: "Do kiedy ZUS za miesiąc (DRA i składki): dzień następnego miesiąca"
+      en: "When ZUS for a month (DRA and contributions) is due: day of the next month"
+      uk: "До якого числа ZUS за місяць (DRA і внески): день наступного місяця"
+      ru: "До какого числа ZUS за месяц (DRA и взносы): день следующего месяца"
+  sus.interest_threshold:
+    topic: zus
+    title:
+      pl: "Odsetek od składek ZUS nie nalicza się do tej części minimalnego wynagrodzenia"
+      en: "Interest on late ZUS contributions is not charged up to this share of the minimum wage"
+      uk: "Відсотки за внесками ZUS не нараховують до цієї частки мінімальної зарплати"
+      ru: "Проценты по взносам ZUS не начисляют до этой доли минимальной зарплаты"
+  sus.no_art_56a:
+    topic: zus
+    title:
+      pl: "Obniżona stawka odsetek (art. 56a Ordynacji) nie obejmuje składek ZUS"
+      en: "The reduced interest rate (Tax Ordinance art. 56a) does not cover ZUS contributions"
+      uk: "Знижена ставка відсотків (Ordynacja, art. 56a) не поширюється на внески ZUS"
+      ru: "Сниженная ставка процентов (Ordynacja, art. 56a) не распространяется на взносы ZUS"
+  sus.mzp.formula:
+    topic: zus
+    title:
+      pl: "Mały ZUS Plus: podstawa to przeciętny miesięczny dochód poprzedniego roku razy 0,5"
+      en: "Mały ZUS Plus: the base is the previous year's average monthly income times 0.5"
+      uk: "Mały ZUS Plus: базою є середній місячний дохід попереднього року, помножений на 0,5"
+      ru: "Mały ZUS Plus: базой служит средний месячный доход прошлого года, умноженный на 0,5"
+    note:
+      pl: "Podstawa ma też dolną i górną granicę: art. 18c ust. 2."
+      en: "The base also has a lower and an upper limit: art. 18c ust. 2."
+      uk: "База має також нижню та верхню межу: art. 18c ust. 2."
+      ru: "У базы есть также нижняя и верхняя граница: art. 18c ust. 2."
+  sus.mzp.data_in_january_dra:
+    topic: zus
+    title:
+      pl: "Mały ZUS Plus: dane za poprzedni rok podaje się w dokumentach ZUS za styczeń"
+      en: "Mały ZUS Plus: the previous year's figures go into the ZUS documents for January"
+      uk: "Mały ZUS Plus: дані за попередній рік подають у документах ZUS за січень"
+      ru: "Mały ZUS Plus: данные за прошлый год подают в документах ZUS за январь"
+  sus.mzp.months:
+    topic: zus
+    title:
+      pl: "Mały ZUS Plus: przez ile miesięcy można z niego korzystać w każdym okresie 60 miesięcy"
+      en: "Mały ZUS Plus: months it can be used in every period of 60 months of the business"
+      uk: "Mały ZUS Plus: скільки місяців можна користуватися в кожному періоді з 60 місяців"
+      ru: "Mały ZUS Plus: сколько месяцев можно пользоваться в каждом периоде из 60 месяцев"
+  sus.mzp.registration_in_january:
+    topic: zus
+    title:
+      pl: "Przejście na Mały ZUS Plus od stycznia: ponowne zgłoszenie do ZUS do końca stycznia"
+      en: "Moving to Mały ZUS Plus from January: register with ZUS again by the end of January"
+      uk: "Перехід на Mały ZUS Plus із січня: повторна реєстрація в ZUS до кінця січня"
+      ru: "Переход на Mały ZUS Plus с января: повторная регистрация в ZUS до конца января"
+    note:
+      pl: "Składa się wyrejestrowanie i nowe zgłoszenie z właściwym kodem. Gdy ostatni dzień stycznia wypada w dzień wolny, bezpieczniej złożyć dokumenty przed nim."
+      en: "You deregister and register again with the right code. When the last day of January is a day off, it is safer to file before it."
+      uk: "Подають зняття з обліку і нову реєстрацію з правильним кодом. Якщо останній день січня вихідний, безпечніше подати документи до нього."
+      ru: "Подают снятие с учёта и новую регистрацию с правильным кодом. Если последний день января выходной, безопаснее подать документы до него."
+  sus.mzp.min_days_previous_year:
+    topic: zus
+    title:
+      pl: "Mały ZUS Plus: ile dni co najmniej trzeba było prowadzić firmę w poprzednim roku"
+      en: "Mały ZUS Plus: how many days at least the business had to run in the previous year"
+      uk: "Mały ZUS Plus: скільки щонайменше днів треба було вести діяльність у попередньому році"
+      ru: "Mały ZUS Plus: сколько минимум дней нужно было вести деятельность в предыдущем году"
+  sus.rws.one_month_a_year:
+    topic: zus
+    title:
+      pl: "Wakacje składkowe: tylko jeden miesiąc w roku kalendarzowym"
+      en: "ZUS contribution holiday: only one month in a calendar year"
+      uk: "Канікули ZUS (wakacje składkowe): лише один місяць у календарному році"
+      ru: "Каникулы ZUS (wakacje składkowe): только один месяц в календарном году"
+  sus.rws.social_contributions_only:
+    topic: zus
+    title:
+      pl: "Wakacje składkowe obejmują składki społeczne, a składkę zdrowotną płaci się nadal"
+      en: "ZUS contribution holiday covers social contributions, not the health contribution"
+      uk: "Канікули ZUS охоплюють соціальні внески, а медичний внесок сплачують і далі"
+      ru: "Каникулы ZUS охватывают социальные взносы, а медицинский взнос платят по-прежнему"
+  sus.rws.filing_month:
+    topic: zus
+    title:
+      pl: "Wakacje składkowe: wniosek RWS składa się w miesiącu poprzedzającym miesiąc zwolnienia"
+      en: "ZUS contribution holiday: the RWS application is filed in the month before the free month"
+      uk: "Канікули ZUS (wakacje składkowe): заяву RWS подають у місяці перед звільненим місяцем"
+      ru: "Каникулы ZUS (wakacje składkowe): заявление RWS подают в месяце перед свободным месяцем"
+  sus.rws.no_withdrawal:
+    topic: zus
+    title:
+      pl: "Wakacje składkowe: rozstrzygniętego wniosku RWS nie można wycofać ani skorygować"
+      en: "ZUS contribution holiday: a decided RWS application cannot be withdrawn or corrected"
+      uk: "Канікули ZUS (wakacje składkowe): розглянуту заяву RWS не можна відкликати чи виправити"
+      ru: "Каникулы ZUS (wakacje składkowe): решённое заявление RWS нельзя отозвать или исправить"
+  sus.rws.decision_when_conditions_fail:
+    topic: zus
+    title:
+      pl: "Wakacje składkowe: gdy płatnik nie spełnia warunków, ZUS wydaje decyzję"
+      en: "ZUS contribution holiday: when the conditions are not met, ZUS issues a decision"
+      uk: "Канікули ZUS (wakacje składkowe): якщо умови не виконано, ZUS видає рішення (decyzja)"
+      ru: "Каникулы ZUS (wakacje składkowe): если условия не выполнены, ZUS выносит решение"
+  sus.rws.settlement_documents:
+    topic: zus
+    title:
+      pl: "Wakacje składkowe: za miesiąc zwolnienia także składa się dokumenty rozliczeniowe"
+      en: "ZUS contribution holiday: settlement documents are filed for the free month too"
+      uk: "Канікули ZUS (wakacje składkowe): за звільнений місяць теж подають документи (DRA)"
+      ru: "Каникулы ZUS (wakacje składkowe): за свободный месяц тоже подают документы (DRA)"
+  sus.documents_retention:
+    topic: zus
+    title:
+      pl: "Ile lat od przekazania przechowuje się kopie dokumentów rozliczeniowych ZUS"
+      en: "Years to keep copies of ZUS settlement documents after sending them"
+      uk: "Скільки років після подання зберігають копії розрахункових документів ZUS"
+      ru: "Сколько лет после подачи хранят копии расчётных документов ZUS"
+  sus.correction_limit:
+    topic: corrections
+    title:
+      pl: "Korekta dokumentów rozliczeniowych ZUS: ile lat od terminu opłacenia składek"
+      en: "Correcting ZUS settlement documents: years from the day the contributions were due"
+      uk: "Виправлення розрахункових документів ZUS: скільки років від строку сплати внесків"
+      ru: "Исправление расчётных документов ZUS: сколько лет со срока уплаты взносов"
+    note:
+      pl: "Dla dokumentów za styczeń 2022 r. ten czas mija w lutym 2027 r. Później ZUS nie przyjmuje deklaracji; gdy podstawą składek jest kwota zadeklarowana, można poprawić tylko dane na koncie ubezpieczonego. Dokumenty za okresy do grudnia 2021 r. można było korygować tylko do 1 stycznia 2024 r."
+      en: "For the documents of January 2022 this time ends in February 2027. After that ZUS takes no declaration; where the base is a declared amount, only the data on the insured person's account can be corrected. Documents for periods up to December 2021 could be corrected only until 1 January 2024."
+      uk: "Для документів за січень 2022 року цей строк спливає в лютому 2027 року. Потім ZUS не приймає декларацій; якщо базою внесків є задекларована сума, можна виправити лише дані на рахунку застрахованої особи. Документи за періоди до грудня 2021 року можна було виправити лише до 1 січня 2024 року."
+      ru: "Для документов за январь 2022 года этот срок истекает в феврале 2027 года. После этого ZUS не принимает деклараций; если база взносов это заявленная сумма, можно исправить только данные на счёте застрахованного. Документы за периоды до декабря 2021 года можно было исправить только до 1 января 2024 года."
+  zdr.annual_settlement:
+    topic: zus
+    title:
+      pl: "Roczne rozliczenie składki zdrowotnej: w DRA za miesiąc, w którym mija termin zeznania"
+      en: "Annual health contribution settlement: in the DRA for the month the PIT return is due"
+      uk: "Річний розрахунок медичного внеску: у DRA за місяць, у якому минає строк декларації PIT"
+      ru: "Годовой расчёт медицинского взноса: в DRA за месяц, в котором истекает срок декларации"
+  zdr.refund_application:
+    topic: zus
+    title:
+      pl: "Wniosek o zwrot składki zdrowotnej: w ciągu miesiąca od upływu terminu zeznania PIT"
+      en: "Health contribution refund: apply within a month of the PIT return deadline"
+      uk: "Заява про повернення медичного внеску: протягом місяця після строку декларації PIT"
+      ru: "Заявление на возврат медицинского взноса: в течение месяца после срока декларации PIT"
+    note:
+      pl: "Obowiązuje dla rozliczenia za 2026 r. Bez wniosku w terminie nadpłatę rozlicza się na koncie płatnika do końca roku. Od 17 września 2027 r. ZUS zwraca ją bez wniosku: zdr.refund_ex_officio."
+      en: "Applies to the settlement for 2026. Without an application in time the excess is settled on the payer's account by the end of the year. From 17 September 2027 ZUS refunds without an application: zdr.refund_ex_officio."
+      uk: "Діє для розрахунку за 2026 рік. Без заяви у строк переплату зараховують на рахунку платника до кінця року. Від 17 вересня 2027 року ZUS повертає її без заяви: zdr.refund_ex_officio."
+      ru: "Действует для расчёта за 2026 год. Без заявления в срок переплату засчитывают на счёте плательщика до конца года. С 17 сентября 2027 года ZUS возвращает её без заявления: zdr.refund_ex_officio."
+  zdr.refund_ex_officio:
+    topic: zus
+    title:
+      pl: "Zwrot składki zdrowotnej bez wniosku: ile miesięcy po terminie PIT ma na to ZUS"
+      en: "Health contribution refund without an application: months ZUS has after the PIT deadline"
+      uk: "Повернення медичного внеску без заяви: скільки місяців має ZUS після строку PIT"
+      ru: "Возврат медицинского взноса без заявления: сколько месяцев у ZUS после срока PIT"
+    quote_in: ZDR-Z1713
+    note:
+      pl: "Warunki: rozliczenie roczne złożone w terminie, rachunek znany ZUS, brak zaległości i kwota wyższa niż dziesięciokrotność kosztów upomnienia. W innym razie nadpłatę rozlicza się na koncie płatnika do końca roku albo zalicza na zaległości."
+      en: "Conditions: the yearly settlement came in time, ZUS knows the bank account, there are no arrears, and the amount is above ten times the cost of a reminder. Otherwise it is settled on the payer's ZUS account by the end of the year or set off against arrears."
+      uk: "Умови: річний розрахунок подано в строк, ZUS знає банківський рахунок, боргів немає, а сума більша за десятикратну вартість нагадування. Інакше переплату зараховують на рахунку платника в ZUS до кінця року або в рахунок боргів."
+      ru: "Условия: годовой расчёт сдан в срок, ZUS знает банковский счёт, долгов нет, а сумма больше десятикратной стоимости напоминания. Иначе переплату засчитывают на счёте плательщика в ZUS до конца года или в счёт долгов."
+
+  # PIT
+  pit.return_deadline:
+    topic: pit
+    title:
+      pl: "Do kiedy złożyć zeznanie roczne PIT za poprzedni rok"
+      en: "When the annual PIT return for the previous year is due"
+      uk: "До якого числа подати річну декларацію PIT за попередній рік"
+      ru: "До какого числа подать годовую декларацию PIT за прошлый год"
+  pit.advance_due_day:
+    topic: pit
+    title:
+      pl: "Do kiedy zaliczka na PIT za miesiąc: dzień następnego miesiąca"
+      en: "When the PIT advance for a month is due: day of the next month"
+      uk: "До якого числа аванс PIT за місяць: день наступного місяця"
+      ru: "До какого числа аванс PIT за месяц: день следующего месяца"
+  pit.jpk_pkpir_and_st:
+    topic: pit
+    title:
+      pl: "JPK_PKPIR: pierwszy rok podatkowy, za który przesyłają go podatnicy składający JPK_V7M"
+      en: "JPK_PKPIR: first tax year for which taxpayers who file JPK_V7M send it"
+      uk: "JPK_PKPIR: перший податковий рік, за який його надсилають платники, що подають JPK_V7M"
+      ru: "JPK_PKPIR: первый налоговый год, за который его отправляют те, кто сдаёт JPK_V7M"
+    quote_in: JPK-PD
+    note:
+      pl: "Ewidencji środków trwałych (JPK_ST) za lata 2026–2028 podatnicy PIT nie muszą przesyłać: pit.jpk_st.exempt_years."
+      en: "PIT payers need not send the fixed-asset register (JPK_ST) for 2026–2028: pit.jpk_st.exempt_years."
+      uk: "Реєстр основних засобів (JPK_ST) за 2026–2028 роки платники PIT надсилати не мусять: pit.jpk_st.exempt_years."
+      ru: "Реестр основных средств (JPK_ST) за 2026–2028 годы плательщики PIT отправлять не обязаны: pit.jpk_st.exempt_years."
+  pit.jpk_st.exempt_years:
+    topic: pit
+    title:
+      pl: "JPK_ST: lata, za które podatnicy PIT nie przesyłają ewidencji środków trwałych"
+      en: "JPK_ST: years for which PIT payers do not send the fixed-asset register"
+      uk: "JPK_ST: роки, за які платники PIT не надсилають реєстр основних засобів"
+      ru: "JPK_ST: годы, за которые плательщики PIT не отправляют реестр основных средств"
+    quote_in: PIT-Z1695
+    note:
+      pl: "Samą ewidencję nadal trzeba prowadzić; zwolnienie dotyczy przesyłania i prowadzenia jej w programie komputerowym."
+      en: "The register itself must still be kept; the exemption covers sending it and keeping it in a computer program."
+      uk: "Сам реєстр треба вести й далі; звільнення стосується надсилання та ведення його в комп'ютерній програмі."
+      ru: "Сам реестр вести всё равно нужно; освобождение касается отправки и ведения его в компьютерной программе."
+  pit.art22p.cash_limit:
+    topic: pit
+    title:
+      pl: "Limit gotówki między przedsiębiorcami: powyżej tej kwoty zapłata przez rachunek płatniczy"
+      en: "Cash limit between businesses: above this amount payment goes through a payment account"
+      uk: "Ліміт готівки між підприємцями: понад цю суму оплата через платіжний рахунок"
+      ru: "Лимит наличных между предпринимателями: выше этой суммы оплата через платёжный счёт"
+    quote_in: PP
+    note:
+      pl: "Liczy się cała transakcja, nie pojedyncza płatność. Część zapłacona bez rachunku płatniczego nie jest kosztem PIT (art. 22p)."
+      en: "The whole transaction counts, not a single payment. A part paid without a payment account is not a PIT cost (art. 22p)."
+      uk: "Враховують усю угоду, а не окремий платіж. Частина, сплачена без платіжного рахунка, не є витратою PIT (art. 22p)."
+      ru: "Считается вся сделка, а не отдельный платёж. Часть, оплаченная без платёжного счёта, не является расходом PIT (art. 22p)."
+  pit.art22p.white_list_until_2026:
+    topic: pit
+    title:
+      pl: "Biała lista a koszty PIT: dotychczasowe zasady dla faktur wystawionych przed 1.01.2027 r."
+      en: "White list and PIT costs: the old rules apply to invoices issued before 1 January 2027"
+      uk: "Білий список і витрати PIT: старі правила для фактур, виставлених до 1 січня 2027 року"
+      ru: "Белый список и расходы PIT: старые правила для фактур, выставленных до 1 января 2027 года"
+    quote_in: PIT-Z1371
+    note:
+      pl: "Decyduje data wystawienia faktury, a nie data zapłaty. Faktura z grudnia 2026 r. zapłacona w styczniu 2027 r. podlega więc jeszcze dotychczasowym zasadom."
+      en: "What counts is the date of issue of the invoice, not the date of payment. So an invoice of December 2026 paid in January 2027 still follows the old rules."
+      uk: "Вирішує дата виставлення фактури, а не дата оплати. Тож фактура за грудень 2026 року, оплачена в січні 2027 року, ще підпадає під старі правила."
+      ru: "Решает дата выставления фактуры, а не дата оплаты. Значит, фактура от декабря 2026 года, оплаченная в январе 2027 года, ещё подчиняется старым правилам."
+
+  # The book
+  kpir.entries_due:
+    topic: kpir
+    title:
+      pl: "Do kiedy wpisać do KPiR przychody z faktur i kasy fiskalnej: dzień następnego miesiąca"
+      en: "When revenue from invoices and the till must be in the KPiR: day of the next month"
+      uk: "До якого числа записати в KPiR виручку з фактур і каси: день наступного місяця"
+      ru: "До какого числа записать в KPiR выручку по фактурам и кассе: день следующего месяца"
+  kpir.language_and_currency:
+    topic: kpir
+    title:
+      pl: "Zapisy w KPiR są dokonywane w języku polskim i w walucie polskiej"
+      en: "KPiR entries are made in Polish and in Polish currency"
+      uk: "Записи в KPiR ведуть польською мовою та в польській валюті"
+      ru: "Записи в KPiR ведут на польском языке и в польской валюте"
+  kpir.spis_z_natury:
+    topic: kpir
+    title:
+      pl: "Spis z natury: na dzień 1 stycznia i na koniec każdego roku podatkowego"
+      en: "Stock-taking (spis z natury): on 1 January and at the end of every tax year"
+      uk: "Інвентаризація (spis z natury): на 1 січня та на кінець кожного податкового року"
+      ru: "Инвентаризация (spis z natury): на 1 января и на конец каждого налогового года"
+  ordynacja.retention:
+    topic: kpir
+    title:
+      pl: "Ile lat przechowywać księgi i faktury od końca roku, w którym minął termin zapłaty podatku"
+      en: "Keeping books and invoices: years from the end of the year in which the tax was due"
+      uk: "Зберігання книг і фактур: скільки років від кінця року, у якому минув строк сплати податку"
+      ru: "Хранение книг и фактур: сколько лет с конца года, в котором истёк срок уплаты налога"
+    note:
+      pl: "Bieg tego okresu może zostać zawieszony lub przerwany, na przykład przez odroczenie podatku, skargę do sądu albo postępowanie karne skarbowe. Dokumenty przechowuje się wtedy odpowiednio dłużej, do faktycznego przedawnienia."
+      en: "This period can be suspended or interrupted, for example by a deferral of the tax, a complaint to a court or proceedings about a fiscal offence (KKS). The documents are then kept longer, until the tax is really time-barred."
+      uk: "Перебіг цього строку може зупинитися або перерватися, наприклад через відстрочення податку, скаргу до суду чи провадження про податкове порушення (KKS). Тоді документи зберігають довше, доки податок справді не стане задавненим."
+      ru: "Течение этого срока может быть приостановлено или прервано, например из-за отсрочки налога, жалобы в суд или дела о налоговом нарушении (KKS). Тогда документы хранят дольше, до настоящего истечения давности."
+
+# Values of rulebook/pl/<year>.yaml and interest_rates.yaml. One value and period = one rule of the knowledge base. Its id is the key plus
+# the year, or plus the first day when the value does not start on 1 January: minimum_wage.2027, interest_rates.2026-03-05.
+#   path      place in the file (default: the key)
+#   as        share_to_percent: 0.60 goes out as 60; text: a rule without a number
+#   by_date   the id always carries the first day
+#   lasts     year: the value lives for a year from its first day (the health contribution year, February to January)
+#   source, url_key          for a value whose file names no source: the article, and the key of `sources` in law.yaml
+#   status_in, source_in     sibling keys that hold the status and the source of this value
+# {year} and {from} are filled in when the base is built.
+
+  # A car in the business
+  pit.car.limit_electric:
+    topic: pit
+    title:
+      pl: "Limit wartości samochodu elektrycznego lub wodorowego w kosztach PIT"
+      en: "Cost limit on the value of an electric or hydrogen car in PIT"
+      uk: "Ліміт вартості електричного чи водневого авто у витратах PIT"
+      ru: "Лимит стоимости электрического или водородного автомобиля в расходах PIT"
+    note:
+      pl: "Dotyczy samochodu osobowego: amortyzacji własnego auta i rat leasingu albo czynszu najmu. Część ponad limit nie jest kosztem."
+      en: "For a passenger car: depreciation of an owned car, and lease or rental payments. The part above the limit is not a cost."
+      uk: "Стосується легкового авто: амортизації власного та платежів за лізинг чи оренду. Частина понад ліміт не є витратами."
+      ru: "Касается легкового автомобиля: амортизации своего и платежей за лизинг или аренду. Часть сверх лимита расходом не является."
+  pit.car.limit_low_emission:
+    topic: pit
+    quote_in: PIT-Z1585
+    title:
+      pl: "Limit wartości samochodu spalinowego o emisji CO2 poniżej 50 g/km w kosztach PIT"
+      en: "Cost limit on the value of a combustion car with CO2 below 50 g/km in PIT"
+      uk: "Авто з двигуном внутрішнього згоряння, CO2 менше 50 г/км: ліміт вартості для PIT"
+      ru: "Авто с двигателем внутреннего сгорания, CO2 меньше 50 г/км: лимит стоимости для PIT"
+    note:
+      pl: "Zwykle hybryda plug-in. Czym udowodnić emisję: pit.car.co2_proof. Auto wpisane do ewidencji środków trwałych przed 2026 r.: pit.car.limit_before_2026."
+      en: "Usually a plug-in hybrid. How to prove the emission: pit.car.co2_proof. A car entered in the register of fixed assets before 2026: pit.car.limit_before_2026."
+      uk: "Зазвичай plug-in гібрид. Чим довести викиди: pit.car.co2_proof. Авто, внесене до реєстру основних засобів до 2026 року: pit.car.limit_before_2026."
+      ru: "Обычно plug-in гибрид. Чем доказать выброс: pit.car.co2_proof. Автомобиль, внесённый в реестр основных средств до 2026 года: pit.car.limit_before_2026."
+  pit.car.limit_other:
+    topic: pit
+    quote_in: PIT-Z1585
+    title:
+      pl: "Limit wartości pozostałych samochodów osobowych w kosztach PIT od 2026 r."
+      en: "Cost limit on the value of any other passenger car in PIT since 2026"
+      uk: "Ліміт вартості інших легкових авто у витратах PIT з 2026 року"
+      ru: "Лимит стоимости остальных легковых автомобилей в расходах PIT с 2026 года"
+    note:
+      pl: "To zwykły samochód benzynowy, diesel i większość hybryd: emisja CO2 od 50 g/km w górę albo brak dowodu niższej emisji. Limitów amortyzacji nie ma firma, której działalnością jest wynajem lub leasing takich aut (art. 23 ust. 5b)."
+      en: "An ordinary petrol or diesel car and most hybrids: CO2 of 50 g/km or more, or no proof of a lower emission. The limits of depreciation do not bind a firm whose business is renting or leasing out such cars (art. 23 ust. 5b)."
+      uk: "Звичайне авто на бензині чи дизелі та більшість гібридів: викиди CO2 від 50 г/км або немає доказу нижчих викидів. Лімітів амортизації немає у фірми, яка сама здає такі авто в оренду чи лізинг і це її діяльність (art. 23 ust. 5b)."
+      ru: "Обычный автомобиль на бензине или дизеле и большинство гибридов: выброс CO2 от 50 г/км или нет доказательства меньшего выброса. Лимитов амортизации нет у фирмы, которая сама сдаёт такие автомобили в аренду или лизинг и это её деятельность (art. 23 ust. 5b)."
+  pit.car.co2_proof:
+    topic: pit
+    quote_in: PIT-Z1585
+    title:
+      pl: "Czym udowodnić emisję CO2 samochodu na potrzeby limitu kosztów"
+      en: "How to prove the CO2 emission of a car for the cost limit"
+      uk: "Чим довести викиди CO2 авто для ліміту витрат"
+      ru: "Чем доказать выброс CO2 автомобиля для лимита расходов"
+    note:
+      pl: "Wystarczy jeden dowód: dane w CEP, świadectwo zgodności (CoC), świadectwo indywidualnego dopuszczenia pojazdu albo dokument Transportowego Dozoru Technicznego."
+      en: "One proof is enough: data in the central vehicle register (CEP), the certificate of conformity (CoC), an individual approval certificate, or a document of Transportowy Dozór Techniczny."
+      uk: "Досить одного доказу: дані в центральному реєстрі транспорту (CEP), сертифікат відповідності (CoC), свідоцтво індивідуального допуску або документ Transportowy Dozór Techniczny."
+      ru: "Достаточно одного доказательства: данные в центральном реестре машин (CEP), сертификат соответствия (CoC), свидетельство индивидуального допуска или документ Transportowy Dozór Techniczny."
+  pit.car.limit_before_2026:
+    topic: pit
+    quote_in: ELM-Z2269
+    title:
+      pl: "Limit dla auta wpisanego do ewidencji środków trwałych przed 1.01.2026"
+      en: "Limit for a car entered in the register of fixed assets before 1.01.2026"
+      uk: "Ліміт для авто, внесеного до реєстру основних засобів до 1.01.2026"
+      ru: "Лимит для автомобиля, внесённого в реестр основных средств до 1.01.2026"
+    note:
+      pl: "Takie auto zachowuje dawny limit niezależnie od emisji CO2; elektryczne: pit.car.limit_electric. Przepis mówi o ewidencji środków trwałych i nie wymienia aut w leasingu, których leasingobiorca do niej nie wpisał."
+      en: "Such a car keeps the earlier limit whatever its CO2 emission; an electric one: pit.car.limit_electric. The provision speaks of the register of fixed assets and does not name leased cars that the user has not entered there."
+      uk: "Таке авто зберігає попередній ліміт незалежно від викидів CO2; електричне: pit.car.limit_electric. Припис говорить про реєстр основних засобів і не згадує авто в лізингу, яких користувач туди не вніс."
+      ru: "Такой автомобиль сохраняет прежний лимит независимо от выброса CO2; электрический: pit.car.limit_electric. Норма говорит о реестре основных средств и не называет автомобили в лизинге, которые пользователь туда не внёс."
+  pit.car.lease_limit:
+    topic: pit
+    title:
+      pl: "Leasing i najem auta: kosztem jest część opłat w proporcji limitu do wartości auta"
+      en: "Leased or rented car: payments are a cost in the proportion of the limit to its value"
+      uk: "Лізинг і оренда авто: витратами є частина платежів у пропорції ліміту до вартості"
+      ru: "Лизинг и аренда автомобиля: расход это часть платежей в пропорции лимита к стоимости"
+    note:
+      pl: "Limity są te same co przy własnym aucie: pit.car.limit_electric, pit.car.limit_low_emission, pit.car.limit_other. W leasingu proporcja dotyczy tylko tej części raty, która spłaca wartość auta. Najem na mniej niż 6 miesięcy: liczy się wartość przyjęta do ubezpieczenia. Umowa sprzed 2026 r.: według litery ustawy też nowe limity, ale to sprawa otwarta."
+      en: "The limits are the same as for an owned car: pit.car.limit_electric, pit.car.limit_low_emission, pit.car.limit_other. In a lease the proportion applies only to the part of the payment that repays the value of the car. A rental for less than 6 months: the value taken for the insurance counts. A contract signed before 2026: read literally, the act applies the new limits to it too, but the question is open."
+      uk: "Ліміти ті самі, що й для власного авто: pit.car.limit_electric, pit.car.limit_low_emission, pit.car.limit_other. У лізингу пропорція стосується лише частини платежу, яка погашає вартість авто. Оренда менше ніж на 6 місяців: рахується вартість, прийнята для страхування. Договір до 2026 року: якщо читати закон буквально, теж нові ліміти, але питання відкрите."
+      ru: "Лимиты те же, что для своего автомобиля: pit.car.limit_electric, pit.car.limit_low_emission, pit.car.limit_other. В лизинге пропорция касается только части платежа, которая погашает стоимость автомобиля. Аренда меньше чем на 6 месяцев: считается стоимость, принятая для страхования. Договор до 2026 года: если читать закон буквально, тоже новые лимиты, но вопрос открыт."
+  pit.car.insurance_limit:
+    topic: pit
+    title:
+      pl: "Limit wartości auta przy ubezpieczeniu: składka jest kosztem w proporcji do tej kwoty"
+      en: "Limit on the car's value for insurance: the premium is a cost in proportion to it"
+      uk: "Ліміт вартості авто для страховки: страхова премія є витратами в пропорції до нього"
+      ru: "Лимит стоимости автомобиля для страховки: страховая премия это расход в пропорции к нему"
+    note:
+      pl: "Ta kwota nie zależy od emisji CO2. Nie dotyczy prywatnego auta spoza majątku firmy: pit.car.private_car_share."
+      en: "This amount does not depend on the CO2 emission. It does not concern the owner's private car outside the firm's assets: pit.car.private_car_share."
+      uk: "Ця сума не залежить від викидів CO2. Не стосується приватного авто поза майном фірми: pit.car.private_car_share."
+      ru: "Эта сумма не зависит от выброса CO2. Не касается личного автомобиля вне имущества фирмы: pit.car.private_car_share."
+  pit.car.mixed_use_share:
+    topic: pit
+    title:
+      pl: "Część wydatków na używanie auta firmowego także prywatnie, która nie jest kosztem"
+      en: "Part of the running costs of a company car also used privately that is not a cost"
+      uk: "Частина витрат на користування авто фірми також приватно, яка не є витратами PIT"
+      ru: "Часть трат на автомобиль фирмы, которым ездят и лично, не признаваемая расходом"
+    note:
+      pl: "Dotyczy auta w majątku firmy, w leasingu lub najmie: paliwo, serwis, opony, parking. Reszta wydatków jest kosztem. Bez ewidencji przebiegu przyjmuje się używanie także prywatne: pit.car.log_for_full_cost."
+      en: "For a car owned by the firm, leased or rented: fuel, service, tyres, parking. The rest of the spending is a cost. Without a mileage log private use is assumed: pit.car.log_for_full_cost."
+      uk: "Для авто в майні фірми, в лізингу чи оренді: паливо, сервіс, шини, паркування. Решта є витратами. Без журналу пробігу вважається, що авто використовують і приватно: pit.car.log_for_full_cost."
+      ru: "Для автомобиля в имуществе фирмы, в лизинге или аренде: топливо, сервис, шины, парковка. Остальное это расход. Без журнала пробега считается, что им ездят и лично: pit.car.log_for_full_cost."
+  pit.car.private_car_share:
+    topic: pit
+    title:
+      pl: "Jaka część wydatków na prywatne auto właściciela jest kosztem firmy"
+      en: "Part of the spending on the owner's private car that is a cost of the business"
+      uk: "Яка частина витрат на приватне авто власника є витратами фірми"
+      ru: "Какая часть трат на личный автомобиль владельца является расходом фирмы"
+    note:
+      pl: "Auto należy do właściciela, nie jest w ewidencji środków trwałych i służy także firmie. Obejmuje paliwo, naprawy i ubezpieczenie; amortyzacji nie ma."
+      en: "The car belongs to the owner, is not in the register of fixed assets and is also used for the business. Covers fuel, repairs and insurance; there is no depreciation."
+      uk: "Авто належить власнику, не внесене до реєстру основних засобів і ним користуються також для фірми. Охоплює паливо, ремонт і страховку; амортизації немає."
+      ru: "Автомобиль принадлежит владельцу, не внесён в реестр основных средств и им пользуются также для фирмы. Сюда входят топливо, ремонт и страховка; амортизации нет."
+  pit.car.log_for_full_cost:
+    topic: pit
+    title:
+      pl: "Bez ewidencji przebiegu auto uznaje się za używane także prywatnie"
+      en: "Without a mileage log a car is taken to be used privately too"
+      uk: "Без журналу пробігу вважається, що авто використовують і приватно"
+      ru: "Без журнала пробега считается, что автомобилем ездят и лично"
+    note:
+      pl: "Wyjątek: podatnik, który nie musi prowadzić ewidencji, na przykład dlatego, że nie może odliczać VAT od auta. Nie dotyczy to tego, kto nie prowadzi jej, bo odlicza połowę VAT."
+      en: "Exception: a taxpayer who need not keep the log, for example because VAT on the car cannot be deducted at all. It does not cover those who keep no log because they deduct half of the VAT."
+      uk: "Виняток: платник, який не мусить вести журнал, наприклад тому, що взагалі не може відраховувати VAT з авто. Це не стосується того, хто не веде журнал, бо відраховує половину VAT."
+      ru: "Исключение: налогоплательщик, который не обязан вести журнал, например потому, что вообще не может вычитать VAT с автомобиля. Это не касается того, кто не ведёт журнал, потому что вычитает половину VAT."
+  pit.car.vat_not_deducted:
+    topic: pit
+    title:
+      pl: "VAT od auta, którego nie można odliczyć, wlicza się do wydatków objętych limitem"
+      en: "VAT on a car that cannot be deducted counts into the spending under the limits"
+      uk: "VAT від авто, який не можна відняти, входить до витрат, на які діють ліміти"
+      ru: "VAT с автомобиля, который нельзя вычесть, входит в траты, на которые действуют лимиты"
+  vat.car.half:
+    topic: vat-jpk
+    title:
+      pl: "Jaką część VAT odlicza się od samochodu używanego w firmie i prywatnie"
+      en: "Part of the VAT deducted on a car used both for the business and privately"
+      uk: "Яку частину VAT відраховують з авто, яким користуються і для фірми, і приватно"
+      ru: "Какую часть VAT вычитают с автомобиля, на котором ездят и по делам фирмы, и лично"
+    note:
+      pl: "Zakup, leasing, najem, paliwo, naprawy i części. Dotyczy pojazdów o dopuszczalnej masie do 3,5 tony. Pełne odliczenie: vat.car.full."
+      en: "Purchase, lease, rent, fuel, repairs and parts. For vehicles with a permitted total weight of up to 3.5 tonnes. Full deduction: vat.car.full."
+      uk: "Купівля, лізинг, оренда, паливо, ремонт і частини. Для авто з дозволеною масою до 3,5 тонни. Повне відрахування: vat.car.full."
+      ru: "Покупка, лизинг, аренда, топливо, ремонт и запчасти. Для машин с разрешённой массой до 3,5 тонны. Полный вычет: vat.car.full."
+  vat.car.full:
+    topic: vat-jpk
+    title:
+      pl: "Kiedy od samochodu odlicza się cały VAT: używanie wyłącznie w działalności"
+      en: "When the whole VAT on a car is deducted: use for the business only"
+      uk: "Коли з авто відраховують увесь VAT: використання лише для діяльності"
+      ru: "Когда с автомобиля вычитают весь VAT: использование только для деятельности"
+    note:
+      pl: "Zwykle potrzebne są zasady używania auta, ewidencja przebiegu (vat.car.log) i informacja VAT-26 (vat.car.vat26_due). Bez ewidencji i VAT-26: pojazdy, których konstrukcja wyklucza użytek prywatny, na przykład część vanów z jednym rzędem siedzeń po badaniu technicznym, oraz auta przeznaczone tylko do odsprzedaży lub na wynajem, gdy to jest działalność firmy. Cały VAT także od pojazdów zbudowanych dla co najmniej 10 osób razem z kierowcą."
+      en: "As a rule needed: rules of use, a mileage log (vat.car.log) and the VAT-26 notice (vat.car.vat26_due). No log and no VAT-26 for vehicles whose build excludes private use, for example some vans with one row of seats after a technical inspection, and for cars meant only for resale or for renting out when that is the business. The whole VAT also on vehicles built for at least 10 persons with the driver."
+      uk: "Зазвичай потрібні правила користування, журнал пробігу (vat.car.log) і повідомлення VAT-26 (vat.car.vat26_due). Без журналу і без VAT-26: машини, конструкція яких виключає приватне використання, наприклад частина фургонів з одним рядом сидінь після техогляду, та авто лише для перепродажу чи для здавання в оренду, якщо це діяльність фірми. Увесь VAT також з машин, збудованих щонайменше для 10 осіб разом із водієм."
+      ru: "Обычно нужны правила пользования, журнал пробега (vat.car.log) и уведомление VAT-26 (vat.car.vat26_due). Без журнала и без VAT-26: машины, конструкция которых исключает личное использование, например часть фургонов с одним рядом сидений после техосмотра, и автомобили только для перепродажи или для сдачи в аренду, если это деятельность фирмы. Весь VAT также с машин, построенных не менее чем для 10 человек вместе с водителем."
+  vat.car.vat26_due:
+    topic: vat-jpk
+    title:
+      pl: "Do kiedy złożyć VAT-26: dzień miesiąca po pierwszym wydatku na auto"
+      en: "When VAT-26 is due: day of the month after the first spending on the car"
+      uk: "До якого числа подати VAT-26: день місяця після першої витрати на авто"
+      ru: "До какого числа подать VAT-26: день месяца после первой траты на автомобиль"
+    note:
+      pl: "Nie później niż w dniu wysłania JPK_V7M za ten miesiąc. Dotyczy aut używanych wyłącznie w firmie, dla których prowadzi się ewidencję przebiegu. Zmiana sposobu używania: aktualizacja do końca miesiąca zmiany."
+      en: "Not later than the day JPK_V7M for that month is sent. For cars used only in the business with a mileage log. When the use changes, the notice is updated by the end of that month."
+      uk: "Не пізніше дня надсилання JPK_V7M за цей місяць. Для авто, якими користуються лише для фірми і ведуть журнал пробігу. Якщо використання змінилося, повідомлення оновлюють до кінця того місяця."
+      ru: "Не позже дня отправки JPK_V7M за этот месяц. Для автомобилей, которыми пользуются только для фирмы и ведут журнал пробега. Если использование изменилось, уведомление обновляют до конца того месяца."
+  vat.car.vat26_late:
+    topic: vat-jpk
+    title:
+      pl: "VAT-26 po terminie: pełne odliczenie dopiero od miesiąca jego złożenia"
+      en: "VAT-26 filed late: full deduction only from the month in which it is filed"
+      uk: "VAT-26 із запізненням: повне відрахування лише з місяця, коли його подано"
+      ru: "VAT-26 с опозданием: полный вычет только с месяца, когда его подали"
+  vat.car.log:
+    topic: vat-jpk
+    title:
+      pl: "Co musi zawierać ewidencja przebiegu pojazdu przy pełnym odliczeniu VAT"
+      en: "What the mileage log must contain for the full VAT deduction"
+      uk: "Що має містити журнал пробігу для повного відрахування VAT"
+      ru: "Что должен содержать журнал пробега для полного вычета VAT"
+    note:
+      pl: "Oprócz numeru, dat i stanu licznika każdy wyjazd: kolejny numer, data i cel, trasa skąd i dokąd, kilometry, imię i nazwisko kierowcy. Na koniec każdego okresu rozliczeniowego także stan licznika i suma kilometrów, a wpisy innego kierowcy potwierdza podatnik. Auto udostępnione osobie, która nie jest pracownikiem, ma własny wpis (art. 86a ust. 8). Ewidencję prowadzi się od pierwszego dnia używania auta wyłącznie w firmie."
+      en: "Besides the plate number, the dates and the odometer, each trip: number, date and purpose, route from and to, kilometres, name of the driver. At the end of each settlement period also the odometer and the total of kilometres, and the taxpayer confirms the entries of another driver. A car lent to a person who is not an employee has an entry of its own (art. 86a ust. 8). The log is kept from the first day the car is used for the business only."
+      uk: "Крім номера, дат і показів лічильника, кожна поїздка: порядковий номер, дата й мета, маршрут звідки й куди, кілометри, ім'я та прізвище водія. На кінець кожного звітного періоду також покази лічильника і сума кілометрів, а записи іншого водія підтверджує платник. Авто, надане особі, яка не є працівником, має окремий запис (art. 86a ust. 8). Журнал ведуть з першого дня використання авто лише для фірми."
+      ru: "Кроме номера, дат и показаний счётчика, каждая поездка: порядковый номер, дата и цель, маршрут откуда и куда, километры, имя и фамилия водителя. На конец каждого расчётного периода также показания счётчика и сумма километров, а записи другого водителя подтверждает налогоплательщик. У автомобиля, переданного человеку, который не работник, отдельная запись (art. 86a ust. 8). Журнал ведут с первого дня, когда автомобилем пользуются только для фирмы."
+
+  # The choice of the form of taxation
+  pit.form.scale_by_default:
+    topic: pit
+    title:
+      pl: "Nowa firma, która nic nie wybrała, rozlicza się według skali podatkowej"
+      en: "A new business that chose nothing is taxed by the tax scale"
+      uk: "Нова фірма, яка нічого не вибрала, оподатковується за шкалою"
+      ru: "Новая фирма, которая ничего не выбрала, облагается по шкале"
+    note:
+      pl: "Kto wybrał podatek liniowy albo ryczałt w poprzednim roku, zostaje przy nim: pit.form.stays_next_years."
+      en: "Whoever chose the flat tax or ryczałt in an earlier year stays with it: pit.form.stays_next_years."
+      uk: "Хто вибрав лінійний податок або ryczałt раніше, залишається на ньому: pit.form.stays_next_years."
+      ru: "Кто выбрал линейный налог или ryczałt раньше, остаётся на нём: pit.form.stays_next_years."
+  pit.form.flat_due_day:
+    topic: pit
+    title:
+      pl: "Do kiedy wybrać podatek liniowy: dzień miesiąca po pierwszym przychodzie w roku"
+      en: "When to choose the flat tax: day of the month after the year's first revenue"
+      uk: "До якого числа вибрати лінійний податок: день місяця після першої виручки в році"
+      ru: "До какого числа выбрать линейный налог: день месяца после первой выручки в году"
+    note:
+      pl: "Pierwszy przychód w grudniu: do końca roku. W tym samym terminie rezygnuje się z podatku liniowego. Dzień wolny przesuwa termin: ordynacja.deadline_shift."
+      en: "First revenue in December: by the end of the year. The flat tax is given up by the same day. A day off moves the deadline: ordynacja.deadline_shift."
+      uk: "Перша виручка у грудні: до кінця року. У той самий строк відмовляються від лінійного податку. Вихідний переносить строк: ordynacja.deadline_shift."
+      ru: "Первая выручка в декабре: до конца года. В тот же срок отказываются от линейного налога. Выходной переносит срок: ordynacja.deadline_shift."
+  pit.form.ryczalt_due_day:
+    topic: pit
+    title:
+      pl: "Do kiedy wybrać ryczałt: dzień miesiąca po pierwszym przychodzie w roku"
+      en: "When to choose ryczałt (lump sum): day of the month after the year's first revenue"
+      uk: "До якого числа вибрати ryczałt: день місяця після першої виручки в році"
+      ru: "До какого числа выбрать ryczałt: день месяца после первой выручки в году"
+    note:
+      pl: "Pierwszy przychód w grudniu: do końca roku. W tym samym terminie rezygnuje się z ryczałtu. Dzień wolny przesuwa termin: ordynacja.deadline_shift."
+      en: "First revenue in December: by the end of the year. Ryczałt is given up by the same day. A day off moves the deadline: ordynacja.deadline_shift."
+      uk: "Перша виручка у грудні: до кінця року. У той самий строк відмовляються від ryczałt. Вихідний переносить строк: ordynacja.deadline_shift."
+      ru: "Первая выручка в декабре: до конца года. В тот же срок отказываются от ryczałt. Выходной переносит срок: ordynacja.deadline_shift."
+  pit.form.change_before_due_day:
+    topic: pit
+    title:
+      pl: "Formę opodatkowania można zmienić tylko przed upływem terminu na jej wybór"
+      en: "The form of taxation can be changed only before the deadline for choosing it"
+      uk: "Форму оподаткування можна змінити лише до кінця строку на її вибір"
+      ru: "Форму налогообложения можно сменить только до конца срока на её выбор"
+    note:
+      pl: "Po terminie wybór działa do końca roku. Wyjątkiem jest utrata prawa do formy w trakcie roku: pit.flat.lost_former_employer, pit.ryczalt.lost_former_employer, a na ryczałcie także przychód z działalności, którą ryczałt wyklucza: pit.ryczalt.not_for."
+      en: "After the deadline the choice holds until the end of the year. The exception is losing the right to a form during the year: pit.flat.lost_former_employer, pit.ryczalt.lost_former_employer, and on ryczałt also revenue from an activity that ryczałt excludes: pit.ryczalt.not_for."
+      uk: "Коли строк минув, вибір діє до кінця року. Виняток: втрата права на форму протягом року: pit.flat.lost_former_employer, pit.ryczalt.lost_former_employer, а на ryczałt також виручка з діяльності, яку ryczałt виключає: pit.ryczalt.not_for."
+      ru: "Когда срок прошёл, выбор действует до конца года. Исключение: потеря права на форму в течение года: pit.flat.lost_former_employer, pit.ryczalt.lost_former_employer, а на ryczałt также выручка от деятельности, которую ryczałt исключает: pit.ryczalt.not_for."
+  pit.form.stays_next_years:
+    topic: pit
+    title:
+      pl: "Wybrana forma opodatkowania działa także w następnych latach, aż do jej zmiany"
+      en: "The chosen form of taxation also holds for the next years, until it is changed"
+      uk: "Вибрана форма оподаткування діє й у наступні роки, доки її не змінять"
+      ru: "Выбранная форма налогообложения действует и в следующие годы, пока её не сменят"
+  pit.form.through_ceidg:
+    topic: pit
+    title:
+      pl: "Wybór i zmianę formy opodatkowania można zgłosić we wniosku CEIDG"
+      en: "The choice and the change of the form of taxation can be reported through CEIDG"
+      uk: "Вибір і зміну форми оподаткування можна подати через заяву CEIDG"
+      ru: "Выбор и смену формы налогообложения можно подать через заявление CEIDG"
+    note:
+      pl: "Drugi sposób to pismo do naczelnika urzędu skarbowego."
+      en: "The other way is a written statement to the head of the tax office."
+      uk: "Інший спосіб: письмова заява до начальника податкового органу (urząd skarbowy)."
+      ru: "Другой способ: письменное заявление начальнику налогового органа (urząd skarbowy)."
+  pit.flat.rate:
+    topic: pit
+    title:
+      pl: "Stawka podatku liniowego"
+      en: "Rate of the flat tax (liniowy)"
+      uk: "Ставка лінійного податку (liniowy)"
+      ru: "Ставка линейного налога (liniowy)"
+    note:
+      pl: "Liczona od dochodu, bez progów skali i bez kwoty zmniejszającej podatek, która należy do skali. Przy bardzo wysokich dochodach dochodzi danina solidarnościowa: pit.solidarity_levy."
+      en: "Counted on income, without the brackets of the tax scale and without the tax-reducing amount, which belongs to the scale. A very high income also bears the solidarity levy: pit.solidarity_levy."
+      uk: "Рахується від доходу, без порогів шкали і без суми, що зменшує податок: вона належить до шкали. За дуже високих доходів додається солідарний збір: pit.solidarity_levy."
+      ru: "Считается от дохода, без порогов шкалы и без суммы, уменьшающей налог: она относится к шкале. При очень высоких доходах добавляется солидарный сбор: pit.solidarity_levy."
+  pit.flat.what_lowers_income:
+    topic: pit
+    title:
+      pl: "Co można odjąć od dochodu na podatku liniowym"
+      en: "What can be taken off the income on the flat tax"
+      uk: "Що можна відрахувати з доходу на лінійному податку"
+      ru: "Что можно вычесть из дохода на линейном налоге"
+    note:
+      pl: "Składki społeczne, składkę zdrowotną do rocznego limitu, wpłaty na IKZE i darowiznę na kształcenie zawodowe. Ulgi dla inwestujących, na przykład na badania i rozwój, mają własne przepisy."
+      en: "Social contributions, the health contribution up to a yearly limit, payments to IKZE and a donation for vocational education. Reliefs for investment, such as research and development, have provisions of their own."
+      uk: "Соціальні внески, медичний внесок до річного ліміту, внески на IKZE і пожертву на професійну освіту. Пільги для інвестицій, наприклад на дослідження і розробки, мають власні правила."
+      ru: "Социальные взносы, медицинский взнос до годового лимита, взносы на IKZE и пожертвование на профессиональное образование. Льготы для инвестиций, например на исследования и разработки, имеют свои нормы."
+  pit.flat.health_deduction_limit_2027:
+    topic: pit
+    title:
+      pl: "Limit składki zdrowotnej w kosztach lub odliczeniu na podatku liniowym w 2027 r."
+      en: "Limit of the health contribution in costs or deducted on the flat tax in 2027"
+      uk: "Ліміт медичного внеску у витратах чи відрахуванні на лінійному податку у 2027 році"
+      ru: "Лимит медицинского взноса в расходах или вычете на линейном налоге в 2027 году"
+  pit.flat.lost_former_employer:
+    topic: pit
+    title:
+      pl: "Kto traci podatek liniowy: te same usługi dla pracodawcy co na etacie w tym roku"
+      en: "You lose the flat tax by doing the same work for your employer as in that year's job"
+      uk: "Лінійний податок втрачає той, хто робить для роботодавця те саме, що за трудовим договором"
+      ru: "Линейный налог теряет тот, кто делает для работодателя то же, что по трудовому договору"
+    note:
+      pl: "Liczy się praca na etacie w tym samym roku podatkowym. Zaliczki przelicza się wtedy według skali od początku roku, z odsetkami."
+      en: "What counts is employment in the same tax year. The advances are then counted again by the tax scale from the start of the year, with interest."
+      uk: "Враховується робота за трудовим договором у тому самому податковому році. Тоді аванси перераховують за шкалою від початку року, з пенею."
+      ru: "Учитывается работа по трудовому договору в том же налоговом году. Тогда авансы пересчитывают по шкале с начала года, с пеней."
+  pit.joint_return_not_with:
+    topic: pit
+    title:
+      pl: "Kiedy nie ma wspólnego PIT z małżonkiem ani jako samotny rodzic"
+      en: "When there is no joint PIT with a spouse or as a single parent"
+      uk: "Коли немає спільного PIT із чоловіком чи дружиною або як самотній батько чи мати"
+      ru: "Когда нет общего PIT с супругом или как у одинокого родителя"
+    note:
+      pl: "Podatek liniowy, ryczałt od firmy i karta podatkowa. Wystarczy, że korzysta z nich jedno z małżonków i ma w roku przychody, koszty lub odliczenia z tego tytułu. Ryczałt od prywatnego najmu nie przeszkadza."
+      en: "The flat tax, ryczałt from the business and the tax card. It is enough that one of the spouses uses them and has revenue, costs or deductions from it in the year. Ryczałt from private rent is no obstacle."
+      uk: "Лінійний податок, ryczałt з фірми і податкова картка. Досить, щоб ними користувався один із подружжя і мав від цього в році виручку, витрати чи відрахування. Ryczałt з приватної оренди не заважає."
+      ru: "Линейный налог, ryczałt с фирмы и налоговая карта. Достаточно, чтобы ими пользовался один из супругов и имел от этого в году выручку, расходы или вычеты. Ryczałt с частной аренды не мешает."
+  pit.ryczalt.on_revenue:
+    topic: pit
+    title:
+      pl: "Ryczałt płaci się od przychodu, koszty firmy go nie obniżają"
+      en: "Ryczałt is paid on revenue, the costs of the business do not lower it"
+      uk: "Ryczałt сплачують від виручки, витрати фірми його не зменшують"
+      ru: "Ryczałt платят с выручки, расходы фирмы его не уменьшают"
+    note:
+      pl: "Od przychodu odejmuje się tylko to, co wymienia ustawa, między innymi składki społeczne. Stawka zależy od rodzaju działalności (art. 12); tych stawek nie ma w tej bazie. Kwoty zmniejszającej podatek, która należy do skali, na ryczałcie nie ma."
+      en: "Only what the act lists is taken off the revenue, among others social contributions. The rate depends on the kind of activity (art. 12); those rates are not in this base. The tax-reducing amount, which belongs to the tax scale, does not exist on ryczałt."
+      uk: "З виручки відраховують лише те, що називає закон, зокрема соціальні внески. Ставка залежить від виду діяльності (art. 12); цих ставок у цій базі немає. Суми, що зменшує податок, на ryczałt немає: вона належить до шкали."
+      ru: "Из выручки вычитают только то, что называет закон, в том числе социальные взносы. Ставка зависит от вида деятельности (art. 12); этих ставок в этой базе нет. Суммы, уменьшающей налог, на ryczałt нет: она относится к шкале."
+  pit.ryczalt.revenue_limit_2027:
+    topic: pit
+    title:
+      pl: "Ryczałt w 2027 r.: najwyższy przychód firmy w 2026 r."
+      en: "Ryczałt in 2027: the highest revenue of the business in 2026"
+      uk: "Ryczałt у 2027 році: найвища виручка фірми за 2026 рік"
+      ru: "Ryczałt в 2027 году: самая высокая выручка фирмы за 2026 год"
+    note:
+      pl: "Kto dopiero zaczyna działalność, w pierwszym roku nie ma tego limitu."
+      en: "Whoever only starts a business has no such limit in the first year."
+      uk: "Хто лише починає діяльність, у перший рік цього ліміту не має."
+      ru: "У того, кто только начинает деятельность, в первый год этого лимита нет."
+  pit.ryczalt.not_for:
+    topic: pit
+    title:
+      pl: "Kto nie może rozliczać się ryczałtem"
+      en: "Who cannot use ryczałt"
+      uk: "Хто не може користуватися ryczałt"
+      ru: "Кто не может пользоваться ryczałt"
+    note:
+      pl: "Apteki, handel walutami, handel częściami do pojazdów, wytwarzanie wyrobów akcyzowych (poza prądem z OZE). Karta podatkowa i okresowe zwolnienie z podatku dochodowego na podstawie odrębnych przepisów. Firma przejęta od małżonka, zamieniona na spółkę z małżonkiem albo z takiej spółki wydzielona, gdy wcześniej płacono od niej podatek na zasadach ogólnych. Pierwszy przychód z aptek, walut, części lub wyrobów akcyzowych w trakcie roku odbiera ryczałt od tego dnia (art. 8 ust. 3)."
+      en: "Pharmacies, currency trading, trade in vehicle parts, making excise goods (except power from renewable sources). The tax card and a temporary exemption from income tax under other provisions. A business taken over from a spouse, changed into a partnership with a spouse or separated from one, when tax on general terms was paid on it before. The first revenue from pharmacies, currency, parts or excise goods during the year takes ryczałt away from that day (art. 8 ust. 3)."
+      uk: "Аптеки, торгівля валютою, торгівля запчастинами до автомобілів та інших транспортних засобів, виробництво підакцизних товарів (крім електроенергії з відновлюваних джерел). Податкова картка і тимчасове звільнення від податку на доходи (PIT) за окремими нормами. Фірма, перейнята від подружжя, перетворена на товариство з подружжям або виділена з нього, якщо раніше з неї платили податок на загальних засадах. Перша виручка від аптек, валюти, запчастин чи підакцизних товарів протягом року забирає ryczałt із цього дня (art. 8 ust. 3)."
+      ru: "Аптеки, торговля валютой, торговля запчастями к автомобилям и другим транспортным средствам, производство подакцизных товаров (кроме электроэнергии из возобновляемых источников). Налоговая карта и временное освобождение от подоходного налога по отдельным нормам. Фирма, перешедшая от супруга, превращённая в товарищество с супругом или выделенная из него, если раньше с неё платили налог на общих основаниях. Первая выручка от аптек, валюты, запчастей или подакцизных товаров в течение года отнимает ryczałt с этого дня (art. 8 ust. 3)."
+  pit.ryczalt.lost_former_employer:
+    topic: pit
+    title:
+      pl: "Kto traci ryczałt: to samo dla pracodawcy co na etacie w tym lub zeszłym roku"
+      en: "You lose ryczałt by doing the same work for an employer as in this or last year's job"
+      uk: "Ryczałt втрачає той, хто робить для роботодавця те саме, що за трудовим договором"
+      ru: "Ryczałt теряет тот, кто делает для работодателя то же, что по трудовому договору"
+    note:
+      pl: "Liczy się etat w tym samym albo w poprzednim roku podatkowym. Od dnia takiego przychodu do końca roku płaci się podatek na zasadach ogólnych."
+      en: "What counts is employment in the same or the previous tax year. From the day of such revenue to the end of the year tax is paid on general terms."
+      uk: "Враховується робота за трудовим договором у тому самому або попередньому податковому році. Від дня такої виручки до кінця року податок сплачують на загальних засадах."
+      ru: "Учитывается работа по трудовому договору в том же или предыдущем налоговом году. Со дня такой выручки до конца года налог платят на общих основаниях."
+  pit.ryczalt.related_rent_2027:
+    topic: pit
+    quote_in: PIT-Z1585
+    title:
+      pl: "Ryczałt od najmu znaku towarowego i podobnych praw podmiotowi powiązanemu od 2027 r."
+      en: "Ryczałt on licensing a trade mark or similar rights to a related party from 2027"
+      uk: "Ryczałt з надання торгової марки й подібних прав пов'язаній особі з 2027 року"
+      ru: "Ryczałt с предоставления товарного знака и похожих прав связанному лицу с 2027 года"
+    note:
+      pl: "Dotyczy własności intelektualnej poza pracami chronionymi prawem autorskim. Od 2027 r. zmienia się też stawka od przychodów z art. 12 ust. 1 pkt 4 od podmiotu powiązanego, między innymi z najmu, zakwaterowania i badań naukowych: od nadwyżki ponad 100 000 zł 15%."
+      en: "For intellectual property other than works under copyright. From 2027 the rate also changes for the revenue of art. 12 ust. 1 pkt 4 from a related party, among others from rent, accommodation and research: 15% on the part above PLN 100,000."
+      uk: "Стосується інтелектуальної власності, крім творів під авторським правом. З 2027 року змінюється і ставка для виручки з art. 12 ust. 1 pkt 4 від пов'язаної особи, зокрема від оренди, розміщення гостей та наукових досліджень: 15% з частини понад 100 000 zł."
+      ru: "Касается интеллектуальной собственности, кроме произведений под авторским правом. С 2027 года меняется и ставка для выручки из art. 12 ust. 1 pkt 4 от связанного лица, в том числе от аренды, размещения гостей и научных исследований: 15% с части сверх 100 000 zł."
+  zdr.ryczalt.base_by_revenue:
+    topic: zus
+    title:
+      pl: "Składka zdrowotna na ryczałcie: podstawa zależy od przychodu, trzy progi"
+      en: "Health contribution on ryczałt: the base depends on revenue, three brackets"
+      uk: "Медичний внесок на ryczałt: база залежить від виручки, три діапазони"
+      ru: "Медицинский взнос на ryczałt: база зависит от выручки, три диапазона"
+    note:
+      pl: "Przychód roczny do 60 000 zł, do 300 000 zł i powyżej, po odjęciu zapłaconych składek społecznych, jeśli nie były kosztem ani odliczeniem od dochodu (art. 81 ust. 2g). Kwoty podstawy zmieniają się co roku, gdy GUS ogłosi przeciętne wynagrodzenie za czwarty kwartał."
+      en: "Yearly revenue up to PLN 60,000, up to PLN 300,000 and above, after the social contributions paid are taken off, when they were neither a cost nor a deduction from income (art. 81 ust. 2g). The base amounts change each year, when GUS announces the average wage of the fourth quarter."
+      uk: "Річна виручка до 60 000 zł, до 300 000 zł і вище, після відрахування сплачених соціальних внесків, якщо вони не були витратами чи відрахуванням від доходу (art. 81 ust. 2g). Суми бази змінюються щороку, коли GUS оголосить середню зарплату за четвертий квартал."
+      ru: "Годовая выручка до 60 000 zł, до 300 000 zł и выше, после вычета уплаченных социальных взносов, если они не были расходом или вычетом из дохода (art. 81 ust. 2g). Суммы базы меняются каждый год, когда GUS объявит среднюю зарплату за четвёртый квартал."
+  pit.karta.only_continued:
+    topic: pit
+    title:
+      pl: "Karta podatkowa: tylko dla tych, którzy mieli ją w 2021 r. i nie przerwali"
+      en: "Tax card (karta podatkowa): only for those who had it in 2021 and never left it"
+      uk: "Податкова картка: лише для тих, хто мав її у 2021 році й не переривав"
+      ru: "Налоговая карта: только для тех, у кого она была в 2021 году без перерыва"
+    note:
+      pl: "Nowa firma nie może jej wybrać, a po rezygnacji nie ma powrotu."
+      en: "A new business cannot choose it, and after giving it up there is no way back."
+      uk: "Нова фірма не може її вибрати, а після відмови вороття немає."
+      ru: "Новая фирма не может её выбрать, а после отказа вернуться нельзя."
+  pit.karta.leave_by:
+    topic: pit
+    title:
+      pl: "Do kiedy zrezygnować z karty podatkowej na dany rok"
+      en: "The day by which the tax card is given up for a year"
+      uk: "До якого дня відмовитися від податкової картки на цей рік"
+      ru: "До какого дня отказаться от налоговой карты на этот год"
+    note:
+      pl: "Kto do tego dnia nic nie zgłosi, zostaje przy karcie na cały rok."
+      en: "Whoever reports nothing by that day stays with the tax card for the year."
+      uk: "Хто до цього дня нічого не заявить, залишається на картці на весь рік."
+      ru: "Кто до этого дня ничего не заявит, остаётся на карте на весь год."
+
+  # ZUS of a new business: the start relief, the preferential base, Mały ZUS Plus, the codes
+  sus.start_relief.months:
+    topic: zus
+    title:
+      pl: "Ulga na start: jak długo nowa firma nie płaci składek społecznych"
+      en: "Start relief (ulga na start): how long a new business pays no social contributions"
+      uk: "Ulga na start: як довго нова фірма не платить соціальних внесків"
+      ru: "Ulga na start: как долго новая фирма не платит социальных взносов"
+    note:
+      pl: "Składkę zdrowotną płaci się także w tym czasie. Ustawa liczy okres od dnia podjęcia działalności. Rządowy portal dla przedsiębiorców (https://www.biznes.gov.pl/pl/portal/00285) pisze: „jeżeli rozpoczynasz działalność w trakcie miesiąca, nie wliczasz tego miesiąca do 6 miesięcy”."
+      en: "The health contribution is paid in this time too. The act counts the period from the day the business starts. The government portal for businesses (https://www.biznes.gov.pl/pl/portal/00285) writes: if you start the business during a month, you do not count that month in the 6 months."
+      uk: "Медичний внесок сплачують і в цей час. Закон рахує період від дня початку діяльності. Державний портал для підприємців (https://www.biznes.gov.pl/pl/portal/00285) пише: якщо починаєш діяльність протягом місяця, не враховуєш цей місяць у 6 місяців."
+      ru: "Медицинский взнос платят и в это время. Закон считает период со дня начала деятельности. Государственный портал для предпринимателей (https://www.biznes.gov.pl/pl/portal/00285) пишет: если начинаешь деятельность в течение месяца, не считаешь этот месяц в 6 месяцев."
+  sus.start_relief.break_months:
+    topic: zus
+    title:
+      pl: "Ulga na start przy kolejnej firmie: przerwa od zawieszenia lub końca poprzedniej"
+      en: "Start relief for a later business: the break since the last one closed or paused"
+      uk: "Ulga na start для наступної фірми: перерва від закриття чи призупинення попередньої"
+      ru: "Ulga na start для следующей фирмы: перерыв с закрытия или приостановки прежней"
+    note:
+      pl: "Przy pierwszej firmie w życiu tego warunku nie ma."
+      en: "For the first business in life there is no such condition."
+      uk: "Для першої фірми в житті цієї умови немає."
+      ru: "Для первой фирмы в жизни этого условия нет."
+  sus.start_relief.not_for_former_employer:
+    topic: zus
+    title:
+      pl: "Ulga na start nie przysługuje przy tej samej pracy dla byłego pracodawcy"
+      en: "No start relief when the business does the same work for a former employer"
+      uk: "Ulga na start не діє, коли фірма робить ту саму роботу для колишнього роботодавця"
+      ru: "Ulga na start не действует, когда фирма делает ту же работу для бывшего работодателя"
+    note:
+      pl: "Liczy się praca na etacie w tym samym albo poprzednim roku kalendarzowym. Ulgi nie mają też rolnicy, którzy przy firmie zostają w KRUS."
+      en: "What counts is employment in the same or the previous calendar year. Farmers who stay in KRUS while running a business have no relief either."
+      uk: "Враховується робота за трудовим договором у тому самому або попередньому календарному році. Пільги немає і у фермерів, які з фірмою залишаються в KRUS."
+      ru: "Учитывается работа по трудовому договору в том же или предыдущем календарном году. Льготы нет и у фермеров, которые с фирмой остаются в KRUS."
+  sus.start_relief.give_up:
+    topic: zus
+    title:
+      pl: "Z ulgi na start można zrezygnować, zgłaszając się do ubezpieczeń społecznych"
+      en: "The start relief can be given up by registering for social insurance"
+      uk: "Від ulga na start можна відмовитися, зареєструвавшись на соціальне страхування"
+      ru: "От ulga na start можно отказаться, зарегистрировавшись на социальное страхование"
+    note:
+      pl: "Od tego dnia biegnie okres preferencyjnych składek: sus.preferential.months. Ubezpieczenie zaczyna się najwcześniej w dniu zgłoszenia."
+      en: "The period of preferential contributions runs from that day: sus.preferential.months. The insurance starts on the day of registration at the earliest."
+      uk: "Від цього дня йде період пільгових внесків: sus.preferential.months. Страхування починається щонайраніше в день реєстрації."
+      ru: "С этого дня идёт период льготных взносов: sus.preferential.months. Страхование начинается не раньше дня регистрации."
+  sus.preferential.months:
+    topic: zus
+    title:
+      pl: "Jak długo płaci się preferencyjny ZUS (składki od obniżonej podstawy)"
+      en: "How long the preferential ZUS (contributions on a lower base) lasts"
+      uk: "Як довго діє пільговий ZUS (внески від зниженої бази)"
+      ru: "Как долго действует льготный ZUS (взносы с пониженной базы)"
+    note:
+      pl: "Miesiące kalendarzowe. Kwoty: zus.monthly.preferential_social. Po uldze na start okres biegnie dopiero po niej: sus.preferential.after_start_relief."
+      en: "Calendar months. The amounts: zus.monthly.preferential_social. With the start relief the period begins only after it: sus.preferential.after_start_relief."
+      uk: "Календарні місяці. Суми: zus.monthly.preferential_social. Після ulga na start період починається лише після неї: sus.preferential.after_start_relief."
+      ru: "Календарные месяцы. Суммы: zus.monthly.preferential_social. После ulga na start период начинается только после неё: sus.preferential.after_start_relief."
+  sus.preferential.after_start_relief:
+    topic: zus
+    title:
+      pl: "Po uldze na start zaczyna się pełny okres preferencyjnego ZUS"
+      en: "After the start relief the whole period of the preferential ZUS begins"
+      uk: "Після ulga na start починається повний період пільгового ZUS"
+      ru: "После ulga na start начинается полный период льготного ZUS"
+    note:
+      pl: "Trzeba się zgłosić do ubezpieczeń społecznych z nowym kodem: sus.code.preferential, w terminie sus.registration_days."
+      en: "The person has to register for social insurance with a new code: sus.code.preferential, within sus.registration_days."
+      uk: "Потрібно подати заяву на соціальне страхування з новим кодом: sus.code.preferential, у строк sus.registration_days."
+      ru: "Нужно подать заявление на социальное страхование с новым кодом: sus.code.preferential, в срок sus.registration_days."
+  sus.preferential.break_months:
+    topic: zus
+    title:
+      pl: "Preferencyjny ZUS: ile miesięcy przed startem nie można było prowadzić firmy"
+      en: "Preferential ZUS: months before the start in which no other business was run"
+      uk: "Пільговий ZUS: скільки місяців до старту не можна було вести фірму"
+      ru: "Льготный ZUS: сколько месяцев до старта нельзя было вести фирму"
+    note:
+      pl: "Liczy się każda pozarolnicza działalność, także udział w spółce cywilnej, jawnej czy jednoosobowa spółka z o.o. (art. 8 ust. 6)."
+      en: "Any non-farming business activity counts, also a partner's share in a civil or general partnership or a one-person limited company (art. 8 ust. 6)."
+      uk: "Рахується будь-яка несільськогосподарська діяльність, також участь у цивільному чи повному товаристві або одноособова sp. z o.o. (art. 8 ust. 6)."
+      ru: "Считается любая несельскохозяйственная деятельность, также участие в гражданском или полном товариществе или единоличная sp. z o.o. (art. 8 ust. 6)."
+  sus.preferential.not_for_former_employer:
+    topic: zus
+    title:
+      pl: "Preferencyjny ZUS nie przysługuje przy tej samej pracy dla byłego pracodawcy"
+      en: "No preferential ZUS when the business does the same work for a former employer"
+      uk: "Пільговий ZUS не діє, коли фірма робить ту саму роботу для колишнього роботодавця"
+      ru: "Льготный ZUS не действует, когда фирма делает ту же работу для бывшего работодателя"
+    note:
+      pl: "Liczy się praca na etacie w roku rozpoczęcia działalności albo w roku poprzednim."
+      en: "What counts is employment in the calendar year in which the business starts or the year before."
+      uk: "Враховується робота за трудовим договором у році початку діяльності або в попередньому."
+      ru: "Учитывается работа по трудовому договору в год начала деятельности или в предыдущий."
+  sus.mzp.not_while_preferential:
+    topic: zus
+    title:
+      pl: "Mały ZUS Plus dopiero po okresie preferencyjnego ZUS, nie zamiast niego"
+      en: "Mały ZUS Plus only after the period of the preferential ZUS, not instead of it"
+      uk: "Mały ZUS Plus лише після періоду пільгового ZUS, а не замість нього"
+      ru: "Mały ZUS Plus только после периода льготного ZUS, а не вместо него"
+  sus.mzp.not_for:
+    topic: zus
+    title:
+      pl: "Kto nie może korzystać z Małego ZUS Plus mimo niskiego przychodu"
+      en: "Who cannot use Mały ZUS Plus in spite of a low revenue"
+      uk: "Хто не може користуватися Mały ZUS Plus, попри низьку виручку"
+      ru: "Кто не может пользоваться Mały ZUS Plus, несмотря на низкую выручку"
+    note:
+      pl: "Kto w poprzednim roku prowadził też działalność z art. 8 ust. 6 pkt 2–5: jako twórca lub artysta, w wolnym zawodzie, jako wspólnik wymienionej tam spółki albo prowadząc szkołę; kto robi dla byłego pracodawcy to samo co na etacie w tym lub poprzednim roku; kto był na karcie podatkowej ze zwolnieniem z VAT. Także: sus.mzp.min_days_previous_year."
+      en: "Whoever in the previous year also ran an activity of art. 8 ust. 6 pkt 2–5: as an author or artist, in a liberal profession (wolny zawód), as a partner in a company named there or by running a school; whoever does for a former employer the work of a job held in this or the previous year; whoever had the tax card with the VAT exemption. Also: sus.mzp.min_days_previous_year."
+      uk: "Хто торік вів також діяльність з art. 8 ust. 6 pkt 2–5: як автор чи артист, за вільною професією (wolny zawód), як учасник названого там товариства або утримував школу; хто робить для колишнього роботодавця те саме, що за трудовим договором у цьому чи попередньому році; хто мав податкову картку зі звільненням від VAT. Також: sus.mzp.min_days_previous_year."
+      ru: "Кто в прошлом году вёл также деятельность из art. 8 ust. 6 pkt 2–5: как автор или артист, по свободной профессии (wolny zawód), как участник названного там товарищества или содержал школу; кто делает для бывшего работодателя то же, что по трудовому договору в этом или прошлом году; у кого была налоговая карта с освобождением от VAT. Также: sus.mzp.min_days_previous_year."
+  sus.mzp.give_up:
+    topic: zus
+    title:
+      pl: "Rezygnacja z Małego ZUS Plus działa do końca roku kalendarzowego"
+      en: "Giving up Mały ZUS Plus holds until the end of the calendar year"
+      uk: "Відмова від Mały ZUS Plus діє до кінця календарного року"
+      ru: "Отказ от Mały ZUS Plus действует до конца календарного года"
+  sus.code.start_relief:
+    topic: zus
+    title:
+      pl: "Kod tytułu ubezpieczenia ZUS przy uldze na start"
+      en: "ZUS insurance code during the start relief"
+      uk: "Код страхування ZUS під час ulga na start"
+      ru: "Код страхования ZUS во время ulga na start"
+    note:
+      pl: "Zgłoszenie tylko do ubezpieczenia zdrowotnego. Dwie dalsze cyfry kodu oznaczają prawo do emerytury lub renty i stopień niepełnosprawności."
+      en: "Registration for the health insurance only. The two further digits of the code tell about a right to a pension and the degree of disability."
+      uk: "Заява лише на медичне страхування. Дві наступні цифри коду означають право на пенсію та ступінь інвалідності."
+      ru: "Заявление только на медицинское страхование. Две следующие цифры кода означают право на пенсию и степень инвалидности."
+  sus.code.preferential:
+    topic: zus
+    title:
+      pl: "Kod tytułu ubezpieczenia ZUS przy preferencyjnych składkach"
+      en: "ZUS insurance code with preferential contributions"
+      uk: "Код страхування ZUS при пільгових внесках"
+      ru: "Код страхования ZUS при льготных взносах"
+    note:
+      pl: "Osoba z prawem do renty z tytułu niezdolności do pracy ma kod 05 72."
+      en: "A person with a right to a disability pension has the code 05 72."
+      uk: "Особа з правом на пенсію через непрацездатність має код 05 72."
+      ru: "У человека с правом на пенсию по нетрудоспособности код 05 72."
+  sus.code.mzp:
+    topic: zus
+    title:
+      pl: "Kod tytułu ubezpieczenia ZUS przy Małym ZUS Plus"
+      en: "ZUS insurance code with Mały ZUS Plus"
+      uk: "Код страхування ZUS при Mały ZUS Plus"
+      ru: "Код страхования ZUS при Mały ZUS Plus"
+    note:
+      pl: "Osoba z prawem do renty z tytułu niezdolności do pracy ma kod 05 92."
+      en: "A person with a right to a disability pension has the code 05 92."
+      uk: "Особа з правом на пенсію через непрацездатність має код 05 92."
+      ru: "У человека с правом на пенсию по нетрудоспособности код 05 92."
+  sus.code.full:
+    topic: zus
+    title:
+      pl: "Kod tytułu ubezpieczenia ZUS przy pełnych składkach"
+      en: "ZUS insurance code with full contributions"
+      uk: "Код страхування ZUS при повних внесках"
+      ru: "Код страхования ZUS при полных взносах"
+    note:
+      pl: "Osoba z prawem do renty z tytułu niezdolności do pracy ma kod 05 12."
+      en: "A person with a right to a disability pension has the code 05 12."
+      uk: "Особа з правом на пенсію через непрацездатність має код 05 12."
+      ru: "У человека с правом на пенсию по нетрудоспособности код 05 12."
+  sus.registration_days:
+    topic: zus
+    title:
+      pl: "Czas na zgłoszenie do ubezpieczeń społecznych w ZUS od powstania obowiązku"
+      en: "Time to register for social insurance in ZUS from the day the duty begins"
+      uk: "Строк заяви на соціальне страхування в ZUS від дня, коли виник обов'язок"
+      ru: "Срок заявления на социальное страхование в ZUS со дня, когда возникла обязанность"
+    note:
+      pl: "Tak jest na przykład po końcu ulgi na start. Przejście na Mały ZUS Plus w styczniu ma własny termin: sus.mzp.registration_in_january."
+      en: "This is so, for example, after the start relief ends. Moving to Mały ZUS Plus in January has its own deadline: sus.mzp.registration_in_january."
+      uk: "Так, наприклад, після кінця ulga na start. Перехід на Mały ZUS Plus у січні має власний строк: sus.mzp.registration_in_january."
+      ru: "Так, например, после конца ulga na start. Переход на Mały ZUS Plus в январе имеет свой срок: sus.mzp.registration_in_january."
+
+  # Several insurances at once
+  sus.several.job_at_minimum:
+    topic: zus
+    title:
+      pl: "Etat z płacą co najmniej minimalną i firma: składki społeczne tylko z etatu"
+      en: "Employment contract at the minimum wage or more plus a JDG: social ZUS from the job only"
+      uk: "Трудовий договір (etat) від мінімальної зарплати і фірма: соцвнески лише з договору"
+      ru: "Трудовой договор (etat) от минимальной зарплаты и фирма: соцвзносы только с договора"
+    note:
+      pl: "Z firmy składki społeczne są wtedy dobrowolne, a zdrowotna obowiązkowa: zdr.several.each_title. Kwota: minimum_wage. Liczy się podstawa składek z etatu w przeliczeniu na miesiąc, nie wymiar etatu."
+      en: "Social contributions from the business are then voluntary, the health one is compulsory: zdr.several.each_title. The amount: minimum_wage. What counts is the contribution base of the employment contract per month, not the hours."
+      uk: "Соціальні внески з фірми тоді добровільні, а медичний обов'язковий: zdr.several.each_title. Сума: minimum_wage. Враховується база внесків з трудового договору за місяць, а не частка ставки."
+      ru: "Социальные взносы с фирмы тогда добровольны, а медицинский обязателен: zdr.several.each_title. Сумма: minimum_wage. Учитывается база взносов с трудового договора за месяц, а не доля ставки."
+  sus.several.job_below_minimum:
+    topic: zus
+    title:
+      pl: "Etat z płacą poniżej minimalnej i firma: składki społeczne z obu"
+      en: "Employment contract below the minimum wage plus a JDG: social contributions from both"
+      uk: "Трудовий договір (etat) нижче мінімальної зарплати і фірма: соціальні внески з обох"
+      ru: "Трудовой договор (etat) ниже минимальной зарплаты и фирма: социальные взносы с обоих"
+    note:
+      pl: "Zwykle dotyczy części etatu. Z firmy obowiązkowe są emerytalna, rentowe i wypadkowa, od podstawy właściwej dla rodzaju ZUS; w czasie ulgi na start ich nie ma."
+      en: "Usually a part-time job. From the business the pension, disability and accident contributions are compulsory, on the base of the person's kind of ZUS; there are none during the start relief."
+      uk: "Зазвичай це неповна ставка. З фірми обов'язкові внески: пенсійний, на випадок інвалідності (rentowa) і від нещасних випадків (wypadkowa), від бази відповідного виду ZUS; під час ulga na start їх немає."
+      ru: "Обычно это неполная ставка. С фирмы обязательны взносы: пенсионный, на случай инвалидности (rentowa) и от несчастных случаев (wypadkowa), с базы своего вида ZUS; во время ulga na start их нет."
+  sus.several.contract:
+    topic: zus
+    title:
+      pl: "Umowa zlecenia i firma na pełnym ZUS: z czego płaci się składki społeczne"
+      en: "Contract of mandate (zlecenie) and a JDG on full ZUS: which one pays social insurance"
+      uk: "Umowa zlecenia і фірма на повному ZUS: з чого платять соціальні внески"
+      ru: "Umowa zlecenia и фирма на полном ZUS: с чего платят социальные взносы"
+    note:
+      pl: "Podstawa ze zlecenia niższa od pełnej podstawy firmy (zus.monthly.full_base): obowiązkowo z firmy, ze zlecenia dobrowolnie. Co najmniej równa: z tytułu, który powstał najwcześniej, ale osoba może wybrać drugi. Zlecenie dla własnego pracodawcy traktuje się jak etat."
+      en: "Base of the contract below the full base of the business (zus.monthly.full_base): compulsory from the business, voluntary from the contract. Equal or higher: from the title that began first, but the person may choose the other. A contract with one's own employer is treated like an employment contract."
+      uk: "База за договором нижча за повну базу фірми (zus.monthly.full_base): обов'язково з фірми, з договору добровільно. Рівна або вища: з того, що виникло раніше, але особа може вибрати інше. Договір зі своїм роботодавцем вважають роботою за трудовим договором."
+      ru: "База по договору ниже полной базы фирмы (zus.monthly.full_base): обязательно с фирмы, с договора добровольно. Равна или выше: с того, что возникло раньше, но человек может выбрать другое. Договор со своим работодателем считают работой по трудовому договору."
+  sus.several.contract_reduced_zus:
+    topic: zus
+    title:
+      pl: "Zlecenie i firma na preferencyjnym ZUS lub Małym ZUS Plus: składki z obu"
+      en: "Contract of mandate and a JDG on preferential ZUS or Mały ZUS Plus: from both"
+      uk: "Umowa zlecenia і фірма на пільговому ZUS чи Mały ZUS Plus: внески з обох"
+      ru: "Umowa zlecenia и фирма на льготном ZUS или Mały ZUS Plus: взносы с обоих"
+    note:
+      pl: "Wyjątek: gdy podstawa składek osiąga w miesiącu płacę minimalną (minimum_wage), drugi tytuł nie jest już obowiązkowy."
+      en: "Exception: when the contribution base reaches the minimum wage (minimum_wage) in the month, the second title is no longer compulsory."
+      uk: "Виняток: коли база внесків за місяць досягає мінімальної зарплати (minimum_wage), друге страхування вже не обов'язкове."
+      ru: "Исключение: когда база взносов за месяц достигает минимальной зарплаты (minimum_wage), второе страхование уже не обязательно."
+  sus.several.two_businesses:
+    topic: zus
+    title:
+      pl: "Kilka rodzajów działalności: składki społeczne z jednego, wybranego"
+      en: "Several kinds of business: social contributions from one, chosen by the person"
+      uk: "Кілька видів діяльності: соціальні внески з одного, на вибір"
+      ru: "Несколько видов деятельности: социальные взносы с одного, на выбор"
+    note:
+      pl: "Na przykład JDG i udział w spółce. Zdrowotna ma własne zasady: zdr.several.two_businesses."
+      en: "For example a JDG and a share in a partnership. The health contribution has rules of its own: zdr.several.two_businesses."
+      uk: "Наприклад, JDG і участь у товаристві. Медичний внесок має власні правила: zdr.several.two_businesses."
+      ru: "Например, JDG и участие в товариществе. У медицинского взноса свои правила: zdr.several.two_businesses."
+  sus.several.old_age_pension:
+    topic: zus
+    title:
+      pl: "Emeryt z firmą: składki emerytalne i rentowe są dobrowolne"
+      en: "Retired person with a JDG: pension and disability contributions are voluntary"
+      uk: "Пенсіонер із фірмою: внески пенсійний і на випадок інвалідності (rentowa) добровільні"
+      ru: "Пенсионер с фирмой: взносы пенсионный и на случай инвалидности (rentowa) добровольны"
+    note:
+      pl: "Tak samo przy rencie rodzinnej. Składka zdrowotna pozostaje, z wyjątkiem małych emerytur: zdr.several.free_small_pension. Renta z tytułu niezdolności do pracy: sus.several.disability_pension."
+      en: "The same with a survivor's pension. The health contribution remains, except for small pensions: zdr.several.free_small_pension. A disability pension: sus.several.disability_pension."
+      uk: "Так само при пенсії у зв'язку з втратою годувальника. Медичний внесок залишається, крім малих пенсій: zdr.several.free_small_pension. Пенсія через непрацездатність: sus.several.disability_pension."
+      ru: "Так же при пенсии по потере кормильца. Медицинский взнос остаётся, кроме малых пенсий: zdr.several.free_small_pension. Пенсия по нетрудоспособности: sus.several.disability_pension."
+  sus.several.disability_pension:
+    topic: zus
+    title:
+      pl: "Rencista (niezdolność do pracy) z firmą: składki społeczne obowiązkowe"
+      en: "Disability pensioner with a JDG: social contributions are compulsory"
+      uk: "Отримувач пенсії через непрацездатність (rencista) із фірмою: соцвнески обов'язкові"
+      ru: "Получатель пенсии по нетрудоспособности (rencista) с фирмой: соцвзносы обязательны"
+    note:
+      pl: "Do dnia, w którym powstanie prawo do emerytury. Obok etatu z płacą co najmniej minimalną obowiązuje zasada z sus.several.job_at_minimum."
+      en: "Until the right to an old-age pension is established. Next to an employment contract paid at least the minimum wage the rule of sus.several.job_at_minimum applies."
+      uk: "До дня, коли буде встановлено право на пенсію за віком. Поряд із трудовим договором (etat) на зарплату не нижче мінімальної діє правило sus.several.job_at_minimum."
+      ru: "До дня, когда установлено право на пенсию по возрасту. Рядом с трудовым договором (etat) на зарплату не ниже минимальной действует правило sus.several.job_at_minimum."
+  sus.several.student:
+    topic: zus
+    title:
+      pl: "Zwolnienie studenta z ZUS dotyczy zlecenia, a nie własnej firmy"
+      en: "The student's exemption from ZUS covers a contract of mandate, not an own business"
+      uk: "Звільнення студента від ZUS стосується umowa zlecenia, а не власної фірми"
+      ru: "Освобождение студента от ZUS касается umowa zlecenia, а не своей фирмы"
+    note:
+      pl: "Student z firmą płaci ZUS jak każdy przedsiębiorca, także zdrowotną; może korzystać z ulgi na start i z preferencyjnego ZUS."
+      en: "A student with a business pays ZUS like any other entrepreneur, the health contribution too, and may use the start relief and the preferential ZUS."
+      uk: "Студент із фірмою платить ZUS, як кожен підприємець, також медичний внесок; може користуватися ulga na start і пільговим ZUS."
+      ru: "Студент с фирмой платит ZUS, как любой предприниматель, также медицинский взнос; может пользоваться ulga na start и льготным ZUS."
+  sus.several.maternity:
+    topic: zus
+    title:
+      pl: "Zasiłek macierzyński i firma: składki społeczne z firmy są dobrowolne"
+      en: "Maternity benefit and a JDG: social contributions from the business are voluntary"
+      uk: "Допомога по материнству і фірма: соціальні внески з фірми добровільні"
+      ru: "Пособие по материнству и фирма: социальные взносы с фирмы добровольные"
+  sus.several.sickness_voluntary:
+    topic: zus
+    title:
+      pl: "Ubezpieczenie chorobowe z firmy: dobrowolne i tylko przy obowiązkowych społecznych"
+      en: "Sickness insurance from the business: voluntary, only with compulsory social insurance"
+      uk: "Страхування на випадок хвороби з фірми: добровільне, лише з обов'язковим соціальним"
+      ru: "Страхование на случай болезни с фирмы: добровольное, только при обязательном социальном"
+    note:
+      pl: "Kto płaci składki społeczne z firmy dobrowolnie albo wcale, bo ma etat, emeryturę lub ulgę na start, nie ma z niej chorobowego."
+      en: "Whoever pays social contributions from the business voluntarily or not at all, because of an employment contract, a pension or the start relief, has no sickness insurance from it."
+      uk: "Хто платить соціальні внески з фірми добровільно або зовсім не платить бо має трудовий договір, пенсію чи ulga na start, той не застрахований через фірму на випадок хвороби."
+      ru: "Кто платит социальные взносы с фирмы добровольно или совсем не платит потому что у него трудовой договор, пенсия или ulga na start, тот не застрахован через фирму на случай болезни."
+  zdr.several.each_title:
+    topic: zus
+    title:
+      pl: "Składka zdrowotna: z każdego tytułu osobno, także z firmy obok etatu"
+      en: "Health contribution: from each title separately, also from a JDG next to employment"
+      uk: "Медичний внесок: з кожного джерела окремо, також із фірми поряд із трудовим договором"
+      ru: "Медицинский взнос: с каждого источника отдельно, также с фирмы рядом с трудовым договором"
+    note:
+      pl: "Wyjątki: zdr.several.free_small_pension, zdr.several.free_disability, zdr.several.free_minimum_wage_job oraz mały zasiłek macierzyński (art. 82 ust. 9a)."
+      en: "Exceptions: zdr.several.free_small_pension, zdr.several.free_disability, zdr.several.free_minimum_wage_job and a small maternity benefit (art. 82 ust. 9a)."
+      uk: "Винятки: zdr.several.free_small_pension, zdr.several.free_disability, zdr.several.free_minimum_wage_job і мала допомога по материнству (art. 82 ust. 9a)."
+      ru: "Исключения: zdr.several.free_small_pension, zdr.several.free_disability, zdr.several.free_minimum_wage_job и малое пособие по материнству (art. 82 ust. 9a)."
+  zdr.several.two_businesses:
+    topic: zus
+    title:
+      pl: "Kilka działalności na skali lub liniowym: jedna składka zdrowotna od sumy dochodów"
+      en: "Several businesses on scale or flat tax: one health contribution on the total income"
+      uk: "Кілька фірм на шкалі чи лінійному: один медичний внесок від суми доходів"
+      ru: "Несколько фирм на шкале или линейном: один медицинский взнос с суммы доходов"
+    note:
+      pl: "Na ryczałcie sumuje się przychody przy ustalaniu progu: zdr.ryczalt.base_by_revenue. Za jednoosobową spółkę z o.o. i za spółkę komandytową płaci się osobno (art. 82 ust. 3–5)."
+      en: "On ryczałt the revenues are added up to find the bracket: zdr.ryczalt.base_by_revenue. For a one-person sp. z o.o. and for a limited partnership you pay a separate contribution (art. 82 ust. 3–5)."
+      uk: "На ryczałt виручку додають, щоб визначити діапазон: zdr.ryczalt.base_by_revenue. За одноособову sp. z o.o. і командитне товариство платять окремо (art. 82 ust. 3–5)."
+      ru: "На ryczałt выручку складывают, чтобы определить диапазон: zdr.ryczalt.base_by_revenue. За единоличную sp. z o.o. и командитное товарищество платят отдельно (art. 82 ust. 3–5)."
+  zdr.several.free_small_pension:
+    topic: zus
+    title:
+      pl: "Emeryt lub rencista z małą firmą: kiedy nie płaci składki zdrowotnej z firmy"
+      en: "Pensioner with a small JDG: when no health contribution is paid from the business"
+      uk: "Пенсіонер із малою фірмою: коли не платить медичного внеску з фірми"
+      ru: "Пенсионер с маленькой фирмой: когда не платит медицинский взнос с фирмы"
+    note:
+      pl: "Dwa warunki naraz: świadczenie nie wyższe niż płaca minimalna oraz przychód z firmy do 50% najniższej emerytury miesięcznie (albo karta podatkowa)."
+      en: "Two conditions together: the pension not above the minimum wage, and monthly revenue of the business up to 50% of the lowest pension (or the tax card)."
+      uk: "Дві умови разом: пенсія не вища за мінімальну зарплату і виручка фірми за місяць до 50% найнижчої пенсії (або податкова картка)."
+      ru: "Два условия сразу: пенсия не выше минимальной зарплаты и выручка фирмы за месяц до 50% самой низкой пенсии (или налоговая карта)."
+  zdr.several.free_disability:
+    topic: zus
+    title:
+      pl: "Niepełnosprawność umiarkowana lub znaczna: kiedy nie ma składki zdrowotnej z firmy"
+      en: "Moderate or severe disability: when a JDG pays no health contribution"
+      uk: "Помірна чи значна інвалідність: коли немає медичного внеску з фірми"
+      ru: "Умеренная или значительная инвалидность: когда нет медицинского взноса с фирмы"
+    note:
+      pl: "Przychód z firmy do 50% najniższej emerytury miesięcznie albo karta podatkowa. Na skali, gdy firma jest jedynym tytułem, składkę ogranicza się do podatku (art. 82 ust. 10)."
+      en: "Monthly revenue of the business up to 50% of the lowest pension, or the tax card. On the tax scale, when the business is the only title, the contribution is capped at the tax (art. 82 ust. 10)."
+      uk: "Виручка фірми до 50% найнижчої пенсії на місяць або податкова картка. На шкалі, коли фірма єдина підстава, внесок обмежують сумою податку (art. 82 ust. 10)."
+      ru: "Выручка фирмы до 50% самой низкой пенсии в месяц или налоговая карта. На шкале, когда фирма единственное основание, взнос ограничен суммой налога (art. 82 ust. 10)."
+  zdr.several.free_minimum_wage_job:
+    topic: zus
+    title:
+      pl: "Etat za płacę minimalną i mała firma na ryczałcie: bez składki zdrowotnej z firmy"
+      en: "Employment at the minimum wage and a small JDG on ryczałt: no health ZUS from the JDG"
+      uk: "Трудовий договір на мінімальну зарплату і мала фірма на ryczałt: без медвнеску з фірми"
+      ru: "Трудовой договор на минимальную зарплату и малая фирма на ryczałt: без медвзноса с фирмы"
+    note:
+      pl: "Trzy warunki naraz: podstawa składek z etatu nie wyższa niż płaca minimalna z 1 stycznia, przychód z firmy do 50% tej płacy, ryczałt jako forma opodatkowania."
+      en: "Three conditions together: the contribution base of the employment contract (etat) not above the minimum wage of 1 January, revenue of the business up to 50% of that wage, ryczałt as the form of taxation."
+      uk: "Три умови разом: база внесків з трудового договору (etat) не вища за мінімальну зарплату на 1 січня, виручка фірми до 50% цієї зарплати, форма оподаткування ryczałt."
+      ru: "Три условия сразу: база взносов с трудового договора (etat) не выше минимальной зарплаты на 1 января, выручка фирмы до 50% этой зарплаты, форма налогообложения ryczałt."
+
+  # The cash register
+  vat.cash_register.duty:
+    topic: vat-jpk
+    title:
+      pl: "Kasa fiskalna: obowiązek przy sprzedaży osobom prywatnym i rolnikom ryczałtowym"
+      en: "Cash register: a duty when selling to private persons and VAT flat-rate farmers"
+      uk: "Каса обов'язкова: продаж приватним особам і фермерам без VAT (rolnik ryczałtowy)"
+      ru: "Касса обязательна: продажа частным лицам и фермерам без VAT (rolnik ryczałtowy)"
+    note:
+      pl: "Dotyczy także firm zwolnionych z VAT. Sprzedaż tylko firmom nie wymaga kasy. Zwolnienia: vat.cash_register.exempt_up_to, vat.cash_register.paid_by_bank."
+      en: "It also covers businesses exempt from VAT. Selling to businesses only needs no cash register. Exemptions: vat.cash_register.exempt_up_to, vat.cash_register.paid_by_bank."
+      uk: "Стосується і фірм, звільнених від VAT. Продаж лише фірмам каси не потребує. Звільнення: vat.cash_register.exempt_up_to, vat.cash_register.paid_by_bank."
+      ru: "Касается и фирм, освобождённых от VAT. Продажа только фирмам кассы не требует. Освобождения: vat.cash_register.exempt_up_to, vat.cash_register.paid_by_bank."
+  vat.cash_register.exempt_up_to:
+    topic: vat-jpk
+    title:
+      pl: "Bez kasy fiskalnej: sprzedaż osobom prywatnym w poprzednim roku do tej kwoty"
+      en: "No cash register needed: sales to private persons last year up to this amount"
+      uk: "Без каси: продаж приватним особам за попередній рік до цієї суми"
+      ru: "Без кассы: продажа частным лицам за прошлый год до этой суммы"
+    note:
+      pl: "Liczy się tylko sprzedaż osobom prywatnym i rolnikom ryczałtowym, bez VAT. Kto zaczyna w ciągu roku, liczy kwotę proporcjonalnie do okresu sprzedaży. Nie dla sprzedaży z vat.cash_register.first_sale_goods i vat.cash_register.first_sale_services."
+      en: "Only sales to private persons and VAT flat-rate farmers count, without VAT. Whoever starts during the year counts the amount in proportion to the time of selling. Not for the sales in vat.cash_register.first_sale_goods and vat.cash_register.first_sale_services."
+      uk: "Рахується лише продаж приватним особам і фермерам, звільненим від VAT (rolnik ryczałtowy); сума без податку. Хто починає протягом року, рахує суму пропорційно до часу продажу. Не для продажу з vat.cash_register.first_sale_goods і vat.cash_register.first_sale_services."
+      ru: "Считается только продажа частным лицам и фермерам, освобождённым от VAT (rolnik ryczałtowy); сумма без налога. Кто начинает в течение года, считает сумму пропорционально времени продажи. Не для продажи из vat.cash_register.first_sale_goods и vat.cash_register.first_sale_services."
+  vat.cash_register.months_after_crossing:
+    topic: vat-jpk
+    title:
+      pl: "Kasa po przekroczeniu kwoty: pełne miesiące na jej uruchomienie"
+      en: "Cash register after crossing the amount: full months to start using it"
+      uk: "Каса після перевищення суми: повні місяці на її запуск"
+      ru: "Касса после превышения суммы: полные месяцы на её запуск"
+    note:
+      pl: "Miesiące liczy się po miesiącu przekroczenia. Przykład: przekroczenie w marcu, kasa od 1 czerwca."
+      en: "The months are counted after the month of crossing. Example: crossed in March, the cash register from 1 June."
+      uk: "Місяці рахують після місяця перевищення. Приклад: перевищення в березні, каса з 1 червня."
+      ru: "Месяцы считают после месяца превышения. Пример: превышение в марте, касса с 1 июня."
+  vat.cash_register.lost_at_once:
+    topic: vat-jpk
+    title:
+      pl: "Jedna sprzedaż z listy bez zwolnienia odbiera zwolnienie z kasy od razu"
+      en: "One sale from the list without exemption ends the exemption from the till at once"
+      uk: "Один продаж зі списку без звільнення одразу скасовує звільнення від каси"
+      ru: "Одна продажа из списка без освобождения сразу отменяет освобождение от кассы"
+    note:
+      pl: "Lista: vat.cash_register.first_sale_goods i vat.cash_register.first_sale_services. Kasa jest wtedy potrzebna przed taką sprzedażą."
+      en: "The list: vat.cash_register.first_sale_goods and vat.cash_register.first_sale_services. The cash register is then needed before such a sale."
+      uk: "Список: vat.cash_register.first_sale_goods і vat.cash_register.first_sale_services. Тоді каса потрібна до такого продажу."
+      ru: "Список: vat.cash_register.first_sale_goods и vat.cash_register.first_sale_services. Тогда касса нужна до такой продажи."
+  vat.cash_register.first_sale_goods:
+    topic: vat-jpk
+    title:
+      pl: "Towary, które wymagają kasy fiskalnej od pierwszej sprzedaży osobie prywatnej"
+      en: "Goods that need a cash register from the first sale to a private person"
+      uk: "Товари, для яких каса потрібна з першого продажу приватній особі"
+      ru: "Товары, для которых касса нужна с первой продажи частному лицу"
+    note:
+      pl: "Między innymi elektronika, telefony, komputery, sprzęt foto, części samochodowe, silniki, perfumy, alkohol, wyroby tytoniowe, paliwa, gaz płynny, węgiel, nośniki danych, towary z metali szlachetnych z załącznika nr 12 do ustawy o VAT (biżuteria, monety, złoto, srebro, złom). Pełna lista i nieliczne wyjątki: § 4."
+      en: "Among others electronics, phones, computers, photo equipment, car parts, engines, perfume, alcohol, tobacco, fuels, liquid gas, coal, data carriers, goods of precious metal from annex 12 to the VAT act (jewellery, coins, gold, silver, scrap). The full list and the few exceptions: § 4."
+      uk: "Зокрема електроніка, телефони, комп'ютери, фототехніка, автозапчастини, двигуни, парфуми, алкоголь, тютюн, пальне, скраплений газ, вугілля, носії даних, товари з дорогоцінних металів із додатка 12 до закону про VAT (прикраси, монети, золото, срібло, брухт). Повний список і кілька винятків: § 4."
+      ru: "В том числе электроника, телефоны, компьютеры, фототехника, автозапчасти, двигатели, духи, алкоголь, табак, топливо, сжиженный газ, уголь, носители данных, товары из драгоценных металлов из приложения 12 к закону о VAT (украшения, монеты, золото, серебро, лом). Полный список и немногие исключения: § 4."
+  vat.cash_register.first_sale_services:
+    topic: vat-jpk
+    title:
+      pl: "Usługi, które wymagają kasy fiskalnej od pierwszej sprzedaży osobie prywatnej"
+      en: "Services that need a cash register from the first sale to a private person"
+      uk: "Послуги, для яких каса потрібна з першого продажу приватній особі"
+      ru: "Услуги, для которых касса нужна с первой продажи частному лицу"
+    note:
+      pl: "Przewóz osób i taksówki, naprawa i przeglądy pojazdów, wymiana opon, myjnia, parking, lekarze i dentyści, prawnicy, doradcy podatkowi, lokale gastronomiczne i catering, fryzjer i kosmetyka, wstęp do cyrku, wesołego miasteczka, na dyskotekę. Lekarz, prawnik i doradca podatkowy pracujący wyłącznie zdalnie mogą skorzystać z vat.cash_register.paid_by_bank."
+      en: "Passenger transport and taxis, vehicle repair and inspection, tyre change, car wash, parking, doctors and dentists, lawyers, tax advisers, restaurants and catering, hairdressers and beauty services, entry to a circus, funfair or disco. A doctor, a lawyer and a tax adviser working only remotely may use vat.cash_register.paid_by_bank."
+      uk: "Перевезення людей і таксі, ремонт та огляд транспорту, заміна шин, мийка, парковка, лікарі й стоматологи, юристи, податкові радники, кафе, ресторани і кейтеринг, перукар і косметолог, вхід до цирку, парку розваг, на дискотеку. Лікар, юрист і податковий радник, які працюють лише дистанційно, можуть скористатися vat.cash_register.paid_by_bank."
+      ru: "Перевозка людей и такси, ремонт и осмотр транспорта, замена шин, мойка, парковка, врачи и стоматологи, юристы, налоговые советники, кафе, рестораны и кейтеринг, парикмахер и косметолог, вход в цирк, парк развлечений, на дискотеку. Врач, юрист и налоговый советник, которые работают только удалённо, могут воспользоваться vat.cash_register.paid_by_bank."
+  vat.cash_register.paid_by_bank:
+    topic: vat-jpk
+    title:
+      pl: "Bez kasy: usługa lub wysyłka towaru opłacona w całości przez bank lub pocztę"
+      en: "No cash register: a service or goods sent out, paid wholly through a bank or the post"
+      uk: "Без каси: послуга чи товар з доставкою, повністю оплачені через банк або пошту"
+      ru: "Без кассы: услуга или товар с доставкой, полностью оплаченные через банк или почту"
+    note:
+      pl: "Z ewidencji i dowodów zapłaty musi wynikać, za co jest zapłata, a przy wysyłce towaru pocztą lub kurierem także kto kupił, z adresem. Bez limitu kwoty. Nie dla towarów i usług z listy § 4, poza wyjątkami, które ona podaje."
+      en: "The records and the proofs of payment must show what was paid for, and for goods sent by post or courier also who bought them, with the address. No limit of amount. Not for the goods and services of the list in § 4, apart from the exceptions it gives."
+      uk: "З обліку й підтверджень оплати має бути видно, за що оплата, а для товару, надісланого поштою чи кур'єром, також хто купив, з адресою. Без обмеження суми. Не для товарів і послуг зі списку § 4, крім винятків, які він називає."
+      ru: "Из учёта и подтверждений оплаты должно быть видно, за что оплата, а для товара, отправленного почтой или курьером, также кто купил, с адресом. Без ограничения суммы. Не для товаров и услуг из списка § 4, кроме исключений, которые он называет."
+  vat.cash_register.no_return_after_duty:
+    topic: vat-jpk
+    title:
+      pl: "Kto miał obowiązek kasy w poprzednim roku, nie wraca do zwolnienia kwotowego"
+      en: "A cash register was a duty last year: no return to the exemption by amount"
+      uk: "Хто мав обов'язок каси торік, не повертається до звільнення за сумою"
+      ru: "Была обязанность кассы в прошлом году: возврата к освобождению по сумме нет"
+    note:
+      pl: "Dotyczy tylko zwolnienia vat.cash_register.exempt_up_to. Zwolnienia sprzedaży wymienionej w załączniku działają dalej, na przykład vat.cash_register.paid_by_bank."
+      en: "This is only about the exemption vat.cash_register.exempt_up_to. The exemptions of the sales named in the annex still work, for example vat.cash_register.paid_by_bank."
+      uk: "Стосується лише звільнення vat.cash_register.exempt_up_to. Звільнення продажів, названих у додатку, діють далі, наприклад vat.cash_register.paid_by_bank."
+      ru: "Касается только освобождения vat.cash_register.exempt_up_to. Освобождения продаж, названных в приложении, действуют дальше, например vat.cash_register.paid_by_bank."
+  vat.cash_register.penalty_input_vat:
+    topic: vat-jpk
+    title:
+      pl: "Sprzedaż bez wymaganej kasy: dodatkowe zobowiązanie od VAT naliczonego"
+      en: "Selling without the required cash register: extra tax counted on the input VAT"
+      uk: "Продаж без обов'язкової каси: додаткове зобов'язання від вхідного VAT"
+      ru: "Продажа без обязательной кассы: дополнительное обязательство от входного VAT"
+    note:
+      pl: "Osobie fizycznej, która za to samo odpowiada karnie skarbowo, tego zobowiązania się nie ustala: zostaje mandat lub grzywna."
+      en: "For a natural person who answers for the same act as a fiscal offence (KKS) this extra tax is not set: what remains is the fine."
+      uk: "Фізичній особі, яка за те саме відповідає за законом про податкові порушення (KKS), його не встановлюють: залишається штраф."
+      ru: "Физическому лицу, которое за то же отвечает по закону о налоговых нарушениях (KKS), его не назначают: остаётся штраф."
+  vat.cash_register.receipt_only_2027:
+    topic: vat-jpk
+    title:
+      pl: "Od 2027 r. kasa wydaje tylko paragony, faktury powstają poza nią"
+      en: "From 2027 the cash register gives only receipts, invoices are made outside it"
+      uk: "З 2027 року каса видає лише чеки, фактури створюють поза нею"
+      ru: "С 2027 года касса выдаёт только чеки, фактуры создают вне её"
+    note:
+      pl: "Paragon należy się przy każdej sprzedaży z kasy, bez prośby klienta. Faktury dla firm idą przez KSeF: ksef.cash_register_invoices_until."
+      en: "The receipt is due with each sale from the cash register, without the customer asking. Invoices for businesses go through KSeF: ksef.cash_register_invoices_until."
+      uk: "Чек видають за кожен продаж із каси, без прохання клієнта. Фактури для фірм ідуть через KSeF: ksef.cash_register_invoices_until."
+      ru: "Чек выдают за каждую продажу с кассы, без просьбы клиента. Фактуры для фирм идут через KSeF: ksef.cash_register_invoices_until."
+  vat.cash_register.invoice_needs_nip_on_receipt:
+    topic: vat-jpk
+    title:
+      pl: "Faktura dla firmy do paragonu: tylko gdy na paragonie jest NIP nabywcy"
+      en: "Invoice for a business after a receipt: only when the receipt shows the buyer's NIP"
+      uk: "Фактура для фірми на підставі чека: лише коли на чеку є NIP покупця"
+      ru: "Фактура для фирмы на основании чека: только когда на чеке есть NIP покупателя"
+    note:
+      pl: "Klient podaje NIP przed wydrukiem paragonu. Przepis nie dotyczy taksówek (art. 106b ust. 7)."
+      en: "The customer gives the NIP before the receipt is printed. The provision does not cover taxis (art. 106b ust. 7)."
+      uk: "Клієнт називає NIP до друку чека. Правило не стосується таксі (art. 106b ust. 7)."
+      ru: "Клиент называет NIP до печати чека. Норма не касается такси (art. 106b ust. 7)."
+
+  # KSeF: who stays outside, foreign buyers, private buyers, breaks and failures
+  ksef.outside_limit_crossed:
+    topic: ksef
+    title:
+      pl: "Przekroczona kwota małej sprzedaży w 2026 r.: KSeF już od tej faktury"
+      en: "The small-sales amount of 2026 is crossed: KSeF from that very invoice"
+      uk: "Суму малих продажів 2026 року перевищено: KSeF уже з цієї фактури"
+      ru: "Сумма малых продаж 2026 года превышена: KSeF уже с этой фактуры"
+    note:
+      pl: "Kwota: ksef.outside_limit_2026, liczona z VAT i na każdy miesiąc osobno. Kto ją przekroczył, nie wraca do faktur poza KSeF."
+      en: "The amount: ksef.outside_limit_2026, counted with VAT and for each month separately. Whoever crossed it does not go back to invoices outside KSeF."
+      uk: "Сума: ksef.outside_limit_2026, рахується з VAT і за кожен місяць окремо. Хто її перевищив, не повертається до фактур поза KSeF."
+      ru: "Сумма: ksef.outside_limit_2026, считается с VAT и за каждый месяц отдельно. Кто её превысил, не возвращается к фактурам вне KSeF."
+  ksef.private_buyer:
+    topic: ksef
+    title:
+      pl: "Faktura dla osoby prywatnej: KSeF jest dobrowolny"
+      en: "Invoice for a private person: KSeF is voluntary"
+      uk: "Фактура для приватної особи: KSeF добровільний"
+      ru: "Фактура для частного лица: KSeF доброволен"
+    note:
+      pl: "Można wystawić zwykłą fakturę na papierze lub elektronicznie albo wysłać ją do KSeF i przekazać klientowi w uzgodniony sposób."
+      en: "The seller may issue an ordinary invoice on paper or electronically, or send it to KSeF and hand it over to the customer in an agreed way."
+      uk: "Можна виставити звичайну фактуру на папері чи в електронному вигляді або надіслати її до KSeF і передати клієнтові в узгоджений спосіб."
+      ru: "Можно выставить обычную фактуру на бумаге или в электронном виде либо отправить её в KSeF и передать клиенту согласованным способом."
+  ksef.foreign_buyer:
+    topic: ksef
+    title:
+      pl: "Faktura dla firmy z zagranicy też idzie przez KSeF, a klient dostaje ją inaczej"
+      en: "An invoice for a foreign firm goes through KSeF too, the buyer gets it another way"
+      uk: "Фактура для фірми з-за кордону теж іде через KSeF, а клієнт отримує її інакше"
+      ru: "Фактура для фирмы из-за границы тоже идёт через KSeF, а клиент получает её иначе"
+    note:
+      pl: "Na przykład PDF wysłany e-mailem, z kodem QR faktury z KSeF. Lista zwolnień (ksef.duty_exceptions) nie wymienia zagranicznego nabywcy będącego firmą."
+      en: "For example a PDF sent by e-mail, with the QR code of the invoice in KSeF. The list of exceptions (ksef.duty_exceptions) does not name a foreign buyer that is a business."
+      uk: "Наприклад, PDF електронною поштою з QR-кодом фактури з KSeF. Перелік винятків (ksef.duty_exceptions) не називає іноземного покупця, який є фірмою."
+      ru: "Например, PDF по электронной почте с QR-кодом фактуры из KSeF. Список исключений (ksef.duty_exceptions) не называет иностранного покупателя, который является фирмой."
+  ksef.foreign_seller:
+    topic: ksef
+    title:
+      pl: "Sprzedawca z zagranicy bez siedziby i stałego miejsca w Polsce nie musi mieć KSeF"
+      en: "A foreign seller with no seat or fixed establishment in Poland need not use KSeF"
+      uk: "Іноземний продавець без siedziba і постійного місця діяльності в Польщі: KSeF не потрібен"
+      ru: "Иностранный продавец без siedziba и постоянного места деятельности в Польше: KSeF не нужен"
+    note:
+      pl: "Jego faktury przychodzą e-mailem albo czekają na koncie usługi: trzeba ich szukać poza KSeF."
+      en: "Its invoices come by e-mail or wait in the account of the service: look for them outside KSeF."
+      uk: "Siedziba: місцезнаходження фірми. Його фактури приходять електронною поштою або чекають у кабінеті сервісу: шукати їх треба поза KSeF."
+      ru: "Siedziba: место нахождения фирмы. Его фактуры приходят по электронной почте или ждут в кабинете сервиса: искать их надо вне KSeF."
+  ksef.vat_exempt_seller:
+    topic: ksef
+    title:
+      pl: "Zwolnienie z VAT (art. 113) nie zwalnia z KSeF"
+      en: "The VAT exemption of small sellers (art. 113) does not free from KSeF"
+      uk: "Звільнення від VAT (art. 113) не звільняє від KSeF"
+      ru: "Освобождение от VAT (art. 113) не освобождает от KSeF"
+    note:
+      pl: "Lista zwolnień wymienia tylko zwolnienie z art. 113a, dla małych firm z innych krajów UE. Polska firma zwolniona z VAT, która wystawia fakturę innej firmie, robi to w KSeF; od 2027 r. także przy małej sprzedaży."
+      en: "The list of exceptions names only the exemption of art. 113a, for small firms from other EU countries. A Polish business exempt from VAT that issues an invoice to another business does it in KSeF; from 2027 also when its sales are small."
+      uk: "Перелік винятків називає лише звільнення з art. 113a, для малих фірм з інших країн ЄС. Польська фірма, звільнена від VAT, яка виставляє фактуру іншій фірмі, робить це в KSeF; з 2027 року також при малих продажах."
+      ru: "Список исключений называет только освобождение из art. 113a, для малых фирм из других стран ЕС. Польская фирма, освобождённая от VAT, которая выставляет фактуру другой фирме, делает это в KSeF; с 2027 года также при малых продажах."
+  ksef.exceptions_by_decree:
+    topic: ksef
+    title:
+      pl: "Bez KSeF także: bilety jako faktury, opłaty za autostradę, część usług finansowych"
+      en: "Also outside KSeF: tickets that are invoices, motorway tolls, some financial services"
+      uk: "Також поза KSeF: квитки як фактури, плата за автостраду, частина фінансових послуг"
+      ru: "Также вне KSeF: билеты как фактуры, плата за автостраду, часть финансовых услуг"
+    note:
+      pl: "Usługi finansowe i ubezpieczeniowe zwolnione z VAT: gdy faktura ma tylko skrócone dane. Także faktura, którą w imieniu sprzedawcy wystawia nabywca (samofakturowanie), gdy nabywca albo sprzedawca nie ma dla tej transakcji NIP: tak bywa przy rozliczeniach z zagraniczną platformą. Koszt z biletu lub z autostrady zbiera się poza KSeF."
+      en: "Financial and insurance services exempt from VAT: when the invoice has only the shortened data. Also an invoice that the buyer issues in the name of the seller (self-billing), when the buyer or the seller has no NIP for that transaction: it happens in settlements with a foreign platform. Costs from a ticket or a motorway are collected outside KSeF."
+      uk: "Фінансові й страхові послуги, звільнені від VAT: коли фактура має лише скорочені дані. Також фактура, яку від імені продавця виставляє покупець (самофактурування), коли покупець або продавець не має NIP для цієї операції: так буває у розрахунках з іноземною платформою. Витрати з квитка чи автостради збирають поза KSeF."
+      ru: "Финансовые и страховые услуги, освобождённые от VAT: когда в фактуре только сокращённые данные. Также фактура, которую от имени продавца выставляет покупатель (самофактурирование), когда у покупателя или продавца нет NIP для этой операции: так бывает в расчётах с иностранной платформой. Расходы с билета или автострады собирают вне KSeF."
+  ksef.offline_send_by:
+    topic: ksef
+    title:
+      pl: "Faktura offline: wysłać do KSeF najpóźniej w następnym dniu roboczym"
+      en: "Invoice issued offline: send it to KSeF by the next working day"
+      uk: "Фактура офлайн: надіслати до KSeF не пізніше наступного робочого дня"
+      ru: "Фактура офлайн: отправить в KSeF не позже следующего рабочего дня"
+    note:
+      pl: "Tryb offline wolno wybrać z każdego powodu, na przykład przy braku internetu. Data wystawienia to data wpisana na fakturze. Klient bez dostępu do KSeF dostaje fakturę z dwoma kodami; potrzebny jest certyfikat KSeF, pobrany wcześniej."
+      en: "The offline mode may be chosen for any reason, for example no internet. The date of issue is the date written on the invoice. A buyer without access to KSeF gets the invoice with two codes; a KSeF certificate is needed, fetched in advance."
+      uk: "Режим офлайн можна вибрати з будь-якої причини, наприклад, коли немає інтернету. Дата виставлення це дата на фактурі. Клієнт без доступу до KSeF отримує фактуру з двома кодами; потрібен сертифікат KSeF, отриманий заздалегідь."
+      ru: "Режим офлайн можно выбрать по любой причине, например, когда нет интернета. Дата выставления это дата на фактуре. Клиент без доступа к KSeF получает фактуру с двумя кодами; нужен сертификат KSeF, полученный заранее."
+  ksef.break_send_by:
+    topic: ksef
+    title:
+      pl: "Zapowiedziana przerwa KSeF: faktury wysłać do następnego dnia roboczego po niej"
+      en: "Announced break of KSeF: send the invoices by the next working day after its end"
+      uk: "Оголошена перерва KSeF: фактури надіслати до наступного робочого дня після неї"
+      ru: "Объявленный перерыв KSeF: фактуры отправить до следующего рабочего дня после него"
+  ksef.failure_send_days:
+    topic: ksef
+    title:
+      pl: "Awaria KSeF ogłoszona przez ministra: ile dni roboczych po niej na wysłanie faktur"
+      en: "Failure of KSeF announced by the minister: working days after it to send invoices"
+      uk: "Аварія KSeF, оголошена міністром: скільки робочих днів після неї на надсилання"
+      ru: "Авария KSeF, объявленная министром: сколько рабочих дней после неё на отправку"
+    note:
+      pl: "Faktury z czasu awarii przekazuje się nabywcy w uzgodniony sposób. Nowa awaria w tym terminie liczy go od początku."
+      en: "Invoices issued during the failure are handed over to the buyer in an agreed way. A new failure within this time starts it again."
+      uk: "Фактури, виставлені під час аварії, передають покупцеві в узгоджений спосіб. Нова аварія в цей строк починає його спочатку."
+      ru: "Фактуры, выставленные во время аварии, передают покупателю согласованным способом. Новая авария в этот срок начинает его заново."
+  ksef.total_failure:
+    topic: ksef
+    title:
+      pl: "Awaria całkowita (komunikat w mediach): zwykłe faktury, bez wysyłania do KSeF"
+      en: "Total failure (announced in the media): ordinary invoices, not sent to KSeF"
+      uk: "Повна аварія (повідомлення в медіа): звичайні фактури, без надсилання до KSeF"
+      ru: "Полная авария (сообщение в СМИ): обычные фактуры, без отправки в KSeF"
+
+  # The VAT exemption: losing it, giving it up, coming back
+  vat.exemption_lost_from:
+    topic: vat-jpk
+    title:
+      pl: "Limit zwolnienia z VAT przekroczony: VAT już od tej sprzedaży"
+      en: "The limit of the VAT exemption is crossed: VAT from that very sale"
+      uk: "Ліміт звільнення від VAT перевищено: VAT уже з цього продажу"
+      ru: "Лимит освобождения от VAT превышен: VAT уже с этой продажи"
+    note:
+      pl: "Nie od nowego miesiąca ani roku. Wcześniejsza sprzedaż pozostaje zwolniona. Rejestracja: vat.exemption_register_before."
+      en: "Not from the next month or year. The earlier sales stay exempt. Registration: vat.exemption_register_before."
+      uk: "Не з нового місяця чи року. Попередні продажі залишаються звільненими. Реєстрація: vat.exemption_register_before."
+      ru: "Не с нового месяца или года. Прежние продажи остаются освобождёнными. Регистрация: vat.exemption_register_before."
+  vat.exemption_register_before:
+    topic: vat-jpk
+    title:
+      pl: "Zgłoszenie VAT-R przy utracie zwolnienia lub rezygnacji: do kiedy"
+      en: "The VAT-R registration when the exemption is lost or given up: by when"
+      uk: "Заява VAT-R при втраті звільнення чи відмові від нього: до якого дня"
+      ru: "Заявление VAT-R при потере освобождения или отказе от него: до какого дня"
+    note:
+      pl: "Utrata: przed dniem, w którym zwolnienie przepada, czyli przed sprzedażą przekraczającą limit. Rezygnacja: przed początkiem miesiąca. Kto już jest zarejestrowany jako VAT zwolniony, aktualizuje zgłoszenie."
+      en: "Lost: before the day the exemption ends, so before the sale that crosses the limit. Given up: before the month begins. Whoever is already registered as exempt updates the registration."
+      uk: "Втрата: до дня, коли звільнення зникає, тобто до продажу, що перевищує ліміт. Відмова: до початку місяця. Хто вже зареєстрований як звільнений від VAT, оновлює заяву."
+      ru: "Потеря: до дня, когда освобождение пропадает, то есть до продажи, превышающей лимит. Отказ: до начала месяца. Кто уже зарегистрирован как освобождённый от VAT, обновляет заявление."
+  vat.exemption_give_up:
+    topic: vat-jpk
+    title:
+      pl: "Dobrowolna rezygnacja ze zwolnienia z VAT: zawiadomienie przed początkiem miesiąca"
+      en: "Giving up the VAT exemption by choice: a notice before the month begins"
+      uk: "Добровільна відмова від звільнення від VAT: повідомлення до початку місяця"
+      ru: "Добровольный отказ от освобождения от VAT: уведомление до начала месяца"
+    note:
+      pl: "Nowa firma, która chce VAT od początku, zawiadamia przed dniem pierwszej sprzedaży."
+      en: "A new business that wants VAT from the start gives the notice before the day of its first sale."
+      uk: "Нова фірма, яка хоче VAT від початку, повідомляє до дня першого продажу."
+      ru: "Новая фирма, которая хочет VAT с начала, уведомляет до дня первой продажи."
+  vat.exemption_return_after:
+    topic: vat-jpk
+    title:
+      pl: "Powrót do zwolnienia z VAT: po pełnym roku od końca roku utraty lub rezygnacji"
+      en: "Return to the VAT exemption: a full year after the year of losing or giving it up"
+      uk: "Повернення до звільнення від VAT: через повний рік після року втрати чи відмови"
+      ru: "Возврат к освобождению от VAT: через полный год после года потери или отказа"
+    note:
+      pl: "Przykład: utrata w maju 2026 r., powrót najwcześniej 1 stycznia 2028 r., gdy sprzedaż w poprzednim i bieżącym roku mieści się w limicie. Zamknięcie i ponowne otwarcie firmy tego nie skraca."
+      en: "Example: lost in May 2026, back on 1 January 2028 at the earliest, when the sales of the previous and the current year are within the limit. Closing and opening the business again does not shorten it."
+      uk: "Приклад: втрата в травні 2026 року, повернення щонайраніше 1 січня 2028 року, якщо продажі попереднього і поточного року в межах ліміту. Закриття й нове відкриття фірми цього не скорочує."
+      ru: "Пример: потеря в мае 2026 года, возврат не раньше 1 января 2028 года, если продажи прошлого и текущего года в пределах лимита. Закрытие и новое открытие фирмы этого не сокращает."
+  vat.exemption_not_counted:
+    topic: vat-jpk
+    title:
+      pl: "Czego nie wlicza się do limitu zwolnienia z VAT"
+      en: "What is not counted towards the limit of the VAT exemption"
+      uk: "Що не рахується до ліміту звільнення від VAT"
+      ru: "Что не считается в лимит освобождения от VAT"
+    note:
+      pl: "Sprzedaż środków trwałych firmy, sprzedaż zwolniona z VAT z powodu przedmiotu (z wyjątkami dla nieruchomości, finansów i ubezpieczeń, gdy nie są pomocnicze) oraz sprzedaż wysyłkowa opodatkowana w innym kraju. Usługi, których miejsce opodatkowania jest za granicą, nie są sprzedażą w kraju (art. 2 pkt 22)."
+      en: "Selling fixed assets of the business, sales exempt from VAT by their subject (except property, finance and insurance unless they are ancillary), and distance sales taxed in another country. Services whose place of taxation is abroad are not sales in the country (art. 2 pkt 22)."
+      uk: "Продаж основних засобів фірми, продажі, звільнені від VAT за предметом (крім нерухомості, фінансів і страхування, якщо вони не допоміжні), і дистанційний продаж, оподаткований в іншій країні. Послуги, місце оподаткування яких за кордоном, не є продажем у країні (art. 2 pkt 22)."
+      ru: "Продажа основных средств фирмы, продажи, освобождённые от VAT по предмету (кроме недвижимости, финансов и страхования, если они не вспомогательные), и дистанционная продажа, облагаемая в другой стране. Услуги, место налогообложения которых за границей, не являются продажей в стране (art. 2 pkt 22)."
+  vat.exemption_own_goods_abroad_2027:
+    topic: vat-jpk
+    title:
+      pl: "Od 2027 r. do limitu wlicza się też przeniesienie własnych towarów do innego kraju UE"
+      en: "From 2027 moving own goods to another EU country also counts towards the limit"
+      uk: "З 2027 року до ліміту входить і переміщення власних товарів до іншої країни ЄС"
+      ru: "С 2027 года в лимит входит и перемещение своих товаров в другую страну ЕС"
+    note:
+      pl: "Na przykład wysłanie towaru do magazynu platformy sprzedażowej w Niemczech. Sprzedaż za 2026 r. liczy się jeszcze bez takich przeniesień (art. 5 ustawy zmieniającej, Dz.U. 2026 poz. 1270)."
+      en: "For example sending goods to the warehouse of a selling platform in Germany. The sales of 2026 are still counted without such transfers (art. 5 of the amending act, Dz.U. 2026 poz. 1270)."
+      uk: "Наприклад, відправлення товару на склад торгової платформи в Німеччині. Продажі за 2026 рік рахують ще без таких переміщень (art. 5 закону про зміни, Dz.U. 2026 poz. 1270)."
+      ru: "Например, отправка товара на склад торговой платформы в Германии. Продажи за 2026 год считают ещё без таких перемещений (art. 5 закона об изменениях, Dz.U. 2026 poz. 1270)."
+
+  # Second check, 28.12.2026: what the first reading had left out
+  pit.child_relief_scale_only:
+    topic: pit
+    title:
+      pl: "Ulga na dzieci: tylko od podatku według skali, nie od liniowego ani ryczałtu"
+      en: "Child relief: only from tax by the tax scale, not from the flat tax or ryczałt"
+      uk: "Пільга на дітей: лише з податку за шкалою, не з лінійного і не з ryczałt"
+      ru: "Вычет на детей (ulga na dzieci): только по шкале, не на линейном налоге и не на ryczałt"
+    note:
+      pl: "Kto poza firmą ma też dochód na skali, na przykład z etatu, odlicza ulgę od podatku z tego dochodu. Może ją też odliczyć drugi rodzic."
+      en: "Whoever also has income taxed by the scale outside the business, for example from an employment contract, deducts the relief from the tax on that income. The other parent may deduct it too."
+      uk: "Хто крім фірми має ще дохід за шкалою, наприклад за трудовим договором, відраховує пільгу від податку з цього доходу. Її може відрахувати й інший з батьків."
+      ru: "Тот, у кого кроме фирмы есть доход по шкале, например по трудовому договору, применяет вычет к налогу с этого дохода. Его может применить и второй родитель."
+  pit.solidarity_levy:
+    topic: pit
+    title:
+      pl: "Danina solidarnościowa od nadwyżki dochodów ponad 1 000 000 zł w roku"
+      en: "Solidarity levy on the part of yearly income above PLN 1,000,000"
+      uk: "Солідарний збір з частини річного доходу понад 1 000 000 zł"
+      ru: "Солидарный сбор с части годового дохода сверх 1 000 000 zł"
+    note:
+      pl: "Dolicza się ją do podatku na skali i na podatku liniowym; sumuje się dochody z obu i z zysków kapitałowych. Przychodów na ryczałcie ustawa tu nie wymienia. Deklaracja i wpłata do 30 kwietnia następnego roku."
+      en: "It comes on top of the tax by the scale and of the flat tax; the income of both and from capital gains is added up. The act does not name the revenue on ryczałt here. The return and the payment by 30 April of the next year."
+      uk: "Його додають до податку за шкалою і до лінійного; доходи з обох і від капіталу складають. Виручку на ryczałt закон тут не називає. Декларація і сплата до 30 квітня наступного року."
+      ru: "Его добавляют к налогу по шкале и к линейному; доходы с обоих и от капитала складывают. Выручку на ryczałt закон здесь не называет. Декларация и уплата до 30 апреля следующего года."
+  vat.cash_register.exempt_kinds:
+    topic: vat-jpk
+    title:
+      pl: "Bez kasy: firma, w której zwolnione rodzaje sprzedaży to więcej niż ten udział"
+      en: "No cash register: a business whose exempt kinds of sale are more than this share"
+      uk: "Без каси: фірма, у якій звільнені види продажу становлять більше за цю частку"
+      ru: "Без кассы: фирма, у которой освобождённые виды продажи больше этой доли"
+    note:
+      pl: "Zwolnione rodzaje wymienia załącznik, między innymi usługi finansowe i ubezpieczeniowe, pocztowe i kurierskie, większość usług rolniczych, wynajem nieruchomości z fakturą lub zapłatą przez bank. Taka sprzedaż sama nie wymaga kasy, bez względu na udział. Udział (część I załącznika) liczy się od sprzedaży osobom prywatnym i rolnikom ryczałtowym w poprzednim roku, a na początku działalności od przewidywanej. Nie dla sprzedaży z listy § 4."
+      en: "The annex names the exempt kinds, among others financial and insurance, postal and courier services, most farming services, renting out property with an invoice or paid through a bank. Such a sale itself needs no cash register, whatever the share. The share (part I of the annex) is counted on the sales to private persons and VAT flat-rate farmers in the previous year, and at the start of a business on the expected ones. Not for the sales on the list of § 4."
+      uk: "Звільнені види називає додаток, зокрема фінансові й страхові, поштові та кур'єрські послуги, більшість сільськогосподарських послуг, оренду нерухомості з фактурою чи оплатою через банк. Сам такий продаж не потребує каси, незалежно від частки. Частку (частина I додатка) рахують від продажу приватним особам і фермерам, звільненим від VAT (rolnik ryczałtowy), за попередній рік, а на початку діяльності від очікуваного. Не для продажу зі списку § 4."
+      ru: "Освобождённые виды называет приложение, в том числе финансовые и страховые, почтовые и курьерские услуги, большинство сельскохозяйственных услуг, аренду недвижимости с фактурой или оплатой через банк. Сама такая продажа не требует кассы, независимо от доли. Долю (часть I приложения) считают от продаж частным лицам и фермерам, освобождённым от VAT (rolnik ryczałtowy), за прошлый год, а в начале деятельности от ожидаемых. Не для продаж из списка § 4."
+
+year_values:
+  minimum_wage:
+    topic: parameters
+    unit: PLN
+    title:
+      pl: "Płaca minimalna w {year} r. (minimalne wynagrodzenie za pracę)"
+      en: "Minimum wage in Poland in {year}"
+      uk: "Мінімальна зарплата в Польщі у {year} році"
+      ru: "Минимальная зарплата в Польше в {year} году"
+  forecast_average_wage:
+    topic: parameters
+    unit: PLN
+    title:
+      pl: "Prognozowane przeciętne wynagrodzenie miesięczne na {year} r. (do podstaw składek ZUS)"
+      en: "Forecast average monthly wage for {year} (used for ZUS contribution bases)"
+      uk: "Прогнозована середня місячна зарплата на {year} рік (для баз внесків ZUS)"
+      ru: "Прогнозируемая средняя месячная зарплата на {year} год (для баз взносов ZUS)"
+  zus.social_rates_percent.emerytalne:
+    topic: zus
+    unit: percent
+    source_in: emerytalne_source
+    url_key: SUS
+    title:
+      pl: "Składka emerytalna w {year} r.: stopa procentowa"
+      en: "Pension contribution (emerytalna) in {year}: rate"
+      uk: "Пенсійний внесок (emerytalna) у {year} році: ставка"
+      ru: "Пенсионный взнос (emerytalna) в {year} году: ставка"
+  zus.social_rates_percent.rentowe:
+    topic: zus
+    unit: percent
+    source_in: rentowe_source
+    url_key: SUS
+    title:
+      pl: "Składki rentowe w {year} r.: stopa procentowa"
+      en: "Disability contribution (rentowa) in {year}: rate"
+      uk: "Внесок на випадок інвалідності (rentowa) у {year} році: ставка"
+      ru: "Взнос на случай инвалидности (rentowa) в {year} году: ставка"
+  zus.social_rates_percent.chorobowe:
+    topic: zus
+    unit: percent
+    source_in: chorobowe_source
+    url_key: SUS
+    title:
+      pl: "Składka chorobowa w {year} r.: stopa procentowa (dobrowolna dla prowadzących JDG)"
+      en: "Sickness contribution (chorobowa) in {year}: rate; voluntary for a JDG owner"
+      uk: "Внесок на випадок хвороби (chorobowa) у {year} році: ставка; для JDG добровільний"
+      ru: "Взнос на случай болезни (chorobowa) в {year} году: ставка; для JDG добровольный"
+  zus.social_rates_percent.wypadkowe:
+    topic: zus
+    unit: percent
+    title:
+      pl: "Składka wypadkowa od {from}: stopa, gdy zgłoszono do 9 osób"
+      en: "Accident contribution (wypadkowa) from {from}: rate, up to 9 insured"
+      uk: "Внесок wypadkowa (нещасні випадки) з {from}: ставка, до 9 осіб"
+      ru: "Взнос wypadkowa (несчастные случаи) с {from}: ставка, до 9 человек"
+  zus.social_rates_percent.fundusz_pracy:
+    topic: zus
+    unit: percent
+    title:
+      pl: "Fundusz Pracy i Fundusz Solidarnościowy, razem, w {year} r.: stopa procentowa"
+      en: "Fundusz Pracy and Fundusz Solidarnościowy, both together, in {year}: rate"
+      uk: "Fundusz Pracy і Fundusz Solidarnościowy, разом, у {year} році: ставка"
+      ru: "Fundusz Pracy и Fundusz Solidarnościowy, вместе, в {year} году: ставка"
+    note:
+      pl: "Nie opłaca się ich, gdy podstawa składek jest niższa od minimalnego wynagrodzenia. Stopę na dany rok określa ustawa budżetowa."
+      en: "Not due when the contribution base is below the minimum wage. The rate of a year is set by the budget act."
+      uk: "Не сплачуються, коли база внесків нижча за мінімальну зарплату. Ставку на рік визначає закон про бюджет."
+      ru: "Не платятся, когда база взносов ниже минимальной зарплаты. Ставку на год определяет закон о бюджете."
+  zus.standard_base_share_of_forecast_wage:
+    topic: zus
+    unit: percent
+    as: share_to_percent
+    source_in: standard_base_share_of_forecast_wage_source
+    url_key: SUS
+    title:
+      pl: "Pełny ZUS w {year} r.: najniższa podstawa jako część prognozowanego wynagrodzenia"
+      en: "Full ZUS in {year}: lowest contribution base as a share of the forecast average wage"
+      uk: "Повний ZUS у {year} році: найнижча база внесків як частка прогнозованої зарплати"
+      ru: "Полный ZUS в {year} году: наименьшая база взносов как доля прогнозируемой зарплаты"
+  zus.preferential_base_share_of_minimum_wage:
+    topic: zus
+    unit: percent_of_minimum_wage
+    as: share_to_percent
+    source_in: preferential_base_share_of_minimum_wage_source
+    url_key: SUS
+    title:
+      pl: "Preferencyjny ZUS w {year} r.: najniższa podstawa jako część minimalnego wynagrodzenia"
+      en: "Preferential ZUS in {year}: lowest contribution base as a share of the minimum wage"
+      uk: "Пільговий ZUS (preferencyjny) у {year} році: найнижча база, частка мінімальної зарплати"
+      ru: "Льготный ZUS (preferencyjny) в {year} году: наименьшая база, доля минимальной зарплаты"
+  zus.annual_base_limit:
+    topic: zus
+    unit: PLN
+    source_in: annual_base_limit_source
+    title:
+      pl: "Roczny limit podstawy składek emerytalnej i rentowych w {year} r."
+      en: "Yearly cap of the pension and disability contribution base in {year}"
+      uk: "Річна межа бази пенсійного внеску та внеску на випадок інвалідності у {year} році"
+      ru: "Годовой предел базы пенсионного взноса и взноса на случай инвалидности в {year} году"
+  zus.monthly.full_base:
+    topic: zus
+    unit: PLN
+    source_in: full_base_source
+    title:
+      pl: "Pełny ZUS w {year} r.: najniższa miesięczna podstawa składek społecznych"
+      en: "Full ZUS in {year}: lowest monthly base of the social contributions"
+      uk: "Повний ZUS у {year} році: найнижча місячна база соціальних внесків"
+      ru: "Полный ZUS в {year} году: наименьшая месячная база социальных взносов"
+  zus.monthly.full_social:
+    topic: zus
+    unit: PLN
+    by_date: true
+    title:
+      pl: "Pełny ZUS od {from}: składki społeczne na miesiąc bez chorobowej"
+      en: "Full ZUS from {from}: social contributions a month without sickness"
+      uk: "Повний ZUS з {from}: соціальні внески на місяць без chorobowa"
+      ru: "Полный ZUS с {from}: социальные взносы в месяц без chorobowa"
+    note:
+      pl: "Bez Funduszu Pracy i Funduszu Solidarnościowego: ich stopa na 2027 r. nie jest jeszcze ogłoszona."
+      en: "Without Fundusz Pracy and Fundusz Solidarnościowy: their rate for 2027 is not published yet."
+      uk: "Без Fundusz Pracy і Fundusz Solidarnościowy: їхню ставку на 2027 рік ще не оголошено."
+      ru: "Без Fundusz Pracy и Fundusz Solidarnościowy: их ставка на 2027 год ещё не объявлена."
+  zus.monthly.full_social_with_sickness:
+    topic: zus
+    unit: PLN
+    by_date: true
+    title:
+      pl: "Pełny ZUS od {from}: składki społeczne na miesiąc z chorobową"
+      en: "Full ZUS from {from}: social contributions a month with sickness"
+      uk: "Повний ZUS з {from}: соціальні внески на місяць із chorobowa"
+      ru: "Полный ZUS с {from}: социальные взносы в месяц с chorobowa"
+    note:
+      pl: "Bez Funduszu Pracy i Funduszu Solidarnościowego: ich stopa na 2027 r. nie jest jeszcze ogłoszona."
+      en: "Without Fundusz Pracy and Fundusz Solidarnościowy: their rate for 2027 is not published yet."
+      uk: "Без Fundusz Pracy і Fundusz Solidarnościowy: їхню ставку на 2027 рік ще не оголошено."
+      ru: "Без Fundusz Pracy и Fundusz Solidarnościowy: их ставка на 2027 год ещё не объявлена."
+  zus.monthly.preferential_base:
+    topic: zus
+    unit: PLN
+    source_in: preferential_base_source
+    title:
+      pl: "Preferencyjny ZUS w {year} r.: najniższa miesięczna podstawa składek społecznych"
+      en: "Preferential ZUS in {year}: lowest monthly base of the social contributions"
+      uk: "Пільговий ZUS у {year} році: найнижча місячна база соціальних внесків"
+      ru: "Льготный ZUS в {year} году: наименьшая месячная база социальных взносов"
+  zus.monthly.preferential_social:
+    topic: zus
+    unit: PLN
+    by_date: true
+    title:
+      pl: "Preferencyjny ZUS od {from}: składki społeczne na miesiąc bez chorobowej"
+      en: "Preferential ZUS from {from}: social contributions a month without sickness"
+      uk: "Пільговий ZUS з {from}: соціальні внески на місяць без chorobowa"
+      ru: "Льготный ZUS с {from}: социальные взносы в месяц без chorobowa"
+    note:
+      pl: "Fundusz Pracy i Fundusz Solidarnościowy nie są tu należne, bo podstawa jest niższa od minimalnego wynagrodzenia."
+      en: "Fundusz Pracy and Fundusz Solidarnościowy are not due here, because the base is below the minimum wage."
+      uk: "Fundusz Pracy і Fundusz Solidarnościowy тут не сплачують, бо база нижча за мінімальну зарплату."
+      ru: "Fundusz Pracy и Fundusz Solidarnościowy здесь не платят, потому что база ниже минимальной зарплаты."
+  zus.monthly.preferential_social_with_sickness:
+    topic: zus
+    unit: PLN
+    by_date: true
+    title:
+      pl: "Preferencyjny ZUS od {from}: składki społeczne na miesiąc z chorobową"
+      en: "Preferential ZUS from {from}: social contributions a month with sickness"
+      uk: "Пільговий ZUS з {from}: соціальні внески на місяць із chorobowa"
+      ru: "Льготный ZUS с {from}: социальные взносы в месяц с chorobowa"
+    note:
+      pl: "Fundusz Pracy i Fundusz Solidarnościowy nie są tu należne, bo podstawa jest niższa od minimalnego wynagrodzenia."
+      en: "Fundusz Pracy and Fundusz Solidarnościowy are not due here, because the base is below the minimum wage."
+      uk: "Fundusz Pracy і Fundusz Solidarnościowy тут не сплачують, бо база нижча за мінімальну зарплату."
+      ru: "Fundusz Pracy и Fundusz Solidarnościowy здесь не платят, потому что база ниже минимальной зарплаты."
+  zus.monthly.health_skala_minimum:
+    topic: zus
+    unit: PLN
+    by_date: true
+    lasts: year
+    title:
+      pl: "Najniższa składka zdrowotna na skali podatkowej od {from}: na miesiąc"
+      en: "Lowest health contribution on the tax scale from {from}: amount a month"
+      uk: "Найнижчий медичний внесок на податковій шкалі з {from}: на місяць"
+      ru: "Наименьший медицинский взнос на налоговой шкале с {from}: в месяц"
+  zus.maly_zus_plus.revenue_limit:
+    topic: zus
+    unit: PLN
+    title:
+      pl: "Mały ZUS Plus w {year} r.: limit przychodu z poprzedniego roku"
+      en: "Mały ZUS Plus in {year}: limit of the previous year's revenue"
+      uk: "Mały ZUS Plus у {year} році: ліміт виручки за попередній рік"
+      ru: "Mały ZUS Plus в {year} году: лимит выручки за предыдущий год"
+    note:
+      pl: "Gdy działalność trwała krócej niż cały rok, limit maleje stosownie do liczby dni."
+      en: "For a business that ran less than the whole year the limit shrinks with the number of days."
+      uk: "Якщо діяльність велася менше ніж рік, ліміт зменшується відповідно до кількості днів."
+      ru: "Если деятельность велась меньше года, лимит уменьшается по числу дней."
+  zus.health.skala.rate_percent:
+    topic: zus
+    unit: percent
+    source_in: rate_percent_source
+    title:
+      pl: "Składka zdrowotna na skali podatkowej w {year} r.: stopa procentowa"
+      en: "Health contribution on the tax scale in {year}: rate"
+      uk: "Медичний внесок на податковій шкалі у {year} році: ставка"
+      ru: "Медицинский взнос на налоговой шкале в {year} году: ставка"
+  zus.health.skala.base:
+    topic: zus
+    as: text
+    source_in: base_source
+    title:
+      pl: "Składka zdrowotna na skali w {year} r.: podstawą jest dochód z poprzedniego miesiąca"
+      en: "Health contribution on the tax scale in {year}: the base is the previous month's income"
+      uk: "Медичний внесок на шкалі у {year} році: базою є дохід попереднього місяця"
+      ru: "Медицинский взнос на шкале в {year} году: базой служит доход предыдущего месяца"
+  zus.health.skala.minimum_base:
+    topic: zus
+    unit: PLN
+    by_date: true
+    lasts: year
+    title:
+      pl: "Składka zdrowotna na skali: najniższa miesięczna podstawa od {from}"
+      en: "Health contribution on the tax scale: lowest monthly base from {from}"
+      uk: "Медичний внесок на шкалі: найнижча місячна база з {from}"
+      ru: "Медицинский взнос на шкале: наименьшая месячная база с {from}"
+  zus.health.liniowy.rate_percent:
+    topic: zus
+    unit: percent
+    source: "Ustawa o świadczeniach opieki zdrowotnej, art. 79a ust. 1 (Dz.U. 2025 poz. 1461)"
+    url_key: ZDR
+    title:
+      pl: "Składka zdrowotna na podatku liniowym w {year} r.: stopa procentowa"
+      en: "Health contribution on the flat tax (liniowy) in {year}: rate"
+      uk: "Медичний внесок на лінійному податку (liniowy) у {year} році: ставка"
+      ru: "Медицинский взнос на линейном налоге (liniowy) в {year} году: ставка"
+  pit.skala.first_rate:
+    path: pit.skala.brackets.0.rate_percent
+    topic: pit
+    unit: percent
+    title:
+      pl: "Skala podatkowa PIT w {year} r.: stawka do progu"
+      en: "PIT tax scale in {year}: rate up to the threshold"
+      uk: "Шкала PIT у {year} році: ставка до порога"
+      ru: "Шкала PIT в {year} году: ставка до порога"
+  pit.skala.threshold:
+    path: pit.skala.brackets.0.up_to
+    topic: pit
+    unit: PLN
+    title:
+      pl: "Skala podatkowa PIT w {year} r.: próg podatkowy (podstawa obliczenia podatku)"
+      en: "PIT tax scale in {year}: threshold (yearly tax base)"
+      uk: "Шкала PIT у {year} році: податковий поріг (база оподаткування за рік)"
+      ru: "Шкала PIT в {year} году: налоговый порог (налоговая база за год)"
+  pit.skala.second_rate:
+    path: pit.skala.brackets.1.rate_percent
+    topic: pit
+    unit: percent
+    title:
+      pl: "Skala podatkowa PIT w {year} r.: stawka od nadwyżki ponad próg"
+      en: "PIT tax scale in {year}: rate on the part above the threshold"
+      uk: "Шкала PIT у {year} році: ставка на суму понад поріг"
+      ru: "Шкала PIT в {year} году: ставка на сумму выше порога"
+  pit.skala.tax_reducing_amount:
+    topic: pit
+    unit: PLN
+    title:
+      pl: "Skala podatkowa PIT w {year} r.: kwota zmniejszająca podatek"
+      en: "PIT tax scale in {year}: tax-reducing amount (kwota zmniejszająca podatek)"
+      uk: "Шкала PIT у {year} році: сума, що зменшує податок (kwota zmniejszająca podatek)"
+      ru: "Шкала PIT в {year} году: сумма, уменьшающая налог (kwota zmniejszająca podatek)"
+  vat.standard_rate_percent:
+    topic: vat-jpk
+    unit: percent
+    source_in: standard_rate_percent_source
+    title:
+      pl: "Podstawowa stawka VAT w {year} r."
+      en: "Standard VAT rate in {year}"
+      uk: "Основна ставка VAT у {year} році"
+      ru: "Основная ставка VAT в {year} году"
+  vat.exemption_limit:
+    topic: vat-jpk
+    unit: PLN
+    source_in: exemption_limit_source
+    title:
+      pl: "Zwolnienie z VAT w {year} r.: limit rocznej wartości sprzedaży (bez podatku)"
+      en: "VAT exemption in {year}: limit of yearly sales (net of VAT)"
+      uk: "Звільнення від VAT у {year} році: ліміт річного продажу (без податку)"
+      ru: "Освобождение от VAT в {year} году: лимит годовых продаж (без налога)"
+    note:
+      pl: "Limitu nie można przekroczyć ani w poprzednim, ani w bieżącym roku podatkowym."
+      en: "The limit must not be exceeded either in the previous or in the current tax year."
+      uk: "Ліміт не можна перевищити ні в попередньому, ні в поточному податковому році."
+      ru: "Лимит нельзя превысить ни в предыдущем, ни в текущем налоговом году."
+  late_payment_interest.not_charged_up_to:
+    topic: corrections
+    unit: PLN
+    status_in: not_charged_status
+    source_in: not_charged_source
+    url_key: ORD
+    title:
+      pl: "Odsetki od podatku w {year} r.: kwota, do której się ich nie nalicza"
+      en: "Interest on tax in {year}: amount up to which it is not charged"
+      uk: "Відсотки за податком у {year} році: сума, до якої їх не нараховують"
+      ru: "Проценты по налогу в {year} году: сумма, до которой их не начисляют"
+  exchange_rates.pit:
+    topic: parameters
+    as: text
+    source: "Ustawa o PIT, art. 11a ust. 1 (Dz.U. 2026 poz. 592)"
+    url_key: PIT
+    title:
+      pl: "Przeliczanie przychodów i kosztów w walucie obcej do PIT ({year} r.)"
+      en: "Converting revenue and costs in foreign currency for PIT ({year})"
+      uk: "Перерахунок виручки й витрат в іноземній валюті для PIT ({year} рік)"
+      ru: "Пересчёт выручки и расходов в иностранной валюте для PIT ({year} год)"
+  exchange_rates.vat:
+    topic: parameters
+    as: text
+    source: "Ustawa o VAT, art. 31a ust. 1 (Dz.U. 2026 poz. 1263)"
+    url_key: VAT
+    title:
+      pl: "Przeliczanie podstawy opodatkowania w walucie obcej do VAT ({year} r.)"
+      en: "Converting a tax base in foreign currency for VAT ({year})"
+      uk: "Перерахунок бази оподаткування в іноземній валюті для VAT ({year} рік)"
+      ru: "Пересчёт налоговой базы в иностранной валюте для VAT ({year} год)"
+  interest_rates:
+    path: interest_rates.rates_percent
+    topic: parameters
+    unit: percent
+    by_date: true
+    title:
+      pl: "Odsetki za zwłokę od podatków i składek ZUS: stawka roczna od {from}"
+      en: "Late-payment interest on taxes and ZUS contributions: yearly rate from {from}"
+      uk: "Відсотки за прострочення податків і внесків ZUS: річна ставка з {from}"
+      ru: "Проценты за просрочку налогов и взносов ZUS: годовая ставка с {from}"
+
+# Values of the year files that are not rules of the base, each with the reason.
+not_published:
+  zus.maly_zus_plus.warn_at: "early warning of the engine, not law"
+  zus.maly_zus_plus.income_share: "same fact as sus.mzp.formula"
+  zus.maly_zus_plus.days_in_month: "same fact as sus.mzp.formula"
+  zus.maly_zus_plus.months_allowed: "same fact as sus.mzp.months"
+  zus.maly_zus_plus.window_months: "same fact as sus.mzp.months"
+  zus.due_day: "same fact as sus.due_day"
+  pit.advance_due_day: "same fact as pit.advance_due_day in law.yaml"
+  pit.rounding: "setting of the engine"
+  pit.skala.brackets.1.up_to: "the last bracket has no upper end"
+  vat.jpk_v7m_due_day: "same fact as vat.declaration.due_day"
+  vat.vat_ue_due_day: "same fact as vat.ue.only_months_with_transactions"
+  deadlines.weekend_holiday_shift: "same fact as ordynacja.deadline_shift"
+  late_payment_interest.zus_not_charged_share_of_minimum_wage: "same fact as sus.interest_threshold"
+  late_payment_interest.rounding: "setting of the engine"
+  exchange_rates.source_api: "address of the rate service"
+  interest_rates.day_count: "setting of the engine"
+
+# Rules that a newer act has overtaken while the rulebook still shows the old value. They go out as `stale`, without the value.
+# Delete the entry when the rule is updated: tests/test_kb.py fails once the rule was checked after `found`.
+overtaken: {}
+
+# Added to the note of a rule that is not `verified`: why there is no value.
+status_notes:
+  pending:
+    pl: "Wartość niepotwierdzona: w dniu sprawdzenia nie opublikowano jeszcze przepisu lub tabeli na ten okres."
+    en: "Not confirmed: on the day of the check the act or the table for this period was not published yet."
+    uk: "Не підтверджено: на день перевірки норму або таблицю на цей період ще не оприлюднили."
+    ru: "Не подтверждено: на день проверки норма или таблица на этот период ещё не была опубликована."
+  unverified:
+    pl: "Wartość nie została jeszcze porównana z tekstem źródłowym."
+    en: "Not yet compared with the primary text."
+    uk: "Ще не звірено з першоджерелом."
+    ru: "Ещё не сверено с первоисточником."
+
+# What is due on a day of the calendar. The key is the code of shramko_ksiegowy.calendar_pl, with the rule id where one code has several texts;
+# the dates come from the engine. vat_ue: the engine names VAT-UE in the line of the JPK, the base gives it a line of its own (`with`).
+deadlines:
+  zus:
+    who: zus
+    what:
+      pl: "ZUS za {period}: deklaracja DRA i składki"
+      en: "ZUS for {period}: DRA declaration and contributions"
+      uk: "ZUS за {period}: декларація DRA і внески"
+      ru: "ZUS за {period}: декларация DRA и взносы"
+  zus/sus.mzp.data_in_january_dra:
+    who: zus
+    what:
+      pl: "ZUS za {period}: deklaracja DRA i składki; przy Małym ZUS Plus także dane za poprzedni rok"
+      en: "ZUS for {period}: DRA declaration and contributions; with Mały ZUS Plus also the previous year's figures"
+      uk: "ZUS за {period}: декларація DRA і внески; для Mały ZUS Plus також дані за попередній рік"
+      ru: "ZUS за {period}: декларация DRA и взносы; при Mały ZUS Plus также данные за прошлый год"
+  zus/zdr.annual_settlement:
+    who: zus
+    what:
+      pl: "ZUS za {period}: deklaracja DRA i składki, w DRA roczne rozliczenie składki zdrowotnej"
+      en: "ZUS for {period}: DRA declaration and contributions, with the annual health contribution settlement"
+      uk: "ZUS за {period}: декларація DRA і внески, у DRA річний розрахунок медичного внеску"
+      ru: "ZUS за {period}: декларация DRA и взносы, в DRA годовой расчёт медицинского взноса"
+  mzp:
+    who: zus
+    what:
+      pl: "Mały ZUS Plus od stycznia {year} r., gdy się na niego przechodzi: ponowne zgłoszenie do ZUS"
+      en: "Mały ZUS Plus from January {year}, for those who move to it: registering with ZUS again"
+      uk: "Mały ZUS Plus із січня {year} року, якщо на нього переходять: повторна реєстрація в ZUS"
+      ru: "Mały ZUS Plus с января {year} года, если на него переходят: повторная регистрация в ZUS"
+  zdr_refund:
+    who: zus
+    what:
+      pl: "Wniosek o zwrot nadpłaconej składki zdrowotnej za {year} r., jeżeli powstała nadpłata"
+      en: "Application for the refund of the overpaid health contribution for {year}, if there is one"
+      uk: "Заява про повернення переплаченого медичного внеску за {year} рік, якщо є переплата"
+      ru: "Заявление на возврат переплаченного медицинского взноса за {year} год, если есть переплата"
+  pit:
+    who: all
+    what:
+      pl: "Zaliczka na PIT za {period}"
+      en: "PIT advance for {period}"
+      uk: "Аванс PIT за {period}"
+      ru: "Аванс PIT за {period}"
+  kpir:
+    who: all
+    what:
+      pl: "KPiR: wpis przychodów z faktur i kasy fiskalnej za {period}"
+      en: "KPiR: entry of revenue from invoices and the till for {period}"
+      uk: "KPiR: запис виручки з фактур і каси за {period}"
+      ru: "KPiR: запись выручки по фактурам и кассе за {period}"
+  jpk:
+    who: vat
+    what:
+      pl: "JPK_V7M i wpłata VAT za {period}"
+      en: "JPK_V7M and VAT payment for {period}"
+      uk: "JPK_V7M і сплата VAT за {period}"
+      ru: "JPK_V7M и уплата VAT за {period}"
+  vat_ue:
+    who: vat-ue
+    with: jpk
+    rule_id: vat.ue.only_months_with_transactions
+    what:
+      pl: "VAT-UE za {period}, jeżeli w tym miesiącu były WDT, WNT lub sprzedaż usług firmom z UE"
+      en: "VAT-UE for {period}, if there was WDT, WNT or a sale of services to EU firms in that month"
+      uk: "VAT-UE за {period}, якщо в цьому місяці були WDT, WNT або продаж послуг фірмам з ЄС"
+      ru: "VAT-UE за {period}, если в этом месяце были WDT, WNT или продажа услуг фирмам из ЕС"
+  pit36:
+    who: all
+    what:
+      pl: "Zeznanie roczne PIT-36 za {year} r. (skala podatkowa)"
+      en: "Annual return PIT-36 for {year} (tax scale)"
+      uk: "Річна декларація PIT-36 за {year} рік (податкова шкала)"
+      ru: "Годовая декларация PIT-36 за {year} год (налоговая шкала)"
+  jpk_pkpir:
+    who: vat
+    what:
+      pl: "JPK_PKPIR za {year} r. (podatnicy PIT składający JPK_V7M)"
+      en: "JPK_PKPIR for {year} (PIT payers who file JPK_V7M)"
+      uk: "JPK_PKPIR за {year} рік (платники PIT, які подають JPK_V7M)"
+      ru: "JPK_PKPIR за {year} год (плательщики PIT, которые сдают JPK_V7M)"
+  spis:
+    who: all
+    what:
+      pl: "Spis z natury na koniec {year} r."
+      en: "Stock-taking (spis z natury) at the end of {year}"
+      uk: "Інвентаризація (spis z natury) на кінець {year} року"
+      ru: "Инвентаризация (spis z natury) на конец {year} года"

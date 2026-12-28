@@ -1,0 +1,27 @@
+# Late-payment interest rates (odsetki za zwłokę, Ordynacja art. 56 §1), one history for all years.
+# The same rates apply to tax arrears and to ZUS contributions (SUS art. 23 ust. 1).
+# Source: the ZUS table of rates. Each row: the first day of the rate, percent per year.
+# A new rate is appended; rows are never edited.
+source: "ZUS, Wysokość stawek odsetek podatkowych za zwłokę od nieterminowo regulowanych składek"
+url: https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/odsetki/wysokosc-stawek-odsetek-podatkowych-za-zwloke-od-nieterminowo-regulowanych-skladek-na-ubezpieczenia-spoleczne
+status: verified
+checked: 2026-11-06
+day_count: 365
+rates_percent:
+  - {effective_from: 2014-10-09, value: "8.00"}
+  - {effective_from: 2022-02-09, value: "8.50"}
+  - {effective_from: 2022-03-09, value: "10.00"}
+  - {effective_from: 2022-04-07, value: "12.00"}
+  - {effective_from: 2022-05-06, value: "13.50"}
+  - {effective_from: 2022-06-09, value: "15.00"}
+  - {effective_from: 2022-07-08, value: "16.00"}
+  - {effective_from: 2022-09-08, value: "16.50"}
+  - {effective_from: 2023-09-07, value: "15.00"}
+  - {effective_from: 2023-10-05, value: "14.50"}
+  - {effective_from: 2025-05-08, value: "13.50"}
+  - {effective_from: 2025-07-03, value: "13.00"}
+  - {effective_from: 2025-09-04, value: "12.50"}
+  - {effective_from: 2025-10-09, value: "12.00"}
+  - {effective_from: 2025-11-06, value: "11.50"}
+  - {effective_from: 2025-12-04, value: "11.00"}
+  - {effective_from: 2026-03-05, value: "10.50", note: "M.P. 2026 poz. 269"}

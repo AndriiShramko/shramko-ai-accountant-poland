@@ -1,0 +1,55 @@
+name: Rule change / Zmiana reguły
+description: A rate, limit, deadline or penalty is wrong, outdated or missing. For accountants and owners, no git needed.
+labels: ["rulebook"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in Polish or English. A rule changes only with the words of the **primary text**: the act in Dziennik Ustaw or Monitor Polski, or an official table of ZUS or the Ministry of Finance. A blog, a forum or the answer of an AI is not a source. How it works: [docs/rulebook-policy.md](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/docs/rulebook-policy.md).
+
+        **This page is public. No data of people or firms, no real amounts.**
+  - type: input
+    id: rule
+    attributes:
+      label: Rule / Reguła
+      description: The id or the name of the rule, e.g. `vat.declaration.due_day`. For a missing rule, what it is about.
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, and what should stand there / Co jest nie tak i jak powinno być
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Official source / Oficjalne źródło
+      description: The act and the article, its exact words in Polish, and the link.
+      placeholder: |
+        Ustawa o VAT, art. 99 ust. 1
+        "..."
+        https://
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: From which day / Od kiedy
+      description: The first day on which the new value applies, or the last day of the old one.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Invented example / Zmyślony przykład
+      description: Optional. How the difference looks in practice, with invented round amounts.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send / Przed wysłaniem
+      options:
+        - label: There is no data of people or firms here. / Nie ma tu danych osób ani firm.
+          required: true
+        - label: The words come from the primary text. / Cytat pochodzi z tekstu źródłowego.
+          required: true

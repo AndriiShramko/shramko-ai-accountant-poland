@@ -1,0 +1,176 @@
+# Rulebook: Polish sole proprietorship (JDG) parameters for tax year 2027.
+# Only what is already law or officially published. Legend of `status`: see 2026.yaml.
+# Rates in force at the end of 2026 carry over until a new act says otherwise; a value or
+# a group marked `pending` keeps them and blocks a final close until it is verified.
+
+year: 2027
+country: PL
+
+minimum_wage:
+  - value: "4950.00"
+    effective_from: 2027-01-01
+    source: "Rozporządzenie Rady Ministrów z 14.09.2026, Dz.U. 2026 poz. 1213, § 1"
+    url: https://api.sejm.gov.pl/eli/acts/DU/2026/1213/text.pdf
+    status: verified
+    checked: 2026-11-06
+
+forecast_average_wage:
+  - value: "10033.00"
+    effective_from: 2027-01-01
+    source: "Obwieszczenie Ministra Rodziny, Pracy i Polityki Społecznej z 3.11.2026, M.P. 2026 poz. 1098"
+    url: https://api.sejm.gov.pl/eli/acts/MP/2026/1098/text.pdf
+    status: verified
+    checked: 2026-11-06
+
+zus:
+  social_rates_percent:
+    emerytalne: "19.52"
+    emerytalne_source: "Ustawa o systemie ubezpieczeń społecznych, art. 22 ust. 1 pkt 1 (Dz.U. 2026 poz. 1474)"
+    rentowe: "8.00"
+    rentowe_source: "Ustawa o systemie ubezpieczeń społecznych, art. 22 ust. 1 pkt 2 (Dz.U. 2026 poz. 1474)"
+    chorobowe: "2.45"          # voluntary for a JDG owner
+    chorobowe_source: "Ustawa o systemie ubezpieczeń społecznych, art. 22 ust. 1 pkt 3 (Dz.U. 2026 poz. 1474)"
+    wypadkowe:                 # up to 9 insured persons: half of the highest rate, 3.33 until the end of its contribution year
+      - value: "1.67"
+        effective_from: 2027-01-01
+        source: "Ustawa o ubezpieczeniu społecznym z tytułu wypadków przy pracy i chorób zawodowych, art. 28 ust. 1 (Dz.U. 2025 poz. 1644); najwyższa stopa 3,33 % do 31.03.2027: Dz.U. 2026 poz. 1773"
+        url: https://api.sejm.gov.pl/eli/acts/DU/2026/1773/text.pdf
+      - value: "1.67"          # carried over: the rates of the next contribution year are not published
+        effective_from: 2027-04-01
+        source: "Ustawa o ubezpieczeniu społecznym z tytułu wypadków przy pracy i chorób zawodowych, art. 28 ust. 1 (Dz.U. 2025 poz. 1644); stopy od 1.04.2027 nie są jeszcze ogłoszone"
+        url: https://api.sejm.gov.pl/eli/acts/DU/2025/1644/text/U/D20251644Lj.pdf
+        status: pending
+    fundusz_pracy:             # both funds together; the rate of 2026, carried over until the budget act 2027 is in Dz.U.
+      - value: "2.45"
+        effective_from: 2027-01-01
+        source: "Ustawa o rynku pracy i służbach zatrudnienia, art. 260 (Dz.U. 2026 poz. 1575): stopę na 2027 r. określi ustawa budżetowa"
+        url: https://api.sejm.gov.pl/eli/acts/DU/2026/1575/text/U/D20261575Lj.pdf
+        status: pending
+  standard_base_share_of_forecast_wage: "0.60"
+  standard_base_share_of_forecast_wage_source: "Ustawa o systemie ubezpieczeń społecznych, art. 18 ust. 8 (Dz.U. 2026 poz. 1474)"
+  preferential_base_share_of_minimum_wage: "0.30"
+  preferential_base_share_of_minimum_wage_source: "Ustawa o systemie ubezpieczeń społecznych, art. 18a ust. 1 (Dz.U. 2026 poz. 1474)"
+  annual_base_limit: "300990.00"
+  annual_base_limit_source: "Ustawa o systemie ubezpieczeń społecznych, art. 19 ust. 1 (Dz.U. 2026 poz. 1474); kwota: M.P. 2026 poz. 1098"
+  source: "Ustawa o systemie ubezpieczeń społecznych, art. 18 ust. 8, art. 18a ust. 1, art. 19 ust. 1, art. 22 ust. 1 (Dz.U. 2026 poz. 1474)"
+  url: https://api.sejm.gov.pl/eli/acts/MP/2026/1098/text.pdf
+  status: verified
+  checked: 2026-12-28
+  monthly:                     # what a person pays in a month, counted by the engine from the values above; tests/test_rules_and_gates.py counts it again
+    full_base: "6019.80"
+    full_base_source: "Wyliczenie: 60 % kwoty z M.P. 2026 poz. 1098; ustawa o systemie ubezpieczeń społecznych, art. 18 ust. 8 (Dz.U. 2026 poz. 1474)"
+    preferential_base: "1485.00"
+    preferential_base_source: "Wyliczenie: 30 % płacy minimalnej (Dz.U. 2026 poz. 1213); ustawa o systemie ubezpieczeń społecznych, art. 18a ust. 1 (Dz.U. 2026 poz. 1474)"
+    source: "Wyliczenie ze stóp i podstaw: ustawa o systemie ubezpieczeń społecznych, art. 18 ust. 8, art. 18a ust. 1, art. 22 ust. 1 (Dz.U. 2026 poz. 1474); stopa wypadkowa do 31.03.2027: Dz.U. 2026 poz. 1773"
+    url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text/U/D20261474Lj.pdf
+    status: verified
+    checked: 2026-12-28
+    full_social:
+      - {value: "1757.17", effective_from: 2027-01-01}
+      - {value: "1757.17", effective_from: 2027-04-01, status: pending}   # with the accident rate carried over
+    full_social_with_sickness:
+      - {value: "1904.66", effective_from: 2027-01-01}
+      - {value: "1904.66", effective_from: 2027-04-01, status: pending}   # with the accident rate carried over
+    preferential_social:
+      - {value: "433.47", effective_from: 2027-01-01}
+      - {value: "433.47", effective_from: 2027-04-01, status: pending}   # with the accident rate carried over
+    preferential_social_with_sickness:
+      - {value: "469.85", effective_from: 2027-01-01}
+      - {value: "469.85", effective_from: 2027-04-01, status: pending}   # with the accident rate carried over
+    health_skala_minimum:
+      - value: "432.54"
+        effective_from: 2027-01-01
+        source: "Wyliczenie: ustawa o świadczeniach opieki zdrowotnej, art. 79 ust. 1 i art. 81 ust. 2d (Dz.U. 2025 poz. 1461); płaca minimalna z 1.02.2026: Dz.U. 2025 poz. 1242"
+        url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text/U/D20251461Lj.pdf
+      - value: "445.50"
+        effective_from: 2027-02-01
+        source: "Wyliczenie: ustawa o świadczeniach opieki zdrowotnej, art. 79 ust. 1 i art. 81 ust. 2d (Dz.U. 2025 poz. 1461); płaca minimalna z 1.02.2027: Dz.U. 2026 poz. 1213"
+        url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text/U/D20251461Lj.pdf
+  maly_zus_plus:
+    revenue_limit: "120000.00"
+    warn_at: "100000.00"
+    income_share: "0.5"
+    days_in_month: 30
+    months_allowed: 36
+    window_months: 60
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 18c ust. 1 i 7 (Dz.U. 2026 poz. 1474)"
+    url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text/U/D20261474Lj.pdf
+    status: verified
+    checked: 2026-12-28
+  health:
+    skala:
+      rate_percent: "9.00"
+      base: previous_month_income
+      rate_percent_source: "Ustawa o świadczeniach opieki zdrowotnej, art. 79 ust. 1 (Dz.U. 2025 poz. 1461)"
+      base_source: "Ustawa o świadczeniach opieki zdrowotnej, art. 81 ust. 2c (Dz.U. 2025 poz. 1461)"
+      source: "Ustawa o świadczeniach opieki zdrowotnej, art. 79 ust. 1, art. 81 ust. 2c i 2d (Dz.U. 2025 poz. 1461)"
+      url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text/U/D20251461Lj.pdf
+      status: verified
+      checked: 2026-12-28
+      minimum_base:
+        - value: "4806.00"              # health year 1.02.2026 – 31.01.2027
+          effective_from: 2026-02-01
+          source: "Ustawa o świadczeniach opieki zdrowotnej, art. 81 ust. 2d (Dz.U. 2025 poz. 1461); Dz.U. 2025 poz. 1242"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text/U/D20251461Lj.pdf
+          status: verified
+          checked: 2026-11-06
+        - value: "4950.00"              # health year from 1.02.2027
+          effective_from: 2027-02-01
+          source: "Ustawa o świadczeniach opieki zdrowotnej, art. 81 ust. 2d (Dz.U. 2025 poz. 1461); Dz.U. 2026 poz. 1213"
+          url: https://api.sejm.gov.pl/eli/acts/DU/2026/1213/text.pdf
+          status: verified
+          checked: 2026-11-06
+    liniowy:                       # not less than 9 % of the minimum wage
+      rate_percent: "4.90"
+      source: "Ustawa o świadczeniach opieki zdrowotnej, art. 79a ust. 1 (Dz.U. 2025 poz. 1461)"
+      url: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text/U/D20251461Lj.pdf
+      status: verified
+      checked: 2026-12-28
+  due_day: 20
+
+pit:
+  skala:
+    # The scale in force stays for 2027: the act with a new one (print 3293) was vetoed on 22.11.2026 and none of the
+    # statutes in Dz.U. 2026 up to poz. 1779 changes art. 27. The veto can still be voted down, and a new bill is in the Sejm:
+    # watch_items.yaml, pit-scale-2027 and pit-threshold-2027.
+    brackets:
+      - up_to: "120000"
+        rate_percent: "12"
+      - up_to: null
+        rate_percent: "32"
+    tax_reducing_amount: "3600.00"
+    source: "Ustawa o PIT, art. 27 ust. 1 (Dz.U. 2026 poz. 592)"
+    quote: "według następującej skali podatkowej: ... do 120 000 12 % minus kwota zmniejszająca podatek 3600 zł ... 10 800 zł + 32 % nadwyżki ponad 120 000 zł"
+    url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text/U/D20260592Lj.pdf
+    status: verified
+    checked: 2026-12-28
+  advance_due_day: 20
+  rounding: ordynacja_art_63
+
+vat:
+  standard_rate_percent: "23"
+  standard_rate_percent_source: "Ustawa o VAT, art. 41 ust. 1 i art. 146ef ust. 1 pkt 1 (Dz.U. 2026 poz. 1263)"
+  exemption_limit: "240000.00"        # sales net of VAT, previous or current year
+  exemption_limit_source: "Ustawa o VAT, art. 113 ust. 1 (Dz.U. 2026 poz. 1263)"
+  jpk_v7m_due_day: 25
+  vat_ue_due_day: 25
+  source: "Ustawa o VAT, art. 146ef, art. 113 ust. 1 (Dz.U. 2026 poz. 1263)"
+  url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text/U/D20261263Lj.pdf
+  status: verified
+  checked: 2026-12-28
+
+deadlines:
+  weekend_holiday_shift: "Ordynacja podatkowa art. 12 §5 — a deadline falling on Saturday, Sunday or a public holiday moves to the next working day."
+
+late_payment_interest:
+  not_charged_up_to: "8.70"       # value of 2026; follows the postal tariff
+  not_charged_source: "Ordynacja podatkowa, art. 54 § 1 pkt 5 (Dz.U. 2026 poz. 622); kwota zależy od cennika operatora pocztowego"
+  not_charged_status: unverified
+  zus_not_charged_share_of_minimum_wage: "0.01"
+  zus_source: "Ustawa o systemie ubezpieczeń społecznych, art. 23 ust. 1 i 1a (Dz.U. 2026 poz. 1474)"
+  rounding: ordynacja_art_63
+
+exchange_rates:
+  pit: "Art. 11a ust. 1 PIT: NBP average rate from the last working day preceding the day the revenue/cost arises."
+  vat: "Art. 31a ust. 1 VAT: NBP average rate from the last working day preceding the day the tax obligation arises."
+  source_api: "https://api.nbp.pl/api/exchangerates/rates/a/{code}/{date}/?format=json"

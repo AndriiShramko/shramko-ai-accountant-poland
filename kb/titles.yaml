@@ -906,7 +906,7 @@ rules:
       uk: "Нова фірма, яка нічого не вибрала, оподатковується за шкалою"
       ru: "Новая фирма, которая ничего не выбрала, облагается по шкале"
     note:
-      pl: "Kto wybrał podatek liniowy albo ryczałt w poprzednim roku, zostaje przy nim: pit.form.stays_next_years."
+      pl: "Kto wybrał podatek liniowy albo ryczałt w jednym z poprzednich lat, zostaje przy nim: pit.form.stays_next_years."
       en: "Whoever chose the flat tax or ryczałt in an earlier year stays with it: pit.form.stays_next_years."
       uk: "Хто вибрав лінійний податок або ryczałt раніше, залишається на ньому: pit.form.stays_next_years."
       ru: "Кто выбрал линейный налог или ryczałt раньше, остаётся на нём: pit.form.stays_next_years."

@@ -31,7 +31,7 @@ The act in Dziennik Ustaw or Monitor Polski, an official table or explanation of
 
 A good correction has the rule id, what is wrong, the article with its words and link, the first day of the new value, and an invented example. No client, no firm, no real amount, no scan.
 
-Then a maintainer opens the act, compares the words and changes the rulebook in public. The next build of the base carries it to every agent. Who wants to be named is named in the list of contributors.
+Then a maintainer opens the act, compares the words and changes the rulebook in public. The next build of the base carries it to every agent. Whoever points out a fault, in an issue or on https://skills.flyreelstudio.eu/share, or confirms a rule against the act, is named in the list of contributors if they wish, with one link of their choice.
 
 ## What is missing most
 The rates of ryczałt, depreciation, quarterly settlement of PIT and VAT, the yearly health settlement on ryczałt and the flat tax. One rule with its article is already a help.

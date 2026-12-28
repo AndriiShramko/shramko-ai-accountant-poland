@@ -84,3 +84,11 @@ items:
     expected: "1.10.2027"
     then: "new records quarterly.small_taxpayer_2028 and quarterly.ryczalt_2028; the records of 2027 end by themselves"
     checked: 2026-12-28
+  - id: zus-overpayment-order-2027
+    what: "What ZUS sets an overpayment of contributions against (art. 24 ust. 6a of the act on social insurance): a debt from a refunded health contribution joins the list"
+    act: "Dz.U. 2026 poz. 1713, art. 2 pkt 1 and art. 11 pkt 1"
+    check: https://api.sejm.gov.pl/eli/acts/DU/2026/1713/text.pdf
+    status: "published 16.12.2026, in force from 17.12.2027"
+    expected: "17.12.2027"
+    then: "a new record of refund.zus_set_against from 17.12.2027; the present one ends by itself"
+    checked: 2026-12-28

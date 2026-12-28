@@ -3,14 +3,18 @@
 # A change becomes work for /ksiegowy-przepisy (triage), never an automatic rule edit.
 # frequency: daily | weekly | monthly ; kind: json | rss | atom | html
 # keywords: if set, only entries/text containing one of them count as a relevant change.
-# {year} in a URL is replaced by the current year at run time.
+# {year} in a URL is replaced by the current year at run time; in January the list of the past year is read too,
+# because acts are published until 31 December, after the last run of the year.
+# start: words of the page where its own text begins. What stands before (menus) is dropped, and lines with an amount are kept however short.
 sources:
   - id: eli-du
     url: https://api.sejm.gov.pl/eli/acts/DU/{year}
     kind: json
     frequency: daily
     signal: "new acts in Dziennik Ustaw (laws, regulations: PIT, VAT, ZUS, Ordynacja, KSeF)"
-    keywords: ["podatk", "VAT", "ubezpieczeń społecznych", "Ordynacja", "zdrowotn", "rachunkow", "faktur", "minimalnego wynagrodzenia"]
+    keywords: ["podatk", "VAT", "ubezpieczeń społecznych", "Ordynacja", "zdrowotn", "rachunkow", "faktur", "minimalnego wynagrodzenia",
+      "ustawa budżetowa na rok", "ustawy budżetowej na rok",   # the budget act sets the rate of Fundusz Pracy
+      "z tytułu wypadków przy pracy"]                           # the regulation with the accident rates
   - id: eli-mp
     url: https://api.sejm.gov.pl/eli/acts/MP/{year}
     kind: json
@@ -36,7 +40,8 @@ sources:
   - id: zus-rates-page
     url: https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/skladki/wysokosc-skladek-na-ubezpieczenia-spoleczne
     kind: html
-    frequency: monthly
+    start: 'id="main-content"'
+    frequency: daily
     signal: "contribution bases and amounts"
   - id: podatki-news
     url: https://www.podatki.gov.pl/aktualnosci

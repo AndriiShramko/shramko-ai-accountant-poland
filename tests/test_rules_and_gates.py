@@ -2,6 +2,7 @@
 Mały ZUS Plus base, the `verified` gate of the final close and the VAT rate from the rules.
 Synthetic numbers only."""
 import importlib.util
+import json
 from datetime import date
 from decimal import Decimal as D
 from pathlib import Path
@@ -309,3 +310,94 @@ def test_watch_sources_follow_the_calendar():
     assert set(by_year) >= {"eli-du", "eli-mp"}
     assert not [s["url"] for s in sources if "/2026" in s["url"]]
     assert module.resolve_url(by_year["eli-du"], date(2027, 1, 2)).endswith("/DU/2027")
+
+
+BUDGET_ACT = "Ustawa budżetowa na rok 2027 z dnia 18 grudnia 2026 r."
+ACCIDENT_RATE = ("Rozporządzenie Ministra Rodziny, Pracy i Polityki Społecznej w sprawie różnicowania stopy procentowej składki na ubezpieczenie "
+                 "społeczne z tytułu wypadków przy pracy i chorób zawodowych w zależności od zagrożeń zawodowych i ich skutków")
+NOT_OURS = ["Rozporządzenie Ministra Finansów i Gospodarki zmieniające rozporządzenie w sprawie sprawozdawczości budżetowej",
+            "Rozporządzenie w sprawie środków zakładowego funduszu świadczeń socjalnych dla pracowników zatrudnionych w jednostkach sfery budżetowej",
+            "Rozporządzenie w sprawie badania wypadków kolejowych"]
+
+
+@pytest.fixture
+def watch(tmp_path, monkeypatch):
+    """run(day, pages) -> {source id: new items} of that morning. A page that `pages` does not name is empty."""
+    module = detector()
+    empty = {"json": '{"items": []}', "rss": "<rss/>", "atom": "<feed/>", "html": '<div id="main-content"></div>'}
+    kinds = {s["url"]: s["kind"] for s in yaml.safe_load(module.SOURCES.read_text(encoding="utf-8"))["sources"]}
+
+    def run(day, pages):
+        monkeypatch.setattr(module, "date", type("Day", (date,), {"today": classmethod(lambda cls: day)}))
+        monkeypatch.setattr(module, "fetch", lambda url: next((body for end, body in pages.items() if url.endswith(end)), empty[kinds.get(url, "json")]))
+        assert module.main(["--ledger", str(tmp_path)]) == 0
+        report = tmp_path / "watch" / f"changes-{day}.json"
+        found = json.loads(report.read_text(encoding="utf-8")) if report.exists() else {"changes": [], "errors": []}
+        assert not found["errors"]
+        return {c["id"]: c["new_items"] for c in found["changes"]}
+    return run
+
+
+def acts(*titles):
+    return json.dumps({"items": [{"ELI": f"DU/{i}", "title": title} for i, title in enumerate(titles)]})
+
+
+@pytest.mark.regression
+def test_the_watch_catches_the_budget_act_and_the_accident_rate_and_no_flood(watch):
+    """Neither title held a keyword: the regulation of 23.12.2026 with the accident rates passed unnoticed."""
+    assert "eli-du" not in watch(date(2027, 2, 2), {"/DU/2027": acts()})
+    new = watch(date(2027, 2, 3), {"/DU/2027": acts(BUDGET_ACT, ACCIDENT_RATE, *NOT_OURS)})["eli-du"]
+    assert [title for title in (BUDGET_ACT, ACCIDENT_RATE) if any(title in row for row in new)] == [BUDGET_ACT, ACCIDENT_RATE]
+    assert len(new) == 2, new
+
+
+@pytest.mark.regression
+def test_an_act_published_after_the_last_run_of_the_year_is_seen_in_january(watch):
+    tax = "Ustawa o zmianie ustawy o podatku dochodowym od osób fizycznych"
+    watch(date(2026, 12, 31), {"/DU/2026": acts()})
+    assert tax in watch(date(2027, 1, 1), {"/DU/2026": acts(tax)})["eli-du"][0]
+
+
+def zus_page(year, amount):
+    menu = "".join(f"<li>Menu entry number {i} of the site of the institution</li>\n" for i in range(600))
+    return (f'<ul>{menu}</ul><div id="main-content" class="x">\n<h1>Informacja o wysokości składek na ubezpieczenia społeczne w {year} r.</h1>\n'
+            f"<td>{amount} zł</td>\n</div>")
+
+
+@pytest.mark.regression
+def test_the_watch_reads_the_new_zus_table_the_next_morning(watch):
+    """The page was read on the first day of a month only, and of its 1 000 lines only the first 400: the menus."""
+    page = "wysokosc-skladek-na-ubezpieczenia-spoleczne"
+    watch(date(2027, 1, 1), {page: zus_page(2026, "1000,00")})
+    new = watch(date(2027, 1, 13), {page: zus_page(2027, "2000,00")})["zus-rates-page"]
+    assert any("społeczne w 2027 r." in row for row in new) and "2000,00 zł" in new and len(new) == 2
+
+
+@pytest.mark.regression
+def test_lines_kept_by_an_older_watch_are_not_new(watch, tmp_path):
+    """The state of the older version holds the lines with zero-width spaces: 59 of the 106 lines of the JPK page came as new, and a report keeps 50.
+    The rows of the acts hold empty fields, two spaces in a row, and must stay known as they are."""
+    lines = [f"Struktura logiczna JPK numer {i} obowiązuje w tym roku" for i in range(60)]
+    page = "".join(f"<p>{line}</p>\n" for line in lines)
+    pages = {"/struktury-jpk": page, "/DU/2027": acts("Ustawa o zmianie ustawy o podatku dochodowym od osób fizycznych")}
+    watch(date(2027, 2, 1), pages)
+    path = tmp_path / "watch" / "state.json"
+    state = json.loads(path.read_text(encoding="utf-8"))
+    assert len(state["jpk-structures"]["items"]) == 60 and "  " in state["eli-du"]["items"][0]
+    state["jpk-structures"]["items"] = [f"\u200b{line} \u200b".replace(" numer ", "\u200b numer \u200b") for line in lines]
+    path.write_text(json.dumps(state), encoding="utf-8")
+    new = "Struktura logiczna JPK_V7M(4) obowiązuje od następnego roku"
+    assert watch(date(2027, 2, 8), pages | {"/struktury-jpk": f"{page}<p>{new}</p>"}) == {"jpk-structures": [new]}
+
+
+def test_a_page_without_its_own_text_is_an_error_and_not_a_silence():
+    with pytest.raises(ValueError, match="main-content"):
+        detector().items_of("html", "<p>moved</p>", 'id="main-content"')
+
+
+@pytest.mark.regression
+def test_the_days_of_the_zus_table_are_reported_once(watch):
+    assert "watch-items" not in watch(date(2027, 1, 10), {})
+    assert watch(date(2027, 1, 12), {})["watch-items"] == ["zus-table-2027/2027-01-11: the check is due"]
+    assert "watch-items" not in watch(date(2027, 1, 13), {})
+    assert watch(date(2027, 4, 1), {})["watch-items"] == ["zus-table-2027/2027-04-01: the check is due"]

@@ -3140,32 +3140,44 @@ year_values:
     unit: PLN
     status_in: not_charged_status
     source_in: not_charged_source
-    url_key: ORD
     title:
       pl: "Odsetki od podatku w {year} r.: kwota, do której się ich nie nalicza"
       en: "Interest on tax in {year}: amount up to which it is not charged"
       uk: "Відсотки за податком у {year} році: сума, до якої їх не нараховують"
       ru: "Проценты по налогу в {year} году: сумма, до которой их не начисляют"
+    note:
+      pl: "To trzykrotność opłaty, którą Poczta Polska pobiera za traktowanie listu w kraju jako poleconego. Wyższe odsetki nalicza się w całości. Dla składek ZUS próg jest inny."
+      en: "Three times the fee of Poczta Polska for treating a letter within Poland as registered. Higher interest is charged in full. ZUS contributions have a different threshold."
+      uk: "Це потрійна плата, яку Poczta Polska бере за оформлення листа в межах країни як рекомендованого. Більші відсотки нараховують повністю. Для внесків ZUS поріг інший."
+      ru: "Это тройная плата, которую Poczta Polska берёт за оформление письма внутри страны как заказного. Проценты больше этой суммы начисляют полностью. Для взносов ZUS порог другой."
   exchange_rates.pit:
+    path: exchange_rates.pit.rate_day
     topic: parameters
     as: text
-    source: "Ustawa o PIT, art. 11a ust. 1 (Dz.U. 2026 poz. 592)"
-    url_key: PIT
     title:
       pl: "Przeliczanie przychodów i kosztów w walucie obcej do PIT ({year} r.)"
       en: "Converting revenue and costs in foreign currency for PIT ({year})"
       uk: "Перерахунок виручки й витрат в іноземній валюті для PIT ({year} рік)"
       ru: "Пересчёт выручки и расходов в иностранной валюте для PIT ({year} год)"
+    note:
+      pl: "Kurs średni NBP z ostatniego dnia roboczego przed dniem uzyskania przychodu albo poniesienia kosztu; w księdze przychodów i rozchodów dzień kosztu to zwykle data wystawienia faktury. Odliczenia i zapłacony podatek: ostatni dzień roboczy przed dniem zapłaty. Zapłata po innym kursie albo późniejsza sprzedaż waluty z konta firmy daje różnicę kursową: dodatnia zwiększa przychody, ujemna koszty, a na ryczałcie ujemna zmniejsza przychody."
+      en: "The NBP average rate of the last working day before the day the revenue arises or the cost is incurred; in the tax book (KPiR) the day of a cost is usually the date of the invoice. Deductions and tax paid: the last working day before the payment. A payment at another rate, or a later sale of the currency from the business account, gives an exchange difference: a gain adds to revenue, a loss to costs; on ryczałt a loss reduces revenue."
+      uk: "Середній курс NBP останнього робочого дня перед днем отримання виручки або понесення витрати; у книзі KPiR день витрати зазвичай є датою виставлення фактури. Відрахування і сплачений податок: останній робочий день перед днем оплати. Оплата за іншим курсом або пізніший продаж валюти з рахунку фірми дає курсову різницю: додатна збільшує виручку, від'ємна витрати, а на ryczałt від'ємна зменшує виручку."
+      ru: "Средний курс NBP последнего рабочего дня перед днём получения выручки или возникновения расхода; в книге KPiR день расхода обычно совпадает с датой выставления фактуры. Вычеты и уплаченный налог: последний рабочий день перед днём оплаты. Оплата по другому курсу или более поздняя продажа валюты со счёта фирмы даёт курсовую разницу: положительная увеличивает выручку, отрицательная расходы, а на ryczałt отрицательная уменьшает выручку."
   exchange_rates.vat:
+    path: exchange_rates.vat.rate_day
     topic: parameters
     as: text
-    source: "Ustawa o VAT, art. 31a ust. 1 (Dz.U. 2026 poz. 1263)"
-    url_key: VAT
     title:
       pl: "Przeliczanie podstawy opodatkowania w walucie obcej do VAT ({year} r.)"
       en: "Converting a tax base in foreign currency for VAT ({year})"
       uk: "Перерахунок бази оподаткування в іноземній валюті для VAT ({year} рік)"
       ru: "Пересчёт налоговой базы в иностранной валюте для VAT ({year} год)"
+    note:
+      pl: "Kurs średni NBP z ostatniego dnia roboczego przed dniem powstania obowiązku podatkowego. Twoja faktura wystawiona wcześniej: ostatni dzień roboczy przed dniem jej wystawienia. Import usług: liczy się dzień obowiązku podatkowego, a nie faktura zagranicznego sprzedawcy (to odczytanie art. 31a ust. 2). Do wyboru: ostatni kurs Europejskiego Banku Centralnego sprzed tego samego dnia (inne waluty przez ich kurs do euro) albo zasady podatku dochodowego, wtedy przez co najmniej 12 kolejnych miesięcy; po rezygnacji zasady podstawowe też przez co najmniej 12 miesięcy. Transakcja, której zasady podatku dochodowego nie obejmują: zasady podstawowe. Import towarów: przepisy celne. Zmiana kwoty faktury: kurs pierwotny, a dla zbiorczej korekty z rabatem można wziąć kurs sprzed dnia tej korekty (art. 31b); jeśli wybrano zasady podatku dochodowego, nie działa ani jedno, ani drugie."
+      en: "The NBP average rate of the last working day before the day the tax obligation arises. An invoice you issue earlier: the last working day before the day of the invoice. Import of services: the day of the tax obligation counts, not the invoice of the foreign seller (this is a reading of art. 31a ust. 2). By choice: the last rate of the European Central Bank before the same day (other currencies through their rate to the euro), or the rules of income tax, then for at least 12 months in a row; after giving them up, the basic rules also for at least 12 months. A transaction the income-tax rules do not cover: the basic rules. Import of goods: customs rules. A changed amount of an invoice: the original rate, and for a collective correction with a discount the rate before the day of that correction may be used (art. 31b); if the income-tax rules were chosen, neither applies."
+      uk: "Середній курс NBP останнього робочого дня перед днем виникнення податкового обов'язку. Ваша фактура, виставлена раніше: останній робочий день перед днем її виставлення. Імпорт послуг: рахується день податкового обов'язку, а не фактура закордонного продавця (це прочитання art. 31a ust. 2). На вибір: останній курс Європейського центрального банку перед тим самим днем (інші валюти через їхній курс до євро) або правила прибуткового податку, тоді щонайменше 12 місяців поспіль; після відмови від них основні правила теж щонайменше 12 місяців. Операція, якої правила прибуткового податку не охоплюють: основні правила. Імпорт товарів: митні правила. Зміна суми фактури: початковий курс, а для збірного коригування зі знижкою можна взяти курс перед днем цього коригування (art. 31b); якщо вибрано правила прибуткового податку, не діє ні те, ні інше."
+      ru: "Средний курс NBP последнего рабочего дня перед днём возникновения налогового обязательства. Ваша фактура, выставленная раньше: последний рабочий день перед днём её выставления. Импорт услуг: считается день налогового обязательства, а не фактура зарубежного продавца (это прочтение art. 31a ust. 2). На выбор: последний курс Европейского центрального банка перед тем же днём (другие валюты через их курс к евро) или правила подоходного налога, тогда не менее 12 месяцев подряд; после отказа от них основные правила тоже не менее 12 месяцев. Операция, которую правила подоходного налога не охватывают: основные правила. Импорт товаров: таможенные правила. Изменение суммы фактуры: первоначальный курс, а для сводной корректировки со скидкой можно взять курс перед днём этой корректировки (art. 31b); если выбраны правила подоходного налога, не действует ни то, ни другое."
   interest_rates:
     path: interest_rates.rates_percent
     topic: parameters

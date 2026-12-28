@@ -465,6 +465,38 @@ def test_negative_control_an_empty_topic_is_caught():
     assert empty_topics(TOPICS, STATUS | held) == ["oss"]
 
 
+FAMILIES_ASKED = [("pit.car.", 11), ("vat.car.", 5), ("pit.form.", 6), ("pit.flat.", 4), ("pit.ryczalt.", 5), ("pit.karta.", 2),
+                  ("sus.start_relief.", 4), ("sus.preferential.", 4), ("sus.mzp.", 8), ("sus.code.", 4), ("sus.several.", 10), ("zdr.several.", 5), ("vat.cash_register.", 12),
+                  ("vat.exemption_", 8), ("ksef.", 22),
+                  ("vat.correction.", 6), ("pit.correction.", 2), ("suspension.", 12), ("vat.bad_debt.", 5), ("pit.bad_debt.", 5), ("kks.", 9), ("vat.declaration.", 3), ("pit.advance_", 3), ("pit.withheld_", 1), ("oss.", 10), ("quarterly.", 9), ("refund.", 10), ("pit.revenue_day.", 6)]
+
+
+@pytest.mark.parametrize("family,least", FAMILIES_ASKED)
+def test_a_question_people_ask_has_rules_an_answer_and_a_place_in_the_guide(family, least):
+    ids = [k for k in LAW if k.startswith(family)]
+    text = "\n".join(p.read_text(encoding="utf-8") for p in PAGES)
+    assert len(ids) >= least
+    assert not [k for k in ids if f"`{k}`" not in text], "a rule the guide does not name: an agent will not find it"
+    assert any(set(ids) & set(row["rules"]) for row in ANSWERS)
+
+
+IN_WORDS = {"dwóch miesięcy": "2"}
+
+
+def shown_in(quote):
+    digits = {re.sub(r"[ \u00a0]", "", n).replace(",", ".") for n in re.findall(r"\d{1,3}(?:[ \u00a0]\d{3})+|\d+(?:,\d+)?", quote)}
+    return digits | {number for words, number in IN_WORDS.items() if words in quote}
+
+
+def test_the_number_of_a_rule_stands_in_its_quote():
+    """A value that its own quote does not hold is a slip of the hand. Counted values (`kind: counted`) say in `basis` how."""
+    plain = [r for r in LAW.values() if re.fullmatch(r"\d+(\.\d+)?", str(r.get("value", ""))) and "quote" in r]
+    assert len(plain) >= 35
+    wrong = [r["rule_id"] for r in plain if str(r["value"]) not in shown_in(r["quote"]) and not (r.get("kind") == "counted" and r.get("basis"))]
+    assert not wrong, wrong
+    assert "150000" in shown_in("b) 150 000 zł – jeżeli emisja CO2") and "150000" not in shown_in("c) 100 000 zł")
+
+
 # ---------------- plugin, form, privacy ----------------
 
 def test_the_plugin_installs_the_guide_and_nothing_else():

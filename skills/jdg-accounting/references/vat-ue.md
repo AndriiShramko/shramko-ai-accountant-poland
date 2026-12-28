@@ -14,9 +14,9 @@ A separate list sent next to JPK_V7M. When and by which day: `vat.ue.only_months
 - Anything with firms outside the EU.
 
 ## Sales to private persons in the EU
-Ask what is sold: goods sent there, an electronic service, or work done by a person? `oss.which_sales`.
+Ask what is sold: goods sent there, an electronic service, a live lesson or show over the internet, or other work done by a person? `oss.which_sales`.
 1. Goods and electronic services, all countries together: `oss.limit`; which goods count by the new rule: `oss.limit_goods_from_poland_2027`.
-2. Below it: Polish VAT, in JPK_V7M with the mark WSTO_EE. Above it: `oss.over_limit`, `oss.what_it_is`.
+2. Below it: Polish VAT, in JPK_V7M with the mark WSTO_EE. Above it: `oss.over_limit` (also a small firm's exemption abroad), `oss.what_it_is` with the day by which OSS still covers the first sale.
 3. In OSS: `oss.return` (its day does not move from a weekend), `oss.not_in_jpk`, `oss.records`.
 4. Before joining OSS early: `oss.own_choice`, `oss.registration_is_choice_2027`.
 

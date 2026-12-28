@@ -50,7 +50,7 @@ Live: `jdg_guide_file(path)`.
 - [references/zus.md](references/zus.md): ZUS, health contribution
 - [references/deadlines.md](references/deadlines.md): list of dates, reminder
 - [references/fix-an-error.md](references/fix-an-error.md): a mistake, a late filing
-- [references/year.md](references/year.md): end and start of a year
+- [references/year.md](references/year.md): a year's end, a pause
 - [references/for-accountants.md](references/for-accountants.md): check and correct this base
 
 ## Give back

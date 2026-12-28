@@ -132,6 +132,12 @@ SAID = [
     ("vat.correction.seller_less_ksef note", "a correction issued offline", ("ust. 13b", "ust. 13b", "ust. 13b", "ust. 13b")),
     ("vat.correction.seller_more note", "it is a reading, not the words of the act", ("Zwykłe odczytanie", "usually read", "зазвичай читають", "обычно читают")),
     ("pit.correction.revenue note", "an obvious slip goes back", ("oczywista omyłka", "obvious slip", "очевидна помилка", "очевидная ошибка")),
+    ("suspension.who note", "staff on parental leave", ("wychowawczym", "childcare", "для догляду за дитиною", "по уходу за ребёнком")),
+    ("suspension.vat_return note", "a service bought abroad", ("z zagranicy", "from abroad", "з-за кордону", "из-за границы")),
+    ("suspension.vat_register note", "the dates from 2027", ("datami", "in dates", "датами", "датами")),
+    ("suspension.health_cover note", "only without another title", ("bez innego tytułu", "no other title", "без іншої підстави", "без другого основания")),
+    ("suspend-business a", "a month suspended in part", ("zdrowotna jest cała", "due in full", "платять повністю", "платят целиком")),
+    ("suspend-business a", "a service bought abroad", ("z zagranicy", "bought abroad", "з-за кордону", "из-за границы")),
     ("correct-an-invoice a", "outside KSeF only after the confirmation", ("po potwierdzeniu odbioru", "receipt is confirmed", "після підтвердження отримання", "после подтверждения получения")),
 ]
 
@@ -161,6 +167,8 @@ def test_negative_control_an_exception_lost_in_one_language_is_caught():
     ("ksef.offline_send_by", "obowiązany pobrać z Krajowego Systemu e-Faktur certyfikat"),
     ("vat.cash_register.first_sale_goods", "m) wyrobów z metali szlachetnych lub z udziałem tych metali, których dostawa nie może korzystać"),
     ("pit.correction.revenue", "nie jest spowodowana błędem rachunkowym lub inną oczywistą omyłką"),
+    ("suspension.shortest", "obejmuje wyłącznie pełny miesiąc luty"),
+    ("suspension.vat_return", "podatników dokonujących importu usług"),
     ("vat.correction.in_ksef", "dla których nie został nadany numer identyfikujący"),
     ("vat.cash_register.paid_by_bank", "na czyją rzecz została dokonana (dane nabywcy, w tym jego adres) 42 Świadczenie usług"),
 ])

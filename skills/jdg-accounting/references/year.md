@@ -23,6 +23,13 @@
 - `zdr.annual_settlement`: the health contribution of the year is settled in one DRA.
 - Too much was paid: `zdr.refund_application`. The period is short; put it into the calendar when the return is sent.
 
+## A pause: suspending the business
+1. May the person do it? `suspension.who`, `suspension.shortest`, `suspension.start_and_end`. What is allowed meanwhile: `suspension.allowed`.
+2. Which day? A month suspended in part still costs the whole health contribution, `suspension.zus_part_month`, and still needs the JPK file, `suspension.vat_return`. Suspend from the first day of a month when the work allows it.
+3. What stops: `suspension.zus`, `suspension.pit_advances`, `suspension.depreciation`. What does not: the annual return, and JPK_V7M for the exceptions of its rule. Ask about foreign subscriptions that go on.
+4. Before a long pause: `suspension.vat_register`, `suspension.health_cover`.
+5. Starting again: `suspension.resume_zus`; look at the white list before the first invoice.
+
 ## Keep
 `ordynacja.retention`, `sus.documents_retention`, `vat.ksef.retention`. A folder per year with the book, the invoices from outside KSeF, the bank statements, every UPO, and the confirmations of VIES and of the white list.
 

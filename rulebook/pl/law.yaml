@@ -15,7 +15,7 @@
 # links only (kb/titles.yaml, `source_keys` and `quote_in`) and never stand in a `source` (tests/test_kb.py).
 #
 # Sources. An act of parliament: the consolidated text that the Sejm keeps up to date (text/U/), read on 2026-12-28. The day of each text:
-#   VAT 2026-12-21, SUS 2026-12-21, ORD 2026-12-15, PP 2026-12-15, EDOR 2026-12-10, KKS 2026-11-26, PIT 2026-09-16, RYC 2026-08-26, ZDR 2026-08-03.
+#   VAT 2026-12-21, SUS 2026-12-21, ORD 2026-12-15, PP 2026-12-15, EDOR 2026-12-10, KKS 2026-11-26, EWID 2026-10-16, PIT 2026-09-16, RYC 2026-08-26, ZDR 2026-08-03.
 # An act that changes one of them and was published after its day was read on its own.
 # A change that is not in force yet, and a regulation: the PDF of Dziennik Ustaw.
 sources:
@@ -48,6 +48,7 @@ sources:
   ZUS-KODY: https://api.sejm.gov.pl/eli/acts/DU/2026/518/text.pdf
   KASY-ZW: https://api.sejm.gov.pl/eli/acts/DU/2024/1902/text.pdf
   KSEF-WYJ: https://api.sejm.gov.pl/eli/acts/DU/2025/1740/text.pdf
+  EWID: https://api.sejm.gov.pl/eli/acts/DU/2026/30/text/U/D20260030Lj.pdf
 
 defaults: {status: verified, checked: 2026-12-28}
 
@@ -927,6 +928,60 @@ rules:
   - rule_id: pit.correction.cost
     source: "Ustawa o PIT, art. 22 ust. 7c–7f (Dz.U. 2026 poz. 592)"
     quote: "Jeżeli korekta kosztu uzyskania przychodów, w tym odpisu amortyzacyjnego, nie jest spowodowana błędem rachunkowym lub inną oczywistą omyłką, korekty dokonuje się poprzez zmniejszenie lub zwiększenie kosztów uzyskania przychodów poniesionych w okresie rozliczeniowym, w którym została otrzymana faktura korygująca"
+    used_by: []
+  - rule_id: suspension.who
+    source: "Ustawa – Prawo przedsiębiorców, art. 22 ust. 1, 2 i 5 (Dz.U. 2026 poz. 1484)"
+    quote: "Przedsiębiorca niezatrudniający pracowników może zawiesić wykonywanie działalności gospodarczej (...) może skorzystać również przedsiębiorca zatrudniający wyłącznie pracowników przebywających na urlopie macierzyńskim, urlopie na warunkach urlopu macierzyńskiego, uzupełniającym urlopie macierzyńskim, urlopie wychowawczym, urlopie opiekuńczym lub urlopie rodzicielskim"
+    used_by: []
+  - rule_id: suspension.shortest
+    value: 30
+    unit: days
+    source: "Ustawa – Prawo przedsiębiorców, art. 23 ust. 1 i 3 (Dz.U. 2026 poz. 1484)"
+    quote: "może zawiesić wykonywanie działalności gospodarczej na czas nieokreślony albo określony, niekrótszy jednak niż 30 dni. (...) Jeżeli okres zawieszenia wykonywania działalności gospodarczej obejmuje wyłącznie pełny miesiąc luty danego roku kalendarzowego, za minimalny okres zawieszenia wykonywania działalności gospodarczej przyjmuje się liczbę dni miesiąca lutego"
+    used_by: []
+  - rule_id: suspension.start_and_end
+    source: "Ustawa – Prawo przedsiębiorców, art. 24 ust. 2 (Dz.U. 2026 poz. 1484); Ustawa o CEIDG, art. 19 ust. 1 i 2 (Dz.U. 2026 poz. 30)"
+    quote: "rozpoczyna się od dnia wskazanego we wniosku o wpis informacji o zawieszeniu wykonywania działalności gospodarczej i trwa do dnia wskazanego w tym wniosku albo we wniosku o wznowienie wykonywania działalności gospodarczej"
+    used_by: []
+  - rule_id: suspension.allowed
+    source: "Ustawa – Prawo przedsiębiorców, art. 25 (Dz.U. 2026 poz. 1484)"
+    quote: "przedsiębiorca nie może wykonywać działalności gospodarczej i osiągać bieżących przychodów z pozarolniczej działalności gospodarczej. (...) może wykonywać wszelkie czynności niezbędne do zachowania lub zabezpieczenia źródła przychodów, w tym rozwiązywania zawartych wcześniej umów; 2) może przyjmować należności i jest obowiązany regulować zobowiązania, powstałe przed datą zawieszenia wykonywania działalności gospodarczej (...) 3) może zbywać własne środki trwałe i wyposażenie"
+    used_by: []
+  - rule_id: suspension.zus
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 36a ust. 1–3 (Dz.U. 2026 poz. 1474)"
+    quote: "Zawieszenie wykonywania działalności gospodarczej powoduje ustanie obowiązku ubezpieczeń społecznych od dnia, w którym rozpoczyna się zawieszenie wykonywania działalności gospodarczej, do dnia poprzedzającego dzień wznowienia wykonywania działalności gospodarczej. 3. Za okres zawieszenia wykonywania działalności gospodarczej przedsiębiorca będący płatnikiem składek wyłącznie za siebie nie ma obowiązku składania deklaracji rozliczeniowej oraz opłacania składek na ubezpieczenia społeczne"
+    used_by: []
+  - rule_id: suspension.zus_part_month
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 18 ust. 9 (Dz.U. 2026 poz. 1474); Ustawa o świadczeniach opieki zdrowotnej, art. 79 ust. 2 (Dz.U. 2025 poz. 1461)"
+    quote: "jeżeli trwały one tylko przez część miesiąca, kwotę najniższej podstawy wymiaru składek zmniejsza się proporcjonalnie, dzieląc ją przez liczbę dni kalendarzowych tego miesiąca i mnożąc przez liczbę dni podlegania ubezpieczeniu"
+    used_by: []
+  - rule_id: suspension.health_cover
+    value: 30
+    unit: days
+    source: "Ustawa o świadczeniach opieki zdrowotnej, art. 66 ust. 1 pkt 1 lit. c i art. 67 ust. 4 (Dz.U. 2025 poz. 1461)"
+    quote: "osobami prowadzącymi działalność pozarolniczą lub osobami z nimi współpracującymi, z wyłączeniem osób, które zawiesiły wykonywanie działalności gospodarczej (...) ustaje po upływie 30 dni od dnia wygaśnięcia obowiązku ubezpieczenia zdrowotnego"
+    used_by: []
+  - rule_id: suspension.vat_return
+    source: "Ustawa o VAT, art. 99 ust. 7a i 7b oraz art. 109 ust. 3b (Dz.U. 2026 poz. 1263)"
+    quote: "podatnicy nie mają obowiązku składania deklaracji, o których mowa w ust. 1 i 2, za okresy rozliczeniowe, których to zawieszenie dotyczy. 7b. Zwolnienie z obowiązku składania deklaracji podatkowych, o którym mowa w ust. 7a, nie dotyczy: 1) (uchylony) 2) podatników dokonujących wewnątrzwspólnotowego nabycia towarów; 3) podatników dokonujących importu usług lub nabywających towary – w zakresie których są podatnikiem; 4) okresów rozliczeniowych, w których zawieszenie wykonywania działalności gospodarczej nie dotyczyło pełnego okresu rozliczeniowego; 5) okresów rozliczeniowych, za które podatnik jest obowiązany do rozliczenia podatku z tytułu wykonywania czynności podlegających opodatkowaniu oraz za które jest obowiązany dokonać korekty podatku naliczonego"
+    used_by: []
+  - rule_id: suspension.vat_register
+    value: 6
+    unit: months
+    source: "Ustawa o VAT, art. 96 ust. 9a pkt 1, ust. 9b, 9c i 9g (Dz.U. 2026 poz. 1263)"
+    quote: "zawiesił wykonywanie działalności gospodarczej na podstawie przepisów dotyczących zawieszenia wykonywania działalności gospodarczej na okres co najmniej 6 kolejnych miesięcy (...) zostaje zarejestrowany bez konieczności składania zgłoszenia rejestracyjnego ponownie jako podatnik VAT z dniem wznowienia wykonywania działalności gospodarczej, ze statusem takim, jaki posiadał przed dniem zawieszenia"
+    used_by: []
+  - rule_id: suspension.pit_advances
+    source: "Ustawa o PIT, art. 44 ust. 10 i 13 (Dz.U. 2026 poz. 592); Ustawa o zryczałtowanym podatku dochodowym, art. 21 ust. 1d (Dz.U. 2025 poz. 843)"
+    quote: "zawiesił wykonywanie działalności gospodarczej, jest zwolniony, w zakresie tej działalności, z obowiązków wynikających z ust. 1 pkt 1, ust. 3, 3f, 3g, 6 i 6b za okres objęty zawieszeniem"
+    used_by: []
+  - rule_id: suspension.depreciation
+    source: "Ustawa o PIT, art. 22c pkt 5 (Dz.U. 2026 poz. 592)"
+    quote: "składniki majątku, które nie są używane na skutek zawieszenia wykonywania działalności gospodarczej (...) w tym przypadku składniki te nie podlegają amortyzacji od miesiąca następującego po miesiącu, w którym zawieszono albo zaprzestano tej działalności"
+    used_by: []
+  - rule_id: suspension.resume_zus
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 36a ust. 4 (Dz.U. 2026 poz. 1474)"
+    quote: "Wznowienie wykonywania działalności gospodarczej nie wymaga ponownego zgłoszenia do obowiązkowych ubezpieczeń emerytalnego, rentowych i wypadkowego, a w przypadku osób, które do dnia zawieszenia działalności podlegały dobrowolnemu ubezpieczeniu chorobowemu – także do tego ubezpieczenia"
     used_by: []
 
 open_questions:

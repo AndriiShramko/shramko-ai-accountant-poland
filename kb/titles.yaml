@@ -27,6 +27,7 @@ source_keys:
   "Rozporządzenie w sprawie określenia wzorów zgłoszeń do ubezpieczeń społecznych": ZUS-KODY
   "Rozporządzenie w sprawie zwolnień z obowiązku prowadzenia ewidencji sprzedaży": KASY-ZW
   "Rozporządzenie w sprawie przypadków, w których nie ma obowiązku wystawiania faktur ustrukturyzowanych": KSEF-WYJ
+  "Ustawa o CEIDG": EWID
 
 rules:
   # VAT and JPK_V7M
@@ -1933,6 +1934,155 @@ rules:
       en: "It covers depreciation too. When the period has too few costs, the rest is added to revenue (ust. 7d). After closing the business or moving to ryczałt: the last period before the change (ust. 7f). On ryczałt itself costs are not deducted, so there is no cost to correct."
       uk: "Стосується й амортизації. Коли витрат у періоді замало, решту додають до виручки (ust. 7d). Після закриття фірми чи переходу на ryczałt: останній період перед зміною (ust. 7f). На самому ryczałt витрат не відраховують, тож і виправляти нічого."
       ru: "Относится и к амортизации. Когда расходов в периоде мало, остаток прибавляют к выручке (ust. 7d). После закрытия фирмы или перехода на ryczałt: последний период перед изменением (ust. 7f). На самом ryczałt расходы не вычитают, поэтому и исправлять нечего."
+
+  # Suspending the business
+  suspension.who:
+    topic: deadlines
+    title:
+      pl: "Zawieszenie firmy: kto nie zatrudnia pracowników (są wyjątki)"
+      en: "Suspending the business: whoever has no employees (there are exceptions)"
+      uk: "Призупинення фірми: хто не має найманих працівників (є винятки)"
+      ru: "Приостановка фирмы: у кого нет наёмных работников (есть исключения)"
+    note:
+      pl: "Można też, gdy wszyscy pracownicy są na urlopie macierzyńskim, rodzicielskim, wychowawczym lub opiekuńczym. Przepis mówi o pracownikach, a nie o osobach na umowie zlecenia. W spółce cywilnej zawieszają wszyscy wspólnicy."
+      en: "Also when all employees are on maternity, parental, childcare or carer's leave. The provision speaks of employees, not of people on a contract of mandate (umowa zlecenia). In a civil partnership all the partners suspend."
+      uk: "Можна й тоді, коли всі працівники у відпустці по вагітності й пологах, батьківській, для догляду за дитиною або для опіки. Норма говорить про працівників, а не про людей на umowa zlecenia. У цивільному товаристві призупиняють усі партнери."
+      ru: "Можно и тогда, когда все работники в отпуске по беременности и родам, родительском, по уходу за ребёнком или для ухода за близкими. Норма говорит о работниках, а не о людях на umowa zlecenia. В гражданском товариществе приостанавливают все партнёры."
+  suspension.shortest:
+    topic: deadlines
+    title:
+      pl: "Najkrótsze zawieszenie firmy z CEIDG; najdłuższego ustawa nie wyznacza"
+      en: "The shortest suspension of a business in CEIDG; the act sets no longest one"
+      uk: "Найкоротше призупинення фірми з CEIDG; найдовшого закон не встановлює"
+      ru: "Самая короткая приостановка фирмы из CEIDG; самой длинной закон не устанавливает"
+    note:
+      pl: "Wyjątek: sam pełny luty, choć jest krótszy. Zawiesza się na czas określony albo nieokreślony. Osobny tryb na czas osobistej opieki nad dzieckiem ma swoje warunki i granice: ustawa o systemie ubezpieczeń społecznych, art. 36aa."
+      en: "The exception: February alone, taken whole, although it is shorter. The suspension is for a set time or without an end. A separate way for the time of caring for one's child has its own conditions and limits: the act on the social insurance system, art. 36aa."
+      uk: "Виняток: повний лютий, хоч він і коротший. Призупиняють на визначений або невизначений час. Окремий порядок на час особистого догляду за дитиною має свої умови та межі: закон про систему соціального страхування, art. 36aa."
+      ru: "Исключение: полный февраль, хотя он короче. Приостанавливают на определённое или неопределённое время. Отдельный порядок на время личного ухода за ребёнком имеет свои условия и пределы: закон о системе социального страхования, art. 36aa."
+  suspension.start_and_end:
+    topic: deadlines
+    quote_in: PP
+    title:
+      pl: "Zawieszenie działa od dnia wpisanego we wniosku do CEIDG do dnia wznowienia"
+      en: "The suspension runs from the day in the CEIDG application to the day of resuming"
+      uk: "Призупинення діє від дня, вказаного в заяві до CEIDG, до дня відновлення"
+      ru: "Приостановка действует со дня, указанного в заявлении в CEIDG, до дня возобновления"
+    note:
+      pl: "Gdy we wniosku podano ostatni dzień zawieszenia, CEIDG sama wpisuje wznowienie od następnego dnia. Gdy go nie podano, wznowienie wpisuje się na wniosek przedsiębiorcy."
+      en: "When the application names the last day of the suspension, CEIDG itself enters the resumption from the next day. When it does not, the resumption is entered on the application of the entrepreneur."
+      uk: "Коли в заяві вказано останній день призупинення, CEIDG сама вписує відновлення з наступного дня. Коли його не вказано, відновлення вписують за заявою підприємця."
+      ru: "Когда в заявлении указан последний день приостановки, CEIDG сама вносит возобновление со следующего дня. Когда он не указан, возобновление вносят по заявлению предпринимателя."
+  suspension.allowed:
+    topic: deadlines
+    title:
+      pl: "W czasie zawieszenia: bez nowej sprzedaży, ale wolno odebrać i zapłacić stare kwoty"
+      en: "During the suspension: no new sales, but old amounts may be received and paid"
+      uk: "Під час призупинення: без нового продажу, але старі суми можна отримати й сплатити"
+      ru: "Во время приостановки: без новых продаж, но старые суммы можно получить и заплатить"
+    note:
+      pl: "Wolno też sprzedać własne środki trwałe i wyposażenie, zabezpieczyć źródło przychodów, rozwiązywać wcześniejsze umowy i mieć przychody finansowe. Obowiązki nakazane przepisami trzeba wykonywać, a kontrola jest możliwa. Nowej usługi ani sprzedaży wykonać nie wolno."
+      en: "One may also sell one's own fixed assets and equipment, protect the source of revenue, end earlier contracts and have financial revenue. Duties set by law must be done, and an inspection is possible. A new service or a new sale is not allowed."
+      uk: "Можна також продати власні основні засоби й обладнання, захищати джерело виручки, розривати попередні договори і мати фінансову виручку. Обов'язки, встановлені законом, треба виконувати, а перевірка можлива. Нова послуга чи новий продаж заборонені."
+      ru: "Можно также продать свои основные средства и оборудование, защищать источник выручки, расторгать прежние договоры и иметь финансовую выручку. Обязанности, установленные законом, надо выполнять, а проверка возможна. Новая услуга или новая продажа запрещены."
+  suspension.zus:
+    topic: zus
+    title:
+      pl: "Zawieszona firma: bez składek społecznych i bez DRA za okres zawieszenia"
+      en: "A suspended business: no social contributions and no DRA for the suspended time"
+      uk: "Призупинена фірма: без соціальних внесків і без DRA за час призупинення"
+      ru: "Приостановленная фирма: без социальных взносов и без DRA за время приостановки"
+    note:
+      pl: "Bez DRA, gdy ktoś płaci ZUS tylko za siebie. Składki emerytalne i rentowe można płacić dobrowolnie, chorobowej i wypadkowej nie. Miesiąc zawieszony tylko w części: suspension.zus_part_month. Ulgi na start i składek preferencyjnych zawieszenie nie wydłuża, ich miesiące biegną dalej, jak podaje portal rządowy: https://www.biznes.gov.pl/pl/portal/00285."
+      en: "No DRA when a person pays ZUS only for themselves. The pension and disability contributions may be paid voluntarily, the sickness and accident ones may not. A month suspended only in part: suspension.zus_part_month. The suspension does not lengthen the start relief or the preferential contributions, their months keep running, as the government portal says: https://www.biznes.gov.pl/pl/portal/00285."
+      uk: "Без DRA, коли людина платить ZUS лише за себе. Пенсійні внески і внески на випадок інвалідності можна платити добровільно, на випадок хвороби й від нещасних випадків не можна. Місяць, призупинений лише частково: suspension.zus_part_month. Стартової пільги і пільгових внесків призупинення не подовжує, їхні місяці йдуть далі, як пише урядовий портал: https://www.biznes.gov.pl/pl/portal/00285."
+      ru: "Без DRA, когда человек платит ZUS только за себя. Пенсионные взносы и взносы на случай инвалидности можно платить добровольно, на случай болезни и от несчастных случаев нельзя. Месяц, приостановленный только частично: suspension.zus_part_month. Стартовую льготу и льготные взносы приостановка не продлевает, их месяцы идут дальше, как пишет правительственный портал: https://www.biznes.gov.pl/pl/portal/00285."
+  suspension.zus_part_month:
+    topic: zus
+    quote_in: SUS
+    title:
+      pl: "Miesiąc zawieszony w części: składki społeczne za dni pracy firmy, zdrowotna cała"
+      en: "A month suspended in part: social contributions for the active days, health in full"
+      uk: "Місяць, призупинений частково: соціальні внески за дні роботи, медичний повністю"
+      ru: "Месяц, приостановленный частично: социальные взносы за дни работы, медицинский целиком"
+    note:
+      pl: "Składka zdrowotna jest miesięczna i niepodzielna, więc jeden dzień działalności w miesiącu wystarcza, by była należna. Kto zawiesza firmę od pierwszego dnia miesiąca na cały miesiąc, nie płaci jej za ten miesiąc wcale."
+      en: "The health contribution is monthly and indivisible, so one active day in a month is enough for it to be due. Whoever suspends from the first day of a month for the whole month does not pay it for that month at all."
+      uk: "Медичний внесок місячний і неподільний, тому досить одного дня роботи в місяці, щоб він був належний. Хто призупиняє фірму з першого дня місяця на весь місяць, за цей місяць його не платить зовсім."
+      ru: "Медицинский взнос месячный и неделимый, поэтому достаточно одного дня работы в месяце, чтобы он был положен. Кто приостанавливает фирму с первого дня месяца на весь месяц, за этот месяц его не платит вовсе."
+  suspension.health_cover:
+    topic: zus
+    title:
+      pl: "Leczenie z NFZ po zawieszeniu firmy: tyle dni trwa jeszcze prawo do świadczeń"
+      en: "Public health care after suspending the business: how many days it still lasts"
+      uk: "Лікування від NFZ після призупинення фірми: скільки днів ще триває право"
+      ru: "Лечение от NFZ после приостановки фирмы: сколько дней ещё сохраняется право"
+    note:
+      pl: "Dotyczy osoby bez innego tytułu do ubezpieczenia. Inny tytuł to na przykład etat, zgłoszenie jako członek rodziny przez małżonka, status bezrobotnego albo dobrowolna umowa z NFZ."
+      en: "For a person with no other title to insurance. Another title is for example an employment contract, being registered by a spouse as a family member, the status of an unemployed person or a voluntary contract with the NFZ."
+      uk: "Стосується людини без іншої підстави для страхування. Інша підстава це, наприклад, трудовий договір, реєстрація членом сім'ї через чоловіка чи дружину, статус безробітного або добровільний договір з NFZ."
+      ru: "Относится к человеку без другого основания для страхования. Другое основание это, например, трудовой договор, регистрация членом семьи через супруга, статус безработного или добровольный договор с NFZ."
+  suspension.vat_return:
+    topic: vat-jpk
+    title:
+      pl: "JPK_V7M przy zawieszeniu: nie za okresy zawieszone w całości, z wyjątkami"
+      en: "JPK_V7M while suspended: not for periods suspended in full, with exceptions"
+      uk: "JPK_V7M під час призупинення: не за періоди, призупинені повністю, з винятками"
+      ru: "JPK_V7M во время приостановки: не за периоды, приостановленные целиком, с исключениями"
+    note:
+      pl: "Plik jest nadal potrzebny za okres zawieszony tylko w części (przy rozliczeniu kwartalnym za kwartał), za zakup usług lub towarów z zagranicy, od których VAT rozlicza kupujący, na przykład opłacaną dalej subskrypcję, za sprzedaż wyposażenia oraz gdy trzeba skorygować odliczony VAT."
+      en: "The file is still needed for a period suspended only in part (with quarterly returns, a quarter), for buying services or goods from abroad on which the buyer accounts for VAT, for example a subscription that goes on, for selling equipment, and when deducted VAT has to be corrected."
+      uk: "Файл усе одно потрібен за період, призупинений лише частково (при квартальному розрахунку за квартал), за купівлю послуг чи товарів з-за кордону, з яких VAT розраховує покупець, наприклад підписку, за яку платять далі, за продаж обладнання, а також коли треба виправити відрахований VAT."
+      ru: "Файл всё равно нужен за период, приостановленный только частично (при квартальном расчёте за квартал), за покупку услуг или товаров из-за границы, по которым VAT рассчитывает покупатель, например подписку, которую продолжают оплачивать, за продажу оборудования, а также когда надо исправить вычтенный VAT."
+  suspension.vat_register:
+    topic: vat-jpk
+    title:
+      pl: "Od ilu miesięcy zawieszenia urząd wykreśla firmę z rejestru VAT"
+      en: "From how many months of suspension the office strikes the business off the VAT register"
+      uk: "Від скількох місяців призупинення податкова викреслює фірму з реєстру VAT"
+      ru: "Со скольких месяцев приостановки налоговая вычёркивает фирму из реестра VAT"
+    note:
+      pl: "Liczą się kolejne miesiące. Po wznowieniu firma wraca do rejestru sama, z tym samym statusem, bez nowego VAT-R; przed pierwszą fakturą warto to sprawdzić na białej liście. Kto mimo zawieszenia będzie wykonywał czynności opodatkowane, zawiadamia urząd wcześniej i podaje okres, a wtedy zostaje w rejestrze na ten okres. Od 1.01.2027 okres podaje się datami."
+      en: "Months in a row count. After resuming, the business returns to the register by itself, with the same status, without a new VAT-R; check it on the white list before the first invoice. Whoever will carry out taxable activities despite the suspension notifies the office beforehand and names the period, and then stays in the register for that period. From 1.01.2027 the period is given in dates."
+      uk: "Рахують місяці поспіль. Після відновлення фірма повертається до реєстру сама, з тим самим статусом, без нового VAT-R; перед першою фактурою варто перевірити це в білому списку. Хто попри призупинення виконуватиме оподатковувані операції, повідомляє податкову заздалегідь і вказує період, і тоді залишається в реєстрі на цей період. Від 1.01.2027 період вказують датами."
+      ru: "Считают месяцы подряд. После возобновления фирма возвращается в реестр сама, с тем же статусом, без нового VAT-R; перед первой фактурой стоит проверить это в белом списке. Кто, несмотря на приостановку, будет выполнять облагаемые операции, сообщает налоговой заранее и указывает период, и тогда остаётся в реестре на этот период. С 1.01.2027 период указывают датами."
+  suspension.pit_advances:
+    topic: pit
+    quote_in: PIT
+    title:
+      pl: "Zaliczek na PIT i ryczałtu nie wpłaca się za okres zawieszenia firmy"
+      en: "No PIT advances and no ryczałt are paid for the time the business is suspended"
+      uk: "Авансів PIT і ryczałt за час призупинення фірми не платять"
+      ru: "Авансы PIT и ryczałt за время приостановки фирмы не платят"
+    note:
+      pl: "Zeznanie roczne składa się jak zwykle, także za rok zawieszony w całości. Dochód z okresu zawieszenia, na przykład ze sprzedaży wyposażenia, wchodzi do rozliczenia po wznowieniu albo do zeznania rocznego. Zaliczka za miesiąc sprzed zawieszenia jest nadal należna."
+      en: "The annual return is filed as usual, also for a year suspended in full. Income from the suspended time, for example from selling equipment, enters the settlement after resuming or the annual return. The advance for the month before the suspension is still due."
+      uk: "Річну декларацію подають як завжди, також за рік, призупинений повністю. Дохід за час призупинення, наприклад від продажу обладнання, входить у розрахунок після відновлення або в річну декларацію. Аванс за місяць перед призупиненням усе одно належний."
+      ru: "Годовую декларацию подают как обычно, в том числе за год, приостановленный целиком. Доход за время приостановки, например от продажи оборудования, входит в расчёт после возобновления или в годовую декларацию. Аванс за месяц перед приостановкой всё равно надо заплатить."
+  suspension.depreciation:
+    topic: pit
+    title:
+      pl: "Rzeczy nieużywanych przez zawieszenie nie amortyzuje się od następnego miesiąca"
+      en: "Things not used because of the suspension: no depreciation from the next month"
+      uk: "Речі, якими не користуються через призупинення, не амортизують з наступного місяця"
+      ru: "Вещи, которыми не пользуются из-за приостановки, не амортизируют со следующего месяца"
+    note:
+      pl: "Dotyczy składników, które nie są używane na skutek zawieszenia. Po wznowieniu amortyzację prowadzi się dalej."
+      en: "It concerns assets that are not used because of the suspension. After resuming, the depreciation goes on."
+      uk: "Стосується активів, якими не користуються внаслідок призупинення. Після відновлення амортизацію продовжують."
+      ru: "Относится к активам, которыми не пользуются вследствие приостановки. После возобновления амортизацию продолжают."
+  suspension.resume_zus:
+    topic: zus
+    title:
+      pl: "Wznowienie firmy: nie trzeba ponownie zgłaszać się do ubezpieczeń społecznych"
+      en: "Resuming the business: no new registration for social insurance is needed"
+      uk: "Відновлення фірми: заново реєструватися в соціальному страхуванні не треба"
+      ru: "Возобновление фирмы: заново регистрироваться в социальном страховании не нужно"
+    note:
+      pl: "Chorobowe wraca samo tylko u tych, którzy mieli je do dnia zawieszenia; inni zgłaszają się do niego od nowa. Zgłoszenie w ZUS warto sprawdzić po wznowieniu: kod tytułu ma odpowiadać uldze, z której się teraz korzysta."
+      en: "The sickness insurance comes back by itself only for those who had it up to the day of the suspension; others register for it anew. Check the registration at ZUS after resuming: the title code has to match the relief in use now."
+      uk: "Страхування на випадок хвороби повертається саме лише в тих, хто мав його до дня призупинення; інші реєструються заново. Реєстрацію в ZUS варто перевірити після відновлення: код підстави має відповідати пільзі, якою користуються тепер."
+      ru: "Страхование на случай болезни возвращается само только у тех, у кого оно было до дня приостановки; остальные регистрируются заново. Регистрацию в ZUS стоит проверить после возобновления: код основания должен соответствовать льготе, которой пользуются теперь."
 
 year_values:
   minimum_wage:

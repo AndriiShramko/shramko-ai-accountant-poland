@@ -448,7 +448,7 @@ def test_negative_control_an_ended_or_unverified_rule_is_caught():
 FAMILIES_ASKED = [("pit.car.", 11), ("vat.car.", 5), ("pit.form.", 6), ("pit.flat.", 4), ("pit.ryczalt.", 5), ("pit.karta.", 2),
                   ("sus.start_relief.", 4), ("sus.preferential.", 4), ("sus.mzp.", 8), ("sus.code.", 4), ("sus.several.", 10), ("zdr.several.", 5), ("vat.cash_register.", 12),
                   ("vat.exemption_", 8), ("ksef.", 22),
-                  ("vat.correction.", 6), ("pit.correction.", 2)]
+                  ("vat.correction.", 6), ("pit.correction.", 2), ("suspension.", 12)]
 
 
 @pytest.mark.parametrize("family,least", FAMILIES_ASKED)

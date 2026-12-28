@@ -3,7 +3,7 @@
 ## Before New Year
 - **Stock-taking** (spis z natury): `kpir.spis_z_natury`.
 - **Limits**, compared with the revenue of the year in the person's own program: `zus.maly_zus_plus.revenue_limit.YYYY`, `vat.exemption_limit.YYYY`.
-- **Rules that end or start with the year.** Search the rules for the last day of the old year and the first day of the new one. Known cases: `ksef.outside_limit_2026`, `ksef.cash_register_invoices_until`, `vat.ksef_number_in_transfer`, `pit.art22p.white_list_until_2026`, `ceidg.pkd2007_until`.
+- **Rules that end or start with the year.** Search the rules for the last day of the old year and the first day of the new one. Known cases: `ksef.outside_limit_2026`, `ksef.cash_register_invoices_until`, `vat.ksef_number_in_transfer`, `pit.art22p.white_list_until_2026`, `pit.internet_relief_ends_2027`, `vat.split_payment.list_2027`, `ceidg.pkd2007_until`.
 - **Invoices around the date.** An invoice issued before New Year and paid after it can follow the old rule, as with `pit.art22p.white_list_until_2026`; the rule says which date decides.
 
 ## January and February

@@ -45,7 +45,8 @@ Then:
 - VAT that was deducted is not a cost.
 - An expensive thing used for longer than a year is as a rule written off over time (art. 22a and the next ones). The base has no rule for it yet.
 - Something used privately too: only the business part, with a reason that can be shown.
-- Paid the wrong way: `pit.art22p.cash_limit`, `pit.art22p.white_list_until_2026`.
+- Paid the wrong way: `pit.art22p.cash_limit`; for invoices of the old year also `pit.art22p.white_list_until_2026`, `pit.art22p.split_payment_until_2026`. Money collected for another seller: `pit.collected_payment.white_list_until_2026`.
+- Another depreciation rate for the year: `pit.depreciation_rate_change_2027`. The internet relief: `pit.internet_relief`, `pit.internet_relief_ends_2027`.
 
 ## A car
 First ask whose car it is, how it is driven and since when the firm has it. No plate number, no price.

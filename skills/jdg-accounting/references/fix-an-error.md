@@ -37,7 +37,7 @@ An overpayment above `ordynacja.correction_overpayment_justification` needs writ
 
 ## 4. Pay the difference
 - The person counts the interest and pays it without being asked: `ordynacja.interest_self_counted`. Paid without it: `ordynacja.part_payment`. The day that counts: `ordynacja.paid_on`.
-- No money for all of it: `ordynacja.instalments`, `sus.instalments`.
+- No money for all of it: `ordynacja.instalments`, `sus.instalments`. A small tax debt cancelled by silence of the office: `ordynacja.remission_silent_2027`.
 - Interest rate: the `interest_rates.YYYY-MM-DD` that covers the days; when it changed on the way, each part has its own.
 - Small sums of interest are not charged: `ordynacja.interest_threshold_tax` and `late_payment_interest.not_charged_up_to.YYYY` for taxes, `sus.interest_threshold` for ZUS.
 - The reduced rate `ordynacja.reduced_interest_share` applies when the correction comes within `ordynacja.reduced_interest_correction_months` and the money within `ordynacja.reduced_interest_payment_days`. Not in the cases of `ordynacja.reduced_interest_exclusions`, and never for ZUS: `sus.no_art_56a`.
@@ -59,7 +59,7 @@ Give these only when the person asks or decides whether to act. Do not predict w
 
 ## Paid too much
 - Tax: set against arrears and current tax, the rest comes back by itself: `refund.tax_set_against`. Days: `refund.pit_return_days`, after a correction `refund.corrected_return`, advances `refund.pit_advances`, VAT `refund.vat_days`.
-- ZUS keeps it for later contributions until the person applies: `refund.zus_set_against`, `refund.zus_days`.
+- ZUS keeps it for later contributions until the person applies: `refund.zus_set_against`, `refund.zus_set_against_2027`, `refund.zus_days`.
 - Late office and lost right: `refund.tax_interest`, `refund.tax_expires`, `refund.zus_expires`.
 
 ## Hand over to a professional

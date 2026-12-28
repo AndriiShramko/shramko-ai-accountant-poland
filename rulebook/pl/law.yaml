@@ -15,7 +15,7 @@
 # links only (kb/titles.yaml, `source_keys` and `quote_in`) and never stand in a `source` (tests/test_kb.py).
 #
 # Sources. An act of parliament: the consolidated text that the Sejm keeps up to date (text/U/), read on 2026-12-28. The day of each text:
-#   VAT 2026-12-21, SUS 2026-12-21, ORD 2026-12-15, PP 2026-12-15, EDOR 2026-12-10, KKS 2026-11-26, EWID 2026-10-16, PIT 2026-09-16, RYC 2026-08-26, ZDR 2026-08-03.
+#   VAT 2026-12-21, SUS 2026-12-21, ORD 2026-12-15, PP 2026-12-15, EDOR 2026-12-10, PB 2026-12-10, KKS 2026-11-26, EWID 2026-10-16, PIT 2026-09-16, RYC 2026-08-26, ZDR 2026-08-03.
 # An act that changes one of them and was published after its day was read on its own.
 # A change that is not in force yet, and a regulation: the PDF of Dziennik Ustaw.
 sources:
@@ -49,6 +49,13 @@ sources:
   KASY-ZW: https://api.sejm.gov.pl/eli/acts/DU/2024/1902/text.pdf
   KSEF-WYJ: https://api.sejm.gov.pl/eli/acts/DU/2025/1740/text.pdf
   EWID: https://api.sejm.gov.pl/eli/acts/DU/2026/30/text/U/D20260030Lj.pdf
+  VAT-Z1270: https://api.sejm.gov.pl/eli/acts/DU/2026/1270/text.pdf
+  VAT-T1263: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf
+  PIT-Z1541: https://api.sejm.gov.pl/eli/acts/DU/2026/1541/text.pdf
+  ORD-Z875: https://api.sejm.gov.pl/eli/acts/DU/2026/875/text.pdf
+  PB: https://api.sejm.gov.pl/eli/acts/DU/2026/38/text/U/D20260038Lj.pdf
+  KASY-R: https://api.sejm.gov.pl/eli/acts/DU/2025/845/text.pdf
+  MF-MPP: https://podatki.gov.pl/podatki-firmowe/vat/poradniki-i-informatory/mechanizm-podzielonej-platnosci-mpp
 
 defaults: {status: verified, checked: 2026-12-28}
 
@@ -1287,6 +1294,162 @@ rules:
     unit: years
     source: "Ustawa o PIT, art. 14c ust. 2, 3, 8 i 9 (Dz.U. 2026 poz. 592)"
     quote: "za datę powstania przychodu uważa się dzień uregulowania należności, nie późniejszy niż dzień: 1) upływu 2 lat, licząc od dnia wystawienia faktury, albo 2) likwidacji działalności gospodarczej (...) 1) częściowe uregulowanie należności; 2) wpłaty na poczet dostaw towarów i usług, które zostaną wykonane w następnych okresach sprawozdawczych"
+    used_by: []
+  - rule_id: vat.split_payment.what_it_is
+    source: "Ustawa o VAT, art. 108a ust. 2 i 3 (Dz.U. 2026 poz. 1263)"
+    quote: "zapłata kwoty odpowiadającej całości albo części kwoty podatku wynikającej z otrzymanej faktury jest dokonywana na rachunek VAT (...) Zapłata z zastosowaniem mechanizmu podzielonej płatności dokonywana jest w złotych polskich przy użyciu komunikatu przelewu udostępnionego przez bank lub spółdzielczą kasę oszczędnościowo-kredytową, przeznaczonego do dokonywania płatności w mechanizmie podzielonej płatności"
+    used_by: []
+  - rule_id: vat.split_payment.obligatory_above
+    value: 15000
+    unit: PLN
+    source: "Ustawa o VAT, art. 108a ust. 1a (Dz.U. 2026 poz. 1263)"
+    quote: "Przy dokonywaniu płatności za nabyte towary lub usługi wymienione w załączniku nr 15 do ustawy, udokumentowane fakturą, w której kwota należności ogółem przekracza kwotę 15 000 zł lub jej równowartość wyrażoną w walucie obcej, podatnicy są obowiązani zastosować mechanizm podzielonej płatności"
+    used_by: []
+  - rule_id: vat.split_payment.who
+    source: "Ustawa o VAT, art. 108a ust. 1 i 1a (Dz.U. 2026 poz. 1263); strona Ministerstwa Finansów o mechanizmie podzielonej płatności, część „Sprawdź czy MPP dotyczy Ciebie”"
+    quote: "niezależnie czy jesteś podatnikiem czynnym VAT, czy podatnikiem zwolnionym z VAT. Mechanizm podzielonej płatności nie ma zastosowania: jeśli jesteś konsumentem (nie prowadzisz działalności gospodarczej), jeśli jesteś przedsiębiorcą, który otrzymuje faktury bez kwoty podatku VAT (np. od podatników zwolnionych z VAT)"
+    used_by: []
+  - rule_id: vat.split_payment.not_for
+    source: "Ustawa o VAT, art. 108a ust. 1c, 1d i 1e (Dz.U. 2026 poz. 1263)"
+    quote: "W takim przypadku w komunikacie przelewu, o którym mowa w ust. 3, podatnik w miejsce informacji, o której mowa w ust. 3 pkt 3, wpisuje wyraz „zaliczka”. 1d. W przypadku dokonania potrącenia wierzytelności przepisów ust. 1a i 1b nie stosuje się w zakresie, w jakim kwoty należności są potrącane"
+    used_by: []
+  - rule_id: vat.split_payment.list_until_2026
+    effective_to: 2026-12-31
+    source: "Ustawa o VAT, załącznik nr 15 w brzmieniu do 31.12.2026 (Dz.U. 2026 poz. 1263)"
+    quote: "WYKAZ TOWARÓW I USŁUG, O KTÓRYCH MOWA W ART. 105A UST. 1, ART. 106E UST. 1 PKT 18A, ART. 108A UST. 1A ORAZ ART. 108E USTAWY (...) 26.20.1 Komputery i pozostałe maszyny do automatycznego przetwarzania danych oraz części i akcesoria do nich (...) 41.00.3 Roboty budowlane związane ze wznoszeniem budynków mieszkalnych"
+    used_by: []
+  - rule_id: vat.split_payment.list_2027
+    effective_from: 2027-01-01
+    source: "Ustawa o VAT, załącznik nr 15, brzmienie od 1.01.2027 (Dz.U. 2026 poz. 1263, zm. 2026 poz. 1270)"
+    quote: "WYKAZ TOWARÓW I USŁUG, O KTÓRYCH MOWA W ART. 105A UST. 1 PKT 1, ART. 106E UST. 1 PKT 18A, ART. 108A UST. 1A ORAZ ART. 108E USTAWY (...) 8517 13 00 Smartfony (...) bez względu na CN Części i akcesoria do pojazdów silnikowych (...) 43 Roboty budowlane specjalistyczne"
+    used_by: []
+  - rule_id: vat.split_payment.list_transition
+    effective_from: 2027-01-01
+    source: "Ustawa o VAT, załącznik nr 15 (Dz.U. 2026 poz. 1263); Dz.U. 2026 poz. 1270, art. 6"
+    quote: "Do dostawy towarów lub świadczenia usług wymienionych w załączniku nr 15 do ustawy zmienianej w art. 1, w brzmieniu dotychczasowym, dokonanych: 1) przed dniem 1 stycznia 2027 r., dla których faktura została wystawiona po dniu 31 grudnia 2026 r., 2) po dniu 31 grudnia 2026 r., dla których faktura została wystawiona przed dniem 1 stycznia 2027 r. – stosuje się przepisy ustawy zmienianej w art. 1, w brzmieniu dotychczasowym"
+    used_by: []
+  - rule_id: vat.split_payment.words_on_invoice
+    source: "Ustawa o VAT, art. 106e ust. 1 pkt 18a (Dz.U. 2026 poz. 1263)"
+    quote: "w przypadku faktur, w których kwota należności ogółem przekracza kwotę 15 000 zł lub jej równowartość wyrażoną w walucie obcej, obejmujących dokonaną na rzecz podatnika dostawę towarów lub świadczenie usług, o których mowa w załączniku nr 15 do ustawy – wyrazy „mechanizm podzielonej płatności”"
+    used_by: []
+  - rule_id: vat.split_payment.seller_penalty
+    value: 30
+    unit: percent
+    source: "Ustawa o VAT, art. 106e ust. 12 i 13 (Dz.U. 2026 poz. 1263)"
+    quote: "ustala dodatkowe zobowiązanie podatkowe w wysokości odpowiadającej 30 % kwoty podatku przypadającej na dostawę towarów lub świadczenie usług wymienionych w załączniku nr 15 do ustawy, wykazanej na tej fakturze. W stosunku do osób fizycznych, które za ten sam czyn ponoszą odpowiedzialność za wykroczenie skarbowe albo za przestępstwo skarbowe, dodatkowego zobowiązania podatkowego nie ustala się. 13. Przepisu ust. 12 nie stosuje się, jeżeli zapłata kwoty odpowiadającej kwocie podatku"
+    used_by: []
+  - rule_id: vat.split_payment.buyer_penalty
+    value: 30
+    unit: percent
+    source: "Ustawa o VAT, art. 108a ust. 7 i 8 (Dz.U. 2026 poz. 1263)"
+    quote: "ustala dodatkowe zobowiązanie podatkowe w wysokości odpowiadającej 30 % kwoty podatku przypadającej na nabyte towary lub usługi wymienione w załączniku nr 15 do ustawy, wykazane na fakturze, której dotyczy płatność. W stosunku do osób fizycznych, które za ten sam czyn ponoszą odpowiedzialność za wykroczenie skarbowe albo za przestępstwo skarbowe, dodatkowego zobowiązania podatkowego nie ustala się. 8. Przepisu ust. 7 nie stosuje się, jeżeli dostawca lub usługodawca rozliczył całą kwotę podatku wynikającą z faktury"
+    used_by: []
+  - rule_id: kks.split_payment_skipped
+    value: 720
+    unit: daily_rates
+    source: "Kodeks karny skarbowy, art. 57c (Dz.U. 2025 poz. 633)"
+    quote: "Podatnik, który wbrew obowiązkowi dokonuje płatności kwoty należności wynikającej z faktury z pominięciem mechanizmu podzielonej płatności, podlega karze grzywny do 720 stawek dziennych. § 2. W wypadku mniejszej wagi, sprawca czynu zabronionego określonego w § 1 podlega karze grzywny za wykroczenie skarbowe"
+    used_by: []
+  - rule_id: pit.art22p.split_payment_until_2026
+    invoices_issued_until: 2026-12-31
+    source: "Ustawa o PIT, art. 22p ust. 1 pkt 3 w brzmieniu do 31.12.2026 (Dz.U. 2026 poz. 592); Dz.U. 2026 poz. 1371, art. 1 pkt 2 i art. 3 ust. 2"
+    quote: "pomimo zawarcia na fakturze wyrazów „mechanizm podzielonej płatności” zgodnie z art. 106e ust. 1 pkt 18a ustawy o podatku od towarów i usług, została dokonana z pominięciem mechanizmu podzielonej płatności określonego w art. 108a ust. 1a tej ustawy"
+    used_by: []
+  - rule_id: vat.split_payment.vat_account_pays
+    source: "Ustawa – Prawo bankowe, art. 62b ust. 2 (Dz.U. 2026 poz. 38)"
+    quote: "Rachunek VAT może być obciążony wyłącznie w celu: 1) dokonania: a) płatności kwoty odpowiadającej kwocie podatku od towarów i usług z tytułu nabycia towarów lub usług na rachunek VAT (...) 2) wpłaty: a) na rachunek urzędu skarbowego: (...) podatku dochodowego od osób fizycznych oraz zaliczek na ten podatek"
+    used_by: []
+  - rule_id: vat.split_payment.release
+    value: 60
+    unit: days
+    source: "Ustawa o VAT, art. 108b ust. 1, 3 i 5 (Dz.U. 2026 poz. 1263)"
+    quote: "Naczelnik urzędu skarbowego wydaje postanowienie w terminie 60 dni od dnia otrzymania wniosku. W postanowieniu naczelnik urzędu skarbowego określa wysokość środków, jaka ma zostać przekazana"
+    used_by: []
+  - rule_id: vat.split_payment.by_choice
+    source: "Ustawa o VAT, art. 108a ust. 1 i 1b (Dz.U. 2026 poz. 1263)"
+    quote: "Podatnicy, którzy otrzymali fakturę z wykazaną kwotą podatku, przy dokonywaniu płatności kwoty należności wynikającej z tej faktury mogą zastosować mechanizm podzielonej płatności"
+    used_by: []
+  - rule_id: vat.split_payment.protects
+    source: "Ustawa o VAT, art. 108c ust. 1–3 (Dz.U. 2026 poz. 1263); Ordynacja podatkowa, art. 117ba § 3 pkt 4 (Dz.U. 2026 poz. 622)"
+    quote: "Do zaległości w podatku powstałej za okres rozliczeniowy, za który podatnik w złożonej deklaracji podatkowej wykazał kwotę podatku naliczonego, której co najmniej 95 % wynika z otrzymanych przez podatnika faktur, które zostały zapłacone z zastosowaniem mechanizmu podzielonej płatności, przepisu art. 56b Ordynacji podatkowej nie stosuje się"
+    used_by: []
+  - rule_id: vat.split_payment.business_account
+    source: "Ustawa o VAT, art. 108e (Dz.U. 2026 poz. 1263)"
+    quote: "Podatnicy, którzy dokonują dostawy towarów lub świadczą usługi, o których mowa w załączniku nr 15 do ustawy, oraz podatnicy nabywający te towary lub usługi są obowiązani posiadać rachunek rozliczeniowy"
+    used_by: []
+  - rule_id: vat.buyer_liability.services_2027
+    effective_from: 2027-01-01
+    source: "Ustawa o VAT, art. 105a ust. 1–3 i załącznik nr 16, brzmienie od 1.01.2027 (Dz.U. 2026 poz. 1263, zm. 2026 poz. 1270)"
+    quote: "2) świadczenia usług, o których mowa w załączniku nr 16 do ustawy – odpowiada solidarnie wraz z podmiotem dokonującym tej dostawy towarów lub tego świadczenia usług za jego zaległości podatkowe (...) wiedział lub miał uzasadnione podstawy do tego, aby przypuszczać (...) 2) jeżeli powstanie zaległości podatkowych nie wiązało się z uczestnictwem podmiotu dokonującego dostawy towarów lub świadczenia usług w nierzetelnym rozliczaniu podatku w celu odniesienia korzyści majątkowej (...) 6) do nabycia towarów lub usług, za które podatnik dokonał zapłaty z zastosowaniem mechanizmu podzielonej płatności (...) 7) do nabycia usług, jeżeli nabycie jest udokumentowane fakturą, w której kwota należności ogółem jest poniżej kwoty 15 000 zł lub jej równowartości wyrażonej w walucie obcej, chyba że łączna wartość tych usług, nabywanych od jednego podmiotu świadczącego te usługi, bez kwoty podatku, w danym miesiącu była wyższa niż 50 000 zł"
+    used_by: []
+  - rule_id: pit.internet_relief
+    value: 760
+    unit: PLN
+    effective_to: 2026-12-31
+    source: "Ustawa o PIT, art. 26 ust. 1 pkt 6a i ust. 6h w brzmieniu do 31.12.2026 (Dz.U. 2026 poz. 592)"
+    quote: "wydatków ponoszonych przez podatnika z tytułu użytkowania sieci Internet, w wysokości nieprzekraczającej w roku podatkowym kwoty 760 zł (...) Odliczenie, o którym mowa w ust. 1 pkt 6a, przysługuje podatnikowi wyłącznie w kolejno po sobie następujących dwóch latach podatkowych, jeżeli w okresie poprzedzającym te lata nie korzystał z tego odliczenia"
+    used_by: []
+  - rule_id: pit.internet_relief_ends_2027
+    effective_from: 2027-01-01
+    source: "Ustawa o PIT, art. 26 ust. 1 pkt 6a i ust. 6h, uchylone od 1.01.2027 (Dz.U. 2026 poz. 592, zm. 2026 poz. 1541, art. 1 pkt 1 i art. 5)"
+    quote: "Podatnik, który w zeznaniu podatkowym składanym za 2026 r., po raz pierwszy skorzysta z odliczenia, o którym mowa w art. 26 ust. 1 pkt 6a ustawy zmienianej w art. 1, zachowuje prawo do tego odliczenia w zeznaniu podatkowym składanym za 2027 r."
+    used_by: []
+  - rule_id: pit.depreciation_rate_change_2027
+    effective_from: 2027-01-01
+    source: "Ustawa o PIT, art. 22i ust. 9, dodany od 1.01.2027 (Dz.U. 2026 poz. 592, zm. 2026 poz. 1585, art. 1 pkt 9 i art. 4 ust. 1)"
+    quote: "Podatnicy mogą podwyższać lub obniżać stawki amortyzacyjne, na podstawie ust. 2–5, w odniesieniu do danego roku podatkowego, nie później niż do dnia upływu terminu określonego do złożenia zeznania za ten rok podatkowy"
+    used_by: []
+  - rule_id: ordynacja.remission_silent_2027
+    value: 60
+    unit: days
+    effective_from: 2027-01-01
+    source: "Ordynacja podatkowa, art. 67a § 3–6, dodane od 1.01.2027 (Dz.U. 2026 poz. 622, zm. 2026 poz. 875, art. 6 i art. 20)"
+    quote: "sprawę uznaje się za załatwioną milcząco w sposób w całości uwzględniający żądanie wnioskodawcy, jeżeli w terminie 60 dni od dnia złożenia wniosku o umorzenie w całości lub w części zaległości podatkowych, odsetek za zwłokę lub opłaty prolongacyjnej organ podatkowy nie wydał decyzji lub postanowienia kończącego postępowanie w tej sprawie. § 4. Przepis § 3 stosuje się, pod warunkiem że kwota (...) nie przekracza w roku podatkowym wysokości minimalnego wynagrodzenia za pracę"
+    used_by: []
+  - rule_id: vat.cash_register.deregister_days
+    value: 5
+    unit: days
+    source: "Rozporządzenie w sprawie kas rejestrujących, § 32 ust. 1 pkt 2 i 3 oraz § 35 pkt 3 (Dz.U. 2025 poz. 845)"
+    quote: "w terminie 5 dni od dnia sporządzenia protokołu, o którym mowa w pkt 2, składa go do właściwego dla podatnika naczelnika urzędu skarbowego wraz z: a) raportem fiskalnym rozliczeniowym albo łącznym raportem fiskalnym rozliczeniowym oraz b) wnioskiem o wyrejestrowanie kasy z ewidencji kas"
+    used_by: []
+  - rule_id: vat.cash_register.deregister_fine_2027
+    value: 300
+    unit: PLN
+    effective_from: 2027-01-01
+    source: "Ustawa o VAT, art. 111 ust. 3a pkt 13 i ust. 6kb, brzmienie od 1.01.2027 (Dz.U. 2026 poz. 1263, zm. 2026 poz. 1270)"
+    quote: "W przypadku gdy podatnik nie złoży do właściwego dla podatnika naczelnika urzędu skarbowego wniosku o wyrejestrowanie kasy rejestrującej w terminie określonym w przepisach wydanych na podstawie ust. 7a pkt 1, naczelnik urzędu skarbowego nakłada, w drodze decyzji, na podatnika karę pieniężną w wysokości 300 zł"
+    used_by: []
+  - rule_id: vat.vehicle_from_eu.until_2026
+    value: 14
+    unit: days
+    effective_to: 2026-12-31
+    source: "Ustawa o VAT, art. 103 ust. 3–5 w brzmieniu do 31.12.2026 (Dz.U. 2026 poz. 1263)"
+    quote: "do obliczania i wpłacania podatku w terminie 14 dni od dnia powstania obowiązku podatkowego na rachunek urzędu skarbowego. 4. Przepis ust. 3 stosuje się również w przypadku wewnątrzwspólnotowego nabycia nowych środków transportu lub innych środków transportu, od których podatek jest rozliczany zgodnie z art. 99 ust. 1–3 lub 8, jeżeli środek transportu ma być przez nabywcę zarejestrowany na terytorium kraju"
+    used_by: []
+  - rule_id: vat.vehicle_from_eu.from_2027
+    effective_from: 2027-01-01
+    source: "Ustawa o VAT, art. 99 ust. 10a i 10b oraz art. 103, brzmienie od 1.01.2027 (Dz.U. 2026 poz. 1263, zm. 2026 poz. 1270, art. 1 pkt 20 i 21)"
+    quote: "10b. Informację, o której mowa w ust. 10a, składa się w terminie do złożenia deklaracji, o których mowa w ust. 1–3, 8 albo 10 (...) uchyla się ust. 4 i 5"
+    used_by: []
+  - rule_id: vat.registration.ends_with_ceidg_2027
+    effective_from: 2027-01-01
+    source: "Ustawa o VAT, art. 96 ust. 6a pkt 1 i ust. 6b, dodane od 1.01.2027 (Dz.U. 2026 poz. 1263, zm. 2026 poz. 1270)"
+    quote: "Obowiązek zgłoszenia zaprzestania działalności, o którym mowa w ust. 6, nie dotyczy: 1) podatnika wpisanego do Centralnej Ewidencji i Informacji Działalności Gospodarczej, który złożył wniosek o wykreślenie z tej ewidencji (...) pod warunkiem że podatnik ten nie prowadzi innej działalności opodatkowanej (...) złożenie wniosku o wykreślenie stanowi dla naczelnika urzędu skarbowego podstawę do wykreślenia podatnika z rejestru jako podatnika VAT"
+    used_by: []
+  - rule_id: vat.registration.refused_overdue_2027
+    effective_from: 2027-01-01
+    source: "Ustawa o VAT, art. 96 ust. 4a pkt 8, dodany od 1.01.2027, i ust. 9a pkt 2 (Dz.U. 2026 poz. 1263, zm. 2026 poz. 1270)"
+    quote: "podmiot, który został wykreślony z rejestru na podstawie ust. 9a pkt 2, nie złożył zaległych deklaracji pomimo takiego obowiązku"
+    used_by: []
+  - rule_id: refund.zus_set_against_2027
+    effective_from: 2027-12-17
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 24 ust. 6a, brzmienie od 17.12.2027 (Dz.U. 2026 poz. 1474, zm. 2026 poz. 1713)"
+    quote: "Nienależnie opłacone składki podlegają zaliczeniu przez Zakład z urzędu na poczet zaległych lub bieżących składek, a w razie ich braku na poczet należności, o których mowa w art. 81 ust. 2x ustawy z dnia 27 sierpnia 2004 r. o świadczeniach opieki zdrowotnej finansowanych ze środków publicznych (Dz. U. z 2025 r. poz. 1461, z późn. zm.3)), a w razie ich braku – na poczet przyszłych składek, chyba że płatnik składek złoży wniosek o zwrot składek"
+    used_by: []
+  - rule_id: pit.collected_payment.white_list_until_2026
+    invoices_issued_until: 2026-12-31
+    source: "Ustawa o PIT, art. 14 ust. 2h i 2i, uchylone od 1.01.2027 (Dz.U. 2026 poz. 592); Dz.U. 2026 poz. 1371, art. 1 pkt 1 i art. 3 ust. 1"
+    quote: "Do zapłaty należności wynikającej z faktury wystawionej przed dniem 1 stycznia 2027 r. mają zastosowanie przepisy art. 14 ust. 2h i 2i ustawy zmienianej w art. 1, w brzmieniu dotychczasowym"
     used_by: []
 
 open_questions:

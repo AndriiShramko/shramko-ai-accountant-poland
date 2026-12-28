@@ -19,7 +19,7 @@ GUIDE = ROOT / "skills" / "jdg-accounting"
 PAGES = sorted(GUIDE.rglob("*.md"))
 KB_FILES = [ROOT / "kb" / "titles.yaml", ROOT / "kb" / "answers.yaml", *PAGES]
 LANGS = {"pl", "en", "uk", "ru"}
-EVERYDAY = ["invoice-correction", "suspension", "unpaid-invoices", "late", "no-sales", "oss", "quarterly", "refunds", "revenue-day"]
+EVERYDAY = ["invoice-correction", "suspension", "unpaid-invoices", "late", "no-sales", "oss", "quarterly", "refunds", "revenue-day", "split-payment"]
 TOPICS = ["vat-jpk", "ksef", "vat-ue", "pit", "zus", "kpir", "corrections", "deadlines", "parameters", *EVERYDAY]
 LONGEST = {"pl": "30 października 2026 r.", "en": "30 September 2026", "uk": "30 листопада 2026 року", "ru": "30 сентября 2026 года"}
 CALENDAR = (date(2026, 12, 1), date(2028, 1, 31))
@@ -408,6 +408,7 @@ def year_periods():
 PERIOD = {k: (r.get("effective_from"), r.get("effective_to")) for k, r in LAW.items()} | year_periods()
 # A rule that an answer names on purpose as one that ends or has ended -> the words that say so, in every language of the answer.
 SAYS_ITS_END = {("ksef-duty-2027", "ksef.outside_limit_2026"): "{to:ksef.outside_limit_2026}",
+                ("what-changes-2027", "ksef.outside_limit_2026"): "{to:ksef.outside_limit_2026}",
                 ("zus-2027", "zus.monthly.health_skala_minimum.2027-01-01"): "{from:zus.monthly.health_skala_minimum.2027-02-01}"}
 
 
@@ -446,6 +447,22 @@ def test_negative_control_an_ended_or_unverified_rule_is_caught():
 
 # ---------------- the questions people ask most ----------------
 
+def test_what_changes_in_a_year_names_a_rule_that_starts_or_ends_there():
+    """A list of changes that stands on rules of any year tells nobody what is new; the two sums no act has yet are said in words."""
+    (row,) = [r for r in ANSWERS if r["id"] == "what-changes-2027"]
+    changed = [r for r in row["rules"] if "2027" in r or any(str(d).startswith(("2026-12-31", "2027-")) for d in (*PERIOD[r], LAW.get(r, {}).get("value"), LAW.get(r, {}).get("invoices_issued_until")))]
+    assert set(row["rules"]) - set(changed) == {"ksef.duty_exceptions", "pit.art22p.cash_limit"}      # what stays, said to be so
+    for lang, word in {"pl": "Nie ogłoszono jeszcze", "en": "Not published yet", "uk": "Ще не оголошено", "ru": "Ещё не объявлены"}.items():
+        assert word in row["a"][lang] and "Fundusz" in row["a"][lang], lang
+
+
+def test_a_list_that_ends_has_a_follower_and_a_rule_for_the_turn_of_the_year():
+    old, new, turn = (LAW[f"vat.split_payment.list_{k}"] for k in ("until_2026", "2027", "transition"))
+    assert new["effective_from"] - old["effective_to"] == timedelta(days=1) and turn["effective_from"] == new["effective_from"]
+    for old_id, new_id in (("vat.vehicle_from_eu.until_2026", "vat.vehicle_from_eu.from_2027"), ("pit.internet_relief", "pit.internet_relief_ends_2027"), ("refund.zus_set_against", "refund.zus_set_against_2027")):
+        assert LAW[new_id]["effective_from"] - LAW[old_id]["effective_to"] == timedelta(days=1), old_id
+
+
 def empty_topics(topics, status=STATUS):
     """Topics without a verified rule. A year value counts by its days: `minimum_wage` holds `minimum_wage.2027`."""
     held = {entry["topic"] for key, entry in TITLES["rules"].items() if status[key] == "verified"}
@@ -468,7 +485,8 @@ def test_negative_control_an_empty_topic_is_caught():
 FAMILIES_ASKED = [("pit.car.", 11), ("vat.car.", 5), ("pit.form.", 6), ("pit.flat.", 4), ("pit.ryczalt.", 5), ("pit.karta.", 2),
                   ("sus.start_relief.", 4), ("sus.preferential.", 4), ("sus.mzp.", 8), ("sus.code.", 4), ("sus.several.", 10), ("zdr.several.", 5), ("vat.cash_register.", 12),
                   ("vat.exemption_", 8), ("ksef.", 22),
-                  ("vat.correction.", 6), ("pit.correction.", 2), ("suspension.", 12), ("vat.bad_debt.", 5), ("pit.bad_debt.", 5), ("kks.", 9), ("vat.declaration.", 3), ("pit.advance_", 3), ("pit.withheld_", 1), ("oss.", 10), ("quarterly.", 9), ("refund.", 10), ("pit.revenue_day.", 6)]
+                  ("vat.correction.", 6), ("pit.correction.", 2), ("suspension.", 12), ("vat.bad_debt.", 5), ("pit.bad_debt.", 5), ("kks.", 9), ("vat.declaration.", 3), ("pit.advance_", 3), ("pit.withheld_", 1), ("oss.", 10), ("quarterly.", 9), ("refund.", 10), ("pit.revenue_day.", 6),
+                  ("vat.split_payment.", 15), ("vat.buyer_liability.", 1), ("pit.art22p.", 3), ("pit.internet_relief", 2), ("vat.vehicle_from_eu.", 2), ("vat.registration.", 2), ("ordynacja.remission_", 1)]
 
 
 @pytest.mark.parametrize("family,least", FAMILIES_ASKED)

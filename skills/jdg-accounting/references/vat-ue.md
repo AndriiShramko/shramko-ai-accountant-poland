@@ -38,6 +38,9 @@ The person registers for EU VAT in the tax office with the form VAT-R, before th
 
 The sums of the month must agree. When they do not, the usual reasons are an invoice in another month, a service booked as goods, or a purchase of services that got into the list by mistake.
 
+## A car or another vehicle from the EU
+The day of the VAT and the information on the vehicle: `vat.vehicle_from_eu.until_2026`, `vat.vehicle_from_eu.from_2027`.
+
 ## A mistake or a delay
 - A wrong list is corrected with the form VAT-UEK, for the month where the mistake is.
 - A forgotten list is sent as soon as it is found.

@@ -6,7 +6,7 @@
 # The knowledge base of https://skills.flyreelstudio.eu is built from this file and the rulebook of one commit.
 
 topics: [vat-jpk, ksef, vat-ue, pit, zus, kpir, corrections, deadlines, parameters,
-         invoice-correction, suspension, unpaid-invoices, late, no-sales, oss, quarterly, refunds, revenue-day]
+         invoice-correction, suspension, unpaid-invoices, late, no-sales, oss, quarterly, refunds, revenue-day, split-payment]
 
 # First words of `source` in law.yaml -> key of `sources` there, for the link. A rule whose quote stands in another text names it in `quote_in`.
 source_keys:
@@ -29,6 +29,8 @@ source_keys:
   "Rozporządzenie w sprawie zwolnień z obowiązku prowadzenia ewidencji sprzedaży": KASY-ZW
   "Rozporządzenie w sprawie przypadków, w których nie ma obowiązku wystawiania faktur ustrukturyzowanych": KSEF-WYJ
   "Ustawa o CEIDG": EWID
+  "Ustawa – Prawo bankowe": PB
+  "Rozporządzenie w sprawie kas rejestrujących": KASY-R
 
 rules:
   # VAT and JPK_V7M
@@ -2842,6 +2844,382 @@ rules:
       en: "Counted from the issue of the invoice, and when the firm is closed, that day at the latest. A part of the payment gives a part of the revenue, and so does a prepayment. An invoice from a year without the method is settled the old way."
       uk: "Рахують від виставлення фактури, а в разі закриття фірми щонайпізніше її день. Частина оплати дає частину виручки, передоплата теж. Фактуру з року, коли методу не було, розраховують по-старому."
       ru: "Считают от выставления фактуры, а при закрытии фирмы самое позднее её день. Часть оплаты даёт часть выручки, предоплата тоже. Фактуру из года, когда метода не было, рассчитывают по-старому."
+  vat.split_payment.what_it_is:
+    topic: split-payment
+    title:
+      pl: "Podzielona płatność: VAT z faktury trafia na osobny rachunek VAT sprzedawcy"
+      en: "Split payment: the VAT of an invoice goes to a separate VAT account of the seller"
+      uk: "Розділений платіж: VAT із фактури йде на окремий рахунок VAT продавця"
+      ru: "Раздельный платёж: VAT из фактуры идёт на отдельный счёт VAT продавца"
+    note:
+      pl: "To jeden przelew na zwykłe konto sprzedawcy, zlecony w banku jako podzielona płatność (split payment); bank sam dzieli pieniądze. Podaje się kwotę VAT, kwotę brutto, numer faktury (przy fakturze z KSeF jej numer KSeF) i NIP sprzedawcy. Tylko w złotych i z konta firmowego. Pieniądze na rachunku VAT należą do sprzedawcy, ale można nimi zapłacić tylko niektóre rzeczy: vat.split_payment.vat_account_pays."
+      en: "It is one transfer to the seller's ordinary account, ordered in the bank as a split payment (podzielona płatność); the bank divides the money itself. You give the amount of VAT, the gross amount, the number of the invoice (for an invoice from KSeF its KSeF number) and the seller's NIP. Only in złoty and from a business account. The money on the VAT account belongs to the seller, but only some things can be paid with it: vat.split_payment.vat_account_pays."
+      uk: "Це один переказ на звичайний рахунок продавця, оформлений у банку як розділений платіж (podzielona płatność, split payment); банк сам ділить гроші. Вказують суму VAT, суму брутто, номер фактури (для фактури з KSeF її номер KSeF) і NIP продавця. Лише в злотих і з рахунку фірми. Гроші на рахунку VAT належать продавцеві, але заплатити ними можна лише за деякі речі: vat.split_payment.vat_account_pays."
+      ru: "Это один перевод на обычный счёт продавца, оформленный в банке как раздельный платёж (podzielona płatność, split payment); банк сам делит деньги. Указывают сумму VAT, сумму брутто, номер фактуры (для фактуры из KSeF её номер KSeF) и NIP продавца. Только в злотых и со счёта фирмы. Деньги на счёте VAT принадлежат продавцу, но заплатить ими можно лишь за некоторые вещи: vat.split_payment.vat_account_pays."
+  vat.split_payment.obligatory_above:
+    topic: split-payment
+    title:
+      pl: "Obowiązkowa podzielona płatność: powyżej jakiej kwoty całej faktury z VAT"
+      en: "Obligatory split payment: above what total of the whole invoice with VAT"
+      uk: "Обов'язковий розділений платіж: понад яку суму всієї фактури з VAT"
+      ru: "Обязательный раздельный платёж: выше какой суммы всей фактуры с VAT"
+    note:
+      pl: "Liczy się cała faktura, a nie sama pozycja z listy; równo 15 000 zł jeszcze nie zobowiązuje. Choć jedna pozycja musi być w załączniku 15: vat.split_payment.list_2027. Obowiązek obejmuje zapłatę za tę pozycję, resztę można zapłacić zwykłym przelewem. Brak słów o podzielonej płatności na fakturze nie zwalnia kupującego."
+      en: "The whole invoice counts, not only the item from the list; exactly 15,000 zł does not oblige yet. At least one item must be in annex 15: vat.split_payment.list_2027. The duty covers the payment for that item, the rest may go by an ordinary transfer. An invoice without the words about split payment does not free the buyer."
+      uk: "Рахують усю фактуру, а не лише позицію зі списку; рівно 15 000 zł ще не зобов'язує. Хоча б одна позиція має бути в додатку 15: vat.split_payment.list_2027. Обов'язок охоплює оплату цієї позиції, решту можна сплатити звичайним переказом. Відсутність слів про розділений платіж на фактурі не звільняє покупця."
+      ru: "Считают всю фактуру, а не только позицию из списка; ровно 15 000 zł ещё не обязывает. Хотя бы одна позиция должна быть в приложении 15: vat.split_payment.list_2027. Обязанность охватывает оплату этой позиции, остальное можно заплатить обычным переводом. Отсутствие слов о раздельном платеже на фактуре не освобождает покупателя."
+  vat.split_payment.who:
+    topic: split-payment
+    title:
+      pl: "Podzielona płatność dotyczy też kupującego, który jest zwolniony z VAT"
+      en: "Split payment also covers a buyer who is exempt from VAT"
+      uk: "Розділений платіж стосується і покупця, звільненого від VAT"
+      ru: "Раздельный платёж касается и покупателя, освобождённого от VAT"
+    quote_in: MF-MPP
+    note:
+      pl: "Tak wyjaśnia Ministerstwo Finansów; ustawa mówi ogólnie o podatnikach (art. 108a). Nie dotyczy osoby prywatnej ani faktury bez kwoty VAT, na przykład od sprzedawcy zwolnionego z VAT."
+      en: "This is how the Ministry of Finance explains it; the act speaks of taxpayers in general (art. 108a). It does not cover a private person or an invoice without an amount of VAT, for example from a seller exempt from VAT."
+      uk: "Так пояснює Міністерство фінансів; закон говорить загалом про платників (art. 108a). Не стосується приватної особи і фактури без суми VAT, наприклад від продавця, звільненого від VAT."
+      ru: "Так объясняет Министерство финансов; закон говорит вообще о налогоплательщиках (art. 108a). Не касается частного лица и фактуры без суммы VAT, например от продавца, освобождённого от VAT."
+  vat.split_payment.not_for:
+    topic: split-payment
+    title:
+      pl: "Podzielona płatność nie jest obowiązkowa w części rozliczonej potrąceniem"
+      en: "Split payment is not obligatory for the part settled by set-off"
+      uk: "Розділений платіж не обов'язковий у частині, розрахованій взаємозаліком"
+      ru: "Раздельный платёж не обязателен в части, рассчитанной взаимозачётом"
+    note:
+      pl: "Potrącenie to wzajemne odjęcie długów obu firm; za resztę płaci się już w podzielonej płatności. Drugi wyjątek to umowy partnerstwa publiczno-prywatnego. Zaliczka wyjątkiem nie jest: w przelewie zamiast numeru faktury wpisuje się słowo „zaliczka”."
+      en: "A set-off takes the debts of the two firms off each other; the rest is paid by split payment. The second exception is contracts of public-private partnership. A prepayment is not an exception: the transfer carries the word „zaliczka” instead of the number of the invoice."
+      uk: "Взаємозалік зараховує борги двох фірм один проти одного; решту сплачують уже розділеним платежем. Другий виняток: договори публічно-приватного партнерства. Передоплата не виняток: у переказі замість номера фактури пишуть слово „zaliczka”."
+      ru: "Взаимозачёт засчитывает долги двух фирм друг против друга; остаток платят уже раздельным платежом. Второе исключение: договоры публично-частного партнёрства. Предоплата не исключение: в переводе вместо номера фактуры пишут слово „zaliczka”."
+  vat.split_payment.list_until_2026:
+    topic: split-payment
+    title:
+      pl: "Lista towarów i usług z obowiązkową podzieloną płatnością do końca 2026 r."
+      en: "The list of goods and services with obligatory split payment until the end of 2026"
+      uk: "Список товарів і послуг з обов'язковим розділеним платежем до кінця 2026 року"
+      ru: "Список товаров и услуг с обязательным раздельным платежом до конца 2026 года"
+    quote_in: VAT-T1263
+    note:
+      pl: "Towary rozpoznaje się w niej po kodach PKWiU. Co na niej stoi, prostymi słowami: vat.split_payment.list_2027, bo grupy są w większości te same. W 2027 r. działa jeszcze dla sprzedaży z przełomu roku: vat.split_payment.list_transition."
+      en: "Goods are recognised in it by PKWiU codes. What stands on it, in plain words: vat.split_payment.list_2027, because most groups are the same. In 2027 it still works for sales around the turn of the year: vat.split_payment.list_transition."
+      uk: "Товари в ньому розпізнають за кодами PKWiU. Що в ньому стоїть, простими словами: vat.split_payment.list_2027, бо більшість груп ті самі. У 2027 році він ще діє для продажу на межі років: vat.split_payment.list_transition."
+      ru: "Товары в нём распознают по кодам PKWiU. Что в нём стоит, простыми словами: vat.split_payment.list_2027, потому что большинство групп те же. В 2027 году он ещё действует для продаж на стыке лет: vat.split_payment.list_transition."
+  vat.split_payment.list_2027:
+    topic: split-payment
+    title:
+      pl: "Nowa lista towarów i usług z obowiązkową podzieloną płatnością od 2027 r."
+      en: "The new list of goods and services with obligatory split payment from 2027"
+      uk: "Новий список товарів і послуг з обов'язковим розділеним платежем з 2027 року"
+      ru: "Новый список товаров и услуг с обязательным раздельным платежом с 2027 года"
+    quote_in: VAT-Z1270
+    note:
+      pl: "Prostymi słowami: budowa i remonty (też instalacje, malowanie, wykończenie, dachy); stal i inne metale, złoto i srebro; złom, odpady i surowce wtórne; węgiel i koks; paliwa, oleje opałowe i smarowe; komputery, drukarki, tusze i tonery, telefony, telewizory, aparaty i kamery, konsole, dyski, procesory; akumulatory; części do aut i motocykli; folia stretch; olej z rzepaku; uprawnienia do emisji. Decyduje kod, a nie ten opis: towary mają teraz kody CN zamiast PKWiU. Większość grup jest ta sama co na starej liście (nasze porównanie, nie wiersz po wierszu)."
+      en: "In plain words: building and renovation (also installations, painting, finishing, roofs); steel and other metals, gold and silver; scrap, waste and recyclables; coal and coke; fuels, heating and lubricating oils; computers, printers, ink and toner, phones, TV sets, photo and video cameras, consoles, disks, processors; batteries; parts for cars and motorcycles; stretch film; rapeseed oil; emission rights. The code decides, not this description: goods now have CN codes instead of PKWiU. Most groups are the same as on the old list (our comparison, not line by line)."
+      uk: "Простими словами: будівництво і ремонт (також інсталяції, малювання, оздоблення, дахи); сталь та інші метали, золото і срібло; брухт, відходи і вторинна сировина; вугілля і кокс; пальне, опалювальні та мастильні оливи; комп'ютери, принтери, чорнило і тонери, телефони, телевізори, фото- і відеокамери, консолі, диски, процесори; акумулятори; частини до авто й мотоциклів; стретч-плівка; ріпакова олія; права на викиди. Вирішує код, а не цей опис: товари тепер мають коди CN замість PKWiU. Більшість груп та сама, що в старому списку (наше порівняння, не рядок за рядком)."
+      ru: "Простыми словами: строительство и ремонт (также инсталляции, покраска, отделка, крыши); сталь и другие металлы, золото и серебро; лом, отходы и вторсырьё; уголь и кокс; топливо, печные и смазочные масла; компьютеры, принтеры, чернила и тонеры, телефоны, телевизоры, фото- и видеокамеры, консоли, диски, процессоры; аккумуляторы; части для авто и мотоциклов; стретч-плёнка; рапсовое масло; права на выбросы. Решает код, а не это описание: у товаров теперь коды CN вместо PKWiU. Большинство групп те же, что в старом списке (наше сравнение, не строка за строкой)."
+  vat.split_payment.list_transition:
+    topic: split-payment
+    title:
+      pl: "Sprzedaż w jednym roku, faktura w drugim (2026 i 2027): stara lista podzielonej płatności"
+      en: "Sale in one year, invoice in the other (2026 and 2027): the old list of split payment"
+      uk: "Продаж в одному році, фактура в іншому (2026 і 2027): старий список розділеного платежу"
+      ru: "Продажа в одном году, фактура в другом (2026 и 2027): старый список раздельного платежа"
+    quote_in: VAT-Z1270
+    note:
+      pl: "W obie strony: praca z grudnia z fakturą ze stycznia i faktura z grudnia za pracę ze stycznia. Gdy sprzedaż i faktura są z 2026 r., a zapłata dopiero z 2027 r., ustawa nie mówi tego wprost; bezpiecznie jest zapłacić tak, jak wymaga stara lista (odczytanie)."
+      en: "Both ways: work of December with an invoice of January, and an invoice of December for work of January. When the sale and the invoice are of 2026 and only the payment is of 2027, the act does not say it outright; it is safe to pay the way the old list requires (a reading)."
+      uk: "В обидва боки: робота за грудень із фактурою за січень і фактура за грудень за роботу в січні. Коли продаж і фактура з 2026 року, а оплата вже у 2027 році, закон не каже цього прямо; безпечно заплатити так, як вимагає старий список (це прочитання)."
+      ru: "В обе стороны: работа за декабрь с фактурой января и фактура декабря за работу в январе. Когда продажа и фактура 2026 года, а оплата уже в 2027 году, закон не говорит этого прямо; безопасно заплатить так, как требует старый список (это прочтение)."
+  vat.split_payment.words_on_invoice:
+    topic: split-payment
+    title:
+      pl: "Kiedy sprzedawca musi wpisać na fakturze „mechanizm podzielonej płatności”"
+      en: "When the seller must put „mechanizm podzielonej płatności” on the invoice"
+      uk: "Коли продавець мусить написати на фактурі „mechanizm podzielonej płatności”"
+      ru: "Когда продавец обязан написать на фактуре „mechanizm podzielonej płatności”"
+    note:
+      pl: "Gdy cała faktura dla firmy przekracza 15 000 zł i choć jedna pozycja jest na liście z załącznika 15. Sprzedawca musi też taką zapłatę przyjąć. Za brak tych słów grozi mu sankcja: vat.split_payment.seller_penalty."
+      en: "When the whole invoice to a business is above 15,000 zł and at least one item is on the list of annex 15. The seller must also accept such a payment. For leaving the words out there is a sanction: vat.split_payment.seller_penalty."
+      uk: "Коли вся фактура для фірми понад 15 000 zł і хоча б одна позиція є у списку з додатка 15. Продавець мусить також прийняти таку оплату. За відсутність цих слів йому загрожує санкція: vat.split_payment.seller_penalty."
+      ru: "Когда вся фактура для фирмы больше 15 000 zł и хотя бы одна позиция есть в списке приложения 15. Продавец обязан также принять такую оплату. За отсутствие этих слов ему грозит санкция: vat.split_payment.seller_penalty."
+  vat.split_payment.seller_penalty:
+    topic: split-payment
+    title:
+      pl: "Brak słów o podzielonej płatności na fakturze: jaką część VAT dopłaca sprzedawca"
+      en: "No words about split payment on the invoice: what part of the VAT the seller pays on top"
+      uk: "На фактурі немає слів про розділений платіж: яку частину VAT доплачує продавець"
+      ru: "На фактуре нет слов о раздельном платеже: какую часть VAT доплачивает продавец"
+    note:
+      pl: "Liczy się tylko VAT od pozycji z listy. Sankcji nie ma, gdy kupujący i tak zapłacił ten VAT w podzielonej płatności. Osoba, która za ten sam czyn odpowiada według KKS, sankcji nie dostaje: może dostać grzywnę."
+      en: "Only the VAT of the items from the list counts. There is no sanction when the buyer paid this VAT by split payment anyway. A person who answers for the same act under the KKS gets no sanction, but may get a fine."
+      uk: "Рахують лише VAT від позицій зі списку. Санкції немає, коли покупець і так сплатив цей VAT розділеним платежем. Особа, яка за той самий вчинок відповідає за KKS, санкції не отримує: може отримати штраф."
+      ru: "Считают только VAT от позиций из списка. Санкции нет, когда покупатель и так уплатил этот VAT раздельным платежом. Человек, который за тот же поступок отвечает по KKS, санкции не получает: может получить штраф."
+  vat.split_payment.buyer_penalty:
+    topic: split-payment
+    title:
+      pl: "Zwykły przelew zamiast obowiązkowej podzielonej płatności: jaka część VAT to sankcja"
+      en: "An ordinary transfer instead of obligatory split payment: the sanction, a part of the VAT"
+      uk: "Звичайний переказ замість обов'язкового розділеного платежу: яка частина VAT є санкцією"
+      ru: "Обычный перевод вместо обязательного раздельного платежа: какая часть VAT идёт в санкцию"
+    note:
+      pl: "Płaci ją kupujący, od VAT z pozycji z listy. Sankcji nie ma, gdy sprzedawca rozliczył cały VAT z tej faktury. Osoba, która za ten sam czyn odpowiada według KKS, sankcji nie dostaje, ale może dostać grzywnę: kks.split_payment_skipped."
+      en: "The buyer pays this sanction, on the VAT of the items from the list. There is none when the seller settled all the VAT of that invoice. A person who answers for the same act under the KKS gets no sanction, but may get a fine: kks.split_payment_skipped."
+      uk: "Її платить покупець, від VAT з позицій зі списку. Санкції немає, коли продавець розрахував увесь VAT із цієї фактури. Особа, яка за той самий вчинок відповідає за KKS, санкції не отримує, але може отримати штраф: kks.split_payment_skipped."
+      ru: "Её платит покупатель, от VAT с позиций из списка. Санкции нет, когда продавец рассчитал весь VAT с этой фактуры. Человек, который за тот же поступок отвечает по KKS, санкции не получает, но может получить штраф: kks.split_payment_skipped."
+  kks.split_payment_skipped:
+    topic: split-payment
+    title:
+      pl: "Pominięta obowiązkowa podzielona płatność: najwyższa grzywna w stawkach dziennych"
+      en: "Obligatory split payment skipped: the highest fine, in daily rates"
+      uk: "Пропущений обов'язковий розділений платіж: найвищий штраф у денних ставках"
+      ru: "Пропущенный обязательный раздельный платёж: самый высокий штраф в дневных ставках"
+    note:
+      pl: "To górna granica. W wypadku mniejszej wagi to wykroczenie skarbowe z niższą grzywną: kks.fine_range. Dotyczy tylko płatności, która musiała być podzielona."
+      en: "This is the upper limit. In a less serious case it is a petty fiscal offence with a lower fine: kks.fine_range. It concerns only a payment that had to be split."
+      uk: "Це верхня межа. У менш тяжкому випадку це фіскальний проступок із нижчим штрафом: kks.fine_range. Стосується лише платежу, який мав бути розділеним."
+      ru: "Это верхний предел. В менее тяжком случае это налоговый проступок с меньшим штрафом: kks.fine_range. Касается только платежа, который должен был быть раздельным."
+  pit.art22p.split_payment_until_2026:
+    topic: split-payment
+    title:
+      pl: "Podzielona płatność a koszt w PIT: koszt przepada tylko przy fakturach sprzed 2027 r."
+      en: "Split payment and the PIT cost: the cost is lost only for invoices from before 2027"
+      uk: "Розділений платіж і витрата в PIT: витрата пропадає лише для фактур до 2027 року"
+      ru: "Раздельный платёж и расход в PIT: расход пропадает только для фактур до 2027 года"
+    note:
+      pl: "Gdy faktura wystawiona przed 1.01.2027 ma słowa „mechanizm podzielonej płatności”, a zapłacono ją zwykłym przelewem, ta część nie jest kosztem, także gdy zapłata jest z 2027 r. Przy fakturach wystawionych od 1.01.2027 koszt z tego powodu nie przepada, ale sankcja w VAT i grzywna zostają: vat.split_payment.buyer_penalty."
+      en: "When an invoice issued before 1 January 2027 carries the words „mechanizm podzielonej płatności” and was paid by an ordinary transfer, that part is not a cost, also when the payment is made in 2027. For invoices issued from 1 January 2027 the cost is not lost for this reason, but the sanction in VAT and the fine stay: vat.split_payment.buyer_penalty."
+      uk: "Коли фактура, виставлена до 1 січня 2027 року, має слова „mechanizm podzielonej płatności”, а сплатили її звичайним переказом, ця частина не є витратою, також коли оплата вже у 2027 році. Для фактур, виставлених з 1 січня 2027 року, витрата з цієї причини не пропадає, але санкція у VAT і штраф залишаються: vat.split_payment.buyer_penalty."
+      ru: "Когда на фактуре, выставленной до 1 января 2027 года, есть слова „mechanizm podzielonej płatności”, а оплатили её обычным переводом, эта часть не расход, также когда оплата уже в 2027 году. Для фактур, выставленных с 1 января 2027 года, расход по этой причине не пропадает, но санкция в VAT и штраф остаются: vat.split_payment.buyer_penalty."
+  vat.split_payment.vat_account_pays:
+    topic: split-payment
+    title:
+      pl: "Pieniądze na rachunku VAT: co wolno z nich zapłacić"
+      en: "Money on the VAT account: what may be paid with it"
+      uk: "Гроші на рахунку VAT: що ними можна заплатити"
+      ru: "Деньги на счёте VAT: что ими можно заплатить"
+    quote_in: PB
+    note:
+      pl: "VAT z faktur dostawców (w podzielonej płatności), VAT do urzędu, PIT i zaliczki na PIT, składki ZUS i KRUS, akcyzę i cło, razem z odsetkami. Ryczałtu przepis osobno nie nazywa. Pensji, czynszu ani ceny netto z tego rachunku się nie zapłaci. Resztę może uwolnić urząd: vat.split_payment.release."
+      en: "The VAT of suppliers' invoices (by split payment), VAT to the tax office, PIT and its advances, ZUS and KRUS contributions, excise and customs duty, together with interest. Ryczałt is not named separately in the provision. Wages, rent or a net price cannot be paid from this account. The office can release the rest: vat.split_payment.release."
+      uk: "VAT із фактур постачальників (розділеним платежем), VAT до податкової, PIT і аванси PIT, внески ZUS і KRUS, акциз і мито, разом із пенею. Ryczałt норма окремо не називає. Зарплату, оренду чи ціну нетто з цього рахунку не заплатити. Решту може звільнити податкова: vat.split_payment.release."
+      ru: "VAT из фактур поставщиков (раздельным платежом), VAT в налоговую, PIT и авансы PIT, взносы ZUS и KRUS, акциз и пошлину, вместе с пеней. Ryczałt норма отдельно не называет. Зарплату, аренду или цену нетто с этого счёта не заплатить. Остальное может освободить налоговая: vat.split_payment.release."
+  vat.split_payment.release:
+    topic: split-payment
+    title:
+      pl: "Pieniądze z rachunku VAT na zwykłe konto: ile dni ma urząd na zgodę"
+      en: "Money from the VAT account to the ordinary one: how many days the office has to agree"
+      uk: "Гроші з рахунку VAT на звичайний: скільки днів має податкова на згоду"
+      ru: "Деньги со счёта VAT на обычный: сколько дней у налоговой на согласие"
+    note:
+      pl: "Trzeba złożyć wniosek i podać kwotę. Urząd odmawia do wysokości zaległych podatków z odsetkami, chyba że są rozłożone na raty lub odroczone, a także gdy ma uzasadnioną obawę, że podatki nie zostaną zapłacone."
+      en: "An application with the amount is needed. The office refuses up to the amount of overdue taxes with interest, unless they are in instalments or postponed, and also when it has a justified fear that taxes will not be paid."
+      uk: "Треба подати заяву і вказати суму. Податкова відмовляє в межах прострочених податків із пенею, хіба що їх розстрочено або відстрочено, а також коли має обґрунтоване побоювання, що податки не сплатять."
+      ru: "Надо подать заявление и указать сумму. Налоговая отказывает в пределах просроченных налогов с пеней, если только они не рассрочены или отсрочены, а также когда у неё есть обоснованное опасение, что налоги не уплатят."
+  vat.split_payment.by_choice:
+    topic: split-payment
+    title:
+      pl: "Podzielona płatność z własnej woli: firma może tak zapłacić każdą fakturę z VAT"
+      en: "Split payment by choice: a business may pay any invoice with VAT this way"
+      uk: "Розділений платіж за бажанням: фірма може так сплатити будь-яку фактуру з VAT"
+      ru: "Раздельный платёж по желанию: фирма может так оплатить любую фактуру с VAT"
+    note:
+      pl: "Decyduje kupujący, niezależnie od kwoty i od tego, co jest na liście. Sprzedawca potrzebuje konta firmowego: na konto osobiste (ROR) taki przelew nie przejdzie. Co to daje: vat.split_payment.protects."
+      en: "The buyer decides, whatever the amount and whatever is on the list. The seller needs a business account: such a transfer does not reach a personal account (ROR). What it gives: vat.split_payment.protects."
+      uk: "Вирішує покупець, незалежно від суми і від того, що є у списку. Продавцеві потрібен рахунок фірми: на особистий рахунок (ROR) такий переказ не пройде. Що це дає: vat.split_payment.protects."
+      ru: "Решает покупатель, независимо от суммы и от того, что есть в списке. Продавцу нужен счёт фирмы: на личный счёт (ROR) такой перевод не пройдёт. Что это даёт: vat.split_payment.protects."
+  vat.split_payment.protects:
+    topic: split-payment
+    title:
+      pl: "Przed czym chroni podzielona płatność: sankcja w VAT, wyższe odsetki, dług sprzedawcy"
+      en: "What split payment protects from: a VAT sanction, higher interest, the seller's debt"
+      uk: "Від чого захищає розділений платіж: санкція у VAT, вища пеня, борг продавця"
+      ru: "От чего защищает раздельный платёж: санкция в VAT, повышенная пеня, долг продавца"
+    note:
+      pl: "Za zaniżony VAT nie ma sankcji do kwoty VAT zapłaconej w ten sposób. Podwyższonych odsetek nie ma, gdy co najmniej 95% VAT do odliczenia w danym okresie jest z takich faktur; zwykłe odsetki zostają. Kupujący nie odpowiada też za VAT niezapłacony przez sprzedawcę: vat.buyer_liability.services_2027, także przy koncie spoza białej listy. Ochrona nie działa dla kogoś, kto wiedział, że faktura jest fałszywa."
+      en: "For VAT stated too low there is no sanction up to the amount of VAT paid this way. There is no raised interest when at least 95% of the VAT to deduct in the period comes from such invoices; ordinary interest stays. Nor does the buyer answer for VAT the seller did not pay: vat.buyer_liability.services_2027, also with an account outside the white list. The protection is not for somebody who knew that the invoice was false."
+      uk: "За занижений VAT немає санкції в межах суми VAT, сплаченої так. Підвищеної пені немає, коли щонайменше 95% VAT до відрахування за період іде з таких фактур; звичайна пеня залишається. Покупець не відповідає і за VAT, не сплачений продавцем: vat.buyer_liability.services_2027, також при рахунку поза білим списком. Захист не діє для того, хто знав, що фактура фальшива."
+      ru: "За заниженный VAT нет санкции в пределах суммы VAT, уплаченной так. Повышенной пени нет, когда не меньше 95% VAT к вычету за период идёт из таких фактур; обычная пеня остаётся. Покупатель не отвечает и за VAT, не уплаченный продавцом: vat.buyer_liability.services_2027, также при счёте вне белого списка. Защита не действует для того, кто знал, что фактура фальшивая."
+  vat.split_payment.business_account:
+    topic: split-payment
+    title:
+      pl: "Kto sprzedaje lub kupuje rzeczy z listy, musi mieć konto firmowe"
+      en: "Whoever sells or buys things from the list must have a business account"
+      uk: "Хто продає або купує речі зі списку, мусить мати рахунок фірми"
+      ru: "Кто продаёт или покупает вещи из списка, обязан иметь счёт фирмы"
+    note:
+      pl: "Rachunek rozliczeniowy w banku albo rachunek w SKOK otwarty dla firmy, w złotych. Konto osobiste (ROR) nie ma rachunku VAT, więc nie wyśle ani nie przyjmie podzielonej płatności. Rachunek VAT bank zakłada sam i bez opłat. Ten przepis nie podaje progu kwoty."
+      en: "A settlement account in a bank or an account in a SKOK opened for the business, in złoty. A personal account (ROR) has no VAT account, so it can neither send nor take a split payment. The bank opens the VAT account itself and free of charge. This provision names no threshold."
+      uk: "Розрахунковий рахунок у банку або рахунок у SKOK, відкритий для фірми, у злотих. Особистий рахунок (ROR) не має рахунку VAT, тож не надішле і не прийме розділеного платежу. Рахунок VAT банк відкриває сам і без оплати. Ця норма не називає порога суми."
+      ru: "Расчётный счёт в банке или счёт в SKOK, открытый для фирмы, в злотых. У личного счёта (ROR) нет счёта VAT, поэтому он не отправит и не примет раздельный платёж. Счёт VAT банк открывает сам и без платы. Эта норма не называет порога суммы."
+  vat.buyer_liability.services_2027:
+    topic: split-payment
+    title:
+      pl: "Od 2027 r. kupujący usługi może odpowiadać za VAT, którego sprzedawca nie zapłacił"
+      en: "From 2027 a buyer of services may answer for VAT that the seller did not pay"
+      uk: "З 2027 року покупець послуг може відповідати за VAT, якого продавець не сплатив"
+      ru: "С 2027 года покупатель услуг может отвечать за VAT, который продавец не уплатил"
+    quote_in: VAT-Z1270
+    note:
+      pl: "Chodzi o usługi z załącznika 16: programowanie i doradztwo informatyczne, hosting, księgowość, doradztwo dla firm, reklama, badania rynku i naukowe, zatrudnienie, obsługa biura i inne. Tylko gdy kupujący wiedział lub miał podstawy przypuszczać, że VAT nie zostanie zapłacony, na przykład przez cenę bez powodu niższą od rynkowej. Nie przy podzielonej płatności i nie przy fakturze poniżej 15 000 zł, chyba że te usługi od jednego sprzedawcy przekroczyły w miesiącu 50 000 zł bez VAT. Nie ma jej też, gdy dług sprzedawcy nie wziął się z nierzetelnego rozliczania VAT dla korzyści. Dotyczy usług, dla których obowiązek podatkowy powstał od 1.01.2027. Przy towarach z załącznika 15 taka odpowiedzialność działała już wcześniej."
+      en: "It is about the services of annex 16: programming and IT consulting, hosting, bookkeeping, business consulting, advertising, market and scientific research, staffing, office support and others. Only when the buyer knew or had grounds to suppose that the VAT would not be paid, for example from a price below the market for no reason. Not with split payment, and not for an invoice below 15,000 zł, unless these services from one seller exceeded 50,000 zł without VAT in the month. There is none either when the seller's debt did not come from dishonest VAT accounting for gain. It covers services whose tax point is from 1 January 2027. For goods of annex 15 such liability worked before."
+      uk: "Ідеться про послуги з додатка 16: програмування та ІТ-консультації, хостинг, бухгалтерія, консультації для бізнесу, реклама, дослідження ринку і наукові, зайнятість, обслуговування офісу та інші. Лише коли покупець знав або мав підстави припускати, що VAT не сплатять, наприклад через ціну, без причини нижчу за ринкову. Не при розділеному платежі і не при фактурі менше 15 000 zł, хіба що ці послуги від одного продавця перевищили за місяць 50 000 zł без VAT. Немає її і тоді, коли борг продавця не пов'язаний з нечесним розрахунком VAT заради вигоди. Стосується послуг, для яких податковий обов'язок виник з 1 січня 2027 року. Для товарів із додатка 15 така відповідальність діяла й раніше."
+      ru: "Речь об услугах из приложения 16: программирование и ИТ-консультации, хостинг, бухгалтерия, консультации для бизнеса, реклама, исследования рынка и научные, трудоустройство, обслуживание офиса и другие. Только когда покупатель знал или имел основания предполагать, что VAT не уплатят, например из-за цены, без причины ниже рыночной. Не при раздельном платеже и не при фактуре меньше 15 000 zł, если только эти услуги от одного продавца не превысили за месяц 50 000 zł без VAT. Нет её и тогда, когда долг продавца не связан с нечестным расчётом VAT ради выгоды. Касается услуг, для которых налоговая обязанность возникла с 1 января 2027 года. Для товаров из приложения 15 такая ответственность действовала и раньше."
+  pit.internet_relief:
+    topic: pit
+    title:
+      pl: "Ulga na internet: ile najwyżej odliczysz za rok"
+      en: "The internet relief: the most you deduct for a year"
+      uk: "Пільга на інтернет: скільки найбільше відрахуєш за рік"
+      ru: "Льгота на интернет: сколько самое большее вычтешь за год"
+    note:
+      pl: "Tylko przez dwa kolejne lata w życiu, na skali podatkowej albo na ryczałcie, nie na podatku liniowym. Nie wtedy, gdy ten sam wydatek jest już kosztem firmy. Zeznanie za 2026 r. jest dla większości ostatnim: pit.internet_relief_ends_2027."
+      en: "Only for two consecutive years in a lifetime, on the tax scale or on ryczałt, not on the flat tax. Not when the same expense is already a cost of the business. For most people the return for 2026 is the last one: pit.internet_relief_ends_2027."
+      uk: "Лише два роки поспіль за все життя, на податковій шкалі або на ryczałt, не на лінійному податку. Не тоді, коли той самий видаток уже є витратою фірми. Декларація за 2026 рік для більшості остання: pit.internet_relief_ends_2027."
+      ru: "Только два года подряд за всю жизнь, на налоговой шкале или на ryczałt, не на линейном налоге. Не тогда, когда тот же расход уже стал расходом фирмы. Декларация за 2026 год для большинства последняя: pit.internet_relief_ends_2027."
+  pit.internet_relief_ends_2027:
+    topic: pit
+    title:
+      pl: "Ulga na internet kończy się od 2027 r.; kto zacznie za 2026 r., ma jeszcze 2027 r."
+      en: "The internet relief ends from 2027; whoever starts for 2026 still has it for 2027"
+      uk: "Пільга на інтернет закінчується з 2027 року; хто почне за 2026, має ще 2027 рік"
+      ru: "Льгота на интернет заканчивается с 2027 года; кто начнёт за 2026, имеет ещё 2027 год"
+    quote_in: PIT-Z1541
+    note:
+      pl: "Zaczyna ten, kto odliczy ją po raz pierwszy w życiu w zeznaniu za 2026 r., także na ryczałcie. Kto zaczął w zeznaniu za 2025 r., kończy na 2026 r. Internet używany w firmie to osobna sprawa: jako jej koszt zostaje."
+      en: "To start means to deduct it for the first time in life in the return for 2026, also on ryczałt. Whoever started in the return for 2025 ends with 2026. Internet used in the business is a separate matter: as its cost it stays."
+      uk: "Починає той, хто відрахує її вперше в житті в декларації за 2026 рік, також на ryczałt. Хто почав у декларації за 2025 рік, закінчує на 2026. Інтернет, який використовує фірма, це окрема справа: як її витрата він залишається."
+      ru: "Начинает тот, кто вычтет её впервые в жизни в декларации за 2026 год, также на ryczałt. Кто начал в декларации за 2025 год, заканчивает на 2026. Интернет, которым пользуется фирма, это отдельное дело: как её расход он остаётся."
+  pit.depreciation_rate_change_2027:
+    topic: pit
+    title:
+      pl: "Stawki amortyzacji od 2027 r.: zmiana za dany rok możliwa aż do terminu zeznania"
+      en: "Depreciation rates from 2027: a change for a year is possible until its return is due"
+      uk: "Ставки амортизації з 2027 року: зміна за рік можлива аж до строку декларації"
+      ru: "Ставки амортизации с 2027 года: изменение за год возможно вплоть до срока декларации"
+    quote_in: PIT-Z1585
+    note:
+      pl: "Pierwszy raz dla 2027 r., a nie dla zeznania za 2026 r.: tam zmiana działa po staremu, od pierwszego miesiąca następnego roku. Chodzi o podwyższanie i obniżanie stawek z Wykazu stawek amortyzacyjnych (art. 22i ust. 2–5), w granicach, które daje ustawa. Nie dla majątku firmy na ryczałcie."
+      en: "For the first time for 2027, not for the return for 2026: there a change works the old way, from the first month of the next year. It is about raising and lowering the rates of the official table (Wykaz stawek amortyzacyjnych, art. 22i ust. 2–5), within the limits of the act. Not for the assets of a business on ryczałt."
+      uk: "Уперше для 2027 року, а не для декларації за 2026 рік: там зміна діє по-старому, з першого місяця наступного року. Ідеться про підвищення і зниження ставок з офіційної таблиці (Wykaz stawek amortyzacyjnych, art. 22i ust. 2–5), у межах, які дає закон. Не для майна фірми на ryczałt."
+      ru: "Впервые для 2027 года, а не для декларации за 2026 год: там изменение действует по-старому, с первого месяца следующего года. Речь о повышении и понижении ставок из официальной таблицы (Wykaz stawek amortyzacyjnych, art. 22i ust. 2–5), в пределах, которые даёт закон. Не для имущества фирмы на ryczałt."
+  ordynacja.remission_silent_2027:
+    topic: late
+    title:
+      pl: "Wniosek o umorzenie małego długu podatkowego: po ilu dniach milczenie urzędu to zgoda"
+      en: "A request to cancel a small tax debt: after how many days silence of the office is a yes"
+      uk: "Заява про списання малого податкового боргу: через скільки днів мовчання є згодою"
+      ru: "Заявление о списании малого налогового долга: через сколько дней молчание это согласие"
+    quote_in: ORD-Z875
+    note:
+      pl: "Dla wniosków złożonych od 1.01.2027 o umorzenie zaległości, odsetek lub opłaty prolongacyjnej; nie dla rat i odroczenia. Razem z odsetkami najwyżej płaca minimalna z dnia wniosku, licząc za rok, w jednym urzędzie i jednym podatku. Milczenie nie działa, gdy urząd w tym czasie wezwie do uzupełnienia lub wyjaśnień, gdy odmówi zgody organ, którego zgoda jest potrzebna, albo gdy termin kończy się w czasie klęski żywiołowej lub epidemii; zawieszenie sprawy zatrzymuje licznik. Urząd może w tym czasie odmówić. Składek ZUS to nie obejmuje."
+      en: "For requests filed from 1 January 2027 to cancel arrears, interest or a prolongation fee; not for instalments or a later date. With interest at most the minimum wage of the day of the request, counted for a year, in one office and one tax. Silence does not work when the office asks in that time for missing parts or explanations, when an authority whose consent is needed refuses it, or when the term ends during a natural disaster or an epidemic; a suspended case stops the clock. The office may refuse within that time. ZUS contributions are not covered."
+      uk: "Для заяв, поданих з 1 січня 2027 року, про списання заборгованості, пені або пролонгаційної плати; не для розстрочки і відстрочки. Разом із пенею щонайбільше мінімальна зарплата на день заяви, рахуючи за рік, в одній податковій і за одним податком. Мовчання не діє, коли податкова за цей час попросить доповнити заяву чи дати пояснення, коли відмовить у згоді орган, чия згода потрібна, або коли строк закінчується під час стихійного лиха чи епідемії; зупинення справи зупиняє лічильник. Податкова може за цей час відмовити. Внесків ZUS це не охоплює."
+      ru: "Для заявлений, поданных с 1 января 2027 года, о списании задолженности, пени или пролонгационной платы; не для рассрочки и отсрочки. Вместе с пеней самое большее минимальная зарплата на день заявления, считая за год, в одной налоговой и по одному налогу. Молчание не действует, когда налоговая за это время попросит дополнить заявление или дать объяснения, когда откажет в согласии орган, чьё согласие нужно, или когда срок кончается во время стихийного бедствия или эпидемии; приостановка дела останавливает счётчик. Налоговая может за это время отказать. Взносов ZUS это не охватывает."
+  vat.cash_register.deregister_days:
+    topic: vat-jpk
+    title:
+      pl: "Koniec używania kasy fiskalnej: ile dni na wniosek o jej wyrejestrowanie"
+      en: "The end of using a cash register: how many days to apply for taking it off the register"
+      uk: "Кінець роботи каси: скільки днів на заяву про зняття її з обліку"
+      ru: "Конец работы кассы: сколько дней на заявление о снятии её с учёта"
+    note:
+      pl: "Liczone od protokołu odczytu pamięci, który robi się z serwisantem od razu po przejściu kasy w tryb tylko do odczytu. Do urzędu idą razem: protokół, raport rozliczeniowy i wniosek. Przy kasie w formie programu dni liczy się od wystawienia raportu rozliczeniowego (Dz.U. 2025 poz. 861). Kara od 2027 r.: vat.cash_register.deregister_fine_2027."
+      en: "Counted from the protocol of reading the memory, made with the service technician at once after the register goes into read-only mode. Together to the tax office go: the protocol, the settlement report and the application. For a register that is a program the days are counted from the settlement report (Dz.U. 2025 poz. 861). The fine from 2027: vat.cash_register.deregister_fine_2027."
+      uk: "Рахують від протоколу зчитування пам'яті, який роблять із сервісантом одразу після переходу каси в режим лише для читання. До податкової йдуть разом: протокол, розрахунковий звіт і заява. Для каси у формі програми дні рахують від розрахункового звіту (Dz.U. 2025 poz. 861). Штраф з 2027 року: vat.cash_register.deregister_fine_2027."
+      ru: "Считают от протокола считывания памяти, который делают с сервисным специалистом сразу после перехода кассы в режим только для чтения. В налоговую идут вместе: протокол, расчётный отчёт и заявление. Для кассы в виде программы дни считают от расчётного отчёта (Dz.U. 2025 poz. 861). Штраф с 2027 года: vat.cash_register.deregister_fine_2027."
+  vat.cash_register.deregister_fine_2027:
+    topic: vat-jpk
+    title:
+      pl: "Kara od 2027 r. za brak wniosku o wyrejestrowanie kasy fiskalnej w terminie"
+      en: "The fine from 2027 for not applying in time to take a cash register off the register"
+      uk: "Штраф з 2027 року за неподану вчасно заяву про зняття каси з обліку"
+      ru: "Штраф с 2027 года за не поданное вовремя заявление о снятии кассы с учёта"
+    quote_in: VAT-Z1270
+    note:
+      pl: "Dotyczy końca firmy i końca pracy samej kasy, na przykład przy wymianie na nową. Termin: vat.cash_register.deregister_days. Ustawa nie ma osobnego przepisu dla kas, które skończyły pracę przed 2027 r."
+      en: "It covers the end of the business and the end of work of the register itself, for example when it is replaced by a new one. The term: vat.cash_register.deregister_days. The act has no separate provision for registers that stopped working before 2027."
+      uk: "Стосується кінця фірми і кінця роботи самої каси, наприклад при заміні на нову. Строк: vat.cash_register.deregister_days. Закон не має окремої норми для кас, які закінчили роботу до 2027 року."
+      ru: "Касается конца фирмы и конца работы самой кассы, например при замене на новую. Срок: vat.cash_register.deregister_days. В законе нет отдельной нормы для касс, которые закончили работу до 2027 года."
+  vat.vehicle_from_eu.until_2026:
+    topic: vat-ue
+    title:
+      pl: "Pojazd kupiony w UE do końca 2026 r.: ile dni na zapłatę VAT"
+      en: "A vehicle bought in the EU until the end of 2026: how many days to pay the VAT"
+      uk: "Транспортний засіб, куплений в ЄС до кінця 2026 року: скільки днів на сплату VAT"
+      ru: "Транспортное средство, купленное в ЕС до конца 2026 года: сколько дней на уплату VAT"
+    quote_in: VAT-T1263
+    note:
+      pl: "Liczone od powstania obowiązku podatkowego, razem z informacją o pojeździe i kopią faktury. Dotyczy zakupu od firmy z VAT innego kraju UE, gdy pojazd będzie zarejestrowany w Polsce albo jest tu używany bez rejestracji. Od 2027 r.: vat.vehicle_from_eu.from_2027."
+      en: "Counted from the tax point, together with the information on the vehicle and a copy of the invoice. It covers a purchase from a business with VAT of another EU country, when the vehicle is to be registered in Poland or is used here without registration. From 2027: vat.vehicle_from_eu.from_2027."
+      uk: "Рахують від виникнення податкового обов'язку, разом з інформацією про транспортний засіб і копією фактури. Стосується купівлі у фірми з VAT іншої країни ЄС, коли транспортний засіб буде зареєстрований у Польщі або використовується тут без реєстрації. З 2027 року: vat.vehicle_from_eu.from_2027."
+      ru: "Считают от возникновения налоговой обязанности, вместе с информацией о транспортном средстве и копией фактуры. Касается покупки у фирмы с VAT другой страны ЕС, когда транспортное средство будет зарегистрировано в Польше или используется здесь без регистрации. С 2027 года: vat.vehicle_from_eu.from_2027."
+  vat.vehicle_from_eu.from_2027:
+    topic: vat-ue
+    title:
+      pl: "Od 2027 r. VAT od pojazdu z UE płaci się w zwykłym terminie deklaracji, nie w 14 dni"
+      en: "From 2027 VAT on a vehicle from the EU is paid with the usual return, not in 14 days"
+      uk: "З 2027 року VAT за транспорт з ЄС платять у звичайний строк декларації, не за 14 днів"
+      ru: "С 2027 года VAT за транспорт из ЕС платят в обычный срок декларации, не за 14 дней"
+    quote_in: VAT-Z1270
+    note:
+      pl: "Dla kupujących, którzy składają deklaracje VAT. Informację o pojeździe z kopią faktury wysyła się elektronicznie najpóźniej z tą deklaracją. Kto deklaracji nie składa i kupuje tylko nowy pojazd, na przykład firma zwolniona z VAT, nadal ma 14 dni (art. 99 ust. 10 i art. 103 ust. 3). Dla zakupów z grudnia 2026 r. ustawa nie ma przepisu przejściowego; bezpiecznie jest zapłacić po staremu (odczytanie)."
+      en: "For buyers who file VAT returns. The information on the vehicle with a copy of the invoice is sent electronically, at the latest with that return. Whoever files no returns and buys only a new vehicle, for example a business exempt from VAT, still has 14 days (art. 99 ust. 10 and art. 103 ust. 3). For purchases of December 2026 the act has no transition; it is safe to pay the old way (a reading)."
+      uk: "Для покупців, які подають декларації VAT. Інформацію про транспортний засіб із копією фактури надсилають електронно, найпізніше з цією декларацією. Хто декларацій не подає і купує лише новий транспортний засіб, наприклад фірма, звільнена від VAT, і далі має 14 днів (art. 99 ust. 10 і art. 103 ust. 3). Для покупок за грудень 2026 року закон не має перехідної норми; безпечно заплатити по-старому (це прочитання)."
+      ru: "Для покупателей, которые подают декларации VAT. Информацию о транспортном средстве с копией фактуры отправляют электронно, самое позднее с этой декларацией. Кто деклараций не подаёт и покупает только новое транспортное средство, например фирма, освобождённая от VAT, по-прежнему имеет 14 дней (art. 99 ust. 10 и art. 103 ust. 3). Для покупок за декабрь 2026 года в законе нет переходной нормы; безопасно заплатить по-старому (это прочтение)."
+  vat.registration.ends_with_ceidg_2027:
+    topic: vat-jpk
+    title:
+      pl: "Od 2027 r. wykreślenie firmy z CEIDG kończy też rejestrację VAT, bez osobnego pisma"
+      en: "From 2027 taking the business off CEIDG also ends its VAT registration, with no letter"
+      uk: "З 2027 року вилучення фірми з CEIDG закінчує і реєстрацію VAT, без окремого листа"
+      ru: "С 2027 года удаление фирмы из CEIDG заканчивает и регистрацию VAT, без отдельного письма"
+    quote_in: VAT-Z1270
+    note:
+      pl: "Tylko gdy nie zostaje inna działalność z VAT, na przykład wynajem lokalu; wtedy rejestracja trwa dalej. Zawieszenie firmy to nie wykreślenie. Do końca 2026 r. zaprzestanie działalności zgłasza się w urzędzie osobno (art. 96 ust. 6). Inne obowiązki przy zamykaniu firmy zostają; tego ta baza nie obejmuje."
+      en: "Only when no other activity with VAT is left, for example renting out premises; then the registration goes on. A suspended business is not a deleted one. Until the end of 2026 the end of activity is reported to the tax office separately (art. 96 ust. 6). The other duties of closing a business stay; this base does not cover them."
+      uk: "Лише коли не залишається іншої діяльності з VAT, наприклад здавання приміщення; тоді реєстрація триває. Призупинення фірми не є вилученням. До кінця 2026 року про припинення діяльності повідомляють податкову окремо (art. 96 ust. 6). Інші обов'язки при закритті фірми залишаються; їх ця база не охоплює."
+      ru: "Только когда не остаётся другой деятельности с VAT, например сдачи помещения; тогда регистрация продолжается. Приостановка фирмы не удаление. До конца 2026 года о прекращении деятельности сообщают в налоговую отдельно (art. 96 ust. 6). Другие обязанности при закрытии фирмы остаются; их эта база не охватывает."
+  vat.registration.refused_overdue_2027:
+    topic: vat-jpk
+    title:
+      pl: "Od 2027 r. nie ma nowej rejestracji VAT, dopóki brakuje zaległych deklaracji"
+      en: "From 2027 there is no new VAT registration while overdue returns are missing"
+      uk: "З 2027 року немає нової реєстрації VAT, доки бракує прострочених декларацій"
+      ru: "С 2027 года нет новой регистрации VAT, пока не хватает просроченных деклараций"
+    quote_in: VAT-Z1270
+    note:
+      pl: "Dotyczy tych, których urząd wykreślił z VAT za brak deklaracji za 3 kolejne miesiące albo za kwartał. Najpierw składa się zaległe deklaracje, potem zgłoszenie. O odmowie urząd nie musi zawiadamiać (art. 96 ust. 4a), więc status warto sprawdzić na białej liście."
+      en: "It covers those whom the office struck off VAT for missing returns for 3 months in a row or for a quarter. First the overdue returns are filed, then the registration. The office need not tell about a refusal (art. 96 ust. 4a), so it is worth checking the status on the white list."
+      uk: "Стосується тих, кого податкова виключила з VAT за неподані декларації за 3 місяці поспіль або за квартал. Спершу подають прострочені декларації, потім заяву на реєстрацію. Про відмову податкова не мусить повідомляти (art. 96 ust. 4a), тож статус варто перевірити в білому списку."
+      ru: "Касается тех, кого налоговая исключила из VAT за неподанные декларации за 3 месяца подряд или за квартал. Сначала подают просроченные декларации, потом заявление на регистрацию. Об отказе налоговая не обязана сообщать (art. 96 ust. 4a), поэтому статус стоит проверить по белому списку."
+  refund.zus_set_against_2027:
+    topic: refunds
+    title:
+      pl: "Nadpłata w ZUS od 17.12.2027: najpierw dług za zwrot zdrowotnej z wprowadzenia w błąd"
+      en: "Overpaid ZUS from 17 December 2027: a refund got by misleading ZUS is repaid first"
+      uk: "Переплата в ZUS з 17 грудня 2027 року: спершу на борг за введення ZUS в оману"
+      ru: "Переплата в ZUS с 17 декабря 2027 года: сначала на долг за введение ZUS в заблуждение"
+    quote_in: ZDR-Z1713
+    note:
+      pl: "Kolejność: zaległe i bieżące składki, potem dług za zwrot składki zdrowotnej, który ktoś dostał, bo wprowadził ZUS w błąd (art. 81 ust. 2x ustawy zdrowotnej), na końcu przyszłe składki. Pieniądze z powrotem nadal tylko na wniosek. Do tego dnia działa refund.zus_set_against."
+      en: "The order: overdue and current contributions, then the debt for a refund of the health contribution that somebody got by misleading ZUS (art. 81 ust. 2x of the health act), and future contributions at the end. The money back still only on application. Until that day refund.zus_set_against works."
+      uk: "Черга: прострочені й поточні внески, потім борг за повернення медичного внеску, яке хтось отримав, бо ввів ZUS в оману (art. 81 ust. 2x закону про медичні послуги), наприкінці майбутні внески. Гроші назад і далі лише за заявою. До цього дня діє refund.zus_set_against."
+      ru: "Очередь: просроченные и текущие взносы, потом долг за возврат медицинского взноса, который кто-то получил, введя ZUS в заблуждение (art. 81 ust. 2x закона о медицинских услугах), в конце будущие взносы. Деньги обратно по-прежнему только по заявлению. До этого дня действует refund.zus_set_against."
+  pit.collected_payment.white_list_until_2026:
+    topic: pit
+    title:
+      pl: "Zapłata zebrana dla innego sprzedawcy i biała lista: stare zasady do faktur z 2026 r."
+      en: "Payment collected for another seller and the white list: old rules for invoices of 2026"
+      uk: "Оплата, зібрана для іншого продавця, і білий список: старі правила для фактур 2026 року"
+      ru: "Оплата для другого продавца и белый список: старые правила для фактур 2026 года"
+    quote_in: PIT-Z1371
+    note:
+      pl: "Dotyczy firmy, która z umowy odbiera pieniądze od klienta i przekazuje je sprzedawcy z VAT. Gdy przekaże je gotówką albo na konto spoza białej listy, ma z tego przychód, ale tylko przy fakturach wystawionych przed 1.01.2027. Przy późniejszych fakturach przychodu już nie ma. Odpowiedzialność za VAT sprzedawcy przy koncie spoza białej listy zostaje (Ordynacja podatkowa, art. 117ba § 2)."
+      en: "It covers a business that by contract takes money from a client and passes it to a seller with VAT. When it passes the money in cash or to an account outside the white list, it has revenue from this, but only for invoices issued before 1 January 2027. For later invoices there is no such revenue. The liability for the seller's VAT with an account outside the white list stays (Ordynacja podatkowa, art. 117ba § 2)."
+      uk: "Стосується фірми, яка за договором приймає гроші від клієнта і передає їх продавцеві з VAT. Коли вона передасть їх готівкою або на рахунок поза білим списком, має з цього виручку, але лише для фактур, виставлених до 1 січня 2027 року. Для пізніших фактур такої виручки вже немає. Відповідальність за VAT продавця при рахунку поза білим списком залишається (Ordynacja podatkowa, art. 117ba § 2)."
+      ru: "Касается фирмы, которая по договору принимает деньги от клиента и передаёт их продавцу с VAT. Когда она передаст их наличными или на счёт вне белого списка, у неё из этого выручка, но только по фактурам, выставленным до 1 января 2027 года. По более поздним фактурам такой выручки уже нет. Ответственность за VAT продавца при счёте вне белого списка остаётся (Ordynacja podatkowa, art. 117ba § 2)."
 
 year_values:
   minimum_wage:

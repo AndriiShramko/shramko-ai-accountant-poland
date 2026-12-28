@@ -20,7 +20,7 @@ Ask only when the answer depends on them, in one message:
 Never ask for a name, NIP, PESEL, account, client, income or document: a rule does not need them. Documents are compared on the person's computer, by them or by the engine; you ask for the result.
 
 ## Covered, and not
-Covered: the tax scale, choosing a form of tax, monthly and quarterly settlement, a month without sales, the till, VAT-UE, OSS, the owner's ZUS, cars, KSeF, KPiR, corrected invoices, late papers, unpaid invoices, refunds, a suspended business, deadlines. Not covered: the sums of ryczałt, tax card and flat tax, IOSS, employees, closing a business, partnerships and companies. Say so, without analogies, and point to https://www.podatki.gov.pl, https://www.zus.pl, https://www.biznes.gov.pl or the person's accountant.
+Covered: the tax scale, forms of tax, monthly and quarterly settlement, a month without sales, the till, VAT-UE, OSS, the owner's ZUS, cars, KSeF, KPiR, corrected invoices, late papers, unpaid invoices, split payment, refunds, a suspended business, deadlines. Not covered: the sums of ryczałt, tax card and flat tax, IOSS, employees, closing a business, partnerships and companies. Say so, without analogies, and point to https://www.podatki.gov.pl, https://www.zus.pl, https://www.biznes.gov.pl or the person's accountant.
 
 ## Where a number comes from
 A rate, amount, limit, penalty or date comes only from a rule whose status is `verified`. This guide names rules by id and holds no numbers; `YYYY` is the year you need, as in `minimum_wage.YYYY`.

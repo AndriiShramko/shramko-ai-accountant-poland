@@ -955,7 +955,7 @@ rules:
     used_by: []
   - rule_id: suspension.zus
     source: "Ustawa o systemie ubezpieczeń społecznych, art. 36a ust. 1–3 (Dz.U. 2026 poz. 1474)"
-    quote: "Zawieszenie wykonywania działalności gospodarczej powoduje ustanie obowiązku ubezpieczeń społecznych od dnia, w którym rozpoczyna się zawieszenie wykonywania działalności gospodarczej, do dnia poprzedzającego dzień wznowienia wykonywania działalności gospodarczej. 3. Za okres zawieszenia wykonywania działalności gospodarczej przedsiębiorca będący płatnikiem składek wyłącznie za siebie nie ma obowiązku składania deklaracji rozliczeniowej oraz opłacania składek na ubezpieczenia społeczne"
+    quote: "Zawieszenie wykonywania działalności gospodarczej powoduje ustanie obowiązku ubezpieczeń społecznych od dnia, w którym rozpoczyna się zawieszenie wykonywania działalności gospodarczej, do dnia poprzedzającego dzień wznowienia wykonywania działalności gospodarczej. 3. Za okres zawieszenia wykonywania działalności gospodarczej przedsiębiorca będący płatnikiem składek wyłącznie za siebie nie ma obowiązku składania deklaracji rozliczeniowej oraz opłacania składek na ubezpieczenia społeczne przewidzianych w ustawie"
     used_by: []
   - rule_id: suspension.zus_part_month
     source: "Ustawa o systemie ubezpieczeń społecznych, art. 18 ust. 9 (Dz.U. 2026 poz. 1474); Ustawa o świadczeniach opieki zdrowotnej, art. 79 ust. 2 (Dz.U. 2025 poz. 1461)"
@@ -1095,12 +1095,12 @@ rules:
     quote: "mogą nie wpłacać zaliczki obliczonej według zasad określonych w ust. 3 i ust. 3f–3h, jeżeli podatek należny od dochodu osiągniętego od początku roku pomniejszony o sumę zaliczek wpłaconych od początku roku nie przekracza 1000 zł"
     used_by: []
   - rule_id: pit.advance_simplified
-    source: "Ustawa o PIT, art. 44 ust. 6b i 6c (Dz.U. 2026 poz. 592)"
-    quote: "mogą wpłacać zaliczki miesięczne w danym roku podatkowym w uproszczonej formie w wysokości 1/12 kwoty obliczonej (...) stosować uproszczoną formę wpłacania zaliczek przez cały rok podatkowy"
+    source: "Ustawa o PIT, art. 44 ust. 6b, 6c, 6e i 6j (Dz.U. 2026 poz. 592)"
+    quote: "mogą wpłacać zaliczki miesięczne w danym roku podatkowym w uproszczonej formie w wysokości 1/12 kwoty obliczonej (...) jeżeli również w tym zeznaniu podatnicy nie wykazali dochodu z pozarolniczej działalności gospodarczej albo wykazali dochód z tego źródła w wysokości nieprzekraczającej kwoty stanowiącej iloraz kwoty zmniejszającej podatek oraz najniższej stawki podatku, określonych w pierwszym przedziale skali podatkowej, o której mowa w art. 27 ust. 1, nie są możliwe wpłaty zaliczek w uproszczonej formie (...) stosować uproszczoną formę wpłacania zaliczek przez cały rok podatkowy (...) nie mają zastosowania do podatników, którzy po raz pierwszy podjęli działalność w roku podatkowym albo w roku poprzedzającym rok podatkowy"
     used_by: []
   - rule_id: sus.dra_every_month
-    source: "Ustawa o systemie ubezpieczeń społecznych, art. 47 ust. 1 i 2 (Dz.U. 2026 poz. 1474)"
-    quote: "Płatnik składek przesyła w tym samym terminie deklarację rozliczeniową, imienne raporty miesięczne oraz opłaca składki za dany miesiąc (...) Płatnik składek, który opłaca składki wyłącznie za siebie, przesyła jedynie deklarację rozliczeniową"
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 47 ust. 1, 2 i 2fa (Dz.U. 2026 poz. 1474)"
+    quote: "Płatnik składek przesyła w tym samym terminie deklarację rozliczeniową, imienne raporty miesięczne oraz opłaca składki za dany miesiąc (...) Płatnik składek, który opłaca składki wyłącznie za siebie, przesyła jedynie deklarację rozliczeniową, z zastrzeżeniem ust. 2fa pkt 1–3 (...) Za miesiąc kalendarzowy objęty zwolnieniem z opłacenia składek, o których mowa w art. 17a, płatnik składek przesyła (...) 1) deklarację rozliczeniową; 2) imienny raport miesięczny z informacją o składkach finansowanych przez budżet państwa za osobę opłacającą składki za siebie; 3) imienny raport miesięczny z informacją o składkach finansowanych przez osobę opłacającą składki za siebie"
     used_by: []
   - rule_id: oss.limit
     value: 42000
@@ -1111,19 +1111,19 @@ rules:
   - rule_id: oss.limit_goods_from_poland_2027
     effective_from: 2027-01-01
     source: "Ustawa o VAT, art. 22a ust. 1 pkt 1a, 2 i 3, brzmienie od 1.01.2027 (Dz.U. 2026 poz. 1263, zm. 2026 poz. 1509)"
-    quote: "dostawca, o którym mowa w pkt 1, nie posiada stałego miejsca prowadzenia działalności gospodarczej na terytorium Unii Europejskiej (...) towary są wysyłane lub transportowane z terytorium państwa członkowskiego, o którym mowa w pkt 1, na terytorium innego państwa członkowskiego"
+    quote: "dostawca, o którym mowa w pkt 1, nie posiada stałego miejsca prowadzenia działalności gospodarczej na terytorium Unii Europejskiej (...) towary są wysyłane lub transportowane z terytorium państwa członkowskiego, o którym mowa w pkt 1, na terytorium innego państwa członkowskiego (...) 3) suma całkowitej wartości dostaw towarów, o których mowa w pkt 2, oraz całkowitej wartości usług, o których mowa w art. 28k ust. 1"
     used_by: []
   - rule_id: oss.which_sales
-    source: "Ustawa o VAT, art. 2 pkt 22a, art. 28k ust. 1 i art. 28c ust. 1 (Dz.U. 2026 poz. 1263)"
-    quote: "pod warunkiem że dostarczane towary nie są nowymi środkami transportu ani towarami, o których mowa w art. 22 ust. 1 pkt 2 (...) Miejscem świadczenia usług na rzecz podmiotów niebędących podatnikami jest miejsce, w którym usługodawca posiada siedzibę działalności gospodarczej, z zastrzeżeniem ust. 2 i 3 oraz art. 28d, art. 28e, art. 28f ust. 1, 2 i 3, art. 28g ust. 2 i 3 oraz art. 28h–28n (...) Miejscem świadczenia usług telekomunikacyjnych, usług nadawczych i usług elektronicznych na rzecz podmiotów niebędących podatnikami jest miejsce, w którym podmioty te posiadają siedzibę, stałe miejsce zamieszkania"
+    source: "Ustawa o VAT, art. 2 pkt 22a, art. 28k ust. 1, art. 28c ust. 1 i art. 28g ust. 2 i 3 (Dz.U. 2026 poz. 1263); Rozporządzenie wykonawcze Rady (UE) 282/2011, art. 7 i załącznik I pkt 5"
+    quote: "pod warunkiem że dostarczane towary nie są nowymi środkami transportu ani towarami, o których mowa w art. 22 ust. 1 pkt 2 (...) Miejscem świadczenia usług na rzecz podmiotów niebędących podatnikami jest miejsce, w którym usługodawca posiada siedzibę działalności gospodarczej, z zastrzeżeniem ust. 2 i 3 oraz art. 28d, art. 28e, art. 28f ust. 1, 2 i 3, art. 28g ust. 2 i 3 oraz art. 28h–28n (...) Miejscem świadczenia usług telekomunikacyjnych, usług nadawczych i usług elektronicznych na rzecz podmiotów niebędących podatnikami jest miejsce, w którym podmioty te posiadają siedzibę, stałe miejsce zamieszkania lub zwykłe miejsce pobytu (...) W przypadku gdy usługi, o których mowa w ust. 2, dotyczą działalności, która jest transmitowana lub w inny sposób udostępniana wirtualnie, miejscem świadczenia tych usług jest miejsce, w którym podmiot niebędący podatnikiem, na rzecz którego są świadczone te usługi, posiada siedzibę, stałe miejsce zamieszkania lub zwykłe miejsce pobytu"
     used_by: []
   - rule_id: oss.over_limit
-    source: "Ustawa o VAT, art. 22a ust. 2 i art. 28k ust. 3 (Dz.U. 2026 poz. 1263)"
-    quote: "Jeżeli w trakcie roku podatkowego kwota, o której mowa w ust. 1 pkt 3, zostanie przekroczona, przepis art. 22 ust. 1 pkt 1a stosuje się, począwszy od dostawy, w związku z którą przekroczono tę kwotę"
+    source: "Ustawa o VAT, art. 22a ust. 2, art. 28k ust. 3 i art. 113b ust. 1, 2 i 4 (Dz.U. 2026 poz. 1263)"
+    quote: "Jeżeli w trakcie roku podatkowego kwota, o której mowa w ust. 1 pkt 3, zostanie przekroczona, przepis art. 22 ust. 1 pkt 1a stosuje się, począwszy od dostawy, w związku z którą przekroczono tę kwotę (...) Podatnik, który posiada siedzibę działalności gospodarczej na terytorium kraju i którego roczny obrót na terytorium Unii Europejskiej nie przekroczył w poprzednim ani bieżącym roku podatkowym kwoty 100 000 euro, może skorzystać ze zwolnienia dla dostaw towarów i świadczenia usług w państwie członkowskim innym niż Rzeczpospolita Polska, na warunkach określonych przez to państwo członkowskie, jeżeli to państwo członkowskie wprowadziło zwolnienie (...)"
     used_by: []
   - rule_id: oss.what_it_is
-    source: "Ustawa o VAT, art. 130a pkt 3 i art. 130b ust. 1 i 4 (Dz.U. 2026 poz. 1263)"
-    quote: "rozumie się przez to rozliczenie VAT należnego z tytułu czynności określonych w pkt 2 lit. a–c państwu członkowskiemu konsumpcji za pośrednictwem państwa członkowskiego identyfikacji. Art. 130b. 1. Podatnik może złożyć zgłoszenie informujące o zamiarze skorzystania z procedury unijnej w państwie członkowskim identyfikacji. Procedura unijna ma zastosowanie do wszystkich dostaw towarów lub każdego świadczenia usług objętych tą procedurą"
+    source: "Ustawa o VAT, art. 2 pkt 22a, art. 130a pkt 3 i art. 130b ust. 1 i 4 (Dz.U. 2026 poz. 1263); Rozporządzenie wykonawcze Rady (UE) 282/2011, art. 57d ust. 1"
+    quote: "rozumie się przez to rozliczenie VAT należnego z tytułu czynności określonych w pkt 2 lit. a–c państwu członkowskiemu konsumpcji za pośrednictwem państwa członkowskiego identyfikacji. Art. 130b. 1. Podatnik może złożyć zgłoszenie informujące o zamiarze skorzystania z procedury unijnej w państwie członkowskim identyfikacji. Procedura unijna ma zastosowanie do wszystkich dostaw towarów lub każdego świadczenia usług objętych tą procedurą, dokonywanych przez podatnika na terytorium Unii Europejskiej"
     used_by: []
   - rule_id: oss.return
     source: "Ustawa o VAT, art. 130c ust. 1–3, 6 i 8 (Dz.U. 2026 poz. 1263)"
@@ -1132,23 +1132,23 @@ rules:
   - rule_id: oss.own_choice
     value: 2
     unit: years
-    source: "Ustawa o VAT, art. 22a ust. 3 i 5 oraz art. 28k ust. 4 i 5 (Dz.U. 2026 poz. 1263)"
-    quote: "może wskazać jako miejsce świadczenia usług miejsce, o którym mowa w ust. 1. (...) w terminie do 10. dnia miesiąca następującego po miesiącu, w którym dokonano tego wyboru (...) podatnik nie może zmienić miejsca świadczenia usług wcześniej niż po upływie 2 kolejnych lat"
+    source: "Ustawa o VAT, art. 22a ust. 3–5 oraz art. 28k ust. 4 i 5 (Dz.U. 2026 poz. 1263)"
+    quote: "może wskazać jako miejsce świadczenia usług miejsce, o którym mowa w ust. 1. (...) w terminie do 10. dnia miesiąca następującego po miesiącu, w którym dokonano tego wyboru (...) podatnik nie może zmienić miejsca świadczenia usług wcześniej niż po upływie 2 kolejnych lat, licząc od dnia wykonania pierwszej usługi, dla której miejsce świadczenia zostało określone zgodnie z ust. 1"
     used_by: []
   - rule_id: oss.registration_is_choice_2027
     effective_from: 2027-01-01
-    source: "Ustawa o VAT, art. 22a ust. 3a i art. 28k ust. 4a, dodane od 1.01.2027 (Dz.U. 2026 poz. 1263, zm. 2026 poz. 1509)"
+    source: "Ustawa o VAT, art. 22a ust. 3a i 5 oraz art. 28k ust. 4a i 5, brzmienie od 1.01.2027 (Dz.U. 2026 poz. 1263, zm. 2026 poz. 1509); Rozporządzenie wykonawcze Rady (UE) 282/2011, art. 57g ust. 1"
     quote: "W przypadku gdy dostawca został zidentyfikowany na potrzeby procedury szczególnej, o której mowa w dziale XII w rozdziale 6a, uznaje się, że dostawca ten dokonał wyboru, o którym mowa w ust. 3"
     used_by: []
   - rule_id: oss.records
     value: 10
     unit: years
     source: "Ustawa o VAT, art. 130d ust. 1 i 3 (Dz.U. 2026 poz. 1263)"
-    quote: "są obowiązani prowadzić w postaci elektronicznej ewidencję transakcji objętych procedurą unijną (...) należy przechowywać przez okres 10 lat od zakończenia roku, w którym dokonano dostaw towarów lub świadczenia usług"
+    quote: "są obowiązani prowadzić w postaci elektronicznej ewidencję transakcji objętych procedurą unijną (...) należy przechowywać przez okres 10 lat od zakończenia roku, w którym dokonano dostaw towarów lub świadczenia usług objętych procedurą unijną"
     used_by: []
   - rule_id: oss.not_in_jpk
     source: "Broszura informacyjna Ministerstwa Finansów o JPK_VAT z deklaracją (od 1.02.2026), pole K_11 i oznaczenie WSTO_EE"
-    quote: "Wewnątrzwspólnotowa sprzedaż na odległość towarów, która w momencie rozpoczęcia jej wysyłki lub transportu znajduje się na terytorium kraju, oraz świadczenie usług telekomunikacyjnych, nadawczych i elektronicznych (...) nie wykazuje się informacji o dostawach towarów i świadczeniu usług objętych procedurami szczególnymi, o których mowa w dziale XII w rozdziale 6a, 7 lub 9 ustawy"
+    quote: "Wewnątrzwspólnotowa sprzedaż na odległość towarów, która w momencie rozpoczęcia jej wysyłki lub transportu znajduje się na terytorium kraju, oraz świadczenie usług telekomunikacyjnych, nadawczych i elektronicznych (...) nie wykazuje się informacji o dostawach towarów i świadczeniu usług objętych procedurami szczególnymi, o których mowa w dziale XII w rozdziale 6a, 7 lub 9 ustawy (...)"
     used_by: []
   - rule_id: quarterly.small_taxpayer
     source: "Ustawa o PIT, art. 5a pkt 20 (Dz.U. 2026 poz. 592); Ustawa o VAT, art. 2 pkt 25 (Dz.U. 2026 poz. 1263)"
@@ -1189,18 +1189,18 @@ rules:
   - rule_id: quarterly.vat_not_for
     value: 12
     unit: months
-    source: "Ustawa o VAT, art. 99 ust. 3a (Dz.U. 2026 poz. 1263)"
-    quote: "Przepisów ust. 2 i 3 nie stosuje się do podatników: 1) zarejestrowanych przez naczelnika urzędu skarbowego jako podatnicy VAT czynni – przez okres 12 miesięcy począwszy od miesiąca, w którym dokonana została rejestracja lub 2) którzy w danym kwartale lub w poprzedzających go 4 kwartałach dokonali dostawy towarów, o których mowa w załączniku nr 15 do ustawy, chyba że łączna wartość tych dostaw bez kwoty podatku nie przekroczyła, w żadnym miesiącu z tych okresów, kwoty 50 000 zł"
+    source: "Ustawa o VAT, art. 99 ust. 3a, 4a i 4b (Dz.U. 2026 poz. 1263)"
+    quote: "Przepisów ust. 2 i 3 nie stosuje się do podatników: 1) zarejestrowanych przez naczelnika urzędu skarbowego jako podatnicy VAT czynni – przez okres 12 miesięcy począwszy od miesiąca, w którym dokonana została rejestracja lub 2) którzy w danym kwartale lub w poprzedzających go 4 kwartałach dokonali dostawy towarów, o których mowa w załączniku nr 15 do ustawy, chyba że łączna wartość tych dostaw bez kwoty podatku nie przekroczyła, w żadnym miesiącu z tych okresów, kwoty 50 000 zł, lub 3) którzy w danym kwartale dokonali importu towarów na zasadach określonych w art. 33a ust. 1; 4) w przypadku których w danym kwartale stwierdzono, że wbrew obowiązkowi, o którym mowa w art. 19a ustawy z dnia 6 marca 2018 r. – Prawo przedsiębiorców, nie zapewniali możliwości dokonywania zapłaty przy użyciu instrumentu płatniczego (...)"
     used_by: []
   - rule_id: quarterly.vat_records_monthly
     source: "Ustawa o VAT, art. 109 ust. 3c i art. 103 ust. 2 (Dz.U. 2026 poz. 1263)"
-    quote: "do obliczania i wpłacania podatku za okresy kwartalne w terminie do 25. dnia miesiąca następującego po kwartale (...) 1) za pierwszy i drugi miesiąc danego kwartału – w terminie do 25. dnia miesiąca następującego odpowiednio po każdym z tych miesięcy; 2) za ostatni miesiąc danego kwartału, łącznie z deklaracją"
+    quote: "do obliczania i wpłacania podatku za okresy kwartalne w terminie do 25. dnia miesiąca następującego po kwartale (...) 1) za pierwszy i drugi miesiąc danego kwartału – w terminie do 25. dnia miesiąca następującego odpowiednio po każdym z tych miesięcy; 2) za ostatni miesiąc danego kwartału, łącznie z deklaracją – w terminie do złożenia tej deklaracji"
     used_by: []
   - rule_id: quarterly.vat_back_to_monthly
     value: 4
     unit: quarters
-    source: "Ustawa o VAT, art. 99 ust. 4 i 5 (Dz.U. 2026 poz. 1263)"
-    quote: "nie wcześniej jednak niż po upływie 4 kwartałów, za które składali deklaracje kwartalne, po uprzednim zawiadomieniu na piśmie naczelnika urzędu skarbowego (...) Mali podatnicy, u których wartość sprzedaży przekroczyła kwotę określoną w art. 2 pkt 25, składają deklaracje podatkowe za okresy miesięczne począwszy od rozliczenia za pierwszy miesiąc kwartału"
+    source: "Ustawa o VAT, art. 99 ust. 4, 5 i 6 pkt 1 oraz art. 21 ust. 3 (Dz.U. 2026 poz. 1263)"
+    quote: "nie wcześniej jednak niż po upływie 4 kwartałów, za które składali deklaracje kwartalne, po uprzednim zawiadomieniu na piśmie naczelnika urzędu skarbowego w terminie do dnia złożenia deklaracji podatkowej za pierwszy miesięczny okres rozliczeniowy, jednak nie później niż z dniem upływu terminu złożenia tej deklaracji (...) Mali podatnicy, u których wartość sprzedaży przekroczyła kwotę określoną w art. 2 pkt 25, składają deklaracje podatkowe za okresy miesięczne począwszy od rozliczenia za pierwszy miesiąc kwartału (...)"
     used_by: []
   - rule_id: refund.tax_set_against
     source: "Ordynacja podatkowa, art. 76 § 1 (Dz.U. 2026 poz. 622)"
@@ -1209,14 +1209,15 @@ rules:
   - rule_id: refund.pit_return_days
     value: 45
     unit: days
-    source: "Ordynacja podatkowa, art. 77 § 1 pkt 5 i 5a (Dz.U. 2026 poz. 622)"
-    quote: "3 miesięcy od dnia złożenia zeznania lub deklaracji, o których mowa w art. 73 § 2 pkt 1–3, z zastrzeżeniem pkt 5a i § 2; 5a) 45 dni od dnia złożenia za pomocą środków komunikacji elektronicznej zeznania"
+    source: "Ordynacja podatkowa, art. 77 § 1 pkt 5 i 5a oraz § 2 pkt 1 (Dz.U. 2026 poz. 622, zm. 2026 poz. 846); Ustawa o PIT, art. 45 ust. 1 (Dz.U. 2026 poz. 592); Ustawa o zryczałtowanym podatku dochodowym, art. 21 ust. 2 pkt 2 (Dz.U. 2025 poz. 843)"
+    quote: "3 miesięcy od dnia złożenia zeznania lub deklaracji, o których mowa w art. 73 § 2 pkt 1–3, z zastrzeżeniem pkt 5a i § 2; 5a) 45 dni od dnia złożenia za pomocą środków komunikacji elektronicznej zeznania, o którym mowa w art. 73 § 2 pkt 1, przez podatników podatku dochodowego od osób fizycznych, z zastrzeżeniem § 2 (...) 1) 45 dni od dnia jej skorygowania – w przypadku skorygowania za pomocą środków komunikacji elektronicznej zeznania"
     used_by: []
   - rule_id: refund.corrected_return
     value: 2
     unit: months
-    source: "Ordynacja podatkowa, art. 77 § 1 pkt 6 lit. a i art. 165 § 8a (Dz.U. 2026 poz. 622)"
-    quote: "2 miesięcy od dnia złożenia: a) skorygowanej deklaracji, o której mowa w art. 165 § 8a, b) skorygowanej deklaracji wraz z umową spółki – w przypadku, o którym mowa w art. 81 § 1a – lecz nie wcześniej niż w terminie 3 miesięcy od dnia złożenia zeznania lub deklaracji, o których mowa w art. 73 § 2, albo 45 dni od dnia złożenia za pomocą środków komunikacji elektronicznej zeznania"
+    effective_from: 2026-10-01   # Dz.U. 2026 poz. 846 art. 1 pkt 18 and art. 35; a correction filed earlier follows the old text (art. 22)
+    source: "Ordynacja podatkowa, art. 77 § 1 pkt 6 lit. a i art. 165 § 8a (Dz.U. 2026 poz. 622, zm. 2026 poz. 846)"
+    quote: "2 miesięcy od dnia złożenia: a) skorygowanej deklaracji, o której mowa w art. 165 § 8a, b) skorygowanej deklaracji wraz z umową spółki – w przypadku, o którym mowa w art. 81 § 1a – lecz nie wcześniej niż w terminie 3 miesięcy od dnia złożenia zeznania lub deklaracji, o których mowa w art. 73 § 2, albo 45 dni od dnia złożenia za pomocą środków komunikacji elektronicznej zeznania, o którym mowa w art. 73 § 2 pkt 1, przez podatników podatku dochodowego od osób fizycznych"
     used_by: []
   - rule_id: refund.pit_advances
     source: "Ordynacja podatkowa, art. 73 § 2 pkt 1 i art. 77a (Dz.U. 2026 poz. 622)"
@@ -1235,32 +1236,33 @@ rules:
   - rule_id: refund.vat_days
     value: 40
     unit: days
-    source: "Ustawa o VAT, art. 87 ust. 1, 2, 5a, 6a i 6d (Dz.U. 2026 poz. 1263)"
-    quote: "podatnik ma prawo do obniżenia o tę różnicę kwoty podatku należnego za następne okresy lub do zwrotu różnicy na rachunek bankowy. 2. Zwrot różnicy podatku, z zastrzeżeniem ust. 6, 6a i 6d, następuje w terminie 40 dni od dnia złożenia rozliczenia przez podatnika (...) Jeżeli zasadność zwrotu wymaga dodatkowego zweryfikowania, naczelnik urzędu skarbowego może przedłużyć ten termin (...) W przypadku gdy podatnik nie wykonał w okresie rozliczeniowym czynności opodatkowanych na terytorium kraju (...) w terminie 180 dni od dnia złożenia rozliczenia (...) na rachunek VAT podatnika w terminie 25 dni, licząc od dnia złożenia rozliczenia"
+    source: "Ustawa o VAT, art. 87 ust. 1, 2, 5, 5a, 6a i 6d (Dz.U. 2026 poz. 1263)"
+    quote: "podatnik ma prawo do obniżenia o tę różnicę kwoty podatku należnego za następne okresy lub do zwrotu różnicy na rachunek bankowy. 2. Zwrot różnicy podatku, z zastrzeżeniem ust. 6, 6a i 6d, następuje w terminie 40 dni od dnia złożenia rozliczenia przez podatnika (...) Jeżeli zasadność zwrotu wymaga dodatkowego zweryfikowania, naczelnik urzędu skarbowego może przedłużyć ten termin (...) Podatnikom dokonującym dostawy towarów lub świadczenia usług poza terytorium kraju i niedokonującym sprzedaży opodatkowanej przysługuje zwrot kwoty podatku naliczonego, o której mowa w art. 86 ust. 8 pkt 1, w terminie określonym w ust. 2 zdanie pierwsze (...) W przypadku gdy podatnik nie wykonał w okresie rozliczeniowym czynności opodatkowanych na terytorium kraju oraz czynności wymienionych w art. 86 ust. 8 pkt 1, podatnikowi przysługuje zwrot kwoty podatku naliczonego (...) w terminie 180 dni od dnia złożenia rozliczenia (...) w terminie 60 dni, jeżeli podatnik złoży w urzędzie skarbowym zabezpieczenie majątkowe (...) na rachunek VAT podatnika w terminie 25 dni, licząc od dnia złożenia rozliczenia"
     used_by: []
   - rule_id: refund.zus_set_against
-    source: "Ustawa o systemie ubezpieczeń społecznych, art. 24 ust. 6a i 6c (Dz.U. 2026 poz. 199); Ustawa o świadczeniach opieki zdrowotnej, art. 94 ust. 1"
+    effective_to: 2027-12-16   # Dz.U. 2026 poz. 1713 art. 2 pkt 1 and art. 11 pkt 1: a new text 12 months after the day of publication, 16.12.2026
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 24 ust. 6a i 6c (Dz.U. 2026 poz. 1474), brzmienie do 16.12.2027; Ustawa o świadczeniach opieki zdrowotnej, art. 94 ust. 1"
     quote: "Nienależnie opłacone składki podlegają zaliczeniu przez Zakład z urzędu na poczet zaległych lub bieżących składek, a w razie ich braku – na poczet przyszłych składek, chyba że płatnik składek złoży wniosek o zwrot składek, z zastrzeżeniem ust. 6c, 8 i 8d"
     used_by: []
   - rule_id: refund.zus_days
     value: 30
     unit: days
-    source: "Ustawa o systemie ubezpieczeń społecznych, art. 24 ust. 6d i 6e (Dz.U. 2026 poz. 199)"
-    quote: "Nienależnie opłacone składki podlegają zwrotowi w terminie 30 dni od dnia wpływu wniosku, o którym mowa w ust. 6c. Zwrot następuje w formie bezgotówkowej na rachunek bankowy płatnika składek zewidencjonowany na koncie płatnika składek (...) Jeżeli nienależnie opłacone składki nie zostaną zwrócone w terminie określonym w ust. 6d, podlegają oprocentowaniu"
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 24 ust. 6d i 6e (Dz.U. 2026 poz. 1474)"
+    quote: "Nienależnie opłacone składki podlegają zwrotowi w terminie 30 dni od dnia wpływu wniosku, o którym mowa w ust. 6c. Zwrot następuje w formie bezgotówkowej na rachunek bankowy płatnika składek zewidencjonowany na koncie płatnika składek (...) Jeżeli nienależnie opłacone składki nie zostaną zwrócone w terminie określonym w ust. 6d, podlegają oprocentowaniu w wysokości równej odsetkom za zwłokę pobieranym od zaległości podatkowych, od dnia złożenia wniosku, o którym mowa w ust. 6c"
     used_by: []
   - rule_id: refund.zus_expires
     value: 5
     unit: years
-    source: "Ustawa o systemie ubezpieczeń społecznych, art. 24 ust. 6b, 6g i 6h (Dz.U. 2026 poz. 199)"
-    quote: "Zakład zawiadamia płatnika składek o kwocie nienależnie opłaconych składek, które zgodnie z ust. 6a mogą być zwrócone, jeżeli kwota nienależnie opłaconych składek przekracza dziesięciokrotność kwoty kosztów upomnienia (...) Nienależnie opłacone składki ulegają przedawnieniu po upływie 5 lat, licząc od dnia: 1) otrzymania zawiadomienia, o którym mowa w ust. 6b; 2) opłacenia składek, w przypadku braku zawiadomienia"
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 24 ust. 6b, 6g i 6h (Dz.U. 2026 poz. 1474)"
+    quote: "Zakład zawiadamia płatnika składek o kwocie nienależnie opłaconych składek, które zgodnie z ust. 6a mogą być zwrócone, jeżeli kwota nienależnie opłaconych składek przekracza dziesięciokrotność kwoty kosztów upomnienia (...) Nienależnie opłacone składki ulegają przedawnieniu po upływie 5 lat, licząc od dnia: 1) otrzymania zawiadomienia, o którym mowa w ust. 6b; 2) opłacenia składek, w przypadku braku zawiadomienia, o którym mowa w ust. 6b"
     used_by: []
   - rule_id: pit.revenue_day.done
     source: "Ustawa o PIT, art. 14 ust. 1 i 1c (Dz.U. 2026 poz. 592)"
     quote: "uważa się kwoty należne, choćby nie zostały faktycznie otrzymane (...) dzień wydania rzeczy, zbycia prawa majątkowego lub wykonania usługi, albo częściowego wykonania usługi, nie później niż dzień: 1) wystawienia faktury albo 2) uregulowania należności"
     used_by: []
   - rule_id: pit.revenue_day.no_invoice
-    source: "Ustawa o PIT, art. 14 ust. 1c i 1i (Dz.U. 2026 poz. 592)"
-    quote: "W przypadku otrzymania przychodu z działalności gospodarczej, do którego nie stosuje się ust. 1c, 1e i 1h, za datę powstania przychodu uznaje się dzień otrzymania zapłaty"
+    source: "Ustawa o PIT, art. 14 ust. 1c, 1i i 3 pkt 1 i 3 (Dz.U. 2026 poz. 592)"
+    quote: "W przypadku otrzymania przychodu z działalności gospodarczej, do którego nie stosuje się ust. 1c, 1e i 1h, za datę powstania przychodu uznaje się dzień otrzymania zapłaty (...) Do przychodów, o których mowa w ust. 1 i 2, nie zalicza się: (...) otrzymanych lub zwróconych pożyczek (kredytów) (...) 3) zwróconych, umorzonych lub zaniechanych podatków i opłat stanowiących dochody budżetu państwa albo budżetów jednostek samorządu terytorialnego, niezaliczonych do kosztów uzyskania przychodów"
     used_by: []
   - rule_id: pit.revenue_day.periods
     source: "Ustawa o PIT, art. 14 ust. 1e i 1h (Dz.U. 2026 poz. 592)"
@@ -1271,8 +1273,8 @@ rules:
     quote: "Do przychodów, o których mowa w ust. 1 i 2, nie zalicza się: 1) pobranych wpłat lub zarachowanych należności na poczet dostaw towarów i usług, które zostaną wykonane w następnych okresach sprawozdawczych"
     used_by: []
   - rule_id: vat.prepayment_day
-    source: "Ustawa o VAT, art. 19a ust. 1 i 8 oraz art. 106i ust. 2 (Dz.U. 2026 poz. 1263)"
-    quote: "Jeżeli przed dokonaniem dostawy towaru lub wykonaniem usługi otrzymano całość lub część zapłaty, w szczególności przedpłatę, zaliczkę, zadatek (...) obowiązek podatkowy powstaje z chwilą jej otrzymania w odniesieniu do otrzymanej kwoty, z wyjątkiem (...) fakturę wystawia się nie później niż 15. dnia miesiąca następującego po miesiącu, w którym otrzymano całość lub część zapłaty od nabywcy"
+    source: "Ustawa o VAT, art. 19a ust. 1 i 8, art. 106b ust. 1a oraz art. 106i ust. 2 (Dz.U. 2026 poz. 1263)"
+    quote: "Jeżeli przed dokonaniem dostawy towaru lub wykonaniem usługi otrzymano całość lub część zapłaty, w szczególności przedpłatę, zaliczkę, zadatek (...) obowiązek podatkowy powstaje z chwilą jej otrzymania w odniesieniu do otrzymanej kwoty, z wyjątkiem (...) fakturę wystawia się nie później niż 15. dnia miesiąca następującego po miesiącu, w którym otrzymano całość lub część zapłaty od nabywcy (...) Podatnik nie jest obowiązany do wystawienia faktury, o której mowa w ust. 1 pkt 4, jeżeli całość lub część zapłaty, o której mowa w tym przepisie, otrzymał w tym samym miesiącu, w którym dokonał czynności, na poczet których otrzymał całość lub część tej zapłaty"
     used_by: []
   - rule_id: pit.revenue_day.cash_method
     value: 2000000
@@ -1283,7 +1285,7 @@ rules:
   - rule_id: pit.revenue_day.cash_method_day
     value: 2
     unit: years
-    source: "Ustawa o PIT, art. 14c ust. 2, 3 i 8 (Dz.U. 2026 poz. 592)"
+    source: "Ustawa o PIT, art. 14c ust. 2, 3, 8 i 9 (Dz.U. 2026 poz. 592)"
     quote: "za datę powstania przychodu uważa się dzień uregulowania należności, nie późniejszy niż dzień: 1) upływu 2 lat, licząc od dnia wystawienia faktury, albo 2) likwidacji działalności gospodarczej (...) 1) częściowe uregulowanie należności; 2) wpłaty na poczet dostaw towarów i usług, które zostaną wykonane w następnych okresach sprawozdawczych"
     used_by: []
 

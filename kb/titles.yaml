@@ -2385,10 +2385,10 @@ rules:
       uk: "Спрощені аванси PIT: стала сума щомісяця, також без продажу"
       ru: "Упрощённые авансы PIT: постоянная сумма каждый месяц, в том числе без продаж"
     note:
-      pl: "Liczy się je od dochodu z wcześniejszego zeznania, dlatego słaby miesiąc ich nie zmniejsza. Wybiera się je na cały rok; nie jest to możliwe w pierwszych latach firmy (ust. 6e). W okresie zawieszenia ich nie ma: suspension.pit_advances."
-      en: "They are counted from the income of an earlier annual return, so a weak month does not lower them. They are chosen for a whole year; in the first years of a business this is not possible (ust. 6e). There are none while the business is suspended: suspension.pit_advances."
-      uk: "Їх рахують від доходу з попередньої річної декларації, тому слабкий місяць їх не зменшує. Обирають їх на цілий рік; у перші роки фірми це неможливо (ust. 6e). Під час призупинення їх немає: suspension.pit_advances."
-      ru: "Их считают от дохода из прежней годовой декларации, поэтому слабый месяц их не уменьшает. Выбирают их на весь год; в первые годы фирмы это невозможно (ust. 6e). Во время приостановки их нет: suspension.pit_advances."
+      pl: "Liczy się je od dochodu z wcześniejszego zeznania, dlatego słaby miesiąc ich nie zmniejsza. Wybiera się je na cały rok. Nie wolno w pierwszym i drugim roku firmy (ust. 6e) ani wtedy, gdy ani zeznanie złożone rok wcześniej, ani złożone dwa lata wcześniej nie pokazuje dochodu z firmy powyżej 30 000 zł (to 3600 zł podzielone przez 12%). Przy podatku liniowym zaliczkę można obniżyć o 19% zapłaconej składki zdrowotnej (ust. 6j). W okresie zawieszenia ich nie ma: suspension.pit_advances."
+      en: "They are counted from the income of an earlier annual return, so a weak month does not lower them. They are chosen for a whole year. They are not allowed in the first and second year of a business (ust. 6e), nor when neither the return filed one year earlier nor the one filed two years earlier shows business income above 30 000 zł (which is 3600 zł divided by 12%). With the flat tax the advance may be lowered by 19% of the health contribution paid (ust. 6j). There are none while the business is suspended: suspension.pit_advances."
+      uk: "Їх рахують від доходу з попередньої річної декларації, тому слабкий місяць їх не зменшує. Обирають їх на цілий рік. Не можна в перший і другий рік фірми (ust. 6e), а також коли ні декларація, подана рік тому, ні подана два роки тому не показує доходу фірми понад 30 000 zł (це 3600 zł, поділені на 12%). При лінійному податку аванс можна зменшити на 19% сплаченого медичного внеску (ust. 6j). Під час призупинення їх немає: suspension.pit_advances."
+      ru: "Их считают от дохода из прежней годовой декларации, поэтому слабый месяц их не уменьшает. Выбирают их на весь год. Нельзя в первый и второй год фирмы (ust. 6e), а также когда ни декларация, поданная год назад, ни поданная два года назад не показывает дохода фирмы больше 30 000 zł (это 3600 zł, разделённые на 12%). При линейном налоге аванс можно уменьшить на 19% уплаченного медицинского взноса (ust. 6j). Во время приостановки их нет: suspension.pit_advances."
   sus.dra_every_month:
     topic: zus
     title:
@@ -2397,10 +2397,10 @@ rules:
       uk: "ZUS за місяць без продажу: DRA і внески, як щомісяця"
       ru: "ZUS за месяц без продаж: DRA и взносы, как каждый месяц"
     note:
-      pl: "Składki społeczne nie zależą od sprzedaży, a składka zdrowotna ma minimum albo, na ryczałcie, próg roczny. Nie ma ich za czas zawieszenia (suspension.zus); w miesiącu wakacji składkowych DRA wysyła się nadal, a zdrowotną płaci."
-      en: "The social contributions do not depend on sales, and the health contribution has a minimum or, on ryczałt, a yearly bracket. There are none for a suspended time (suspension.zus); in the month of the contribution holiday DRA is still sent and the health contribution is paid."
-      uk: "Соціальні внески не залежать від продажу, а медичний має мінімум або, на ryczałt, річний поріг. Їх немає за час призупинення (suspension.zus); у місяці канікул від внесків DRA надсилають і далі, а медичний платять."
-      ru: "Социальные взносы не зависят от продаж, а у медицинского есть минимум или, на ryczałt, годовой порог. Их нет за время приостановки (suspension.zus); в месяце каникул от взносов DRA отправляют и дальше, а медицинский платят."
+      pl: "Składki społeczne nie zależą od sprzedaży, a składka zdrowotna ma minimum albo, na ryczałcie, próg roczny. Nie ma ich za czas zawieszenia (suspension.zus); w miesiącu wakacji składkowych wysyła się DRA razem z imiennymi raportami za siebie (art. 47 ust. 2fa), a zdrowotną płaci."
+      en: "The social contributions do not depend on sales, and the health contribution has a minimum or, on ryczałt, a yearly bracket. There are none for a suspended time (suspension.zus); in the month of the contribution holiday DRA is sent together with the personal monthly reports for oneself (art. 47 ust. 2fa), and the health contribution is paid."
+      uk: "Соціальні внески не залежать від продажу, а медичний має мінімум або, на ryczałt, річний поріг. Їх немає за час призупинення (suspension.zus); у місяці канікул від внесків DRA надсилають разом з іменними звітами за себе (art. 47 ust. 2fa), а медичний платять."
+      ru: "Социальные взносы не зависят от продаж, а у медицинского есть минимум или, на ryczałt, годовой порог. Их нет за время приостановки (suspension.zus); в месяце каникул от взносов DRA отправляют вместе с именными отчётами за себя (art. 47 ust. 2fa), а медицинский платят."
 
   # Selling to consumers in other EU countries: the limit and OSS
   oss.limit:
@@ -2418,15 +2418,15 @@ rules:
   oss.limit_goods_from_poland_2027:
     topic: vat-ue
     title:
-      pl: "Limit sprzedaży do UE od 2027 r.: liczą się tylko towary wysłane z Polski"
-      en: "The limit for sales to the EU from 2027: only goods sent from Poland count"
-      uk: "Ліміт продажу до ЄС від 2027 року: рахують лише товари, надіслані з Польщі"
-      ru: "Лимит продаж в ЕС с 2027 года: считают только товары, отправленные из Польши"
+      pl: "Limit sprzedaży do UE od 2027 r.: z towarów liczą się tylko te wysłane z Polski"
+      en: "The limit for sales to the EU from 2027: of goods, only those sent from Poland count"
+      uk: "Ліміт продажу до ЄС від 2027 року: з товарів рахують лише надіслані з Польщі"
+      ru: "Лимит продаж в ЕС с 2027 года: из товаров считают только отправленные из Польши"
     note:
-      pl: "Towar wysłany osobie prywatnej z magazynu w innym kraju UE nie korzysta z limitu i do niego nie wchodzi: VAT należy się w kraju, do którego trafia, od pierwszej sztuki."
-      en: "Goods sent to a private person from a warehouse in another EU country do not use the limit and do not go into it: VAT is due in the country they go to, from the first item."
-      uk: "Товар, надісланий приватній особі зі складу в іншій країні ЄС, лімітом не користується і до нього не входить: VAT належить у країні, куди він прямує, від першої одиниці."
-      ru: "Товар, отправленный частному лицу со склада в другой стране ЕС, лимитом не пользуется и в него не входит: VAT положен в стране, куда он идёт, с первой штуки."
+      pl: "Towar wysłany osobie prywatnej z magazynu w innym kraju UE nie korzysta z limitu i do niego nie wchodzi: VAT należy się w kraju, do którego trafia, od pierwszej sztuki. Usługi elektroniczne, telekomunikacyjne i nadawcze liczą się do limitu jak dotąd."
+      en: "Goods sent to a private person from a warehouse in another EU country do not use the limit and do not go into it: VAT is due in the country they go to, from the first item. Electronic, telecommunications and broadcasting services count towards the limit as before."
+      uk: "Товар, надісланий приватній особі зі складу в іншій країні ЄС, лімітом не користується і до нього не входить: VAT належить у країні, куди він прямує, від першої одиниці. Електронні, телекомунікаційні та мовні послуги рахують до ліміту, як і досі."
+      ru: "Товар, отправленный частному лицу со склада в другой стране ЕС, лимитом не пользуется и в него не входит: VAT положен в стране, куда он идёт, с первой штуки. Электронные, телекоммуникационные и вещательные услуги считают в лимит, как и раньше."
   oss.which_sales:
     topic: vat-ue
     title:
@@ -2435,10 +2435,10 @@ rules:
       uk: "Ліміт для ЄС стосується надісланих товарів та електронних послуг, не всіх послуг"
       ru: "Лимит для ЕС касается отправленных товаров и электронных услуг, не всех услуг"
     note:
-      pl: "Usługa elektroniczna to na przykład aplikacja, plik do pobrania albo kurs, który działa sam, bez udziału człowieka. Inna usługa dla osoby prywatnej, na przykład projekt, konsultacja lub montaż filmu, ma zwykle polski VAT bez względu na kraj klienta. Osobne zasady mają między innymi nieruchomości, przewóz osób, wstęp na imprezy i gastronomia, a wśród towarów nowe pojazdy i towary z montażem u klienta."
-      en: "An electronic service is for example an app, a file to download or a course that runs by itself, without a human. Another service for a private person, for example a design, a consultation or film editing, usually has Polish VAT whatever the country of the client. Real estate, passenger transport, admission to events and catering, among others, have rules of their own, and among goods new vehicles and goods installed at the client's."
-      uk: "Електронна послуга це, наприклад, застосунок, файл для завантаження або курс, який працює сам, без участі людини. Інша послуга для приватної особи, наприклад дизайн, консультація чи монтаж фільму, зазвичай має польський VAT, незалежно від країни клієнта. Окремі правила мають, зокрема, нерухомість, перевезення людей, вхід на заходи і громадське харчування, а серед товарів нові транспортні засоби й товари з монтажем у клієнта."
-      ru: "Электронная услуга это, например, приложение, файл для скачивания или курс, который работает сам, без участия человека. Другая услуга для частного лица, например дизайн, консультация или монтаж фильма, обычно облагается польским VAT, независимо от страны клиента. Отдельные правила есть, в частности, для недвижимости, перевозки людей, входа на мероприятия и общественного питания, а среди товаров для новых транспортных средств и товаров с монтажом у клиента."
+      pl: "Usługa elektroniczna to na przykład aplikacja, plik do pobrania albo kurs, który działa sam, bez udziału człowieka albo z niewielkim (rozporządzenie 282/2011). Inna usługa dla osoby prywatnej, na przykład projekt, konsultacja lub montaż filmu, ma zwykle polski VAT bez względu na kraj klienta. Wyjątek: lekcja, szkolenie lub występ na żywo przez internet ma VAT kraju, w którym mieszka klient, od pierwszej sprzedaży i poza tym limitem (art. 28g ust. 3; że chodzi także o lekcje na żywo, to odczytanie). Osobne zasady mają między innymi nieruchomości, przewóz osób, wstęp na imprezy i gastronomia, a wśród towarów nowe pojazdy i towary z montażem u klienta."
+      en: "An electronic service is for example an app, a file to download or a course that runs by itself, with no human part or a small one (regulation 282/2011). Another service for a private person, for example a design, a consultation or film editing, usually has Polish VAT whatever the country of the client. The exception: a lesson, a training or a show given live over the internet has the VAT of the country where the client lives, from the first sale and outside this limit (art. 28g ust. 3; that it covers live lessons too is a reading). Real estate, passenger transport, admission to events and catering, among others, have rules of their own, and among goods new vehicles and goods installed at the client's."
+      uk: "Електронна послуга це, наприклад, застосунок, файл для завантаження або курс, який працює сам, без участі людини або з невеликою (постанова 282/2011). Інша послуга для приватної особи, наприклад дизайн, консультація чи монтаж фільму, зазвичай має польський VAT, незалежно від країни клієнта. Виняток: урок, навчання чи виступ наживо через інтернет має VAT країни, де живе клієнт, від першого продажу і поза цим лімітом (art. 28g ust. 3; що це стосується й уроків наживо, є прочитанням). Окремі правила мають, зокрема, нерухомість, перевезення людей, вхід на заходи і громадське харчування, а серед товарів нові транспортні засоби й товари з монтажем у клієнта."
+      ru: "Электронная услуга это, например, приложение, файл для скачивания или курс, который работает сам, без участия человека или с небольшим (постановление 282/2011). Другая услуга для частного лица, например дизайн, консультация или монтаж фильма, обычно облагается польским VAT, независимо от страны клиента. Исключение: урок, обучение или выступление вживую через интернет облагается VAT страны, где живёт клиент, с первой продажи и вне этого лимита (art. 28g ust. 3; что это касается и уроков вживую, является прочтением). Отдельные правила есть, в частности, для недвижимости, перевозки людей, входа на мероприятия и общественного питания, а среди товаров для новых транспортных средств и товаров с монтажом у клиента."
   oss.over_limit:
     topic: vat-ue
     title:
@@ -2447,10 +2447,10 @@ rules:
       uk: "Після перевищення ліміту: VAT країни покупця, вже від цього продажу"
       ru: "После превышения лимита: VAT страны покупателя, уже с этой продажи"
     note:
-      pl: "Stawkę bierze się z kraju kupującego. VAT rozlicza się tam albo jedną deklaracją w Polsce, w procedurze OSS: oss.what_it_is. Gdy limit przekroczono w poprzednim roku, VAT kraju kupującego obowiązuje od pierwszej sprzedaży."
-      en: "The rate comes from the buyer's country. VAT is settled there or with one return in Poland, in the OSS scheme: oss.what_it_is. When the limit was exceeded in the previous year, the VAT of the buyer's country applies from the first sale."
-      uk: "Ставку беруть із країни покупця. VAT розраховують там або однією декларацією в Польщі, у процедурі OSS: oss.what_it_is. Коли ліміт перевищили в попередньому році, VAT країни покупця діє від першого продажу."
-      ru: "Ставку берут из страны покупателя. VAT рассчитывают там или одной декларацией в Польше, в процедуре OSS: oss.what_it_is. Когда лимит превысили в прошлом году, VAT страны покупателя действует с первой продажи."
+      pl: "Stawkę bierze się z kraju kupującego. VAT rozlicza się tam albo jedną deklaracją w Polsce, w procedurze OSS: oss.what_it_is. Zwolnienie z VAT w Polsce tego nie zmienia, bo obejmuje sprzedaż w Polsce (odczytanie). Małą firmę, z obrotem w całej UE do 100 000 euro, może zwolnić kraj kupującego, jeżeli ma takie zwolnienie, a polski urząd nada firmie numer EX (art. 113b). Gdy limit przekroczono w poprzednim roku, VAT kraju kupującego obowiązuje od pierwszej sprzedaży."
+      en: "The rate comes from the buyer's country. VAT is settled there or with one return in Poland, in the OSS scheme: oss.what_it_is. The exemption from VAT in Poland does not change this, because it covers sales in Poland (a reading). A small firm, with a turnover in the whole EU up to 100 000 euro, may be exempted by the buyer's country, if that country has such an exemption and the Polish office gives the firm an EX number (art. 113b). When the limit was exceeded in the previous year, the VAT of the buyer's country applies from the first sale."
+      uk: "Ставку беруть із країни покупця. VAT розраховують там або однією декларацією в Польщі, у процедурі OSS: oss.what_it_is. Звільнення від VAT у Польщі цього не змінює, бо охоплює продаж у Польщі (прочитання). Малу фірму, з оборотом у всьому ЄС до 100 000 euro, може звільнити країна покупця, якщо має таке звільнення, а польська податкова надасть фірмі номер EX (art. 113b). Коли ліміт перевищили в попередньому році, VAT країни покупця діє від першого продажу."
+      ru: "Ставку берут из страны покупателя. VAT рассчитывают там или одной декларацией в Польше, в процедуре OSS: oss.what_it_is. Освобождение от VAT в Польше этого не меняет, потому что касается продаж в Польше (прочтение). Малую фирму, с оборотом во всём ЕС до 100 000 euro, может освободить страна покупателя, если у неё есть такое освобождение, а польская налоговая присвоит фирме номер EX (art. 113b). Когда лимит превысили в прошлом году, VAT страны покупателя действует с первой продажи."
   oss.what_it_is:
     topic: vat-ue
     title:
@@ -2459,10 +2459,10 @@ rules:
       uk: "OSS (процедура ЄС): VAT усіх країн ЄС в одній декларації в Польщі"
       ru: "OSS (процедура ЕС): VAT всех стран ЕС в одной декларации в Польше"
     note:
-      pl: "Jest dobrowolna: zamiast rejestrować się do VAT w każdym kraju. Zgłoszenie składa się elektronicznie w Polsce, najlepiej jeszcze przed taką sprzedażą. Kto z niej korzysta, obejmuje nią całą taką sprzedaż, a nie wybrane kraje. Sprzedaż firmom do OSS nie wchodzi."
-      en: "It is voluntary: instead of registering for VAT in each country. The application is filed electronically in Poland, best before such sales begin. Whoever uses it covers all such sales with it, not chosen countries. Sales to firms do not go into OSS."
-      uk: "Вона добровільна: замість реєстрації платником VAT у кожній країні. Заяву подають електронно в Польщі, найкраще ще до такого продажу. Хто нею користується, охоплює нею весь такий продаж, а не вибрані країни. Продаж фірмам до OSS не входить."
-      ru: "Она добровольная: вместо регистрации плательщиком VAT в каждой стране. Заявление подают электронно в Польше, лучше ещё до таких продаж. Кто ею пользуется, охватывает ею все такие продажи, а не выбранные страны. Продажи фирмам в OSS не входят."
+      pl: "Jest dobrowolna: zamiast rejestrować się do VAT w każdym kraju. Zgłoszenie składa się elektronicznie w Polsce. OSS działa od pierwszego dnia następnego kwartału; wcześniejszą sprzedaż obejmie tylko wtedy, gdy zgłoszenie wpłynie do 10. dnia miesiąca po pierwszej takiej sprzedaży (rozporządzenie 282/2011, art. 57d). Kto z niej korzysta, obejmuje nią całą taką sprzedaż, a nie wybrane kraje. Sprzedaż firmom do OSS nie wchodzi, poza towarem wysłanym firmie, która nie rozlicza u siebie nabycia z UE (zwykle nie ma ona numeru VAT-UE)."
+      en: "It is voluntary: instead of registering for VAT in each country. The application is filed electronically in Poland. OSS works from the first day of the next quarter; it covers earlier sales only when the application arrives by day 10 of the month after the first such sale (regulation 282/2011, art. 57d). Whoever uses it covers all such sales with it, not chosen countries. Sales to firms do not go into OSS, except goods sent to a firm that does not settle its purchases from the EU itself (it usually has no EU VAT number)."
+      uk: "Вона добровільна: замість реєстрації платником VAT у кожній країні. Заяву подають електронно в Польщі. OSS діє від першого дня наступного кварталу; раніший продаж охопить лише тоді, коли заява надійде до 10 числа місяця після першого такого продажу (постанова 282/2011, art. 57d). Хто нею користується, охоплює нею весь такий продаж, а не вибрані країни. Продаж фірмам до OSS не входить, крім товару, надісланого фірмі, яка не розраховує в себе придбання з ЄС (зазвичай вона не має номера VAT ЄС)."
+      ru: "Она добровольная: вместо регистрации плательщиком VAT в каждой стране. Заявление подают электронно в Польше. OSS действует с первого дня следующего квартала; более ранние продажи охватит только тогда, когда заявление поступит до 10 числа месяца после первой такой продажи (постановление 282/2011, art. 57d). Кто ею пользуется, охватывает ею все такие продажи, а не выбранные страны. Продажи фирмам в OSS не входят, кроме товара, отправленного фирме, которая не рассчитывает у себя приобретение из ЕС (обычно у неё нет номера VAT ЕС)."
   oss.return:
     topic: vat-ue
     title:
@@ -2483,10 +2483,10 @@ rules:
       uk: "VAT країни покупця за власним вибором, до ліміту: на скільки років це зобов'язує"
       ru: "VAT страны покупателя по своему выбору, до лимита: на сколько лет это обязывает"
     note:
-      pl: "Wybór zgłasza się urzędowi elektronicznie do 10. dnia następnego miesiąca. Od 1.01.2027 samo wejście do OSS jest takim wyborem: oss.registration_is_choice_2027."
-      en: "The choice is reported to the office electronically by day 10 of the next month. From 1.01.2027 joining OSS is itself such a choice: oss.registration_is_choice_2027."
-      uk: "Про вибір повідомляють податкову електронно до 10 числа наступного місяця. Від 1.01.2027 сам вхід до OSS є таким вибором: oss.registration_is_choice_2027."
-      ru: "О выборе сообщают налоговой электронно до 10 числа следующего месяца. С 1.01.2027 сам вход в OSS является таким выбором: oss.registration_is_choice_2027."
+      pl: "Liczy się od pierwszej sprzedaży z VAT kraju kupującego. Wybór zgłasza się urzędowi elektronicznie do 10. dnia następnego miesiąca. Kto wysyła towary i nie jest w OSS, w 30 dni od pierwszej takiej dostawy pokazuje urzędowi dowód zgłoszenia do VAT w tamtym kraju (art. 22a ust. 4). Od 1.01.2027 samo wejście do OSS jest takim wyborem: oss.registration_is_choice_2027."
+      en: "Counted from the first sale with the VAT of the buyer's country. The choice is reported to the office electronically by day 10 of the next month. Whoever ships goods and is not in OSS shows the office, within 30 days of the first such delivery, proof of the VAT notice in that country (art. 22a ust. 4). From 1.01.2027 joining OSS is itself such a choice: oss.registration_is_choice_2027."
+      uk: "Рахують від першого продажу з VAT країни покупця. Про вибір повідомляють податкову електронно до 10 числа наступного місяця. Хто надсилає товари і не є в OSS, протягом 30 днів від першої такої поставки показує податковій доказ повідомлення про VAT у тій країні (art. 22a ust. 4). Від 1.01.2027 сам вхід до OSS є таким вибором: oss.registration_is_choice_2027."
+      ru: "Считают с первой продажи с VAT страны покупателя. О выборе сообщают налоговой электронно до 10 числа следующего месяца. Кто отправляет товары и не состоит в OSS, в течение 30 дней с первой такой поставки показывает налоговой доказательство уведомления о VAT в той стране (art. 22a ust. 4). С 1.01.2027 сам вход в OSS является таким выбором: oss.registration_is_choice_2027."
   oss.registration_is_choice_2027:
     topic: vat-ue
     title:
@@ -2495,10 +2495,10 @@ rules:
       uk: "Від 2027 року хто в OSS, платить VAT країни покупця також нижче ліміту"
       ru: "С 2027 года кто в OSS, платит VAT страны покупателя и ниже лимита"
     note:
-      pl: "Dotyczy towarów i usług elektronicznych. Zmienić to można najwcześniej po 2 latach: oss.own_choice. Kto wszedł do OSS na zapas, a sprzedaje mało, sprawdza z księgowym, czy w niej zostaje."
-      en: "It covers goods and electronic services. It can be changed after 2 years at the earliest: oss.own_choice. Whoever joined OSS just in case and sells little checks with the accountant whether to stay in it."
-      uk: "Стосується товарів і електронних послуг. Змінити це можна найраніше через 2 роки: oss.own_choice. Хто увійшов до OSS про запас, а продає мало, перевіряє з бухгалтером, чи лишається в ній."
-      ru: "Относится к товарам и электронным услугам. Изменить это можно не раньше чем через 2 года: oss.own_choice. Кто вошёл в OSS про запас, а продаёт мало, проверяет с бухгалтером, остаётся ли в ней."
+      pl: "Dotyczy towarów i usług elektronicznych, także u tych, którzy weszli do OSS wcześniej (odczytanie: ustawa nie ma dla nich osobnego przepisu). Zmienić to można najwcześniej po 2 latach od pierwszej sprzedaży z VAT kraju kupującego: oss.own_choice. Samo wyjście z OSS nie przywraca więc od razu polskiego VAT (odczytanie ust. 5); zgłasza się je najpóźniej 15 dni przed końcem kwartału i działa od następnego. Kto wszedł do OSS na zapas, a sprzedaje mało, omawia to z księgowym."
+      en: "It covers goods and electronic services, also for those who joined OSS earlier (a reading: the act has no separate provision for them). It can be changed at the earliest 2 years after the first sale with the VAT of the buyer's country: oss.own_choice. So leaving OSS does not bring Polish VAT back at once (a reading of ust. 5); it is reported at the latest 15 days before the end of the quarter and works from the next one. Whoever joined OSS just in case and sells little talks it over with the accountant."
+      uk: "Стосується товарів і електронних послуг, також для тих, хто увійшов до OSS раніше (прочитання: закон не має для них окремої норми). Змінити це можна найраніше через 2 роки від першого продажу з VAT країни покупця: oss.own_choice. Тому сам вихід з OSS не повертає одразу польського VAT (прочитання ust. 5); про нього повідомляють щонайпізніше за 15 днів до кінця кварталу, і діє він від наступного. Хто увійшов до OSS про запас, а продає мало, обговорює це з бухгалтером."
+      ru: "Относится к товарам и электронным услугам, также у тех, кто вошёл в OSS раньше (прочтение: в законе нет для них отдельной нормы). Изменить это можно не раньше чем через 2 года с первой продажи с VAT страны покупателя: oss.own_choice. Поэтому сам выход из OSS не возвращает сразу польский VAT (прочтение ust. 5); о нём сообщают не позже чем за 15 дней до конца квартала, и действует он со следующего. Кто вошёл в OSS про запас, а продаёт мало, обсуждает это с бухгалтером."
   oss.records:
     topic: vat-ue
     title:
@@ -2507,10 +2507,10 @@ rules:
       uk: "Реєстр продажу в OSS: скільки років його зберігають"
       ru: "Реестр продаж в OSS: сколько лет его хранят"
     note:
-      pl: "Dłużej niż zwykłe papiery podatkowe. Prowadzi się ją elektronicznie, osobno od JPK_V7M."
-      en: "Longer than ordinary tax papers. They are kept electronically, apart from JPK_V7M."
-      uk: "Довше, ніж звичайні податкові документи. Його ведуть електронно, окремо від JPK_V7M."
-      ru: "Дольше, чем обычные налоговые документы. Его ведут электронно, отдельно от JPK_V7M."
+      pl: "Liczy się od końca roku sprzedaży. Dłużej niż zwykłe papiery podatkowe. Prowadzi się ją elektronicznie, osobno od JPK_V7M."
+      en: "Counted from the end of the year of the sale. Longer than ordinary tax papers. They are kept electronically, apart from JPK_V7M."
+      uk: "Рахують від кінця року продажу. Довше, ніж звичайні податкові документи. Його ведуть електронно, окремо від JPK_V7M."
+      ru: "Считают с конца года продажи. Дольше, чем обычные налоговые документы. Его ведут электронно, отдельно от JPK_V7M."
   oss.not_in_jpk:
     topic: vat-ue
     title:
@@ -2519,10 +2519,10 @@ rules:
       uk: "Продаж, розрахований в OSS, не входить до поля K_11 у JPK_V7M"
       ru: "Продажи, рассчитанные в OSS, не входят в поле K_11 в JPK_V7M"
     note:
-      pl: "Tak podaje Ministerstwo Finansów. Sprzedaż poniżej limitu, z polskim VAT, wpisuje się do JPK jak krajową i oznacza WSTO_EE. Do VAT-UE sprzedaży osobom prywatnym się nie wpisuje."
-      en: "So the Ministry of Finance says. Sales below the limit, with Polish VAT, go into the JPK like domestic ones, with the mark WSTO_EE. Sales to private persons do not go into VAT-UE."
-      uk: "Так пише Міністерство фінансів. Продаж нижче ліміту, з польським VAT, записують у JPK, як внутрішній, з позначкою WSTO_EE. До VAT-UE продаж приватним особам не записують."
-      ru: "Так пишет Министерство финансов. Продажи ниже лимита, с польским VAT, записывают в JPK, как внутренние, с пометкой WSTO_EE. В VAT-UE продажи частным лицам не записывают."
+      pl: "Tak podaje Ministerstwo Finansów w broszurze o JPK_VAT. Sprzedaż poniżej limitu, z polskim VAT, wpisuje się do JPK jak krajową i oznacza WSTO_EE (to odczytanie: broszura o limicie nie mówi). Do VAT-UE sprzedaży osobom prywatnym się nie wpisuje."
+      en: "So the Ministry of Finance says in its brochure on JPK_VAT. Sales below the limit, with Polish VAT, go into the JPK like domestic ones, with the mark WSTO_EE (this is a reading: the brochure does not speak of the limit). Sales to private persons do not go into VAT-UE."
+      uk: "Так пише Міністерство фінансів у брошурі про JPK_VAT. Продаж нижче ліміту, з польським VAT, записують у JPK, як внутрішній, з позначкою WSTO_EE (це прочитання: брошура про ліміт не говорить). До VAT-UE продаж приватним особам не записують."
+      ru: "Так пишет Министерство финансов в брошюре о JPK_VAT. Продажи ниже лимита, с польским VAT, записывают в JPK, как внутренние, с пометкой WSTO_EE (это прочтение: брошюра о лимите не говорит). В VAT-UE продажи частным лицам не записывают."
 
   # Quarterly advances and quarterly VAT: who may, how it is chosen, dates
   quarterly.small_taxpayer:
@@ -2545,10 +2545,10 @@ rules:
       uk: "Малий платник податків у 2027 році: найбільший продаж із VAT за 2026 рік"
       ru: "Малый налогоплательщик в 2027 году: наибольшие продажи с VAT за 2026 год"
     note:
-      pl: "Policzone z kursu NBP z 1.10.2026. Ta sama kwota w PIT i w VAT."
-      en: "Counted from the NBP rate of 1.10.2026. The same amount in PIT and in VAT."
-      uk: "Пораховано за курсом NBP від 1.10.2026. Та сама сума в PIT і у VAT."
-      ru: "Посчитано по курсу NBP от 1.10.2026. Та же сумма в PIT и в VAT."
+      pl: "Policzone z kursu NBP z 1.10.2026. Ta sama kwota w PIT i w VAT. Tylko w VAT agenci i pośrednicy rozliczani z prowizji mają niższy próg: 45 000 euro prowizji z VAT, na 2027 r. 197 000 zł, policzone tak samo."
+      en: "Counted from the NBP rate of 1.10.2026. The same amount in PIT and in VAT. Only in VAT agents and intermediaries paid by commission have a lower threshold: 45 000 euro of commission with VAT, 197 000 zł for 2027, counted in the same way."
+      uk: "Пораховано за курсом NBP від 1.10.2026. Та сама сума в PIT і у VAT. Лише у VAT агенти й посередники, яким платять комісію, мають нижчий поріг: 45 000 euro комісії з VAT, на 2027 рік 197 000 zł, пораховано так само."
+      ru: "Посчитано по курсу NBP от 1.10.2026. Та же сумма в PIT и в VAT. Только в VAT у агентов и посредников, которым платят комиссию, порог ниже: 45 000 euro комиссии с VAT, на 2027 год 197 000 zł, посчитано так же."
   quarterly.pit_advances:
     topic: pit
     title:
@@ -2600,15 +2600,15 @@ rules:
   quarterly.vat_not_for:
     topic: vat-jpk
     title:
-      pl: "Kwartalny VAT nie dla nowych: ile miesięcy od rejestracji trzeba składać co miesiąc"
-      en: "No quarterly VAT for the new: how many months after registration one files monthly"
-      uk: "Квартальний VAT не для нових: скільки місяців після реєстрації подають щомісяця"
-      ru: "Квартальный VAT не для новых: сколько месяцев после регистрации подают ежемесячно"
+      pl: "Kwartalny VAT: ile pierwszych miesięcy od rejestracji do VAT trzeba składać co miesiąc"
+      en: "Quarterly VAT: for how many first months after registering for VAT one files monthly"
+      uk: "Квартальний VAT: скільки перших місяців після реєстрації у VAT подають щомісяця"
+      ru: "Квартальный VAT: сколько первых месяцев после регистрации в VAT подают ежемесячно"
     note:
-      pl: "Metoda kasowa tego nie zmienia. Nie wolno też temu, kto sprzedał towary z załącznika nr 15 (na przykład elektronikę, stal, paliwa) za ponad 50 000 zł w miesiącu, rozliczył import towarów w deklaracji albo nie zapewniał płatności bezgotówkowej, gdy ma taki obowiązek."
-      en: "The cash method does not change it. Nor may one who sold goods from annex 15 (for example electronics, steel, fuel) for over 50 000 zł in a month, settled an import of goods in the return, or did not make cashless payment possible where it is a duty."
-      uk: "Касовий метод цього не змінює. Не можна й тому, хто продав товари з додатка 15 (наприклад електроніку, сталь, пальне) на понад 50 000 zł за місяць, розрахував імпорт товарів у декларації або не забезпечив безготівкової оплати, коли має такий обов'язок."
-      ru: "Кассовый метод этого не меняет. Нельзя и тому, кто продал товары из приложения 15 (например электронику, сталь, топливо) на сумму больше 50 000 zł за месяц, рассчитал импорт товаров в декларации или не обеспечил безналичную оплату, когда обязан."
+      pl: "Liczy się razem z miesiącem rejestracji jako czynny podatnik VAT, także w starej firmie. Metoda kasowa tego nie zmienia. Nie wolno też temu, kto w tym kwartale lub w czterech poprzednich sprzedał w którymś miesiącu towary z załącznika nr 15 (na przykład elektronikę, stal, paliwa) za ponad 50 000 zł bez VAT, ani temu, kto w tym kwartale rozliczył import towarów w deklaracji albo u kogo stwierdzono brak płatności bezgotówkowej mimo obowiązku. Po takim imporcie do kwartałów wraca się najwcześniej po 12 miesiącach, po takim stwierdzeniu po 6 (ust. 4a i 4b)."
+      en: "The month of registration as an active VAT payer counts too, also in an old firm. The cash method does not change it. Nor may one who in this quarter or the four before it sold in some month goods from annex 15 (for example electronics, steel, fuel) for over 50 000 zł without VAT, or who in this quarter settled an import of goods in the return or was found not to offer cashless payment where it is a duty. After such an import one returns to quarters after 12 months at the earliest, after such a finding after 6 (ust. 4a and 4b)."
+      uk: "Рахують разом із місяцем реєстрації активним платником VAT, також у старій фірмі. Касовий метод цього не змінює. Не можна й тому, хто в цьому кварталі або в чотирьох попередніх продав у якомусь місяці товари з додатка 15 (наприклад електроніку, сталь, пальне) на понад 50 000 zł без VAT, ні тому, хто в цьому кварталі розрахував імпорт товарів у декларації або в кого виявили відсутність безготівкової оплати попри обов'язок. Після такого імпорту до кварталів повертаються найраніше через 12 місяців, після такого виявлення через 6 (ust. 4a і 4b)."
+      ru: "Считают вместе с месяцем регистрации активным плательщиком VAT, также в старой фирме. Кассовый метод этого не меняет. Нельзя и тому, кто в этом квартале или в четырёх предыдущих продал в каком-то месяце товары из приложения 15 (например электронику, сталь, топливо) на сумму больше 50 000 zł без VAT, ни тому, кто в этом квартале рассчитал импорт товаров в декларации или у кого обнаружили отсутствие безналичной оплаты вопреки обязанности. После такого импорта к кварталам возвращаются не раньше чем через 12 месяцев, после такого обнаружения через 6 (ust. 4a и 4b)."
   quarterly.vat_records_monthly:
     topic: vat-jpk
     title:
@@ -2629,10 +2629,10 @@ rules:
       uk: "Повернення з квартального VAT на місячний: через скільки кварталів за бажанням"
       ru: "Возврат с квартального VAT на месячный: через сколько кварталов по желанию"
     note:
-      pl: "Z zawiadomieniem na piśmie. Kto w trakcie roku przekroczy próg małego podatnika, musi wrócić wcześniej: od pierwszego miesiąca tego kwartału, a gdy przekroczył go w trzecim miesiącu, od następnego kwartału."
-      en: "With a notice in writing. Whoever exceeds the small taxpayer threshold during the year must return earlier: from the first month of that quarter, and when it was exceeded in the third month, from the next quarter."
-      uk: "З письмовим повідомленням. Хто протягом року перевищить поріг малого платника, мусить повернутися раніше: від першого місяця цього кварталу, а коли перевищив його в третьому місяці, від наступного кварталу."
-      ru: "С письменным уведомлением. Кто в течение года превысит порог малого налогоплательщика, должен вернуться раньше: с первого месяца этого квартала, а когда превысил его в третьем месяце, со следующего квартала."
+      pl: "Z zawiadomieniem na piśmie, najpóźniej razem z deklaracją za pierwszy miesiąc. Kto ma w VAT metodę kasową, musi najpierw z niej zrezygnować, najwcześniej po 12 miesiącach. Kto w trakcie roku przekroczy próg małego podatnika, musi wrócić wcześniej: od pierwszego miesiąca tego kwartału, a gdy przekroczył go w trzecim miesiącu, od następnego kwartału."
+      en: "With a notice in writing, at the latest together with the return for the first month. Whoever uses the cash method in VAT must first give it up, after 12 months at the earliest. Whoever exceeds the small taxpayer threshold during the year must return earlier: from the first month of that quarter, and when it was exceeded in the third month, from the next quarter."
+      uk: "З письмовим повідомленням, щонайпізніше разом із декларацією за перший місяць. Хто має у VAT касовий метод, мусить спершу від нього відмовитися, найраніше через 12 місяців. Хто протягом року перевищить поріг малого платника, мусить повернутися раніше: від першого місяця цього кварталу, а коли перевищив його в третьому місяці, від наступного кварталу."
+      ru: "С письменным уведомлением, самое позднее вместе с декларацией за первый месяц. У кого в VAT кассовый метод, должен сначала от него отказаться, не раньше чем через 12 месяцев. Кто в течение года превысит порог малого налогоплательщика, должен вернуться раньше: с первого месяца этого квартала, а когда превысил его в третьем месяце, со следующего квартала."
 
   # Overpaid ZUS and tax: how it comes back, how long, what it is set against
   refund.tax_set_against:
@@ -2655,10 +2655,10 @@ rules:
       uk: "Переплата з річного PIT, надісланого електронно: скільки днів на повернення"
       ru: "Переплата из годового PIT, отправленного электронно: сколько дней на возврат"
     note:
-      pl: "Liczy się od złożenia zeznania. Zeznanie na papierze: 3 miesiące."
-      en: "Counted from the filing of the return. A return on paper: 3 months."
-      uk: "Рахують від подання декларації. Декларація на папері: 3 місяці."
-      ru: "Считают от подачи декларации. Декларация на бумаге: 3 месяца."
+      pl: "Liczy się od złożenia zeznania, a wysłane przed 15 lutego uważa się za złożone 15 lutego. Zeznanie na papierze: 3 miesiące. Korekta elektroniczna przed końcem terminu na zeznanie: dni liczy się od korekty."
+      en: "Counted from the filing of the return; one sent before 15 February counts as filed on 15 February. A return on paper: 3 months. An electronic correction before the deadline for the return: the days are counted from the correction."
+      uk: "Рахують від подання декларації, а надіслану до 15 лютого вважають поданою 15 лютого. Декларація на папері: 3 місяці. Електронне виправлення до кінця строку для декларації: дні рахують від виправлення."
+      ru: "Считают от подачи декларации, а отправленную до 15 февраля считают поданной 15 февраля. Декларация на бумаге: 3 месяца. Электронное исправление до конца срока для декларации: дни считают от исправления."
   refund.corrected_return:
     topic: corrections
     title:
@@ -2667,10 +2667,10 @@ rules:
       uk: "Переплата, яку показало виправлення після строку: скільки місяців на повернення"
       ru: "Переплата, которую показало исправление после срока: сколько месяцев на возврат"
     note:
-      pl: "Liczy się od złożenia korekty, ale nie krócej niż zwykły czas dla samego zeznania. Co dołączyć do korekty: ordynacja.correction_overpayment_justification."
-      en: "Counted from the filing of the correction, but not shorter than the usual time for the return itself. What to attach to the correction: ordynacja.correction_overpayment_justification."
-      uk: "Рахують від подання виправлення, але не менше, ніж звичайний строк для самої декларації. Що додати до виправлення: ordynacja.correction_overpayment_justification."
-      ru: "Считают от подачи исправления, но не меньше обычного срока для самой декларации. Что приложить к исправлению: ordynacja.correction_overpayment_justification."
+      pl: "Liczy się od złożenia korekty, ale nie krócej niż zwykły czas dla samego zeznania. Co dołączyć do korekty: ordynacja.correction_overpayment_justification. Dotyczy korekt złożonych od 1.10.2026; przy wcześniejszych potrzebny był też wniosek o stwierdzenie nadpłaty."
+      en: "Counted from the filing of the correction, but not shorter than the usual time for the return itself. What to attach to the correction: ordynacja.correction_overpayment_justification. For corrections filed from 1.10.2026; earlier ones also needed an application to have the overpayment confirmed."
+      uk: "Рахують від подання виправлення, але не менше, ніж звичайний строк для самої декларації. Що додати до виправлення: ordynacja.correction_overpayment_justification. Для виправлень, поданих від 1.10.2026; для раніших потрібна була ще заява про підтвердження переплати."
+      ru: "Считают от подачи исправления, но не меньше обычного срока для самой декларации. Что приложить к исправлению: ordynacja.correction_overpayment_justification. Для исправлений, поданных с 1.10.2026; для более ранних нужно было ещё заявление о подтверждении переплаты."
   refund.pit_advances:
     topic: pit
     title:
@@ -2715,10 +2715,10 @@ rules:
       uk: "Надлишок VAT до повернення на рахунок фірми: скільки днів від подання JPK"
       ru: "Излишек VAT к возврату на счёт фирмы: сколько дней от подачи JPK"
     note:
-      pl: "Do wyboru w deklaracji: przeniesienie na następny okres albo zwrot. Zwrot na rachunek VAT trwa 25 dni, a sklepy z kasą online i płatnościami kartą mogą mieć jeszcze krótszy termin. Bez żadnej opodatkowanej sprzedaży w tym okresie czeka się 180 dni, chyba że złożysz zabezpieczenie. Gdy urząd sprawdza rozliczenie, może termin przedłużyć."
-      en: "There is a choice in the return: carry it over to the next period or take a refund. A refund to the VAT account takes 25 days, and shops with an online cash register and card payments may have an even shorter term. Without any taxed sale in that period the wait is 180 days, unless you give security. When the office checks the return, it may extend the term."
-      uk: "У декларації є вибір: перенести на наступний період або повернути. Повернення на рахунок VAT триває 25 днів, а магазини з онлайн-касою й оплатою карткою можуть мати ще коротший строк. Без жодного оподаткованого продажу в цьому періоді чекають 180 днів, якщо не дати забезпечення. Коли податкова перевіряє розрахунок, вона може строк продовжити."
-      ru: "В декларации есть выбор: перенести на следующий период или вернуть. Возврат на счёт VAT занимает 25 дней, а у магазинов с онлайн-кассой и оплатой картой срок может быть ещё короче. Без единой облагаемой продажи в этом периоде ждут 180 дней, если не дать обеспечение. Когда налоговая проверяет расчёт, она может срок продлить."
+      pl: "Do wyboru w deklaracji: przeniesienie na następny okres albo zwrot. Zwrot na rachunek VAT trwa 25 dni, a sklepy z kasą online i płatnościami kartą mogą mieć jeszcze krótszy termin. Bez sprzedaży opodatkowanej w Polsce i bez sprzedaży za granicę w tym okresie czeka się 180 dni, a na wniosek z zabezpieczeniem 60. Kto sprzedaje tylko za granicę i ma prawo do odliczenia, czeka zwykłe 40 dni (ust. 5). Gdy urząd sprawdza rozliczenie, może termin przedłużyć."
+      en: "There is a choice in the return: carry it over to the next period or take a refund. A refund to the VAT account takes 25 days, and shops with an online cash register and card payments may have an even shorter term. With no taxed sale in Poland and no sale abroad in that period the wait is 180 days, on application with security 60. Whoever sells only abroad and has the right to deduct waits the usual 40 days (ust. 5). When the office checks the return, it may extend the term."
+      uk: "У декларації є вибір: перенести на наступний період або повернути. Повернення на рахунок VAT триває 25 днів, а магазини з онлайн-касою й оплатою карткою можуть мати ще коротший строк. Без оподаткованого продажу в Польщі і без продажу за кордон у цьому періоді чекають 180 днів, а за заявою із забезпеченням 60. Хто продає лише за кордон і має право на відрахування, чекає звичайні 40 днів (ust. 5). Коли податкова перевіряє розрахунок, вона може строк продовжити."
+      ru: "В декларации есть выбор: перенести на следующий период или вернуть. Возврат на счёт VAT занимает 25 дней, а у магазинов с онлайн-кассой и оплатой картой срок может быть ещё короче. Без облагаемой продажи в Польше и без продажи за границу в этом периоде ждут 180 дней, а по заявлению с обеспечением 60. Кто продаёт только за границу и имеет право на вычет, ждёт обычные 40 дней (ust. 5). Когда налоговая проверяет расчёт, она может срок продлить."
   refund.zus_set_against:
     topic: zus
     title:
@@ -2772,15 +2772,15 @@ rules:
   pit.revenue_day.no_invoice:
     topic: pit
     title:
-      pl: "Pieniądze bez faktury też są przychodem: kiedy powstaje"
-      en: "Money without an invoice is revenue too: when it arises"
-      uk: "Гроші без фактури теж виручка: коли вона виникає"
-      ru: "Деньги без фактуры тоже выручка: когда она возникает"
+      pl: "Zapłata bez faktury też jest przychodem: kiedy powstaje"
+      en: "A payment without an invoice is revenue too: when it arises"
+      uk: "Оплата без фактури теж виручка: коли вона виникає"
+      ru: "Оплата без фактуры тоже выручка: когда она возникает"
     note:
-      pl: "Zapłata za sprzedaż bez faktury: dzień wykonania, najpóźniej dzień zapłaty. Pieniądze, które nie są zapłatą za towar, prawo ani usługę, na przykład otrzymane odsetki od klienta: dzień wpływu. Brak faktury nie przesuwa przychodu na później."
-      en: "Payment for a sale without an invoice: the day the work was done, at the latest the day of payment. Money that is not a payment for goods, a right or a service, for example interest received from a client: the day it comes in. A missing invoice does not move the revenue to a later day."
-      uk: "Оплата за продаж без фактури: день виконання, щонайпізніше день оплати. Гроші, які не є оплатою за товар, право чи послугу, наприклад отримані від клієнта відсотки: день надходження. Відсутність фактури не переносить виручку на пізніше."
-      ru: "Оплата за продажу без фактуры: день выполнения, самое позднее день оплаты. Деньги, которые не являются оплатой за товар, право или услугу, например полученные от клиента проценты: день поступления. Отсутствие фактуры не переносит выручку на более поздний день."
+      pl: "Zapłata za sprzedaż bez faktury: dzień wykonania, najpóźniej dzień zapłaty. Pieniądze, które nie są zapłatą za towar, prawo ani usługę, na przykład otrzymane odsetki od klienta: dzień wpływu. Brak faktury nie przesuwa przychodu na później. Pożyczka i zwrot podatku, którego nie wliczono w koszty, przychodem nie są (art. 14 ust. 3); własne pieniądze wpłacone do firmy też nie (odczytanie)."
+      en: "Payment for a sale without an invoice: the day the work was done, at the latest the day of payment. Money that is not a payment for goods, a right or a service, for example interest received from a client: the day it comes in. A missing invoice does not move the revenue to a later day. A loan and the refund of a tax that was not counted as a cost are not revenue (art. 14 ust. 3); nor is your own money paid into the firm (a reading)."
+      uk: "Оплата за продаж без фактури: день виконання, щонайпізніше день оплати. Гроші, які не є оплатою за товар, право чи послугу, наприклад отримані від клієнта відсотки: день надходження. Відсутність фактури не переносить виручку на пізніше. Позика і повернення податку, якого не включили до витрат, виручкою не є (art. 14 ust. 3); власні гроші, внесені у фірму, теж ні (прочитання)."
+      ru: "Оплата за продажу без фактуры: день выполнения, самое позднее день оплаты. Деньги, которые не являются оплатой за товар, право или услугу, например полученные от клиента проценты: день поступления. Отсутствие фактуры не переносит выручку на более поздний день. Заём и возврат налога, который не включили в расходы, выручкой не являются (art. 14 ust. 3); собственные деньги, внесённые в фирму, тоже нет (прочтение)."
   pit.revenue_day.periods:
     topic: pit
     title:
@@ -2813,10 +2813,10 @@ rules:
       uk: "Передоплата клієнта у VAT: податок уже в місяці надходження"
       ru: "Предоплата клиента в VAT: налог уже в месяце поступления"
     note:
-      pl: "Od otrzymanej kwoty, choć w PIT przychodu jeszcze nie ma. Fakturę zaliczkową wystawia się do 15. dnia następnego miesiąca. Wyjątki to między innymi najem, prąd, gaz i telekomunikacja oraz towary wysłane do firm w UE. Kto stosuje metodę kasową w VAT albo jest zwolniony, ma inne zasady."
-      en: "On the amount received, although there is no revenue in PIT yet. The prepayment invoice is issued by day 15 of the next month. Exceptions are, among others, rental, electricity, gas and telecommunications, and goods sent to firms in the EU. Whoever uses the cash method in VAT or is exempt has other rules."
-      uk: "Від отриманої суми, хоча в PIT виручки ще немає. Фактуру на передоплату виставляють до 15 числа наступного місяця. Винятки це, зокрема, оренда, струм, газ і телекомунікації та товари, надіслані фірмам у ЄС. Хто застосовує касовий метод у VAT або звільнений, має інші правила."
-      ru: "С полученной суммы, хотя в PIT выручки ещё нет. Фактуру на предоплату выставляют до 15 числа следующего месяца. Исключения это, в частности, аренда, электричество, газ и телекоммуникации и товары, отправленные фирмам в ЕС. У того, кто применяет кассовый метод в VAT или освобождён, другие правила."
+      pl: "Od otrzymanej kwoty, choć w PIT przychodu jeszcze nie ma. Fakturę zaliczkową wystawia się do 15. dnia następnego miesiąca. Nie jest potrzebna, gdy praca została wykonana w tym samym miesiącu co wpłata. Wyjątki to między innymi najem, prąd, gaz i telekomunikacja oraz towary wysłane do firm w UE. Kto stosuje metodę kasową w VAT albo jest zwolniony, ma inne zasady."
+      en: "On the amount received, although there is no revenue in PIT yet. The prepayment invoice is issued by day 15 of the next month. It is not needed when the work was done in the same month as the payment. Exceptions are, among others, rental, electricity, gas and telecommunications, and goods sent to firms in the EU. Whoever uses the cash method in VAT or is exempt has other rules."
+      uk: "Від отриманої суми, хоча в PIT виручки ще немає. Фактуру на передоплату виставляють до 15 числа наступного місяця. Вона не потрібна, коли роботу виконали в тому самому місяці, що й оплату. Винятки це, зокрема, оренда, струм, газ і телекомунікації та товари, надіслані фірмам у ЄС. Хто застосовує касовий метод у VAT або звільнений, має інші правила."
+      ru: "С полученной суммы, хотя в PIT выручки ещё нет. Фактуру на предоплату выставляют до 15 числа следующего месяца. Она не нужна, когда работу выполнили в том же месяце, что и оплату. Исключения это, в частности, аренда, электричество, газ и телекоммуникации и товары, отправленные фирмам в ЕС. У того, кто применяет кассовый метод в VAT или освобождён, другие правила."
   pit.revenue_day.cash_method:
     topic: pit
     title:

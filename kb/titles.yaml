@@ -2206,6 +2206,190 @@ rules:
       uk: "Умови схожі на ті, що на шкалі: 2 роки, лише між фірмами, боржник не в банкрутстві, реструктуризації чи ліквідації. Боржник на ryczałt збільшує виручку на неоплачену купівлю товару; про неоплачені послуги норма не говорить. Після оплати це розраховують назад. Це враховують уже в ryczałt за місяць чи квартал (art. 21)."
       ru: "Условия похожи на те, что на шкале: 2 года, только между фирмами, должник не в банкротстве, реструктуризации или ликвидации. Должник на ryczałt увеличивает выручку на неоплаченную покупку товара; о неоплаченных услугах норма не говорит. После оплаты это рассчитывают обратно. Это учитывают уже в ryczałt за месяц или квартал (art. 21)."
 
+  # Late papers and late payments
+  ordynacja.interest_self_counted:
+    topic: corrections
+    title:
+      pl: "Spóźniona zapłata podatku: odsetki liczy się samemu, od dnia po terminie"
+      en: "Tax paid late: one counts the interest oneself, from the day after the due date"
+      uk: "Прострочена сплата податку: пеню рахують самостійно, з наступного дня після строку"
+      ru: "Просроченная уплата налога: пеню считают самостоятельно, со дня после срока"
+    note:
+      pl: "Wpłaca się je razem z podatkiem, bez czekania na pismo z urzędu. Stawka zależy od dnia: interest_rates w rejestrze. Drobnych odsetek się nie nalicza: ordynacja.interest_threshold_tax. Przy ZUS zasady są te same, próg inny (sus.interest_threshold), a obniżonej stawki nie ma (sus.no_art_56a)."
+      en: "They are paid together with the tax, without waiting for a letter from the office. The rate depends on the day: interest_rates in the rulebook. Small interest is not charged: ordynacja.interest_threshold_tax. For ZUS the rules are the same, the threshold differs (sus.interest_threshold), and there is no reduced rate (sus.no_art_56a)."
+      uk: "Її сплачують разом із податком, не чекаючи листа з податкової. Ставка залежить від дня: interest_rates у реєстрі. Дрібну пеню не нараховують: ordynacja.interest_threshold_tax. Для ZUS правила ті самі, поріг інший (sus.interest_threshold), а зниженої ставки немає (sus.no_art_56a)."
+      ru: "Её платят вместе с налогом, не дожидаясь письма из налоговой. Ставка зависит от дня: interest_rates в реестре. Мелкую пеню не начисляют: ordynacja.interest_threshold_tax. Для ZUS правила те же, порог другой (sus.interest_threshold), а сниженной ставки нет (sus.no_art_56a)."
+  ordynacja.paid_on:
+    topic: deadlines
+    title:
+      pl: "Przelew podatku jest w terminie, gdy tego dnia obciążono rachunek podatnika"
+      en: "A tax transfer is on time when the taxpayer's account was charged by that day"
+      uk: "Переказ податку вчасний, якщо того дня гроші списали з рахунку платника"
+      ru: "Перевод налога сделан вовремя, если в этот день деньги списали со счёта плательщика"
+    note:
+      pl: "Nie liczy się dzień, w którym pieniądze dotarły do urzędu. Przelew zlecony wieczorem bank może wykonać następnego dnia: decyduje dzień obciążenia."
+      en: "The day the money reached the office does not count. A transfer ordered in the evening may be carried out by the bank on the next day: the day the account is charged decides."
+      uk: "День, коли гроші дійшли до податкової, не враховують. Переказ, доручений увечері, банк може виконати наступного дня: вирішує день списання."
+      ru: "День, когда деньги дошли до налоговой, не учитывают. Перевод, заданный вечером, банк может выполнить на следующий день: решает день списания."
+  ordynacja.part_payment:
+    topic: corrections
+    title:
+      pl: "Spóźniony podatek zapłacony bez odsetek: urząd dzieli wpłatę na podatek i odsetki"
+      en: "Late tax paid without the interest: the office splits the payment between the two"
+      uk: "Прострочений податок без пені: податкова ділить оплату між податком і пенею"
+      ru: "Просроченный налог без пени: налоговая делит оплату между налогом и пеней"
+    note:
+      pl: "Część podatku pozostaje wtedy niezapłacona i odsetki od niej biegną dalej, więc lepiej zapłacić od razu całość z odsetkami."
+      en: "A part of the tax then stays unpaid and its interest keeps running, so it is better to pay everything with the interest at once."
+      uk: "Тоді частина податку лишається несплаченою і пеня на неї йде далі, тому краще одразу сплатити все разом із пенею."
+      ru: "Тогда часть налога остаётся неуплаченной и пеня на неё идёт дальше, поэтому лучше сразу заплатить всё вместе с пеней."
+  ordynacja.instalments:
+    topic: corrections
+    title:
+      pl: "Nie ma z czego zapłacić podatku: można prosić urząd o raty albo późniejszy termin"
+      en: "No money for the tax: one may ask the office for instalments or a later date"
+      uk: "Немає з чого сплатити податок: можна просити податкову про розстрочку або відстрочку"
+      ru: "Нечем заплатить налог: можно попросить налоговую о рассрочке или отсрочке"
+    note:
+      pl: "Urząd może się zgodzić, ale nie musi; trzeba opisać ważny powód. Od podatku budżetu państwa dolicza się opłatę prolongacyjną według obniżonej stawki odsetek (art. 57). ZUS ma własne raty, w formie umowy: sus.instalments."
+      en: "The office may agree, but need not; an important reason has to be described. A prolongation fee at the reduced interest rate is added to taxes of the state budget (art. 57). ZUS has instalments of its own, in the form of a contract: sus.instalments."
+      uk: "Податкова може погодитися, але не зобов'язана; треба описати вагому причину. До податків державного бюджету додають пролонгаційну плату за зниженою ставкою пені (art. 57). ZUS має власну розстрочку, у формі договору: sus.instalments."
+      ru: "Налоговая может согласиться, но не обязана; надо описать важную причину. К налогам государственного бюджета прибавляют пролонгационную плату по сниженной ставке пени (art. 57). У ZUS своя рассрочка, в форме договора: sus.instalments."
+  sus.instalments:
+    topic: zus
+    title:
+      pl: "Zaległe składki ZUS: raty lub późniejszy termin na wniosek, w formie umowy"
+      en: "Overdue ZUS contributions: instalments or a later date on application, by a contract"
+      uk: "Прострочені внески ZUS: розстрочка або відстрочка за заявою, у формі договору"
+      ru: "Просроченные взносы ZUS: рассрочка или отсрочка по заявлению, в форме договора"
+    note:
+      pl: "ZUS może się zgodzić, ale nie musi. Odsetki przestają rosnąć od dnia po wpływie wniosku, a dolicza się opłatę prolongacyjną. Rata niezapłacona w terminie: cała reszta staje się wymagalna od razu, z odsetkami (ust. 3)."
+      en: "ZUS may agree, but need not. Interest stops growing from the day after the application came in, and a prolongation fee is added instead. An instalment not paid on time: all the rest falls due at once, with interest (ust. 3)."
+      uk: "ZUS може погодитися, але не зобов'язаний. Пеня перестає рости з наступного дня після надходження заяви, натомість додають пролонгаційну плату. Внесок розстрочки не сплачено вчасно: увесь залишок стає належним одразу, з пенею (ust. 3)."
+      ru: "ZUS может согласиться, но не обязан. Пеня перестаёт расти со дня после поступления заявления, зато прибавляют пролонгационную плату. Платёж рассрочки не внесён вовремя: весь остаток становится подлежащим уплате сразу, с пеней (ust. 3)."
+  kks.czynny_zal_how:
+    topic: corrections
+    title:
+      pl: "Czynny żal: samemu zgłosić spóźnienie, na piśmie, ustnie lub w e-Urzędzie Skarbowym"
+      en: "Letter of regret (czynny żal): report the delay oneself, on paper, orally or online"
+      uk: "Czynny żal: самому повідомити про запізнення, письмово, усно або в e-Urząd Skarbowy"
+      ru: "Czynny żal: самому сообщить об опоздании, письменно, устно или в e-Urząd Skarbowy"
+    note:
+      pl: "Pisze się, czego nie zrobiono, dlaczego i że to już nadrobiono. Brakujący podatek trzeba zapłacić. Zwalnia z kary, nie z odsetek. Działa, zanim urząd sam udokumentuje sprawę: kks.czynny_zal_ineffective. Przy samej korekcie zwykle nie jest potrzebny: kks.correction_protection."
+      en: "One writes what was not done, why, and that it has been made up for by now. The missing tax has to be paid. It frees from a fine, not from interest. It works before the office itself has the matter on record: kks.czynny_zal_ineffective. For a mere correction it is usually not needed: kks.correction_protection."
+      uk: "Пишуть, чого не зробили, чому і що це вже надолужили. Нестачу податку треба сплатити. Звільняє від покарання, не від пені. Діє, доки податкова сама не задокументувала справу: kks.czynny_zal_ineffective. При самому виправленні зазвичай не потрібен: kks.correction_protection."
+      ru: "Пишут, чего не сделали, почему и что это уже наверстали. Недостающий налог надо заплатить. Освобождает от наказания, не от пени. Действует, пока налоговая сама не задокументировала дело: kks.czynny_zal_ineffective. При одном исправлении обычно не нужен: kks.correction_protection."
+  kks.jpk_late:
+    topic: corrections
+    title:
+      pl: "Ewidencja JPK wysłana po terminie albo z wadami: wykroczenie skarbowe"
+      en: "JPK records sent late or with defects: a petty fiscal offence"
+      uk: "Реєстр JPK, надісланий із запізненням чи з вадами: дрібне податкове порушення"
+      ru: "Реестр JPK, отправленный с опозданием или с изъянами: мелкое налоговое нарушение"
+    note:
+      pl: "Wysłanie zaległego pliku razem z czynnym żalem chroni przed karą: kks.czynny_zal_how. Granice grzywny: kks.fine_range."
+      en: "Sending the overdue file together with a letter of regret protects from the fine: kks.czynny_zal_how. The limits of the fine: kks.fine_range."
+      uk: "Надсилання простроченого файлу разом із czynny żal захищає від покарання: kks.czynny_zal_how. Межі штрафу: kks.fine_range."
+      ru: "Отправка просроченного файла вместе с czynny żal защищает от наказания: kks.czynny_zal_how. Пределы штрафа: kks.fine_range."
+  kks.return_late:
+    topic: corrections
+    title:
+      pl: "Deklaracja podatkowa złożona po terminie: wykroczenie skarbowe"
+      en: "A tax return filed late: a petty fiscal offence"
+      uk: "Податкова декларація, подана із запізненням: дрібне податкове порушення"
+      ru: "Налоговая декларация, поданная с опозданием: мелкое налоговое нарушение"
+    note:
+      pl: "Dotyczy na przykład zeznania rocznego i części deklaracyjnej JPK_V7M. Czynny żal złożony razem z zaległą deklaracją chroni przed karą: kks.czynny_zal_how."
+      en: "For example the annual return and the return part of JPK_V7M. A letter of regret sent together with the overdue return protects from the fine: kks.czynny_zal_how."
+      uk: "Наприклад, річна декларація і частина JPK_V7M, яка є декларацією. Czynny żal, поданий разом із простроченою декларацією, захищає від покарання: kks.czynny_zal_how."
+      ru: "Например, годовая декларация и часть JPK_V7M, которая является декларацией. Czynny żal, поданный вместе с просроченной декларацией, защищает от наказания: kks.czynny_zal_how."
+  kks.payment_late:
+    topic: corrections
+    title:
+      pl: "Podatek zapłacony po terminie: karalne jest dopiero uporczywe niepłacenie"
+      en: "Tax paid late: only persistent non-payment can be fined"
+      uk: "Податок, сплачений із запізненням: карають лише за вперту несплату"
+      ru: "Налог, уплаченный с опозданием: наказывают только за упорную неуплату"
+    note:
+      pl: "Jedno spóźnienie, nadrobione z odsetkami, to zwykle sprawa samych odsetek; ustawa nie podaje, od ilu razy niepłacenie jest uporczywe. Sąd może nie wymierzać kary, gdy cały podatek wpłacono przed wszczęciem postępowania."
+      en: "One delay, made up for with interest, is usually a matter of the interest alone; the act does not say from how many times non-payment is persistent. The court may refrain from a fine when all the tax was paid before proceedings began."
+      uk: "Одне запізнення, надолужене з пенею, це зазвичай справа самої пені; закон не каже, від скількох разів несплата вперта. Суд може не призначати покарання, коли весь податок сплатили до початку провадження."
+      ru: "Одно опоздание, наверстанное с пеней, это обычно дело одной пени; закон не говорит, со скольких раз неуплата упорная. Суд может не назначать наказание, когда весь налог уплатили до начала производства."
+  kks.fine_range:
+    topic: corrections
+    title:
+      pl: "Grzywna za wykroczenie skarbowe: granice liczone od minimalnego wynagrodzenia"
+      en: "The fine for a petty fiscal offence: limits counted from the minimum wage"
+      uk: "Штраф за дрібне податкове порушення: межі рахують від мінімальної зарплати"
+      ru: "Штраф за мелкое налоговое нарушение: пределы считают от минимальной зарплаты"
+    note:
+      pl: "Od jednej dziesiątej do dwudziestokrotności, a w mandacie do pięciokrotności. Bierze się pod uwagę dochody i sytuację rodzinną. To granice, a nie typowa kwota. Kto skutecznie zgłosił i nadrobił zaległość, karze nie podlega: kks.czynny_zal_how."
+      en: "From one tenth to twenty times, and in a fine notice up to five times. Income and the family situation are taken into account. These are limits, not a typical amount. Whoever effectively reported and made up for the delay is not subject to a fine: kks.czynny_zal_how."
+      uk: "Від однієї десятої до двадцятикратного розміру, а в постанові на місці до п'ятикратного. Враховують доходи і сімейний стан. Це межі, а не типова сума. Хто дієво повідомив і надолужив, покаранню не підлягає: kks.czynny_zal_how."
+      ru: "От одной десятой до двадцатикратного размера, а в постановлении на месте до пятикратного. Учитывают доходы и семейное положение. Это пределы, а не типичная сумма. Кто действенно сообщил и наверстал, наказанию не подлежит: kks.czynny_zal_how."
+
+  # A month without sales
+  vat.declaration.zero:
+    topic: vat-jpk
+    title:
+      pl: "Miesiąc bez sprzedaży i zakupów: czynny podatnik VAT wysyła zerowy JPK_V7M"
+      en: "A month without sales or purchases: an active VAT payer sends a zero JPK_V7M"
+      uk: "Місяць без продажу і покупок: активний платник VAT надсилає нульовий JPK_V7M"
+      ru: "Месяц без продаж и покупок: активный плательщик VAT отправляет нулевой JPK_V7M"
+    note:
+      pl: "Tak podaje Ministerstwo Finansów; deklaracja należy się za każdy miesiąc (ustawa o VAT, art. 99 ust. 1). Gdy były zakupy, plik nie jest zerowy. Wyjątek: miesiąc zawieszony w całości, suspension.vat_return."
+      en: "So the Ministry of Finance says; a return is due for every month (VAT act, art. 99 ust. 1). When there were purchases, the file is not a zero one. The exception: a month suspended in full, suspension.vat_return."
+      uk: "Так пише Міністерство фінансів; декларація належить за кожен місяць (закон про VAT, art. 99 ust. 1). Коли були покупки, файл не нульовий. Виняток: місяць, призупинений повністю, suspension.vat_return."
+      ru: "Так пишет Министерство финансов; декларация положена за каждый месяц (закон о VAT, art. 99 ust. 1). Когда были покупки, файл не нулевой. Исключение: месяц, приостановленный целиком, suspension.vat_return."
+  vat.declaration.exempt_seller:
+    topic: vat-jpk
+    title:
+      pl: "Firma zwolniona z VAT nie wysyła JPK_V7M (są wyjątki)"
+      en: "A business exempt from VAT sends no JPK_V7M (there are exceptions)"
+      uk: "Фірма, звільнена від VAT, не надсилає JPK_V7M (є винятки)"
+      ru: "Фирма, освобождённая от VAT, не отправляет JPK_V7M (есть исключения)"
+    note:
+      pl: "Wyjątki: zwrot VAT, korekta wcześniej odliczonego VAT i ulga na złe długi z czasu, gdy firma była czynnym podatnikiem. Kto kupuje usługi z zagranicy, składa za taki miesiąc osobną deklarację VAT i płaci VAT; w miesiącu bez takiego zakupu jej nie ma."
+      en: "The exceptions: a VAT refund, a correction of VAT deducted earlier, and bad debt relief from the time when the business was an active taxpayer. Whoever buys services from abroad files a separate VAT return for such a month and pays the VAT; in a month without such a purchase there is none."
+      uk: "Винятки: повернення VAT, виправлення раніше відрахованого VAT і пільга на безнадійні борги з часу, коли фірма була активним платником. Хто купує послуги з-за кордону, подає за такий місяць окрему декларацію VAT і платить VAT; у місяці без такої покупки її немає."
+      ru: "Исключения: возврат VAT, исправление ранее вычтенного VAT и льгота на безнадёжные долги с того времени, когда фирма была активным плательщиком. Кто покупает услуги из-за границы, подаёт за такой месяц отдельную декларацию VAT и платит VAT; в месяце без такой покупки её нет."
+  pit.advance_up_to_1000:
+    topic: pit
+    title:
+      pl: "Zaliczka na PIT: do jakiej kwoty można jej jeszcze nie wpłacać"
+      en: "PIT advance: up to what amount it need not be paid yet"
+      uk: "Аванс PIT: до якої суми його ще можна не платити"
+      ru: "Аванс PIT: до какой суммы его ещё можно не платить"
+    note:
+      pl: "Liczy się podatek od początku roku minus zaliczki już wpłacone. Gdy różnica przekroczy tę kwotę, wpłaca się całą. W miesiącu bez dochodu nowego podatku zwykle nie ma, więc nie ma i zaliczki; formularza na zaliczkę się nie wysyła. Nie dotyczy zaliczek uproszczonych (pit.advance_simplified) ani ryczałtu."
+      en: "It is the tax counted from the start of the year less the advances already paid. When the difference exceeds this amount, all of it is paid. In a month without income there is usually no new tax, so there is no advance either; no form is sent for an advance. Not for simplified advances (pit.advance_simplified), nor for ryczałt."
+      uk: "Рахують податок від початку року мінус уже сплачені аванси. Коли різниця перевищить цю суму, сплачують усю. У місяці без доходу нового податку зазвичай немає, тож немає й авансу; форми для авансу не надсилають. Не стосується спрощених авансів (pit.advance_simplified) і ryczałt."
+      ru: "Считают налог с начала года минус уже уплаченные авансы. Когда разница превысит эту сумму, платят всю. В месяце без дохода нового налога обычно нет, значит, нет и аванса; формы для аванса не отправляют. Не относится к упрощённым авансам (pit.advance_simplified) и ryczałt."
+  pit.advance_simplified:
+    topic: pit
+    title:
+      pl: "Zaliczki uproszczone na PIT: stała kwota co miesiąc, także bez sprzedaży"
+      en: "Simplified PIT advances: a fixed amount every month, also without any sales"
+      uk: "Спрощені аванси PIT: стала сума щомісяця, також без продажу"
+      ru: "Упрощённые авансы PIT: постоянная сумма каждый месяц, в том числе без продаж"
+    note:
+      pl: "Liczy się je od dochodu z wcześniejszego zeznania, dlatego słaby miesiąc ich nie zmniejsza. Wybiera się je na cały rok; nie jest to możliwe w pierwszych latach firmy (ust. 6e). W okresie zawieszenia ich nie ma: suspension.pit_advances."
+      en: "They are counted from the income of an earlier annual return, so a weak month does not lower them. They are chosen for a whole year; in the first years of a business this is not possible (ust. 6e). There are none while the business is suspended: suspension.pit_advances."
+      uk: "Їх рахують від доходу з попередньої річної декларації, тому слабкий місяць їх не зменшує. Обирають їх на цілий рік; у перші роки фірми це неможливо (ust. 6e). Під час призупинення їх немає: suspension.pit_advances."
+      ru: "Их считают от дохода из прежней годовой декларации, поэтому слабый месяц их не уменьшает. Выбирают их на весь год; в первые годы фирмы это невозможно (ust. 6e). Во время приостановки их нет: suspension.pit_advances."
+  sus.dra_every_month:
+    topic: zus
+    title:
+      pl: "ZUS za miesiąc bez sprzedaży: DRA i składki jak co miesiąc"
+      en: "ZUS for a month without sales: DRA and contributions as in any other month"
+      uk: "ZUS за місяць без продажу: DRA і внески, як щомісяця"
+      ru: "ZUS за месяц без продаж: DRA и взносы, как каждый месяц"
+    note:
+      pl: "Składki społeczne nie zależą od sprzedaży, a składka zdrowotna ma minimum albo, na ryczałcie, próg roczny. Nie ma ich za czas zawieszenia (suspension.zus); w miesiącu wakacji składkowych DRA wysyła się nadal, a zdrowotną płaci."
+      en: "The social contributions do not depend on sales, and the health contribution has a minimum or, on ryczałt, a yearly bracket. There are none for a suspended time (suspension.zus); in the month of the contribution holiday DRA is still sent and the health contribution is paid."
+      uk: "Соціальні внески не залежать від продажу, а медичний має мінімум або, на ryczałt, річний поріг. Їх немає за час призупинення (suspension.zus); у місяці канікул від внесків DRA надсилають і далі, а медичний платять."
+      ru: "Социальные взносы не зависят от продаж, а у медицинского есть минимум или, на ryczałt, годовой порог. Их нет за время приостановки (suspension.zus); в месяце каникул от взносов DRA отправляют и дальше, а медицинский платят."
+
 year_values:
   minimum_wage:
     topic: parameters

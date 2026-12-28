@@ -1034,6 +1034,68 @@ rules:
     source: "Ustawa o zryczałtowanym podatku dochodowym, art. 11 ust. 4 (Dz.U. 2025 poz. 843)"
     quote: "mogą być zmniejszone o zaliczaną do przychodów należnych wartość wierzytelności o zapłatę świadczenia pieniężnego (...) w którym upłynęło 90 dni od dnia upływu terminu zapłaty określonego na fakturze lub rachunku lub w umowie; 2) podlegają zwiększeniu o związaną z prowadzoną działalnością wartość zobowiązania z tytułu zakupu towaru do zapłaty świadczenia pieniężnego"
     used_by: []
+  - rule_id: ordynacja.interest_self_counted
+    source: "Ordynacja podatkowa, art. 53 § 1, 3 i 4 oraz art. 55 § 1 (Dz.U. 2026 poz. 622)"
+    quote: "Odsetki za zwłokę nalicza podatnik (...) Odsetki za zwłokę naliczane są od dnia następującego po dniu upływu terminu płatności podatku (...) Odsetki za zwłokę wpłacane są bez wezwania organu podatkowego"
+    used_by: []
+  - rule_id: ordynacja.paid_on
+    source: "Ordynacja podatkowa, art. 60 § 1 pkt 2 (Dz.U. 2026 poz. 622)"
+    quote: "w obrocie bezgotówkowym – dzień obciążenia rachunku bankowego podatnika"
+    used_by: []
+  - rule_id: ordynacja.part_payment
+    source: "Ordynacja podatkowa, art. 55 § 2 (Dz.U. 2026 poz. 622)"
+    quote: "Jeżeli dokonana wpłata nie pokrywa kwoty zaległości podatkowej wraz z odsetkami za zwłokę, wpłatę tę zalicza się proporcjonalnie na poczet kwoty zaległości podatkowej oraz kwoty odsetek za zwłokę"
+    used_by: []
+  - rule_id: ordynacja.instalments
+    source: "Ordynacja podatkowa, art. 67a § 1 pkt 1 i 2 (Dz.U. 2026 poz. 622)"
+    quote: "na wniosek podatnika, z zastrzeżeniem art. 67b, w przypadkach uzasadnionych ważnym interesem podatnika lub interesem publicznym, może: 1) odroczyć termin płatności podatku lub rozłożyć zapłatę podatku na raty; 2) odroczyć lub rozłożyć na raty zapłatę zaległości podatkowej wraz z odsetkami za zwłokę"
+    used_by: []
+  - rule_id: sus.instalments
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 29 ust. 1, 1a i 2 (Dz.U. 2026 poz. 1474)"
+    quote: "Zakład może na wniosek dłużnika odroczyć termin płatności należności z tytułu składek oraz rozłożyć należność na raty (...) Od składek, które rozłożono na raty, nie nalicza się odsetek za zwłokę począwszy od następnego dnia po dniu wpływu wniosku"
+    used_by: []
+  - rule_id: kks.czynny_zal_how
+    source: "Kodeks karny skarbowy, art. 16 § 1, 2, 4 i 4a (Dz.U. 2025 poz. 633)"
+    quote: "Nie podlega karze za przestępstwo skarbowe lub wykroczenie skarbowe sprawca, który po popełnieniu czynu zabronionego zawiadomił o tym organ powołany do ścigania, ujawniając istotne okoliczności tego czynu (...) Zawiadomienie wnosi się na piśmie albo ustnie do protokołu. § 4a. Zawiadomienie do finansowego organu postępowania przygotowawczego może być złożone także za pośrednictwem konta w e-Urzędzie Skarbowym"
+    used_by: []
+  - rule_id: kks.jpk_late
+    source: "Kodeks karny skarbowy, art. 61a § 2 i 3 (Dz.U. 2025 poz. 633)"
+    quote: "podlega karze grzywny za wykroczenie skarbowe. § 3. Karze określonej w § 2 podlega także ten, kto księgę przesyła po terminie lub wadliwą"
+    used_by: []
+  - rule_id: kks.return_late
+    source: "Kodeks karny skarbowy, art. 56 § 3 i 4 (Dz.U. 2025 poz. 633)"
+    quote: "podlega karze grzywny za wykroczenie skarbowe. § 4. Karze określonej w § 3 podlega także ten podatnik, który mimo ujawnienia przedmiotu lub podstawy opodatkowania nie składa w terminie organowi podatkowemu lub płatnikowi deklaracji"
+    used_by: []
+  - rule_id: kks.payment_late
+    source: "Kodeks karny skarbowy, art. 57 (Dz.U. 2025 poz. 633)"
+    quote: "Podatnik, który uporczywie nie wpłaca w terminie podatku, podlega karze grzywny za wykroczenie skarbowe. § 2. Sąd może odstąpić od wymierzenia kary, jeżeli przed wszczęciem postępowania w sprawie o wykroczenie skarbowe określone w § 1 wpłacono w całości należny podatek"
+    used_by: []
+  - rule_id: kks.fine_range
+    source: "Kodeks karny skarbowy, art. 48 § 1, 2 i 4 (Dz.U. 2025 poz. 633)"
+    quote: "Kara grzywny może być wymierzona w granicach od jednej dziesiątej do dwudziestokrotnej wysokości minimalnego wynagrodzenia, chyba że kodeks stanowi inaczej. § 2. Mandatem karnym można nałożyć karę grzywny w granicach nieprzekraczających pięciokrotnej wysokości minimalnego wynagrodzenia"
+    used_by: []
+  - rule_id: vat.declaration.zero
+    source: "Broszura informacyjna Ministerstwa Finansów o JPK_VAT z deklaracją (od 1.02.2026), część o ewidencji i deklaracji bez wpisów"
+    quote: "podatnik nie dokonał żadnej transakcji mającej wpływ na podatek od towarów i usług, należy złożyć tzw. zerowy JPK_VAT"
+    used_by: []
+  - rule_id: vat.declaration.exempt_seller
+    source: "Ustawa o VAT, art. 99 ust. 7 i 9 (Dz.U. 2026 poz. 1263)"
+    quote: "Przepisu ust. 1 nie stosuje się do podatników, u których sprzedaż jest zwolniona od podatku na podstawie art. 113 albo art. 113a, oraz podmiotów wykonujących wyłącznie czynności zwolnione od podatku na podstawie art. 43 ust. 1 lub na podstawie przepisów wydanych na podstawie art. 82 ust. 3, chyba że: (...) W przypadku gdy podatnicy wymienieni w art. 17 ust. 1 pkt 4 i 5 nie mają obowiązku składania deklaracji podatkowej, o którym mowa w ust. 1–3 lub 8, deklarację podatkową składa się w terminie do 25. dnia miesiąca następującego po miesiącu, w którym powstał obowiązek podatkowy"
+    used_by: []
+  - rule_id: pit.advance_up_to_1000
+    value: 1000
+    unit: PLN
+    source: "Ustawa o PIT, art. 44 ust. 15 (Dz.U. 2026 poz. 592)"
+    quote: "mogą nie wpłacać zaliczki obliczonej według zasad określonych w ust. 3 i ust. 3f–3h, jeżeli podatek należny od dochodu osiągniętego od początku roku pomniejszony o sumę zaliczek wpłaconych od początku roku nie przekracza 1000 zł"
+    used_by: []
+  - rule_id: pit.advance_simplified
+    source: "Ustawa o PIT, art. 44 ust. 6b i 6c (Dz.U. 2026 poz. 592)"
+    quote: "mogą wpłacać zaliczki miesięczne w danym roku podatkowym w uproszczonej formie w wysokości 1/12 kwoty obliczonej (...) stosować uproszczoną formę wpłacania zaliczek przez cały rok podatkowy"
+    used_by: []
+  - rule_id: sus.dra_every_month
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 47 ust. 1 i 2 (Dz.U. 2026 poz. 1474)"
+    quote: "Płatnik składek przesyła w tym samym terminie deklarację rozliczeniową, imienne raporty miesięczne oraz opłaca składki za dany miesiąc (...) Płatnik składek, który opłaca składki wyłącznie za siebie, przesyła jedynie deklarację rozliczeniową"
+    used_by: []
 
 open_questions:
   - id: OQ-HEALTH-LOSS

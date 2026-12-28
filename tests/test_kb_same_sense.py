@@ -142,6 +142,12 @@ SAID = [
     ("vat.bad_debt.buyer_days note", "paid by the end of the period", ("do ostatniego dnia okresu", "by the last day of the period", "до останнього дня періоду", "до последнего дня периода")),
     ("pit.bad_debt.conditions note", "not for a private or related buyer", ("firmie powiązanej", "related firm", "пов'язаній фірмі", "связанной фирме")),
     ("client-does-not-pay a", "no relief in PIT for a private client", ("w PIT ulgi nie ma", "in PIT there is no relief", "в PIT пільги немає", "в PIT льготы нет")),
+    ("kks.czynny_zal_how note", "the interest stays", ("nie z odsetek", "not from interest", "не від пені", "не от пени")),
+    ("kks.payment_late note", "the act sets no number of times", ("nie podaje", "does not say", "не каже", "не говорит")),
+    ("vat.declaration.exempt_seller note", "a service bought abroad", ("z zagranicy", "from abroad", "з-за кордону", "из-за границы")),
+    ("pit.advance_up_to_1000 note", "not the simplified advances", ("pit.advance_simplified",) * 4),
+    ("month-without-sales a", "simplified advances", ("zaliczki uproszczone", "simplified advances", "спрощені аванси", "упрощённые авансы")),
+    ("month-without-sales a", "an exempt firm that bought abroad", ("chyba że kupiła", "unless it bought", "хіба що купила", "разве что купила")),
     ("correct-an-invoice a", "outside KSeF only after the confirmation", ("po potwierdzeniu odbioru", "receipt is confirmed", "після підтвердження отримання", "после подтверждения получения")),
 ]
 
@@ -175,6 +181,7 @@ def test_negative_control_an_exception_lost_in_one_language_is_caught():
     ("suspension.vat_return", "podatników dokonujących importu usług"),
     ("vat.bad_debt.buyer_days", "Przepisu ust. 1 nie stosuje się, jeżeli dłużnik uregulował należność"),
     ("pit.bad_debt.conditions", "nie jest w trakcie postępowania restrukturyzacyjnego"),
+    ("kks.payment_late", "uporczywie nie wpłaca"),
     ("vat.correction.in_ksef", "dla których nie został nadany numer identyfikujący"),
     ("vat.cash_register.paid_by_bank", "na czyją rzecz została dokonana (dane nabywcy, w tym jego adres) 42 Świadczenie usług"),
 ])

@@ -18,10 +18,10 @@ RULEBOOK = ROOT / "rulebook" / "pl"
 GUIDE = ROOT / "skills" / "jdg-accounting"
 PAGES = sorted(GUIDE.rglob("*.md"))
 KB_FILES = [ROOT / "kb" / "titles.yaml", ROOT / "kb" / "answers.yaml", *PAGES]
-LANGS = {"pl", "en", "uk", "ru"}
+LANGS = {"pl", "en", "es", "uk", "ru"}
 EVERYDAY = ["invoice-correction", "suspension", "unpaid-invoices", "late", "no-sales", "oss", "quarterly", "refunds", "revenue-day"]
 TOPICS = ["vat-jpk", "ksef", "vat-ue", "pit", "zus", "kpir", "corrections", "deadlines", "parameters", *EVERYDAY]
-LONGEST = {"pl": "30 października 2026 r.", "en": "30 September 2026", "uk": "30 листопада 2026 року", "ru": "30 сентября 2026 года"}
+LONGEST = {"pl": "30 października 2026 r.", "en": "30 September 2026", "es": "30 de septiembre de 2026", "uk": "30 листопада 2026 року", "ru": "30 сентября 2026 года"}
 CALENDAR = (date(2026, 12, 1), date(2028, 1, 31))
 META = re.compile(r"^(year|country|source|url|quote|status|checked|status_note|effective_from|effective_to)$|_(source|status)$")
 KEEP = ("source", "url", "status", "checked")
@@ -114,7 +114,12 @@ def test_every_year_value_has_a_title_or_a_reason_why_not():
     assert not ghosts, f"reasons for values that do not exist: {ghosts}"
 
 
-def four(texts, where, limit=None):
+def test_the_file_names_its_languages():
+    """The site is built from this list: a language that is not in it is not shown, whatever stands below."""
+    assert TITLES["languages"] == ["pl", "en", "es", "uk", "ru"] and set(TITLES["languages"]) == LANGS
+
+
+def complete(texts, where, limit=None):
     assert set(texts) == LANGS, where
     for lang, text in texts.items():
         assert text.strip() == text and text and "\n" not in text, f"{where} {lang}"
@@ -122,14 +127,14 @@ def four(texts, where, limit=None):
 
 
 @pytest.mark.parametrize("key", [*TITLES["rules"], *TITLES["year_values"]])
-def test_a_title_is_one_short_sentence_in_four_languages(key):
+def test_a_title_is_one_short_sentence_in_each_language(key):
     entry = TITLES["rules"].get(key) or TITLES["year_values"][key]
     filled = {lang: text.replace("{year}", "2027").replace("{from}", LONGEST.get(lang, "")) for lang, text in entry["title"].items()}
-    four(filled, key, 90)
+    complete(filled, key, 90)
     assert "{" not in "".join(filled.values()), key
     assert entry["topic"] in TOPICS == TITLES["topics"]
     if "note" in entry:
-        four(entry["note"], f"{key} note")
+        complete(entry["note"], f"{key} note")
     if key in TITLES["year_values"]:
         assert entry.get("as") == "text" or entry["unit"], key
 
@@ -150,7 +155,7 @@ def test_an_overtaken_rule_is_dropped_from_the_list_once_it_was_updated():
         checked = LAW[rule_id].get("checked", LAW_FILE["defaults"]["checked"])
         assert checked <= entry["found"], f"{rule_id} was checked on {checked}: delete it from `overtaken`"
         assert entry["url"].startswith("https://") and entry["source"]
-        four(entry["note"], rule_id)
+        complete(entry["note"], rule_id)
 
 
 def test_every_line_of_the_calendar_has_its_words():
@@ -161,7 +166,7 @@ def test_every_line_of_the_calendar_has_its_words():
     extra = {k for k, v in TITLES["deadlines"].items() if v.get("with") in used}
     assert used | extra == set(TITLES["deadlines"])
     for key, entry in TITLES["deadlines"].items():
-        four(entry["what"], key)
+        complete(entry["what"], key)
         assert entry["who"] in ("all", "vat", "vat-ue", "zus")
         assert entry.get("rule_id", next(iter(LAW))) in LAW
 
@@ -174,8 +179,8 @@ HOLE = re.compile(r"\{(?:(?:from|to):)?([a-z][a-z0-9_.-]*)\}|\{due:([a-z0-9_]+):
 
 @pytest.mark.parametrize("row", ANSWERS, ids=lambda r: r["id"])
 def test_an_answer_stands_on_verified_rules_and_holds_no_number_of_its_own(row):
-    four(row["q"], row["id"])
-    four(row["a"], row["id"])
+    complete(row["q"], row["id"])
+    complete(row["a"], row["id"])
     assert row["topic"] in TOPICS
     assert row["rules"] and all(STATUS.get(r) == "verified" for r in row["rules"]), {r: STATUS.get(r) for r in row["rules"]}
     days = {(r["code"], r["period"]) for r in calendar_pl.legal_deadlines(*CALENDAR)}
@@ -247,7 +252,7 @@ def test_the_guide_is_small_and_whole():
     start = (GUIDE / "SKILL.md").read_text(encoding="utf-8")
     front = yaml.safe_load(start.split("---")[1])
     assert front["name"] == GUIDE.name and len(front["description"]) <= 1024
-    assert len(PAGES) == 11
+    assert len(PAGES) == 12
     for page in PAGES:
         text = page.read_text(encoding="utf-8")
         assert len(text.encode("utf-8")) <= 6 * 1024, f"{name(page)}: {len(text.encode('utf-8'))} bytes"
@@ -533,9 +538,9 @@ def test_nothing_personal_in_the_base():
     assert done.returncode == 0, done.stdout[-1500:]
 
 
-UNIT_WORDS = {"days": {"pl": "dni|dnia|dzie", "en": "day", "uk": "дн|день", "ru": "дн|день"},
-              "months": {"pl": "miesi", "en": "month", "uk": "місяц", "ru": "месяц"},
-              "years": {"pl": "lat|rok", "en": "year", "uk": "рок|рік", "ru": "лет|год"}}
+UNIT_WORDS = {"days": {"pl": "dni|dnia|dzie", "en": "day", "es": r"\bdías?\b", "uk": "дн|день", "ru": "дн|день"},
+              "months": {"pl": "miesi", "en": "month", "es": r"\bmes(?:es)?\b", "uk": "місяц", "ru": "месяц"},
+              "years": {"pl": "lat|rok", "en": "year", "es": r"\baños?\b", "uk": "рок|рік", "ru": "лет|год"}}
 
 
 def test_a_number_of_days_months_or_years_has_its_word_in_the_answer():

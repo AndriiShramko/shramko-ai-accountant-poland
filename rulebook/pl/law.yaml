@@ -1132,8 +1132,8 @@ rules:
   - rule_id: oss.own_choice
     value: 2
     unit: years
-    source: "Ustawa o VAT, art. 22a ust. 3–5 oraz art. 28k ust. 4 i 5 (Dz.U. 2026 poz. 1263)"
-    quote: "może wskazać jako miejsce świadczenia usług miejsce, o którym mowa w ust. 1. (...) w terminie do 10. dnia miesiąca następującego po miesiącu, w którym dokonano tego wyboru (...) podatnik nie może zmienić miejsca świadczenia usług wcześniej niż po upływie 2 kolejnych lat, licząc od dnia wykonania pierwszej usługi, dla której miejsce świadczenia zostało określone zgodnie z ust. 1"
+    source: "Ustawa o VAT, art. 22a ust. 3–6 oraz art. 28k ust. 4–6 (Dz.U. 2026 poz. 1263)"
+    quote: "może wskazać jako miejsce świadczenia usług miejsce, o którym mowa w ust. 1. (...) w terminie do 10. dnia miesiąca następującego po miesiącu, w którym dokonano tego wyboru (...) podatnik nie może zmienić miejsca świadczenia usług wcześniej niż po upływie 2 kolejnych lat, licząc od dnia wykonania pierwszej usługi, dla której miejsce świadczenia zostało określone zgodnie z ust. 1 (...) może ponownie określić miejsce świadczenia usług zgodnie z ust. 2, po uprzednim zawiadomieniu o rezygnacji z dokonanego wyboru, o którym mowa w ust. 4, przed początkiem miesiąca, w którym rezygnuje z określania miejsca świadczenia usług zgodnie z ust. 1"
     used_by: []
   - rule_id: oss.registration_is_choice_2027
     effective_from: 2027-01-01

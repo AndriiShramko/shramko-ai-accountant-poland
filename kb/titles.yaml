@@ -2084,6 +2084,128 @@ rules:
       uk: "Страхування на випадок хвороби повертається саме лише в тих, хто мав його до дня призупинення; інші реєструються заново. Реєстрацію в ZUS варто перевірити після відновлення: код підстави має відповідати пільзі, якою користуються тепер."
       ru: "Страхование на случай болезни возвращается само только у тех, у кого оно было до дня приостановки; остальные регистрируются заново. Регистрацию в ZUS стоит проверить после возобновления: код основания должен соответствовать льготе, которой пользуются теперь."
 
+  # A client who does not pay: bad debt relief (ulga na złe długi)
+  vat.bad_debt.seller_days:
+    topic: vat-jpk
+    title:
+      pl: "Klient nie płaci: po ilu dniach od terminu płatności sprzedawca może odzyskać VAT"
+      en: "A client does not pay: days after the due date before the seller may take VAT back"
+      uk: "Клієнт не платить: через скільки днів після строку оплати продавець може повернути VAT"
+      ru: "Клиент не платит: через сколько дней после срока оплаты продавец может вернуть VAT"
+    note:
+      pl: "To prawo, nie obowiązek. VAT zmniejsza się w JPK_V7M za okres, w którym minął ten czas, jeżeli do dnia wysłania pliku nikt nie zapłacił i wierzytelności nie sprzedano. Przy zapłacie części korekta dotyczy reszty. Dotyczy sprzedaży w Polsce. Warunki: vat.bad_debt.seller_conditions."
+      en: "It is a right, not a duty. VAT is lowered in the JPK_V7M for the period in which this time passed, if by the day the file is sent nobody has paid and the claim has not been sold. When a part was paid, the correction covers the rest. For sales in Poland. The conditions: vat.bad_debt.seller_conditions."
+      uk: "Це право, а не обов'язок. VAT зменшують у JPK_V7M за період, у якому минув цей час, якщо до дня надсилання файлу ніхто не заплатив і вимогу не продали. Коли заплатили частину, коригування стосується решти. Для продажу в Польщі. Умови: vat.bad_debt.seller_conditions."
+      ru: "Это право, а не обязанность. VAT уменьшают в JPK_V7M за период, в котором прошло это время, если до дня отправки файла никто не заплатил и требование не продали. Когда заплатили часть, корректировка касается остатка. Для продаж в Польше. Условия: vat.bad_debt.seller_conditions."
+  vat.bad_debt.seller_conditions:
+    topic: vat-jpk
+    title:
+      pl: "Ulga na złe długi w VAT: przez ile lat od końca roku wystawienia faktury"
+      en: "Bad debt relief in VAT: for how many years from the end of the year of the invoice"
+      uk: "Пільга на безнадійні борги у VAT: скільки років від кінця року виставлення фактури"
+      ru: "Льгота на безнадёжные долги в VAT: сколько лет от конца года выставления фактуры"
+    note:
+      pl: "Dzień przed wysłaniem deklaracji sprzedawca musi być czynnym podatnikiem VAT. Gdy kupujący nim nie jest, na przykład to osoba prywatna albo firma zwolniona z VAT, trzeba jeszcze jednego z trzech: prawomocny wyrok i skierowanie do egzekucji, wpis do krajowego rejestru długów albo upadłość konsumencka dłużnika."
+      en: "On the day before the return is sent the seller must be an active VAT taxpayer. When the buyer is not one, for example a private person or a business exempt from VAT, one more thing out of three is needed: a final judgment and a case with the bailiff, an entry in a national register of debts, or the consumer bankruptcy of the debtor."
+      uk: "За день до надсилання декларації продавець має бути активним платником VAT. Коли покупець ним не є, наприклад приватна особа чи фірма, звільнена від VAT, потрібне ще одне з трьох: остаточне рішення суду і передача на примусове стягнення, запис у загальнопольському реєстрі боргів або споживче банкрутство боржника."
+      ru: "За день до отправки декларации продавец должен быть активным плательщиком VAT. Когда покупатель им не является, например частное лицо или фирма, освобождённая от VAT, нужно ещё одно из трёх: вступившее в силу решение суда и передача на принудительное взыскание, запись в общенациональном реестре долгов или потребительское банкротство должника."
+  vat.bad_debt.paid_later:
+    topic: vat-jpk
+    title:
+      pl: "Klient zapłacił po uldze na złe długi: VAT wraca w okresie zapłaty"
+      en: "The client paid after the bad debt relief: VAT comes back in the period of payment"
+      uk: "Клієнт заплатив після пільги на безнадійні борги: VAT повертається в періоді оплати"
+      ru: "Клиент заплатил после льготы на безнадёжные долги: VAT возвращается в периоде оплаты"
+    note:
+      pl: "Tak samo przy sprzedaży wierzytelności, na przykład firmie windykacyjnej. Zapłata części: VAT od tej części."
+      en: "The same when the claim is sold, for example to a debt collection firm. A payment of a part: the VAT on that part."
+      uk: "Так само при продажу вимоги, наприклад колекторській фірмі. Оплата частини: VAT з цієї частини."
+      ru: "Так же при продаже требования, например коллекторской фирме. Оплата части: VAT с этой части."
+  vat.bad_debt.small_taxpayer_cash_2027:
+    topic: vat-jpk
+    title:
+      pl: "Ulga na złe długi przy metodzie kasowej VAT: nie przed powstaniem obowiązku podatkowego"
+      en: "Bad debt relief on the VAT cash method: not before the tax point arises"
+      uk: "Пільга на безнадійні борги при касовому методі VAT: не раніше виникнення обов'язку"
+      ru: "Льгота на безнадёжные долги при кассовом методе VAT: не раньше возникновения обязанности"
+    note:
+      pl: "Dotyczy małych podatników, którzy wybrali metodę kasową w VAT i sprzedają także osobom bez statusu czynnego podatnika VAT."
+      en: "It concerns small taxpayers who chose the cash method in VAT and sell also to buyers who are not active VAT taxpayers."
+      uk: "Стосується малих платників, які обрали касовий метод у VAT і продають також покупцям без статусу активного платника VAT."
+      ru: "Относится к малым плательщикам, которые выбрали кассовый метод в VAT и продают также покупателям без статуса активного плательщика VAT."
+  vat.bad_debt.buyer_days:
+    topic: vat-jpk
+    title:
+      pl: "Ty nie zapłaciłeś faktury: po ilu dniach od terminu oddaje się odliczony VAT"
+      en: "You did not pay an invoice: days after the due date when deducted VAT is given back"
+      uk: "Ти не заплатив фактуру: через скільки днів після строку віддають відрахований VAT"
+      ru: "Ты не заплатил по фактуре: через сколько дней после срока отдают вычтенный VAT"
+    note:
+      pl: "To obowiązek, także gdy sprzedawca z ulgi nie korzysta. Nie ma go, gdy zapłacisz do ostatniego dnia okresu, w którym minął ten czas. Przy zapłacie części dotyczy reszty. Po zapłacie odliczasz VAT ponownie, w okresie zapłaty. Dotyczy zakupów w Polsce, od których VAT odliczono."
+      en: "It is a duty, also when the seller does not use the relief. It falls away when you pay by the last day of the period in which this time passed. When a part was paid, it covers the rest. After paying you deduct the VAT again, in the period of payment. For purchases in Poland whose VAT was deducted."
+      uk: "Це обов'язок, також коли продавець пільгою не користується. Його немає, якщо заплатиш до останнього дня періоду, у якому минув цей час. Коли заплачено частину, стосується решти. Після оплати відраховуєш VAT знову, у періоді оплати. Для покупок у Польщі, з яких VAT відрахували."
+      ru: "Это обязанность, в том числе когда продавец льготой не пользуется. Её нет, если заплатишь до последнего дня периода, в котором прошло это время. Когда заплачена часть, касается остатка. После оплаты вычитаешь VAT снова, в периоде оплаты. Для покупок в Польше, с которых VAT вычли."
+  pit.bad_debt.seller_days:
+    topic: pit
+    title:
+      pl: "Klient nie płaci: po ilu dniach od terminu płatności można obniżyć podstawę PIT"
+      en: "A client does not pay: days after the due date before the PIT base may be lowered"
+      uk: "Клієнт не платить: через скільки днів після строку оплати можна зменшити базу PIT"
+      ru: "Клиент не платит: через сколько дней после срока оплаты можно уменьшить базу PIT"
+    note:
+      pl: "W zeznaniu za rok, w którym minął ten czas, jeżeli do dnia jego złożenia nikt nie zapłacił i wierzytelności nie sprzedano. Przy stracie można ją zwiększyć. Gdy podstawa jest za mała, resztę odlicza się w następnych 3 latach. Klient zapłacił później: kwota wraca do podstawy w roku zapłaty. Już w ciągu roku: pit.bad_debt.advances. Warunki: pit.bad_debt.conditions."
+      en: "In the return for the year in which this time passed, if by the day it is filed nobody has paid and the claim has not been sold. With a loss, the loss may be made larger. When the base is too small, the rest is deducted in the next 3 years. The client paid later: the amount goes back into the base in the year of payment. Already during the year: pit.bad_debt.advances. The conditions: pit.bad_debt.conditions."
+      uk: "У декларації за рік, у якому минув цей час, якщо до дня її подання ніхто не заплатив і вимогу не продали. При збитку його можна збільшити. Коли база замала, решту відраховують у наступні 3 роки. Клієнт заплатив пізніше: сума повертається до бази в році оплати. Уже протягом року: pit.bad_debt.advances. Умови: pit.bad_debt.conditions."
+      ru: "В декларации за год, в котором прошло это время, если до дня её подачи никто не заплатил и требование не продали. При убытке его можно увеличить. Когда база мала, остаток вычитают в следующие 3 года. Клиент заплатил позже: сумма возвращается в базу в году оплаты. Уже в течение года: pit.bad_debt.advances. Условия: pit.bad_debt.conditions."
+  pit.bad_debt.advances:
+    topic: pit
+    title:
+      pl: "Ulga na złe długi już w zaliczce na PIT: od okresu, w którym minęło 90 dni"
+      en: "Bad debt relief already in the PIT advance: from the period in which 90 days passed"
+      uk: "Пільга на безнадійні борги вже в авансі PIT: від періоду, коли минуло 90 днів"
+      ru: "Льгота на безнадёжные долги уже в авансе PIT: с периода, когда прошло 90 дней"
+    note:
+      pl: "Wierzyciel może tak zmniejszyć dochód do zaliczki, jeżeli do dnia jej płatności nikt nie zapłacił. Dłużnik musi dochód zwiększyć o niezapłacony koszt, jeżeli do dnia płatności zaliczki sam go nie zapłacił, a po zapłacie zmniejsza go z powrotem."
+      en: "The creditor may lower the income for the advance in this way if nobody has paid by the day the advance is due. The debtor must raise the income by the unpaid cost if they have not paid it by the day the advance is due, and lowers it again after paying."
+      uk: "Кредитор може так зменшити дохід для авансу, якщо до дня його сплати ніхто не заплатив. Боржник мусить збільшити дохід на неоплачені витрати, якщо до дня сплати авансу сам їх не оплатив, а після оплати зменшує його назад."
+      ru: "Кредитор может так уменьшить доход для аванса, если до дня его уплаты никто не заплатил. Должник обязан увеличить доход на неоплаченный расход, если до дня уплаты аванса сам его не оплатил, а после оплаты уменьшает его обратно."
+  pit.bad_debt.conditions:
+    topic: pit
+    title:
+      pl: "Ulga na złe długi w PIT: przez ile lat od końca roku faktury lub umowy"
+      en: "Bad debt relief in PIT: for how many years from the end of the year of the invoice"
+      uk: "Пільга на безнадійні борги в PIT: скільки років від кінця року фактури чи договору"
+      ru: "Льгота на безнадёжные долги в PIT: сколько лет от конца года фактуры или договора"
+    note:
+      pl: "Liczy się rok późniejszej z dwóch dat: faktury albo umowy. Tylko między firmami, których dochód jest opodatkowany w Polsce: nie przy sprzedaży osobie prywatnej, firmie powiązanej ani gdy dłużnik jest w upadłości, restrukturyzacji lub likwidacji. Nie dotyczy kwot rozliczanych kasowym PIT w dniu zapłaty, bo te przychodem jeszcze nie były."
+      en: "The later of the two dates decides: the invoice or the contract. Only between businesses whose income is taxed in Poland: not for a sale to a private person or a related firm, nor when the debtor is in bankruptcy, restructuring or liquidation. Not for amounts settled under the PIT cash method on the day of payment, because they were not revenue yet."
+      uk: "Вирішує рік пізнішої з двох дат: фактури або договору. Лише між фірмами, дохід яких оподатковують у Польщі: не при продажу приватній особі чи пов'язаній фірмі і не тоді, коли боржник у банкрутстві, реструктуризації чи ліквідації. Не стосується сум, які за касовим PIT рахують у день оплати, бо вони виручкою ще не були."
+      ru: "Решает год более поздней из двух дат: фактуры или договора. Только между фирмами, доход которых облагается в Польше: не при продаже частному лицу или связанной фирме и не когда должник в банкротстве, реструктуризации или ликвидации. Не относится к суммам, которые по кассовому PIT учитывают в день оплаты, потому что выручкой они ещё не были."
+  pit.bad_debt.buyer:
+    topic: pit
+    title:
+      pl: "Ty nie zapłaciłeś faktury: niezapłacony koszt zwiększa podstawę PIT po 90 dniach"
+      en: "You did not pay an invoice: the unpaid cost raises the PIT base after 90 days"
+      uk: "Ти не заплатив фактуру: неоплачені витрати збільшують базу PIT через 90 днів"
+      ru: "Ты не заплатил по фактуре: неоплаченный расход увеличивает базу PIT через 90 дней"
+    note:
+      pl: "To obowiązek między firmami, w zeznaniu za rok, w którym minął ten czas, jeżeli do dnia jego złożenia koszt nadal nie jest zapłacony. Po zapłacie podstawę zmniejsza się w roku zapłaty. Warunki te same co u wierzyciela: pit.bad_debt.conditions."
+      en: "It is a duty between businesses, in the return for the year in which this time passed, if by the day it is filed the cost is still unpaid. After paying, the base is lowered in the year of payment. The conditions are the same as for the creditor: pit.bad_debt.conditions."
+      uk: "Це обов'язок між фірмами, у декларації за рік, у якому минув цей час, якщо до дня її подання витрати досі не оплачені. Після оплати базу зменшують у році оплати. Умови ті самі, що й у кредитора: pit.bad_debt.conditions."
+      ru: "Это обязанность между фирмами, в декларации за год, в котором прошло это время, если до дня её подачи расход всё ещё не оплачен. После оплаты базу уменьшают в году оплаты. Условия те же, что у кредитора: pit.bad_debt.conditions."
+  pit.bad_debt.ryczalt:
+    topic: pit
+    title:
+      pl: "Ryczałt i klient, który nie płaci: po 90 dniach można zmniejszyć przychód"
+      en: "Ryczałt and a client who does not pay: after 90 days the revenue may be lowered"
+      uk: "Ryczałt і клієнт, який не платить: через 90 днів можна зменшити виручку"
+      ru: "Ryczałt и клиент, который не платит: через 90 дней можно уменьшить выручку"
+    note:
+      pl: "Warunki są podobne jak na skali: 2 lata, tylko między firmami, dłużnik nie w upadłości, restrukturyzacji ani likwidacji. Dłużnik na ryczałcie zwiększa przychód o niezapłacony zakup towaru; o niezapłaconych usługach przepis nie mówi. Po zapłacie rozlicza się to z powrotem. Uwzględnia się to już w ryczałcie za miesiąc lub kwartał (art. 21)."
+      en: "The conditions are like those on the tax scale: 2 years, only between businesses, the debtor not in bankruptcy, restructuring or liquidation. A debtor on ryczałt raises the revenue by an unpaid purchase of goods; the provision does not speak of unpaid services. After payment it is settled back. It is taken into account already in the ryczałt for a month or a quarter (art. 21)."
+      uk: "Умови схожі на ті, що на шкалі: 2 роки, лише між фірмами, боржник не в банкрутстві, реструктуризації чи ліквідації. Боржник на ryczałt збільшує виручку на неоплачену купівлю товару; про неоплачені послуги норма не говорить. Після оплати це розраховують назад. Це враховують уже в ryczałt за місяць чи квартал (art. 21)."
+      ru: "Условия похожи на те, что на шкале: 2 года, только между фирмами, должник не в банкротстве, реструктуризации или ликвидации. Должник на ryczałt увеличивает выручку на неоплаченную покупку товара; о неоплаченных услугах норма не говорит. После оплаты это рассчитывают обратно. Это учитывают уже в ryczałt за месяц или квартал (art. 21)."
+
 year_values:
   minimum_wage:
     topic: parameters

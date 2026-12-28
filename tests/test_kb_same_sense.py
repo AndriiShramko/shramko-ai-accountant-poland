@@ -138,6 +138,10 @@ SAID = [
     ("suspension.health_cover note", "only without another title", ("bez innego tytułu", "no other title", "без іншої підстави", "без другого основания")),
     ("suspend-business a", "a month suspended in part", ("zdrowotna jest cała", "due in full", "платять повністю", "платят целиком")),
     ("suspend-business a", "a service bought abroad", ("z zagranicy", "bought abroad", "з-за кордону", "из-за границы")),
+    ("vat.bad_debt.seller_conditions note", "a private buyer", ("osoba prywatna", "private person", "приватна особа", "частное лицо")),
+    ("vat.bad_debt.buyer_days note", "paid by the end of the period", ("do ostatniego dnia okresu", "by the last day of the period", "до останнього дня періоду", "до последнего дня периода")),
+    ("pit.bad_debt.conditions note", "not for a private or related buyer", ("firmie powiązanej", "related firm", "пов'язаній фірмі", "связанной фирме")),
+    ("client-does-not-pay a", "no relief in PIT for a private client", ("w PIT ulgi nie ma", "in PIT there is no relief", "в PIT пільги немає", "в PIT льготы нет")),
     ("correct-an-invoice a", "outside KSeF only after the confirmation", ("po potwierdzeniu odbioru", "receipt is confirmed", "після підтвердження отримання", "после подтверждения получения")),
 ]
 
@@ -169,6 +173,8 @@ def test_negative_control_an_exception_lost_in_one_language_is_caught():
     ("pit.correction.revenue", "nie jest spowodowana błędem rachunkowym lub inną oczywistą omyłką"),
     ("suspension.shortest", "obejmuje wyłącznie pełny miesiąc luty"),
     ("suspension.vat_return", "podatników dokonujących importu usług"),
+    ("vat.bad_debt.buyer_days", "Przepisu ust. 1 nie stosuje się, jeżeli dłużnik uregulował należność"),
+    ("pit.bad_debt.conditions", "nie jest w trakcie postępowania restrukturyzacyjnego"),
     ("vat.correction.in_ksef", "dla których nie został nadany numer identyfikujący"),
     ("vat.cash_register.paid_by_bank", "na czyją rzecz została dokonana (dane nabywcy, w tym jego adres) 42 Świadczenie usług"),
 ])

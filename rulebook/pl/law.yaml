@@ -983,6 +983,57 @@ rules:
     source: "Ustawa o systemie ubezpieczeń społecznych, art. 36a ust. 4 (Dz.U. 2026 poz. 1474)"
     quote: "Wznowienie wykonywania działalności gospodarczej nie wymaga ponownego zgłoszenia do obowiązkowych ubezpieczeń emerytalnego, rentowych i wypadkowego, a w przypadku osób, które do dnia zawieszenia działalności podlegały dobrowolnemu ubezpieczeniu chorobowemu – także do tego ubezpieczenia"
     used_by: []
+  - rule_id: vat.bad_debt.seller_days
+    value: 90
+    unit: days
+    source: "Ustawa o VAT, art. 89a ust. 1, 1a i 3 (Dz.U. 2026 poz. 1263)"
+    quote: "Nieściągalność wierzytelności uważa się za uprawdopodobnioną, w przypadku gdy wierzytelność nie została uregulowana lub zbyta w jakiejkolwiek formie w ciągu 90 dni od dnia upływu terminu jej płatności określonego w umowie lub na fakturze. (...) Korekta, o której mowa w ust. 1, może nastąpić w rozliczeniu za okres, w którym nieściągalność wierzytelności uznaje się za uprawdopodobnioną, pod warunkiem że do dnia złożenia przez wierzyciela deklaracji podatkowej za ten okres wierzytelność nie została uregulowana lub zbyta"
+    used_by: []
+  - rule_id: vat.bad_debt.seller_conditions
+    value: 3
+    unit: years
+    source: "Ustawa o VAT, art. 89a ust. 2 i 2a (Dz.U. 2026 poz. 1263)"
+    quote: "od daty wystawienia faktury dokumentującej wierzytelność nie upłynęły 3 lata, licząc od końca roku, w którym została wystawiona. 6) (uchylony) 2a. W przypadku dostawy towaru lub świadczenia usług dokonanych na rzecz podmiotu innego niż podatnik, o którym mowa w art. 15 ust. 1, zarejestrowany jako podatnik VAT czynny, korekta, o której mowa w ust. 1, może zostać dokonana, jeżeli: 1) wierzytelność została potwierdzona prawomocnym orzeczeniem sądu i skierowana na drogę postępowania egzekucyjnego lub 2) wierzytelność została wpisana do rejestru długów prowadzonego na poziomie krajowym, lub 3) wobec dłużnika ogłoszono upadłość konsumencką"
+    used_by: []
+  - rule_id: vat.bad_debt.paid_later
+    source: "Ustawa o VAT, art. 89a ust. 4 (Dz.U. 2026 poz. 1263)"
+    quote: "należność została uregulowana lub zbyta w jakiejkolwiek formie, wierzyciel obowiązany jest do zwiększenia podstawy opodatkowania oraz kwoty podatku należnego w rozliczeniu za okres, w którym należność została uregulowana lub zbyta. W przypadku częściowego uregulowania należności, podstawę opodatkowania oraz kwotę podatku należnego zwiększa się w odniesieniu do tej części"
+    used_by: []
+  - rule_id: vat.bad_debt.small_taxpayer_cash_2027
+    effective_from: 2027-01-01
+    source: "Ustawa o VAT, art. 89a ust. 3a, dodany od 1.01.2027 (Dz.U. 2026 poz. 1263, zm. 2026 poz. 1270)"
+    quote: "Mały podatnik, który wybrał metodę rozliczeń, o której mowa w art. 21 ust. 1 pkt 2, może dokonać korekty, o której mowa w ust. 1, zgodnie z ust. 3, niewcześniej jednak niż w rozliczeniu za okres, w którym powstał obowiązek podatkowy"
+    used_by: []
+  - rule_id: vat.bad_debt.buyer_days
+    value: 90
+    unit: days
+    source: "Ustawa o VAT, art. 89b (Dz.U. 2026 poz. 1263)"
+    quote: "w terminie 90 dni od dnia upływu terminu jej płatności określonego w umowie lub na fakturze, dłużnik jest obowiązany do korekty odliczonej kwoty podatku (...) w rozliczeniu za okres, w którym upłynął 90 dzień od dnia upływu terminu płatności określonego w umowie lub na fakturze. 1a. Przepisu ust. 1 nie stosuje się, jeżeli dłużnik uregulował należność najpóźniej w ostatnim dniu okresu rozliczeniowego, w którym upłynął 90 dzień"
+    used_by: []
+  - rule_id: pit.bad_debt.seller_days
+    value: 90
+    unit: days
+    source: "Ustawa o PIT, art. 26i ust. 1 pkt 1, ust. 2, 3, 5 i 7 (Dz.U. 2026 poz. 592)"
+    quote: "może być zmniejszona o zaliczaną do przychodów należnych wartość wierzytelności o zapłatę świadczenia pieniężnego (...) zmniejszenia dokonuje się w zeznaniu podatkowym składanym za rok podatkowy, w którym upłynęło 90 dni od dnia upływu terminu zapłaty określonego na fakturze (rachunku) lub w umowie"
+    used_by: []
+  - rule_id: pit.bad_debt.advances
+    source: "Ustawa o PIT, art. 44 ust. 17–22 (Dz.U. 2026 poz. 592)"
+    quote: "zmniejszenia dokonuje się począwszy od okresu rozliczeniowego, w którym upłynęło 90 dni od dnia upływu terminu zapłaty określonego na fakturze (rachunku) lub w umowie, do okresu, w którym wierzytelność została uregulowana lub zbyta; 2) podlega zwiększeniu o zaliczaną do kosztów uzyskania przychodów wartość zobowiązania do zapłaty"
+    used_by: []
+  - rule_id: pit.bad_debt.conditions
+    value: 2
+    unit: years
+    source: "Ustawa o PIT, art. 26i ust. 10, 18 i 20 (Dz.U. 2026 poz. 592)"
+    quote: "dłużnik na ostatni dzień miesiąca poprzedzającego dzień złożenia zeznania podatkowego nie jest w trakcie postępowania restrukturyzacyjnego, postępowania upadłościowego lub w trakcie likwidacji; 2) od daty wystawienia faktury (rachunku) lub zawarcia umowy dokumentującej wierzytelność nie upłynęły 2 lata, licząc od końca roku kalendarzowego (...) 3) transakcja handlowa zawarta jest w ramach działalności wierzyciela oraz działalności dłużnika, z których dochody podlegają opodatkowaniu podatkiem dochodowym na terytorium Rzeczypospolitej Polskiej"
+    used_by: []
+  - rule_id: pit.bad_debt.buyer
+    source: "Ustawa o PIT, art. 26i ust. 1 pkt 2, ust. 6 i 8 (Dz.U. 2026 poz. 592)"
+    quote: "podlega zwiększeniu o zaliczaną do kosztów uzyskania przychodów wartość zobowiązania do zapłaty świadczenia pieniężnego (...) które nie zostało uregulowane, przy czym zwiększenia dokonuje się w zeznaniu podatkowym składanym za rok podatkowy, w którym upłynęło 90 dni od dnia upływu terminu zapłaty określonego na fakturze (rachunku) lub w umowie"
+    used_by: []
+  - rule_id: pit.bad_debt.ryczalt
+    source: "Ustawa o zryczałtowanym podatku dochodowym, art. 11 ust. 4 (Dz.U. 2025 poz. 843)"
+    quote: "mogą być zmniejszone o zaliczaną do przychodów należnych wartość wierzytelności o zapłatę świadczenia pieniężnego (...) w którym upłynęło 90 dni od dnia upływu terminu zapłaty określonego na fakturze lub rachunku lub w umowie; 2) podlegają zwiększeniu o związaną z prowadzoną działalnością wartość zobowiązania z tytułu zakupu towaru do zapłaty świadczenia pieniężnego"
+    used_by: []
 
 open_questions:
   - id: OQ-HEALTH-LOSS

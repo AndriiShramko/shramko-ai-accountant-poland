@@ -35,6 +35,11 @@ Software, advertising or hosting from a foreign firm: the buyer accounts for the
 - No VAT due: `vat.jpk.zero_output_tax`.
 - A common trap: the account at the service has no VAT number, so the invoice carries foreign VAT as for a private person. The person enters their EU VAT number in the settings of the service.
 
+## An invoice nobody paid
+Bad debt relief (ulga na złe długi). Ask first who did not pay: the client or the person.
+- **The client:** a right. VAT: `vat.bad_debt.seller_days`, `vat.bad_debt.seller_conditions`, for the cash method `vat.bad_debt.small_taxpayer_cash_2027`. PIT: `pit.bad_debt.seller_days`, `pit.bad_debt.advances`, `pit.bad_debt.conditions`, on ryczałt `pit.bad_debt.ryczalt`. The client pays later: `vat.bad_debt.paid_later`.
+- **The person:** a duty, also when the seller does nothing: `vat.bad_debt.buyer_days`, `pit.bad_debt.buyer`.
+
 ## Check the file before the person signs
 1. Every sales invoice of the month is there, none twice, and with its KSeF number when it has one.
 2. Every purchase has its document and a checked seller, and nothing from hotels and restaurants is deducted outside those exceptions.

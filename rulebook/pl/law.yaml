@@ -374,6 +374,12 @@ rules:
     source: "Ustawa o PIT, art. 44 ust. 6 (Dz.U. 2026 poz. 592)"
     quote: "wpłaca się w terminie do 20 dnia każdego miesiąca za miesiąc poprzedni"
     used_by: []
+  - rule_id: pit.withheld_due_day
+    value: 20
+    unit: day_of_month
+    source: "Ustawa o PIT, art. 38 ust. 1 (Dz.U. 2026 poz. 592)"
+    quote: "przekazują, z zastrzeżeniem ust. 2 i 2a, kwoty pobranych zaliczek na podatek w terminie do 20 dnia miesiąca następującego po miesiącu, w którym pobrano zaliczki, na rachunek urzędu skarbowego (...)"
+    used_by: []
   - rule_id: pit.jpk_pkpir_and_st
     value: 2026-01-01
     unit: first_tax_year_start
@@ -902,16 +908,16 @@ rules:
     quote: "W przypadku gdy po wystawieniu faktury: 1) podstawa opodatkowania lub kwota podatku wskazana w fakturze uległa zmianie, 2) (uchylony) 3) dokonano zwrotu podatnikowi towarów i opakowań, 4) dokonano zwrotu nabywcy całości lub części zapłaty, o której mowa w art. 106b ust. 1 pkt 4, 5) stwierdzono pomyłkę w jakiejkolwiek pozycji faktury – podatnik wystawia fakturę korygującą"
     used_by: []
   - rule_id: vat.correction.in_ksef
-    source: "Ustawa o VAT, art. 106j ust. 2 pkt 2a i ust. 4 (Dz.U. 2026 poz. 1263)"
-    quote: "numer identyfikujący w Krajowym Systemie e-Faktur fakturę, której dotyczy faktura korygująca, z wyjątkiem faktur korygujących wystawianych do faktur, dla których nie został nadany numer identyfikujący w Krajowym Systemie e-Faktur (...) Fakturę korygującą fakturę ustrukturyzowaną wystawia się w postaci faktury ustrukturyzowanej albo faktury, o której mowa w art. 106nda ust. 1"
+    source: "Ustawa o VAT, art. 106j ust. 2 pkt 2a i ust. 4 oraz art. 106ga ust. 1 (Dz.U. 2026 poz. 1263)"
+    quote: "Podatnicy są obowiązani wystawiać faktury ustrukturyzowane przy użyciu Krajowego Systemu e-Faktur (...) numer identyfikujący w Krajowym Systemie e-Faktur fakturę, której dotyczy faktura korygująca, z wyjątkiem faktur korygujących wystawianych do faktur, dla których nie został nadany numer identyfikujący w Krajowym Systemie e-Faktur (...) Fakturę korygującą fakturę ustrukturyzowaną wystawia się w postaci faktury ustrukturyzowanej albo faktury, o której mowa w art. 106nda ust. 1"
     used_by: []
   - rule_id: vat.correction.seller_less_ksef
     source: "Ustawa o VAT, art. 29a ust. 13 (Dz.U. 2026 poz. 1263)"
     quote: "dokonuje się za okres rozliczeniowy, w którym podatnik wystawił fakturę korygującą w postaci faktury ustrukturyzowanej, z zastrzeżeniem ust. 13a–13c"
     used_by: []
   - rule_id: vat.correction.seller_less_outside
-    source: "Ustawa o VAT, art. 29a ust. 13a i 15 (Dz.U. 2026 poz. 1263)"
-    quote: "dokonuje się w rozliczeniu za okres rozliczeniowy, w którym podatnik otrzymał potwierdzenie otrzymania faktury korygującej przez nabywcę towaru lub usługi, jeżeli podatnik wystawił fakturę korygującą inną niż faktura ustrukturyzowana, z zastrzeżeniem ust. 13b i 13c (...) Warunku posiadania potwierdzenia otrzymania faktury korygującej przez nabywcę towaru lub usługi, o którym mowa w ust. 13a, nie stosuje się w przypadku: 1) eksportu towarów i wewnątrzwspólnotowej dostawy towarów; 2) dostawy towarów i świadczenia usług, dla których miejsce opodatkowania znajduje się poza terytorium kraju"
+    source: "Ustawa o VAT, art. 29a ust. 13a, 15 i 15b (Dz.U. 2026 poz. 1263)"
+    quote: "dokonuje się w rozliczeniu za okres rozliczeniowy, w którym podatnik otrzymał potwierdzenie otrzymania faktury korygującej przez nabywcę towaru lub usługi, jeżeli podatnik wystawił fakturę korygującą inną niż faktura ustrukturyzowana, z zastrzeżeniem ust. 13b i 13c (...) Warunku posiadania potwierdzenia otrzymania faktury korygującej przez nabywcę towaru lub usługi, o którym mowa w ust. 13a, nie stosuje się w przypadku: 1) eksportu towarów i wewnątrzwspólnotowej dostawy towarów; 2) dostawy towarów i świadczenia usług, dla których miejsce opodatkowania znajduje się poza terytorium kraju (...) 6) gdy podatnik nie uzyskał potwierdzenia otrzymania faktury korygującej przez nabywcę towaru lub usługi mimo udokumentowanej próby doręczenia faktury korygującej i z posiadanej dokumentacji wynika, że nabywca towaru lub usługi wie, że transakcja została zrealizowana zgodnie z warunkami określonymi na fakturze korygującej (...) obniżenia podstawy opodatkowania dokonuje się nie wcześniej niż za okres rozliczeniowy, w którym zostały łącznie spełnione przesłanki określone w ust. 15 pkt 6"
     used_by: []
   - rule_id: vat.correction.seller_more
     source: "Ustawa o VAT, art. 29a ust. 17 (Dz.U. 2026 poz. 1263)"
@@ -923,25 +929,25 @@ rules:
     used_by: []
   - rule_id: pit.correction.revenue
     source: "Ustawa o PIT, art. 14 ust. 1m–1p (Dz.U. 2026 poz. 592)"
-    quote: "Jeżeli korekta przychodu nie jest spowodowana błędem rachunkowym lub inną oczywistą omyłką, korekty dokonuje się poprzez zmniejszenie lub zwiększenie przychodów osiągniętych w okresie rozliczeniowym, w którym została wystawiona faktura korygująca"
+    quote: "Jeżeli korekta przychodu nie jest spowodowana błędem rachunkowym lub inną oczywistą omyłką, korekty dokonuje się poprzez zmniejszenie lub zwiększenie przychodów osiągniętych w okresie rozliczeniowym, w którym została wystawiona faktura korygująca lub, w przypadku braku faktury, inny dokument potwierdzający przyczyny korekty"
     used_by: []
   - rule_id: pit.correction.cost
     source: "Ustawa o PIT, art. 22 ust. 7c–7f (Dz.U. 2026 poz. 592)"
-    quote: "Jeżeli korekta kosztu uzyskania przychodów, w tym odpisu amortyzacyjnego, nie jest spowodowana błędem rachunkowym lub inną oczywistą omyłką, korekty dokonuje się poprzez zmniejszenie lub zwiększenie kosztów uzyskania przychodów poniesionych w okresie rozliczeniowym, w którym została otrzymana faktura korygująca"
+    quote: "Jeżeli korekta kosztu uzyskania przychodów, w tym odpisu amortyzacyjnego, nie jest spowodowana błędem rachunkowym lub inną oczywistą omyłką, korekty dokonuje się poprzez zmniejszenie lub zwiększenie kosztów uzyskania przychodów poniesionych w okresie rozliczeniowym, w którym została otrzymana faktura korygująca lub, w przypadku braku faktury, inny dokument potwierdzający przyczyny korekty"
     used_by: []
   - rule_id: suspension.who
     source: "Ustawa – Prawo przedsiębiorców, art. 22 ust. 1, 2 i 5 (Dz.U. 2026 poz. 1484)"
-    quote: "Przedsiębiorca niezatrudniający pracowników może zawiesić wykonywanie działalności gospodarczej (...) może skorzystać również przedsiębiorca zatrudniający wyłącznie pracowników przebywających na urlopie macierzyńskim, urlopie na warunkach urlopu macierzyńskiego, uzupełniającym urlopie macierzyńskim, urlopie wychowawczym, urlopie opiekuńczym lub urlopie rodzicielskim"
+    quote: "Przedsiębiorca niezatrudniający pracowników może zawiesić wykonywanie działalności gospodarczej (...) może skorzystać również przedsiębiorca zatrudniający wyłącznie pracowników przebywających na urlopie macierzyńskim, urlopie na warunkach urlopu macierzyńskiego, uzupełniającym urlopie macierzyńskim, urlopie wychowawczym, urlopie opiekuńczym lub urlopie rodzicielskim, którzy nie łączą korzystania z urlopu rodzicielskiego z wykonywaniem pracy u pracodawcy udzielającego tego urlopu"
     used_by: []
   - rule_id: suspension.shortest
     value: 30
     unit: days
     source: "Ustawa – Prawo przedsiębiorców, art. 23 ust. 1 i 3 (Dz.U. 2026 poz. 1484)"
-    quote: "może zawiesić wykonywanie działalności gospodarczej na czas nieokreślony albo określony, niekrótszy jednak niż 30 dni. (...) Jeżeli okres zawieszenia wykonywania działalności gospodarczej obejmuje wyłącznie pełny miesiąc luty danego roku kalendarzowego, za minimalny okres zawieszenia wykonywania działalności gospodarczej przyjmuje się liczbę dni miesiąca lutego"
+    quote: "może zawiesić wykonywanie działalności gospodarczej na czas nieokreślony albo określony, niekrótszy jednak niż 30 dni. (...) Jeżeli okres zawieszenia wykonywania działalności gospodarczej obejmuje wyłącznie pełny miesiąc luty danego roku kalendarzowego, za minimalny okres zawieszenia wykonywania działalności gospodarczej przyjmuje się liczbę dni miesiąca lutego przypadającą w danym roku kalendarzowym"
     used_by: []
   - rule_id: suspension.start_and_end
-    source: "Ustawa – Prawo przedsiębiorców, art. 24 ust. 2 (Dz.U. 2026 poz. 1484); Ustawa o CEIDG, art. 19 ust. 1 i 2 (Dz.U. 2026 poz. 30)"
-    quote: "rozpoczyna się od dnia wskazanego we wniosku o wpis informacji o zawieszeniu wykonywania działalności gospodarczej i trwa do dnia wskazanego w tym wniosku albo we wniosku o wznowienie wykonywania działalności gospodarczej"
+    source: "Ustawa – Prawo przedsiębiorców, art. 24 ust. 2 i 3 oraz art. 25 ust. 1 (Dz.U. 2026 poz. 1484); Ustawa o CEIDG, art. 19 ust. 1 i 2 (Dz.U. 2026 poz. 30)"
+    quote: "rozpoczyna się od dnia wskazanego we wniosku o wpis informacji o zawieszeniu wykonywania działalności gospodarczej i trwa do dnia wskazanego w tym wniosku albo we wniosku o wznowienie wykonywania działalności gospodarczej albo do dnia ustanowienia zarządu sukcesyjnego"
     used_by: []
   - rule_id: suspension.allowed
     source: "Ustawa – Prawo przedsiębiorców, art. 25 (Dz.U. 2026 poz. 1484)"
@@ -969,7 +975,7 @@ rules:
     value: 6
     unit: months
     source: "Ustawa o VAT, art. 96 ust. 9a pkt 1, ust. 9b, 9c i 9g (Dz.U. 2026 poz. 1263)"
-    quote: "zawiesił wykonywanie działalności gospodarczej na podstawie przepisów dotyczących zawieszenia wykonywania działalności gospodarczej na okres co najmniej 6 kolejnych miesięcy (...) zostaje zarejestrowany bez konieczności składania zgłoszenia rejestracyjnego ponownie jako podatnik VAT z dniem wznowienia wykonywania działalności gospodarczej, ze statusem takim, jaki posiadał przed dniem zawieszenia"
+    quote: "zawiesił wykonywanie działalności gospodarczej na podstawie przepisów dotyczących zawieszenia wykonywania działalności gospodarczej na okres co najmniej 6 kolejnych miesięcy (...) zostaje zarejestrowany bez konieczności składania zgłoszenia rejestracyjnego ponownie jako podatnik VAT z dniem wznowienia wykonywania działalności gospodarczej, ze statusem takim, jaki posiadał przed dniem zawieszenia tej działalności"
     used_by: []
   - rule_id: suspension.pit_advances
     source: "Ustawa o PIT, art. 44 ust. 10 i 13 (Dz.U. 2026 poz. 592); Ustawa o zryczałtowanym podatku dochodowym, art. 21 ust. 1d (Dz.U. 2025 poz. 843)"
@@ -977,23 +983,23 @@ rules:
     used_by: []
   - rule_id: suspension.depreciation
     source: "Ustawa o PIT, art. 22c pkt 5 (Dz.U. 2026 poz. 592)"
-    quote: "składniki majątku, które nie są używane na skutek zawieszenia wykonywania działalności gospodarczej (...) w tym przypadku składniki te nie podlegają amortyzacji od miesiąca następującego po miesiącu, w którym zawieszono albo zaprzestano tej działalności"
+    quote: "składniki majątku, które nie są używane na skutek zawieszenia wykonywania działalności gospodarczej (...) w tym przypadku składniki te nie podlegają amortyzacji od miesiąca następującego po miesiącu, w którym zawieszono albo zaprzestano tej działalności (...)"
     used_by: []
   - rule_id: suspension.resume_zus
-    source: "Ustawa o systemie ubezpieczeń społecznych, art. 36a ust. 4 (Dz.U. 2026 poz. 1474)"
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 36a ust. 4 i art. 36 ust. 4 (Dz.U. 2026 poz. 1474)"
     quote: "Wznowienie wykonywania działalności gospodarczej nie wymaga ponownego zgłoszenia do obowiązkowych ubezpieczeń emerytalnego, rentowych i wypadkowego, a w przypadku osób, które do dnia zawieszenia działalności podlegały dobrowolnemu ubezpieczeniu chorobowemu – także do tego ubezpieczenia"
     used_by: []
   - rule_id: vat.bad_debt.seller_days
     value: 90
     unit: days
     source: "Ustawa o VAT, art. 89a ust. 1, 1a i 3 (Dz.U. 2026 poz. 1263)"
-    quote: "Nieściągalność wierzytelności uważa się za uprawdopodobnioną, w przypadku gdy wierzytelność nie została uregulowana lub zbyta w jakiejkolwiek formie w ciągu 90 dni od dnia upływu terminu jej płatności określonego w umowie lub na fakturze. (...) Korekta, o której mowa w ust. 1, może nastąpić w rozliczeniu za okres, w którym nieściągalność wierzytelności uznaje się za uprawdopodobnioną, pod warunkiem że do dnia złożenia przez wierzyciela deklaracji podatkowej za ten okres wierzytelność nie została uregulowana lub zbyta"
+    quote: "Nieściągalność wierzytelności uważa się za uprawdopodobnioną, w przypadku gdy wierzytelność nie została uregulowana lub zbyta w jakiejkolwiek formie w ciągu 90 dni od dnia upływu terminu jej płatności określonego w umowie lub na fakturze. (...) Korekta, o której mowa w ust. 1, może nastąpić w rozliczeniu za okres, w którym nieściągalność wierzytelności uznaje się za uprawdopodobnioną, pod warunkiem że do dnia złożenia przez wierzyciela deklaracji podatkowej za ten okres wierzytelność nie została uregulowana lub zbyta w jakiejkolwiek formie"
     used_by: []
   - rule_id: vat.bad_debt.seller_conditions
     value: 3
     unit: years
     source: "Ustawa o VAT, art. 89a ust. 2 i 2a (Dz.U. 2026 poz. 1263)"
-    quote: "od daty wystawienia faktury dokumentującej wierzytelność nie upłynęły 3 lata, licząc od końca roku, w którym została wystawiona. 6) (uchylony) 2a. W przypadku dostawy towaru lub świadczenia usług dokonanych na rzecz podmiotu innego niż podatnik, o którym mowa w art. 15 ust. 1, zarejestrowany jako podatnik VAT czynny, korekta, o której mowa w ust. 1, może zostać dokonana, jeżeli: 1) wierzytelność została potwierdzona prawomocnym orzeczeniem sądu i skierowana na drogę postępowania egzekucyjnego lub 2) wierzytelność została wpisana do rejestru długów prowadzonego na poziomie krajowym, lub 3) wobec dłużnika ogłoszono upadłość konsumencką"
+    quote: "od daty wystawienia faktury dokumentującej wierzytelność nie upłynęły 3 lata, licząc od końca roku, w którym została wystawiona. 6) (uchylony) 2a. W przypadku dostawy towaru lub świadczenia usług dokonanych na rzecz podmiotu innego niż podatnik, o którym mowa w art. 15 ust. 1, zarejestrowany jako podatnik VAT czynny, korekta, o której mowa w ust. 1, może zostać dokonana, jeżeli: 1) wierzytelność została potwierdzona prawomocnym orzeczeniem sądu i skierowana na drogę postępowania egzekucyjnego lub 2) wierzytelność została wpisana do rejestru długów prowadzonego na poziomie krajowym, lub 3) wobec dłużnika ogłoszono upadłość konsumencką na podstawie odrębnych przepisów"
     used_by: []
   - rule_id: vat.bad_debt.paid_later
     source: "Ustawa o VAT, art. 89a ust. 4 (Dz.U. 2026 poz. 1263)"
@@ -1008,7 +1014,7 @@ rules:
     value: 90
     unit: days
     source: "Ustawa o VAT, art. 89b (Dz.U. 2026 poz. 1263)"
-    quote: "w terminie 90 dni od dnia upływu terminu jej płatności określonego w umowie lub na fakturze, dłużnik jest obowiązany do korekty odliczonej kwoty podatku (...) w rozliczeniu za okres, w którym upłynął 90 dzień od dnia upływu terminu płatności określonego w umowie lub na fakturze. 1a. Przepisu ust. 1 nie stosuje się, jeżeli dłużnik uregulował należność najpóźniej w ostatnim dniu okresu rozliczeniowego, w którym upłynął 90 dzień"
+    quote: "w terminie 90 dni od dnia upływu terminu jej płatności określonego w umowie lub na fakturze, dłużnik jest obowiązany do korekty odliczonej kwoty podatku (...) w rozliczeniu za okres, w którym upłynął 90 dzień od dnia upływu terminu płatności określonego w umowie lub na fakturze. 1a. Przepisu ust. 1 nie stosuje się, jeżeli dłużnik uregulował należność najpóźniej w ostatnim dniu okresu rozliczeniowego, w którym upłynął 90 dzień od dnia upływu terminu płatności tej należności"
     used_by: []
   - rule_id: pit.bad_debt.seller_days
     value: 90
@@ -1027,48 +1033,48 @@ rules:
     quote: "dłużnik na ostatni dzień miesiąca poprzedzającego dzień złożenia zeznania podatkowego nie jest w trakcie postępowania restrukturyzacyjnego, postępowania upadłościowego lub w trakcie likwidacji; 2) od daty wystawienia faktury (rachunku) lub zawarcia umowy dokumentującej wierzytelność nie upłynęły 2 lata, licząc od końca roku kalendarzowego (...) 3) transakcja handlowa zawarta jest w ramach działalności wierzyciela oraz działalności dłużnika, z których dochody podlegają opodatkowaniu podatkiem dochodowym na terytorium Rzeczypospolitej Polskiej"
     used_by: []
   - rule_id: pit.bad_debt.buyer
-    source: "Ustawa o PIT, art. 26i ust. 1 pkt 2, ust. 6 i 8 (Dz.U. 2026 poz. 592)"
-    quote: "podlega zwiększeniu o zaliczaną do kosztów uzyskania przychodów wartość zobowiązania do zapłaty świadczenia pieniężnego (...) które nie zostało uregulowane, przy czym zwiększenia dokonuje się w zeznaniu podatkowym składanym za rok podatkowy, w którym upłynęło 90 dni od dnia upływu terminu zapłaty określonego na fakturze (rachunku) lub w umowie"
+    source: "Ustawa o PIT, art. 26i ust. 1 pkt 2, ust. 2 pkt 2, ust. 4, 6 i 8 (Dz.U. 2026 poz. 592)"
+    quote: "podlega zwiększeniu o zaliczaną do kosztów uzyskania przychodów wartość zobowiązania do zapłaty świadczenia pieniężnego (...) które nie zostało uregulowane, przy czym zwiększenia dokonuje się w zeznaniu podatkowym składanym za rok podatkowy, w którym upłynęło 90 dni od dnia upływu terminu zapłaty określonego na fakturze (rachunku) lub w umowie (...) 2) podlega zmniejszeniu o zaliczaną do kosztów uzyskania przychodów wartość zobowiązania do zapłaty świadczenia pieniężnego (...) wyższa od kwoty straty podlegającej zmniejszeniu na podstawie ust. 2 pkt 2, różnica zwiększa podstawę obliczenia podatku na podstawie ust. 1 pkt 2"
     used_by: []
   - rule_id: pit.bad_debt.ryczalt
     source: "Ustawa o zryczałtowanym podatku dochodowym, art. 11 ust. 4 (Dz.U. 2025 poz. 843)"
-    quote: "mogą być zmniejszone o zaliczaną do przychodów należnych wartość wierzytelności o zapłatę świadczenia pieniężnego (...) w którym upłynęło 90 dni od dnia upływu terminu zapłaty określonego na fakturze lub rachunku lub w umowie; 2) podlegają zwiększeniu o związaną z prowadzoną działalnością wartość zobowiązania z tytułu zakupu towaru do zapłaty świadczenia pieniężnego"
+    quote: "mogą być zmniejszone o zaliczaną do przychodów należnych wartość wierzytelności o zapłatę świadczenia pieniężnego (...) w którym upłynęło 90 dni od dnia upływu terminu zapłaty określonego na fakturze lub rachunku lub w umowie; 2) podlegają zwiększeniu o związaną z prowadzoną działalnością wartość zobowiązania z tytułu zakupu towaru do zapłaty świadczenia pieniężnego (...)"
     used_by: []
   - rule_id: ordynacja.interest_self_counted
     source: "Ordynacja podatkowa, art. 53 § 1, 3 i 4 oraz art. 55 § 1 (Dz.U. 2026 poz. 622)"
     quote: "Odsetki za zwłokę nalicza podatnik (...) Odsetki za zwłokę naliczane są od dnia następującego po dniu upływu terminu płatności podatku (...) Odsetki za zwłokę wpłacane są bez wezwania organu podatkowego"
     used_by: []
   - rule_id: ordynacja.paid_on
-    source: "Ordynacja podatkowa, art. 60 § 1 pkt 2 (Dz.U. 2026 poz. 622)"
-    quote: "w obrocie bezgotówkowym – dzień obciążenia rachunku bankowego podatnika"
+    source: "Ordynacja podatkowa, art. 60 § 1 pkt 2 i § 1a (Dz.U. 2026 poz. 622)"
+    quote: "w obrocie bezgotówkowym – dzień obciążenia rachunku bankowego podatnika, rachunku podatnika w spółdzielczej kasie oszczędnościowo-kredytowej lub rachunku płatniczego podatnika w instytucji płatniczej, w małej instytucji płatniczej lub instytucji pieniądza elektronicznego na podstawie polecenia przelewu, a w przypadku zapłaty za pomocą instrumentu płatniczego innego niż polecenie przelewu, zwanego dalej „innym instrumentem płatniczym” – dzień uzyskania potwierdzenia autoryzacji transakcji płatniczej (...) niemających siedziby lub oddziału na terytorium Rzeczypospolitej Polskiej za termin zapłaty podatku uważa się dzień złożenia zlecenia płatniczego przez podatnika, jeżeli wpłacana kwota zostanie uznana na rachunku bankowym organu podatkowego w terminie wskazanym w art. 54 ustawy z dnia 19 sierpnia 2011 r. o usługach płatniczych. W razie przekroczenia tego terminu za termin zapłaty uważa się dzień uznania kwoty na rachunku bankowym organu podatkowego"
     used_by: []
   - rule_id: ordynacja.part_payment
     source: "Ordynacja podatkowa, art. 55 § 2 (Dz.U. 2026 poz. 622)"
-    quote: "Jeżeli dokonana wpłata nie pokrywa kwoty zaległości podatkowej wraz z odsetkami za zwłokę, wpłatę tę zalicza się proporcjonalnie na poczet kwoty zaległości podatkowej oraz kwoty odsetek za zwłokę"
+    quote: "Jeżeli dokonana wpłata nie pokrywa kwoty zaległości podatkowej wraz z odsetkami za zwłokę, wpłatę tę zalicza się proporcjonalnie na poczet kwoty zaległości podatkowej oraz kwoty odsetek za zwłokę w stosunku, w jakim, w dniu wpłaty, pozostaje kwota zaległości podatkowej do kwoty odsetek za zwłokę"
     used_by: []
   - rule_id: ordynacja.instalments
-    source: "Ordynacja podatkowa, art. 67a § 1 pkt 1 i 2 (Dz.U. 2026 poz. 622)"
-    quote: "na wniosek podatnika, z zastrzeżeniem art. 67b, w przypadkach uzasadnionych ważnym interesem podatnika lub interesem publicznym, może: 1) odroczyć termin płatności podatku lub rozłożyć zapłatę podatku na raty; 2) odroczyć lub rozłożyć na raty zapłatę zaległości podatkowej wraz z odsetkami za zwłokę"
+    source: "Ordynacja podatkowa, art. 67a § 1 pkt 1 i 2, art. 67b § 1 oraz art. 57 § 1, 2 i 5 (Dz.U. 2026 poz. 622)"
+    quote: "na wniosek podatnika, z zastrzeżeniem art. 67b, w przypadkach uzasadnionych ważnym interesem podatnika lub interesem publicznym, może: 1) odroczyć termin płatności podatku lub rozłożyć zapłatę podatku na raty; 2) odroczyć lub rozłożyć na raty zapłatę zaległości podatkowej wraz z odsetkami za zwłokę lub odsetki od nieuregulowanych w terminie zaliczek na podatek (...) na wniosek podatnika prowadzącego działalność gospodarczą może udzielać ulg w spłacie zobowiązań podatkowych, określonych w art. 67a: 1) które nie stanowią pomocy publicznej; 2) które stanowią pomoc de minimis (...)"
     used_by: []
   - rule_id: sus.instalments
-    source: "Ustawa o systemie ubezpieczeń społecznych, art. 29 ust. 1, 1a i 2 (Dz.U. 2026 poz. 1474)"
-    quote: "Zakład może na wniosek dłużnika odroczyć termin płatności należności z tytułu składek oraz rozłożyć należność na raty (...) Od składek, które rozłożono na raty, nie nalicza się odsetek za zwłokę począwszy od następnego dnia po dniu wpływu wniosku"
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 29 ust. 1–4 (Dz.U. 2026 poz. 1474)"
+    quote: "Zakład może na wniosek dłużnika odroczyć termin płatności należności z tytułu składek oraz rozłożyć należność na raty (...) Od składek, które rozłożono na raty, nie nalicza się odsetek za zwłokę począwszy od następnego dnia po dniu wpływu wniosku o udzielenie tych ulg"
     used_by: []
   - rule_id: kks.czynny_zal_how
     source: "Kodeks karny skarbowy, art. 16 § 1, 2, 4 i 4a (Dz.U. 2025 poz. 633)"
     quote: "Nie podlega karze za przestępstwo skarbowe lub wykroczenie skarbowe sprawca, który po popełnieniu czynu zabronionego zawiadomił o tym organ powołany do ścigania, ujawniając istotne okoliczności tego czynu (...) Zawiadomienie wnosi się na piśmie albo ustnie do protokołu. § 4a. Zawiadomienie do finansowego organu postępowania przygotowawczego może być złożone także za pośrednictwem konta w e-Urzędzie Skarbowym"
     used_by: []
   - rule_id: kks.jpk_late
-    source: "Kodeks karny skarbowy, art. 61a § 2 i 3 (Dz.U. 2025 poz. 633)"
-    quote: "podlega karze grzywny za wykroczenie skarbowe. § 3. Karze określonej w § 2 podlega także ten, kto księgę przesyła po terminie lub wadliwą"
+    source: "Kodeks karny skarbowy, art. 61a (Dz.U. 2025 poz. 633)"
+    quote: "Kto wbrew obowiązkowi nie przesyła księgi właściwemu organowi podatkowemu albo przesyła ją nierzetelną, podlega karze grzywny do 240 stawek dziennych. § 2. W wypadku mniejszej wagi, sprawca czynu zabronionego określonego w § 1 podlega karze grzywny za wykroczenie skarbowe. § 3. Karze określonej w § 2 podlega także ten, kto księgę przesyła po terminie lub wadliwą"
     used_by: []
   - rule_id: kks.return_late
     source: "Kodeks karny skarbowy, art. 56 § 3 i 4 (Dz.U. 2025 poz. 633)"
-    quote: "podlega karze grzywny za wykroczenie skarbowe. § 4. Karze określonej w § 3 podlega także ten podatnik, który mimo ujawnienia przedmiotu lub podstawy opodatkowania nie składa w terminie organowi podatkowemu lub płatnikowi deklaracji"
+    quote: "podlega karze grzywny za wykroczenie skarbowe. § 4. Karze określonej w § 3 podlega także ten podatnik, który mimo ujawnienia przedmiotu lub podstawy opodatkowania nie składa w terminie organowi podatkowemu lub płatnikowi deklaracji lub oświadczenia lub wbrew obowiązkowi nie składa ich za pomocą środków komunikacji elektronicznej lub składa je niezgodnie z wzorem dokumentu elektronicznego"
     used_by: []
   - rule_id: kks.payment_late
-    source: "Kodeks karny skarbowy, art. 57 (Dz.U. 2025 poz. 633)"
-    quote: "Podatnik, który uporczywie nie wpłaca w terminie podatku, podlega karze grzywny za wykroczenie skarbowe. § 2. Sąd może odstąpić od wymierzenia kary, jeżeli przed wszczęciem postępowania w sprawie o wykroczenie skarbowe określone w § 1 wpłacono w całości należny podatek"
+    source: "Kodeks karny skarbowy, art. 57 i art. 77 § 1 i 3 (Dz.U. 2025 poz. 633)"
+    quote: "Podatnik, który uporczywie nie wpłaca w terminie podatku, podlega karze grzywny za wykroczenie skarbowe. § 2. Sąd może odstąpić od wymierzenia kary, jeżeli przed wszczęciem postępowania w sprawie o wykroczenie skarbowe określone w § 1 wpłacono w całości należny podatek na rzecz właściwego organu (...) Płatnik lub inkasent, który pobranego podatku nie wpłaca w terminie na rzecz właściwego organu, podlega karze grzywny do 720 stawek dziennych albo karze pozbawienia wolności do lat 3, albo obu tym karom łącznie (...) § 3. Jeżeli kwota niewpłaconego podatku nie przekracza ustawowego progu, sprawca czynu zabronionego określonego w § 1 podlega karze grzywny za wykroczenie skarbowe"
     used_by: []
   - rule_id: kks.fine_range
     source: "Kodeks karny skarbowy, art. 48 § 1, 2 i 4 (Dz.U. 2025 poz. 633)"
@@ -1076,11 +1082,11 @@ rules:
     used_by: []
   - rule_id: vat.declaration.zero
     source: "Broszura informacyjna Ministerstwa Finansów o JPK_VAT z deklaracją (od 1.02.2026), część o ewidencji i deklaracji bez wpisów"
-    quote: "podatnik nie dokonał żadnej transakcji mającej wpływ na podatek od towarów i usług, należy złożyć tzw. zerowy JPK_VAT"
+    quote: "podatnik nie dokonał żadnej transakcji mającej wpływ na podatek od towarów i usług, należy złożyć tzw. zerowy JPK_VAT (...)"
     used_by: []
   - rule_id: vat.declaration.exempt_seller
-    source: "Ustawa o VAT, art. 99 ust. 7 i 9 (Dz.U. 2026 poz. 1263)"
-    quote: "Przepisu ust. 1 nie stosuje się do podatników, u których sprzedaż jest zwolniona od podatku na podstawie art. 113 albo art. 113a, oraz podmiotów wykonujących wyłącznie czynności zwolnione od podatku na podstawie art. 43 ust. 1 lub na podstawie przepisów wydanych na podstawie art. 82 ust. 3, chyba że: (...) W przypadku gdy podatnicy wymienieni w art. 17 ust. 1 pkt 4 i 5 nie mają obowiązku składania deklaracji podatkowej, o którym mowa w ust. 1–3 lub 8, deklarację podatkową składa się w terminie do 25. dnia miesiąca następującego po miesiącu, w którym powstał obowiązek podatkowy"
+    source: "Ustawa o VAT, art. 99 ust. 7, 8 i 9 (Dz.U. 2026 poz. 1263)"
+    quote: "Przepisu ust. 1 nie stosuje się do podatników, u których sprzedaż jest zwolniona od podatku na podstawie art. 113 albo art. 113a, oraz podmiotów wykonujących wyłącznie czynności zwolnione od podatku na podstawie art. 43 ust. 1 lub na podstawie przepisów wydanych na podstawie art. 82 ust. 3, chyba że: (...) u których wartość wewnątrzwspólnotowego nabycia towarów przekroczyła kwotę, o której mowa w art. 10 ust. 1 pkt 2, lub którzy skorzystali z możliwości wymienionej w art. 10 ust. 6, są obowiązani składać w urzędzie skarbowym deklaracje podatkowe w zakresie dokonywanych nabyć za okresy miesięczne w terminie do 25. dnia miesiąca następującego po każdym kolejnym miesiącu (...) W przypadku gdy podatnicy wymienieni w art. 17 ust. 1 pkt 4 i 5 nie mają obowiązku składania deklaracji podatkowej, o którym mowa w ust. 1–3 lub 8, deklarację podatkową składa się w terminie do 25. dnia miesiąca następującego po miesiącu, w którym powstał obowiązek podatkowy"
     used_by: []
   - rule_id: pit.advance_up_to_1000
     value: 1000

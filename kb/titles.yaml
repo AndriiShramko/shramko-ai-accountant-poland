@@ -611,6 +611,18 @@ rules:
       en: "When the PIT advance for a month is due: day of the next month"
       uk: "До якого числа аванс PIT за місяць: день наступного місяця"
       ru: "До какого числа аванс PIT за месяц: день следующего месяца"
+  pit.withheld_due_day:
+    topic: pit
+    title:
+      pl: "Zaliczki na PIT pobrane od pracowników: do którego dnia następnego miesiąca"
+      en: "PIT advances withheld from employees: by which day of the next month"
+      uk: "Аванси PIT, утримані з працівників: до якого числа наступного місяця"
+      ru: "Авансы PIT, удержанные с работников: до какого числа следующего месяца"
+    note:
+      pl: "Co miesiąc: także wtedy, gdy firma nie miała sprzedaży albo własny PIT płaci co kwartał. Reszty rozliczeń z pracownikami ta baza nie obejmuje."
+      en: "Every month: also when the business had no sales or pays its own PIT once a quarter. The rest of payroll is not covered by this base."
+      uk: "Щомісяця: також коли фірма не мала продажу або власний PIT платить раз на квартал. Решти розрахунків із працівниками ця база не охоплює."
+      ru: "Каждый месяц: также когда у фирмы не было продаж или свой PIT она платит раз в квартал. Остальных расчётов с работниками эта база не охватывает."
   pit.jpk_pkpir_and_st:
     topic: pit
     title:
@@ -1858,10 +1870,10 @@ rules:
       uk: "Коригування фактури з KSeF: теж у KSeF, з номером KSeF виправленої фактури"
       ru: "Корректировка фактуры из KSeF: тоже в KSeF, с номером KSeF исправляемой фактуры"
     note:
-      pl: "Tak samo, gdy kupującym jest osoba prywatna, a faktura była w KSeF. Wolno użyć trybu offline: ksef.offline_send_by. Do faktury sprzed KSeF, która numeru KSeF nie ma, tego numeru się nie podaje; Ministerstwo Finansów potwierdza, że także ją można skorygować w KSeF."
-      en: "The same when the buyer is a private person and the invoice was in KSeF. The offline mode is allowed: ksef.offline_send_by. For an invoice from before KSeF, which has no KSeF number, no such number is given; the Ministry of Finance confirms that it can be corrected in KSeF as well."
-      uk: "Так само, коли покупець приватна особа, а фактура була в KSeF. Можна скористатися режимом офлайн: ksef.offline_send_by. Для фактури, виставленої до KSeF, яка номера KSeF не має, цей номер не вказують; Міністерство фінансів підтверджує, що її теж можна виправити в KSeF."
-      ru: "Так же, когда покупатель частное лицо, а фактура была в KSeF. Можно использовать режим офлайн: ksef.offline_send_by. Для фактуры, выставленной до KSeF, у которой номера KSeF нет, этот номер не указывают; Министерство финансов подтверждает, что её тоже можно исправить в KSeF."
+      pl: "Tak samo, gdy kupującym jest osoba prywatna, a faktura była w KSeF. Wolno użyć trybu offline: ksef.offline_send_by. Do faktury sprzed KSeF, która numeru KSeF nie ma, tego numeru się nie podaje. Kto ma obowiązek KSeF i nie korzysta z ksef.outside_limit_2026, także taką korektę dla firmy wystawia w KSeF (to odczytanie art. 106ga ust. 1; Ministerstwo Finansów potwierdza, że system to umożliwia)."
+      en: "The same when the buyer is a private person and the invoice was in KSeF. The offline mode is allowed: ksef.offline_send_by. For an invoice from before KSeF, which has no KSeF number, no such number is given. Whoever is bound to use KSeF and does not rely on ksef.outside_limit_2026 issues such a correction for a business in KSeF too (this is a reading of art. 106ga ust. 1; the Ministry of Finance confirms that the system allows it)."
+      uk: "Так само, коли покупець приватна особа, а фактура була в KSeF. Можна скористатися режимом офлайн: ksef.offline_send_by. Для фактури, виставленої до KSeF, яка номера KSeF не має, цей номер не вказують. Хто має обов'язок KSeF і не користується ksef.outside_limit_2026, виставляє в KSeF і таке коригування для фірми (це прочитання art. 106ga ust. 1; Міністерство фінансів підтверджує, що система це дозволяє)."
+      ru: "Так же, когда покупатель частное лицо, а фактура была в KSeF. Можно использовать режим офлайн: ksef.offline_send_by. Для фактуры, выставленной до KSeF, у которой номера KSeF нет, этот номер не указывают. У кого есть обязанность KSeF и кто не пользуется ksef.outside_limit_2026, выставляет в KSeF и такую корректировку для фирмы (это прочтение art. 106ga ust. 1; Министерство финансов подтверждает, что система это позволяет)."
   vat.correction.seller_less_ksef:
     topic: corrections
     title:
@@ -1882,10 +1894,10 @@ rules:
       uk: "Коригування на зменшення поза KSeF: період, коли прийшло підтвердження отримання"
       ru: "Корректировка на уменьшение вне KSeF: период, когда пришло подтверждение получения"
     note:
-      pl: "Na przykład faktura dla osoby prywatnej. Bez potwierdzenia między innymi: eksport, dostawa towarów do firm z UE, sprzedaż opodatkowana za granicą, prąd, gaz i telekomunikacja. Także gdy próba doręczenia jest udokumentowana, a z dokumentów wynika, że kupujący zna warunki korekty (ust. 15 pkt 6)."
-      en: "For example an invoice for a private person. No confirmation is needed, among others, for exports, supplies of goods to firms in the EU, sales taxed abroad, electricity, gas and telecoms. Nor when an attempt to deliver it is documented and the papers show that the buyer knows the terms of the correction (ust. 15 pkt 6)."
-      uk: "Наприклад, фактура для приватної особи. Підтвердження не потрібне, зокрема, для експорту, постачання товарів фірмам з ЄС, продажу, оподаткованого за кордоном, електрики, газу і телекомунікацій. Також коли спроба вручення задокументована, а з документів видно, що покупець знає умови коригування (ust. 15 pkt 6)."
-      ru: "Например, фактура для частного лица. Подтверждение не нужно, в частности, для экспорта, поставки товаров фирмам из ЕС, продаж, облагаемых за границей, электричества, газа и телекоммуникаций. Также когда попытка вручения подтверждена документами и из них видно, что покупатель знает условия корректировки (ust. 15 pkt 6)."
+      pl: "Na przykład faktura dla osoby prywatnej. Bez potwierdzenia między innymi: eksport, dostawa towarów do firm z UE, sprzedaż opodatkowana za granicą, prąd, gaz i telekomunikacja. Także gdy próba doręczenia jest udokumentowana, a z dokumentów wynika, że kupujący zna warunki korekty (ust. 15 pkt 6): wtedy nie wcześniej niż za okres, w którym spełniono oba warunki (ust. 15b)."
+      en: "For example an invoice for a private person. No confirmation is needed, among others, for exports, supplies of goods to firms in the EU, sales taxed abroad, electricity, gas and telecoms. Nor when an attempt to deliver it is documented and the papers show that the buyer knows the terms of the correction (ust. 15 pkt 6): then not earlier than for the period in which both conditions were met (ust. 15b)."
+      uk: "Наприклад, фактура для приватної особи. Підтвердження не потрібне, зокрема, для експорту, постачання товарів фірмам з ЄС, продажу, оподаткованого за кордоном, електрики, газу і телекомунікацій. Також коли спроба вручення задокументована, а з документів видно, що покупець знає умови коригування (ust. 15 pkt 6): тоді не раніше, ніж за період, у якому виконано обидві умови (ust. 15b)."
+      ru: "Например, фактура для частного лица. Подтверждение не нужно, в частности, для экспорта, поставки товаров фирмам из ЕС, продаж, облагаемых за границей, электричества, газа и телекоммуникаций. Также когда попытка вручения подтверждена документами и из них видно, что покупатель знает условия корректировки (ust. 15 pkt 6): тогда не раньше, чем за период, в котором выполнены оба условия (ust. 15b)."
   vat.correction.seller_more:
     topic: corrections
     title:
@@ -1918,10 +1930,10 @@ rules:
       uk: "Коригування виручки в PIT: період коригування, а при помилці період продажу"
       ru: "Корректировка выручки в PIT: период корректировки, а при ошибке период продажи"
     note:
-      pl: "Rabat, zwrot towaru, późniejsza zmiana ceny: okres wystawienia korekty. Błąd rachunkowy lub inna oczywista omyłka: wraca się do okresu, w którym przychód wykazano. Gdy przychodów w okresie jest za mało, resztą zwiększa się koszty (ust. 1n). Po zamknięciu firmy lub przejściu na ryczałt: ostatni okres przed zmianą (ust. 1p). Nie dotyczy zobowiązań przedawnionych i cen transferowych (ust. 1o). Na ryczałcie okres ustala się tak samo, bo ustawa o ryczałcie odsyła do tych samych przychodów (art. 6 ust. 1)."
-      en: "A discount, returned goods, a price changed later: the period when the correction was issued. An arithmetic error or another obvious slip: back to the period in which the revenue was reported. When the period has too little revenue, the rest is added to costs (ust. 1n). After closing the business or moving to ryczałt: the last period before the change (ust. 1p). Not for time-barred tax or transfer prices (ust. 1o). On ryczałt the period is found in the same way, because the act on ryczałt refers to the same revenue (art. 6 ust. 1)."
-      uk: "Знижка, повернення товару, пізніша зміна ціни: період виставлення коригування. Арифметична чи інша очевидна помилка: повертаються до періоду, у якому виручку показали. Коли виручки в періоді замало, решту додають до витрат (ust. 1n). Після закриття фірми чи переходу на ryczałt: останній період перед зміною (ust. 1p). Не стосується зобов'язань, за якими минула давність, і трансфертних цін (ust. 1o). На ryczałt період визначають так само, бо закон про ryczałt посилається на ту саму виручку (art. 6 ust. 1)."
-      ru: "Скидка, возврат товара, изменение цены позже: период выставления корректировки. Арифметическая или другая очевидная ошибка: возвращаются к периоду, в котором выручку показали. Когда выручки в периоде мало, остаток прибавляют к расходам (ust. 1n). После закрытия фирмы или перехода на ryczałt: последний период перед изменением (ust. 1p). Не относится к обязательствам с истёкшей давностью и трансфертным ценам (ust. 1o). На ryczałt период определяют так же, потому что закон о ryczałt ссылается на ту же выручку (art. 6 ust. 1)."
+      pl: "Rabat, zwrot towaru, późniejsza zmiana ceny: okres wystawienia korekty, a gdy faktury nie było, innego dokumentu, który potwierdza przyczynę. Błąd rachunkowy lub inna oczywista omyłka: wraca się do okresu, w którym przychód wykazano. Gdy przychodów w okresie jest za mało, resztą zwiększa się koszty (ust. 1n). Po zamknięciu firmy lub przejściu na ryczałt: ostatni okres przed zmianą (ust. 1p). Nie dotyczy zobowiązań przedawnionych i cen transferowych (ust. 1o). Na ryczałcie okres ustala się tak samo, bo ustawa o ryczałcie odsyła do tych samych przychodów (art. 6 ust. 1)."
+      en: "A discount, returned goods, a price changed later: the period when the correction was issued or, when there was no invoice, another document that confirms the cause. An arithmetic error or another obvious slip: back to the period in which the revenue was reported. When the period has too little revenue, the rest is added to costs (ust. 1n). After closing the business or moving to ryczałt: the last period before the change (ust. 1p). Not for time-barred tax or transfer prices (ust. 1o). On ryczałt the period is found in the same way, because the act on ryczałt refers to the same revenue (art. 6 ust. 1)."
+      uk: "Знижка, повернення товару, пізніша зміна ціни: період виставлення коригування, а коли фактури не було, іншого документа, який підтверджує причину. Арифметична чи інша очевидна помилка: повертаються до періоду, у якому виручку показали. Коли виручки в періоді замало, решту додають до витрат (ust. 1n). Після закриття фірми чи переходу на ryczałt: останній період перед зміною (ust. 1p). Не стосується зобов'язань, за якими минула давність, і трансфертних цін (ust. 1o). На ryczałt період визначають так само, бо закон про ryczałt посилається на ту саму виручку (art. 6 ust. 1)."
+      ru: "Скидка, возврат товара, изменение цены позже: период выставления корректировки, а когда фактуры не было, другого документа, который подтверждает причину. Арифметическая или другая очевидная ошибка: возвращаются к периоду, в котором выручку показали. Когда выручки в периоде мало, остаток прибавляют к расходам (ust. 1n). После закрытия фирмы или перехода на ryczałt: последний период перед изменением (ust. 1p). Не относится к обязательствам с истёкшей давностью и трансфертным ценам (ust. 1o). На ryczałt период определяют так же, потому что закон о ryczałt ссылается на ту же выручку (art. 6 ust. 1)."
   pit.correction.cost:
     topic: corrections
     title:
@@ -1930,10 +1942,10 @@ rules:
       uk: "Коригування витрат у PIT: період отримання коригування, а при помилці період витрат"
       ru: "Корректировка расхода в PIT: период её получения, а при ошибке период расхода"
     note:
-      pl: "Dotyczy też odpisów amortyzacyjnych. Gdy kosztów w okresie jest za mało, resztą zwiększa się przychody (ust. 7d). Po zamknięciu firmy lub przejściu na ryczałt: ostatni okres przed zmianą (ust. 7f). Na samym ryczałcie kosztów się nie odlicza, więc korekty kosztu nie ma."
-      en: "It covers depreciation too. When the period has too few costs, the rest is added to revenue (ust. 7d). After closing the business or moving to ryczałt: the last period before the change (ust. 7f). On ryczałt itself costs are not deducted, so there is no cost to correct."
-      uk: "Стосується й амортизації. Коли витрат у періоді замало, решту додають до виручки (ust. 7d). Після закриття фірми чи переходу на ryczałt: останній період перед зміною (ust. 7f). На самому ryczałt витрат не відраховують, тож і виправляти нічого."
-      ru: "Относится и к амортизации. Когда расходов в периоде мало, остаток прибавляют к выручке (ust. 7d). После закрытия фирмы или перехода на ryczałt: последний период перед изменением (ust. 7f). На самом ryczałt расходы не вычитают, поэтому и исправлять нечего."
+      pl: "Dotyczy też odpisów amortyzacyjnych. Gdy korekty nie dokumentuje faktura, liczy się okres otrzymania innego dokumentu, który potwierdza przyczynę. Gdy kosztów w okresie jest za mało, resztą zwiększa się przychody (ust. 7d). Po zamknięciu firmy lub przejściu na ryczałt: ostatni okres przed zmianą (ust. 7f). Nie dotyczy zobowiązań przedawnionych i cen transferowych (ust. 7e). Na samym ryczałcie kosztów się nie odlicza, więc korekty kosztu nie ma."
+      en: "It covers depreciation too. When no invoice documents the correction, the period in which another document confirming the cause came decides. When the period has too few costs, the rest is added to revenue (ust. 7d). After closing the business or moving to ryczałt: the last period before the change (ust. 7f). Not for time-barred tax or transfer prices (ust. 7e). On ryczałt itself costs are not deducted, so there is no cost to correct."
+      uk: "Стосується й амортизації. Коли коригування підтверджує не фактура, вирішує період отримання іншого документа, який підтверджує причину. Коли витрат у періоді замало, решту додають до виручки (ust. 7d). Після закриття фірми чи переходу на ryczałt: останній період перед зміною (ust. 7f). Не стосується зобов'язань, за якими минула давність, і трансфертних цін (ust. 7e). На самому ryczałt витрат не відраховують, тож і виправляти нічого."
+      ru: "Относится и к амортизации. Когда корректировку подтверждает не фактура, решает период получения другого документа, который подтверждает причину. Когда расходов в периоде мало, остаток прибавляют к выручке (ust. 7d). После закрытия фирмы или перехода на ryczałt: последний период перед изменением (ust. 7f). Не относится к обязательствам с истёкшей давностью и трансфертным ценам (ust. 7e). На самом ryczałt расходы не вычитают, поэтому и исправлять нечего."
 
   # Suspending the business
   suspension.who:
@@ -1944,10 +1956,10 @@ rules:
       uk: "Призупинення фірми: хто не має найманих працівників (є винятки)"
       ru: "Приостановка фирмы: у кого нет наёмных работников (есть исключения)"
     note:
-      pl: "Można też, gdy wszyscy pracownicy są na urlopie macierzyńskim, rodzicielskim, wychowawczym lub opiekuńczym. Przepis mówi o pracownikach, a nie o osobach na umowie zlecenia. W spółce cywilnej zawieszają wszyscy wspólnicy."
-      en: "Also when all employees are on maternity, parental, childcare or carer's leave. The provision speaks of employees, not of people on a contract of mandate (umowa zlecenia). In a civil partnership all the partners suspend."
-      uk: "Можна й тоді, коли всі працівники у відпустці по вагітності й пологах, батьківській, для догляду за дитиною або для опіки. Норма говорить про працівників, а не про людей на umowa zlecenia. У цивільному товаристві призупиняють усі партнери."
-      ru: "Можно и тогда, когда все работники в отпуске по беременности и родам, родительском, по уходу за ребёнком или для ухода за близкими. Норма говорит о работниках, а не о людях на umowa zlecenia. В гражданском товариществе приостанавливают все партнёры."
+      pl: "Można też, gdy wszyscy pracownicy są na urlopie macierzyńskim, rodzicielskim, wychowawczym lub opiekuńczym i żaden nie łączy urlopu rodzicielskiego z pracą w tej firmie. Przepis mówi o pracownikach, a nie o osobach na umowie zlecenia. W spółce cywilnej zawieszają wszyscy wspólnicy."
+      en: "Also when all employees are on maternity, parental, childcare or carer's leave and none of them combines parental leave with work for this business. The provision speaks of employees, not of people on a contract of mandate (umowa zlecenia). In a civil partnership all the partners suspend."
+      uk: "Можна й тоді, коли всі працівники у відпустці по вагітності й пологах, батьківській, для догляду за дитиною або для опіки і ніхто з них не поєднує батьківську відпустку з роботою в цій фірмі. Норма говорить про працівників, а не про людей на umowa zlecenia. У цивільному товаристві призупиняють усі партнери."
+      ru: "Можно и тогда, когда все работники в отпуске по беременности и родам, родительском, по уходу за ребёнком или для ухода за близкими и никто из них не совмещает родительский отпуск с работой в этой фирме. Норма говорит о работниках, а не о людях на umowa zlecenia. В гражданском товариществе приостанавливают все партнёры."
   suspension.shortest:
     topic: deadlines
     title:
@@ -1969,22 +1981,22 @@ rules:
       uk: "Призупинення діє від дня, вказаного в заяві до CEIDG, до дня відновлення"
       ru: "Приостановка действует со дня, указанного в заявлении в CEIDG, до дня возобновления"
     note:
-      pl: "Gdy we wniosku podano ostatni dzień zawieszenia, CEIDG sama wpisuje wznowienie od następnego dnia. Gdy go nie podano, wznowienie wpisuje się na wniosek przedsiębiorcy."
-      en: "When the application names the last day of the suspension, CEIDG itself enters the resumption from the next day. When it does not, the resumption is entered on the application of the entrepreneur."
-      uk: "Коли в заяві вказано останній день призупинення, CEIDG сама вписує відновлення з наступного дня. Коли його не вказано, відновлення вписують за заявою підприємця."
-      ru: "Когда в заявлении указан последний день приостановки, CEIDG сама вносит возобновление со следующего дня. Когда он не указан, возобновление вносят по заявлению предпринимателя."
+      pl: "Pierwszy dzień może być wcześniejszy niż dzień złożenia wniosku: tak podaje portal rządowy https://www.biznes.gov.pl/pl/portal/00141, a ustawa zakazuje tego tylko firmom z KRS (art. 24 ust. 3). Od tego dnia firma musi jednak naprawdę nie działać (odczytanie art. 25 ust. 1). Gdy we wniosku podano ostatni dzień zawieszenia, CEIDG sama wpisuje wznowienie od następnego dnia, chyba że przedsiębiorca złoży wniosek o wznowienie z innym dniem. Gdy go nie podano, wznowienie wpisuje się na wniosek przedsiębiorcy."
+      en: "The first day may be earlier than the day of the application: so the government portal says, https://www.biznes.gov.pl/pl/portal/00141, and the act forbids it only to firms entered in KRS (art. 24 ust. 3). From that day the business must really not work, though (a reading of art. 25 ust. 1). When the application names the last day of the suspension, CEIDG itself enters the resumption from the next day, unless the entrepreneur files an application to resume with another day. When it does not, the resumption is entered on the application of the entrepreneur."
+      uk: "Перший день може бути раніший, ніж день подання заяви: так пише урядовий портал https://www.biznes.gov.pl/pl/portal/00141, а закон забороняє це лише фірмам із KRS (art. 24 ust. 3). Але від цього дня фірма має справді не працювати (прочитання art. 25 ust. 1). Коли в заяві вказано останній день призупинення, CEIDG сама вписує відновлення з наступного дня, хіба що підприємець подасть заяву про відновлення з іншим днем. Коли його не вказано, відновлення вписують за заявою підприємця."
+      ru: "Первый день может быть раньше дня подачи заявления: так пишет правительственный портал https://www.biznes.gov.pl/pl/portal/00141, а закон запрещает это только фирмам из KRS (art. 24 ust. 3). Но с этого дня фирма должна действительно не работать (прочтение art. 25 ust. 1). Когда в заявлении указан последний день приостановки, CEIDG сама вносит возобновление со следующего дня, если предприниматель не подаст заявление о возобновлении с другим днём. Когда он не указан, возобновление вносят по заявлению предпринимателя."
   suspension.allowed:
     topic: deadlines
     title:
-      pl: "W czasie zawieszenia: bez nowej sprzedaży, ale wolno odebrać i zapłacić stare kwoty"
-      en: "During the suspension: no new sales, but old amounts may be received and paid"
-      uk: "Під час призупинення: без нового продажу, але старі суми можна отримати й сплатити"
-      ru: "Во время приостановки: без новых продаж, но старые суммы можно получить и заплатить"
+      pl: "W zawieszeniu nie sprzedajesz; stare należności wolno odebrać, stare długi trzeba płacić"
+      en: "While suspended: no new sales; old receivables may come in, old debts must be paid"
+      uk: "Призупинення: без нового продажу; борги клієнтів можна отримати, свої треба платити"
+      ru: "Приостановка: без новых продаж; долги клиентов можно получать, свои надо платить"
     note:
-      pl: "Wolno też sprzedać własne środki trwałe i wyposażenie, zabezpieczyć źródło przychodów, rozwiązywać wcześniejsze umowy i mieć przychody finansowe. Obowiązki nakazane przepisami trzeba wykonywać, a kontrola jest możliwa. Nowej usługi ani sprzedaży wykonać nie wolno."
-      en: "One may also sell one's own fixed assets and equipment, protect the source of revenue, end earlier contracts and have financial revenue. Duties set by law must be done, and an inspection is possible. A new service or a new sale is not allowed."
-      uk: "Можна також продати власні основні засоби й обладнання, захищати джерело виручки, розривати попередні договори і мати фінансову виручку. Обов'язки, встановлені законом, треба виконувати, а перевірка можлива. Нова послуга чи новий продаж заборонені."
-      ru: "Можно также продать свои основные средства и оборудование, защищать источник выручки, расторгать прежние договоры и иметь финансовую выручку. Обязанности, установленные законом, надо выполнять, а проверка возможна. Новая услуга или новая продажа запрещены."
+      pl: "Chodzi o kwoty sprzed zawieszenia. Wolno też sprzedać własne środki trwałe i wyposażenie, zabezpieczyć źródło przychodów, rozwiązywać wcześniejsze umowy i mieć przychody finansowe. Obowiązki nakazane przepisami trzeba wykonywać, a kontrola jest możliwa. Nowej usługi ani sprzedaży wykonać nie wolno."
+      en: "This concerns amounts from before the suspension. One may also sell one's own fixed assets and equipment, protect the source of revenue, end earlier contracts and have financial revenue. Duties set by law must be done, and an inspection is possible. A new service or a new sale is not allowed."
+      uk: "Йдеться про суми з часу до призупинення. Можна також продати власні основні засоби й обладнання, захищати джерело виручки, розривати попередні договори і мати фінансову виручку. Обов'язки, встановлені законом, треба виконувати, а перевірка можлива. Нова послуга чи новий продаж заборонені."
+      ru: "Речь о суммах, возникших до приостановки. Можно также продать свои основные средства и оборудование, защищать источник выручки, расторгать прежние договоры и иметь финансовую выручку. Обязанности, установленные законом, надо выполнять, а проверка возможна. Новая услуга или новая продажа запрещены."
   suspension.zus:
     topic: zus
     title:
@@ -1993,10 +2005,10 @@ rules:
       uk: "Призупинена фірма: без соціальних внесків і без DRA за час призупинення"
       ru: "Приостановленная фирма: без социальных взносов и без DRA за время приостановки"
     note:
-      pl: "Bez DRA, gdy ktoś płaci ZUS tylko za siebie. Składki emerytalne i rentowe można płacić dobrowolnie, chorobowej i wypadkowej nie. Miesiąc zawieszony tylko w części: suspension.zus_part_month. Ulgi na start i składek preferencyjnych zawieszenie nie wydłuża, ich miesiące biegną dalej, jak podaje portal rządowy: https://www.biznes.gov.pl/pl/portal/00285."
-      en: "No DRA when a person pays ZUS only for themselves. The pension and disability contributions may be paid voluntarily, the sickness and accident ones may not. A month suspended only in part: suspension.zus_part_month. The suspension does not lengthen the start relief or the preferential contributions, their months keep running, as the government portal says: https://www.biznes.gov.pl/pl/portal/00285."
-      uk: "Без DRA, коли людина платить ZUS лише за себе. Пенсійні внески і внески на випадок інвалідності можна платити добровільно, на випадок хвороби й від нещасних випадків не можна. Місяць, призупинений лише частково: suspension.zus_part_month. Стартової пільги і пільгових внесків призупинення не подовжує, їхні місяці йдуть далі, як пише урядовий портал: https://www.biznes.gov.pl/pl/portal/00285."
-      ru: "Без DRA, когда человек платит ZUS только за себя. Пенсионные взносы и взносы на случай инвалидности можно платить добровольно, на случай болезни и от несчастных случаев нельзя. Месяц, приостановленный только частично: suspension.zus_part_month. Стартовую льготу и льготные взносы приостановка не продлевает, их месяцы идут дальше, как пишет правительственный портал: https://www.biznes.gov.pl/pl/portal/00285."
+      pl: "Bez DRA, gdy ktoś płaci ZUS tylko za siebie. Składki emerytalne i rentowe można płacić dobrowolnie, chorobowej i wypadkowej nie. Miesiąc zawieszony tylko w części: suspension.zus_part_month. Ulgi na start i składek preferencyjnych zawieszenie nie wydłuża, ich miesiące biegną dalej, jak podaje portal rządowy: https://www.biznes.gov.pl/pl/portal/00285 (ulga na start) i https://www.biznes.gov.pl/pl/portal/00286 (składki preferencyjne)."
+      en: "No DRA when a person pays ZUS only for themselves. The pension and disability contributions may be paid voluntarily, the sickness and accident ones may not. A month suspended only in part: suspension.zus_part_month. The suspension does not lengthen the start relief or the preferential contributions, their months keep running, as the government portal says: https://www.biznes.gov.pl/pl/portal/00285 (start relief) and https://www.biznes.gov.pl/pl/portal/00286 (preferential contributions)."
+      uk: "Без DRA, коли людина платить ZUS лише за себе. Пенсійні внески і внески на випадок інвалідності можна платити добровільно, на випадок хвороби й від нещасних випадків не можна. Місяць, призупинений лише частково: suspension.zus_part_month. Стартової пільги і пільгових внесків призупинення не подовжує, їхні місяці йдуть далі, як пише урядовий портал: https://www.biznes.gov.pl/pl/portal/00285 (стартова пільга) і https://www.biznes.gov.pl/pl/portal/00286 (пільгові внески)."
+      ru: "Без DRA, когда человек платит ZUS только за себя. Пенсионные взносы и взносы на случай инвалидности можно платить добровольно, на случай болезни и от несчастных случаев нельзя. Месяц, приостановленный только частично: suspension.zus_part_month. Стартовую льготу и льготные взносы приостановка не продлевает, их месяцы идут дальше, как пишет правительственный портал: https://www.biznes.gov.pl/pl/portal/00285 (стартовая льгота) и https://www.biznes.gov.pl/pl/portal/00286 (льготные взносы)."
   suspension.zus_part_month:
     topic: zus
     quote_in: SUS
@@ -2006,10 +2018,10 @@ rules:
       uk: "Місяць, призупинений частково: соціальні внески за дні роботи, медичний повністю"
       ru: "Месяц, приостановленный частично: социальные взносы за дни работы, медицинский целиком"
     note:
-      pl: "Składka zdrowotna jest miesięczna i niepodzielna, więc jeden dzień działalności w miesiącu wystarcza, by była należna. Kto zawiesza firmę od pierwszego dnia miesiąca na cały miesiąc, nie płaci jej za ten miesiąc wcale."
-      en: "The health contribution is monthly and indivisible, so one active day in a month is enough for it to be due. Whoever suspends from the first day of a month for the whole month does not pay it for that month at all."
-      uk: "Медичний внесок місячний і неподільний, тому досить одного дня роботи в місяці, щоб він був належний. Хто призупиняє фірму з першого дня місяця на весь місяць, за цей місяць його не платить зовсім."
-      ru: "Медицинский взнос месячный и неделимый, поэтому достаточно одного дня работы в месяце, чтобы он был положен. Кто приостанавливает фирму с первого дня месяца на весь месяц, за этот месяц его не платит вовсе."
+      pl: "Do dni działalności zmniejsza się najniższa podstawa składek społecznych; kto deklaruje wyższą podstawę, płaci od zadeklarowanej kwoty (odczytanie art. 18 ust. 9). Składka zdrowotna jest miesięczna i niepodzielna, więc jeden dzień działalności w miesiącu wystarcza, by była należna. Kto zawiesza firmę od pierwszego dnia miesiąca na cały miesiąc, nie płaci jej za ten miesiąc wcale."
+      en: "The lowest base of the social contributions is cut to the active days; whoever declares a higher base pays on the declared amount (a reading of art. 18 ust. 9). The health contribution is monthly and indivisible, so one active day in a month is enough for it to be due. Whoever suspends from the first day of a month for the whole month does not pay it for that month at all."
+      uk: "До днів роботи зменшують найнижчу базу соціальних внесків; хто декларує вищу базу, платить від задекларованої суми (прочитання art. 18 ust. 9). Медичний внесок місячний і неподільний, тому досить одного дня роботи в місяці, щоб він був належний. Хто призупиняє фірму з першого дня місяця на весь місяць, за цей місяць його не платить зовсім."
+      ru: "До дней работы уменьшают самую низкую базу социальных взносов; кто декларирует базу выше, платит с задекларированной суммы (прочтение art. 18 ust. 9). Медицинский взнос месячный и неделимый, поэтому достаточно одного дня работы в месяце, чтобы он был положен. Кто приостанавливает фирму с первого дня месяца на весь месяц, за этот месяц его не платит вовсе."
   suspension.health_cover:
     topic: zus
     title:
@@ -2067,22 +2079,22 @@ rules:
       uk: "Речі, якими не користуються через призупинення, не амортизують з наступного місяця"
       ru: "Вещи, которыми не пользуются из-за приостановки, не амортизируют со следующего месяца"
     note:
-      pl: "Dotyczy składników, które nie są używane na skutek zawieszenia. Po wznowieniu amortyzację prowadzi się dalej."
-      en: "It concerns assets that are not used because of the suspension. After resuming, the depreciation goes on."
-      uk: "Стосується активів, якими не користуються внаслідок призупинення. Після відновлення амортизацію продовжують."
-      ru: "Относится к активам, которыми не пользуются вследствие приостановки. После возобновления амортизацию продолжают."
+      pl: "Dotyczy składników, które nie są używane na skutek zawieszenia. Po wznowieniu amortyzację prowadzi się dalej, jak podaje portal rządowy: https://www.biznes.gov.pl/pl/portal/00141."
+      en: "It concerns assets that are not used because of the suspension. After resuming, the depreciation goes on, as the government portal says: https://www.biznes.gov.pl/pl/portal/00141."
+      uk: "Стосується активів, якими не користуються внаслідок призупинення. Після відновлення амортизацію продовжують, як пише урядовий портал: https://www.biznes.gov.pl/pl/portal/00141."
+      ru: "Относится к активам, которыми не пользуются вследствие приостановки. После возобновления амортизацию продолжают, как пишет правительственный портал: https://www.biznes.gov.pl/pl/portal/00141."
   suspension.resume_zus:
     topic: zus
     title:
-      pl: "Wznowienie firmy: nie trzeba ponownie zgłaszać się do ubezpieczeń społecznych"
-      en: "Resuming the business: no new registration for social insurance is needed"
-      uk: "Відновлення фірми: заново реєструватися в соціальному страхуванні не треба"
-      ru: "Возобновление фирмы: заново регистрироваться в социальном страховании не нужно"
+      pl: "Wznowienie firmy: zwykle bez ponownego zgłoszenia do ubezpieczeń społecznych"
+      en: "Resuming the business: usually no new registration for social insurance"
+      uk: "Відновлення фірми: зазвичай без нової реєстрації в соціальному страхуванні"
+      ru: "Возобновление фирмы: обычно без новой регистрации в социальном страховании"
     note:
-      pl: "Chorobowe wraca samo tylko u tych, którzy mieli je do dnia zawieszenia; inni zgłaszają się do niego od nowa. Zgłoszenie w ZUS warto sprawdzić po wznowieniu: kod tytułu ma odpowiadać uldze, z której się teraz korzysta."
-      en: "The sickness insurance comes back by itself only for those who had it up to the day of the suspension; others register for it anew. Check the registration at ZUS after resuming: the title code has to match the relief in use now."
-      uk: "Страхування на випадок хвороби повертається саме лише в тих, хто мав його до дня призупинення; інші реєструються заново. Реєстрацію в ZUS варто перевірити після відновлення: код підстави має відповідати пільзі, якою користуються тепер."
-      ru: "Страхование на случай болезни возвращается само только у тех, у кого оно было до дня приостановки; остальные регистрируются заново. Регистрацию в ZUS стоит проверить после возобновления: код основания должен соответствовать льготе, которой пользуются теперь."
+      pl: "Chorobowe wraca samo tylko u tych, którzy mieli je do dnia zawieszenia; inni zgłaszają się do niego od nowa. Kto zawiesił firmę na uldze na start, a jej 6 miesięcy już minęło, zgłasza się do ubezpieczeń społecznych po raz pierwszy, w ciągu 7 dni od wznowienia (odczytanie art. 36 ust. 4). Zgłoszenie w ZUS warto sprawdzić po wznowieniu: kod tytułu ma odpowiadać uldze, z której się teraz korzysta."
+      en: "The sickness insurance comes back by itself only for those who had it up to the day of the suspension; others register for it anew. Whoever suspended while on the start relief, and its 6 months are over by now, registers for social insurance for the first time, within 7 days of resuming (a reading of art. 36 ust. 4). Check the registration at ZUS after resuming: the title code has to match the relief in use now."
+      uk: "Страхування на випадок хвороби повертається саме лише в тих, хто мав його до дня призупинення; інші реєструються заново. Хто призупинив фірму на стартовій пільзі, а її 6 місяців уже минули, реєструється в соціальному страхуванні вперше, протягом 7 днів від відновлення (прочитання art. 36 ust. 4). Реєстрацію в ZUS варто перевірити після відновлення: код підстави має відповідати пільзі, якою користуються тепер."
+      ru: "Страхование на случай болезни возвращается само только у тех, у кого оно было до дня приостановки; остальные регистрируются заново. Кто приостановил фирму на стартовой льготе, а её 6 месяцев уже прошли, регистрируется в социальном страховании впервые, в течение 7 дней с возобновления (прочтение art. 36 ust. 4). Регистрацию в ZUS стоит проверить после возобновления: код основания должен соответствовать льготе, которой пользуются теперь."
 
   # A client who does not pay: bad debt relief (ulga na złe długi)
   vat.bad_debt.seller_days:
@@ -2112,15 +2124,15 @@ rules:
   vat.bad_debt.paid_later:
     topic: vat-jpk
     title:
-      pl: "Klient zapłacił po uldze na złe długi: VAT wraca w okresie zapłaty"
-      en: "The client paid after the bad debt relief: VAT comes back in the period of payment"
-      uk: "Клієнт заплатив після пільги на безнадійні борги: VAT повертається в періоді оплати"
-      ru: "Клиент заплатил после льготы на безнадёжные долги: VAT возвращается в периоде оплаты"
+      pl: "Klient zapłacił po uldze na złe długi: VAT trzeba znowu wykazać, w okresie zapłaty"
+      en: "The client paid after the bad debt relief: the VAT is due again"
+      uk: "Клієнт заплатив після пільги на безнадійні борги: VAT знову треба сплатити"
+      ru: "Клиент заплатил после льготы на безнадёжные долги: VAT снова надо заплатить"
     note:
-      pl: "Tak samo przy sprzedaży wierzytelności, na przykład firmie windykacyjnej. Zapłata części: VAT od tej części."
-      en: "The same when the claim is sold, for example to a debt collection firm. A payment of a part: the VAT on that part."
-      uk: "Так само при продажу вимоги, наприклад колекторській фірмі. Оплата частини: VAT з цієї частини."
-      ru: "Так же при продаже требования, например коллекторской фирме. Оплата части: VAT с этой части."
+      pl: "Liczy się okres, w którym klient zapłacił. Tak samo przy sprzedaży wierzytelności, na przykład firmie windykacyjnej. Zapłata części: VAT od tej części."
+      en: "The period in which the client paid decides. The same when the claim is sold, for example to a debt collection firm. A payment of a part: the VAT on that part."
+      uk: "Вирішує період, у якому клієнт заплатив. Так само при продажу вимоги, наприклад колекторській фірмі. Оплата частини: VAT з цієї частини."
+      ru: "Решает период, в котором клиент заплатил. Так же при продаже требования, например коллекторской фирме. Оплата части: VAT с этой части."
   vat.bad_debt.small_taxpayer_cash_2027:
     topic: vat-jpk
     title:
@@ -2173,7 +2185,7 @@ rules:
     topic: pit
     title:
       pl: "Ulga na złe długi w PIT: przez ile lat od końca roku faktury lub umowy"
-      en: "Bad debt relief in PIT: for how many years from the end of the year of the invoice"
+      en: "PIT bad debt relief: how many years from the end of the year of the invoice or contract"
       uk: "Пільга на безнадійні борги в PIT: скільки років від кінця року фактури чи договору"
       ru: "Льгота на безнадёжные долги в PIT: сколько лет от конца года фактуры или договора"
     note:
@@ -2189,10 +2201,10 @@ rules:
       uk: "Ти не заплатив фактуру: неоплачені витрати збільшують базу PIT через 90 днів"
       ru: "Ты не заплатил по фактуре: неоплаченный расход увеличивает базу PIT через 90 дней"
     note:
-      pl: "To obowiązek między firmami, w zeznaniu za rok, w którym minął ten czas, jeżeli do dnia jego złożenia koszt nadal nie jest zapłacony. Po zapłacie podstawę zmniejsza się w roku zapłaty. Warunki te same co u wierzyciela: pit.bad_debt.conditions."
-      en: "It is a duty between businesses, in the return for the year in which this time passed, if by the day it is filed the cost is still unpaid. After paying, the base is lowered in the year of payment. The conditions are the same as for the creditor: pit.bad_debt.conditions."
-      uk: "Це обов'язок між фірмами, у декларації за рік, у якому минув цей час, якщо до дня її подання витрати досі не оплачені. Після оплати базу зменшують у році оплати. Умови ті самі, що й у кредитора: pit.bad_debt.conditions."
-      ru: "Это обязанность между фирмами, в декларации за год, в котором прошло это время, если до дня её подачи расход всё ещё не оплачен. После оплаты базу уменьшают в году оплаты. Условия те же, что у кредитора: pit.bad_debt.conditions."
+      pl: "To obowiązek między firmami, w zeznaniu za rok, w którym minął ten czas, jeżeli do dnia jego złożenia koszt nadal nie jest zapłacony. Przy stracie zmniejsza się stratę, a nadwyżka zwiększa podstawę (ust. 2 pkt 2 i ust. 4). Po zapłacie podstawę zmniejsza się w roku zapłaty. Warunki te same co u wierzyciela: pit.bad_debt.conditions."
+      en: "It is a duty between businesses, in the return for the year in which this time passed, if by the day it is filed the cost is still unpaid. With a loss, the loss is made smaller, and what is above it raises the base (ust. 2 pkt 2 and ust. 4). After paying, the base is lowered in the year of payment. The conditions are the same as for the creditor: pit.bad_debt.conditions."
+      uk: "Це обов'язок між фірмами, у декларації за рік, у якому минув цей час, якщо до дня її подання витрати досі не оплачені. При збитку зменшують збиток, а перевищення збільшує базу (ust. 2 pkt 2 і ust. 4). Після оплати базу зменшують у році оплати. Умови ті самі, що й у кредитора: pit.bad_debt.conditions."
+      ru: "Это обязанность между фирмами, в декларации за год, в котором прошло это время, если до дня её подачи расход всё ещё не оплачен. При убытке уменьшают убыток, а превышение увеличивает базу (ust. 2 pkt 2 и ust. 4). После оплаты базу уменьшают в году оплаты. Условия те же, что у кредитора: pit.bad_debt.conditions."
   pit.bad_debt.ryczalt:
     topic: pit
     title:
@@ -2222,15 +2234,15 @@ rules:
   ordynacja.paid_on:
     topic: deadlines
     title:
-      pl: "Przelew podatku jest w terminie, gdy tego dnia obciążono rachunek podatnika"
-      en: "A tax transfer is on time when the taxpayer's account was charged by that day"
-      uk: "Переказ податку вчасний, якщо того дня гроші списали з рахунку платника"
-      ru: "Перевод налога сделан вовремя, если в этот день деньги списали со счёта плательщика"
+      pl: "Przelew podatku jest w terminie, gdy rachunek obciążono najpóźniej ostatniego dnia"
+      en: "A tax transfer is on time when the account was charged by the last day of the term"
+      uk: "Переказ податку вчасний, якщо гроші списали з рахунку не пізніше останнього дня строку"
+      ru: "Перевод налога сделан вовремя, если деньги списали со счёта не позже последнего дня"
     note:
-      pl: "Nie liczy się dzień, w którym pieniądze dotarły do urzędu. Przelew zlecony wieczorem bank może wykonać następnego dnia: decyduje dzień obciążenia."
-      en: "The day the money reached the office does not count. A transfer ordered in the evening may be carried out by the bank on the next day: the day the account is charged decides."
-      uk: "День, коли гроші дійшли до податкової, не враховують. Переказ, доручений увечері, банк може виконати наступного дня: вирішує день списання."
-      ru: "День, когда деньги дошли до налоговой, не учитывают. Перевод, заданный вечером, банк может выполнить на следующий день: решает день списания."
+      pl: "Przy rachunku w Polsce nie liczy się dzień, w którym pieniądze dotarły do urzędu. Przelew zlecony wieczorem bank może wykonać następnego dnia: decyduje dzień obciążenia. Karta lub inny instrument płatniczy: dzień potwierdzenia autoryzacji. Rachunek w zagranicznym banku lub instytucji płatniczej bez oddziału w Polsce: dzień zlecenia, ale gdy pieniądze przyjdą później, niż pozwala ustawa o usługach płatniczych, dzień wpływu do urzędu (§ 1a)."
+      en: "With an account in Poland the day the money reached the office does not count. A transfer ordered in the evening may be carried out by the bank on the next day: the day the account is charged decides. A card or another payment instrument: the day the authorisation is confirmed. An account in a foreign bank or payment institution without a branch in Poland: the day of the order, but when the money comes later than the act on payment services allows, the day it reached the office (§ 1a)."
+      uk: "При рахунку в Польщі день, коли гроші дійшли до податкової, не враховують. Переказ, доручений увечері, банк може виконати наступного дня: вирішує день списання. Картка чи інший платіжний інструмент: день підтвердження авторизації. Рахунок у закордонному банку чи платіжній установі без відділення в Польщі: день доручення, але коли гроші прийдуть пізніше, ніж дозволяє закон про платіжні послуги, день надходження до податкової (§ 1a)."
+      ru: "При счёте в Польше день, когда деньги дошли до налоговой, не учитывают. Перевод, заданный вечером, банк может выполнить на следующий день: решает день списания. Карта или другой платёжный инструмент: день подтверждения авторизации. Счёт в заграничном банке или платёжной организации без отделения в Польше: день поручения, но когда деньги придут позже, чем позволяет закон о платёжных услугах, день поступления в налоговую (§ 1a)."
   ordynacja.part_payment:
     topic: corrections
     title:
@@ -2251,10 +2263,10 @@ rules:
       uk: "Немає з чого сплатити податок: можна просити податкову про розстрочку або відстрочку"
       ru: "Нечем заплатить налог: можно попросить налоговую о рассрочке или отсрочке"
     note:
-      pl: "Urząd może się zgodzić, ale nie musi; trzeba opisać ważny powód. Od podatku budżetu państwa dolicza się opłatę prolongacyjną według obniżonej stawki odsetek (art. 57). ZUS ma własne raty, w formie umowy: sus.instalments."
-      en: "The office may agree, but need not; an important reason has to be described. A prolongation fee at the reduced interest rate is added to taxes of the state budget (art. 57). ZUS has instalments of its own, in the form of a contract: sus.instalments."
-      uk: "Податкова може погодитися, але не зобов'язана; треба описати вагому причину. До податків державного бюджету додають пролонгаційну плату за зниженою ставкою пені (art. 57). ZUS має власну розстрочку, у формі договору: sus.instalments."
-      ru: "Налоговая может согласиться, но не обязана; надо описать важную причину. К налогам государственного бюджета прибавляют пролонгационную плату по сниженной ставке пени (art. 57). У ZUS своя рассрочка, в форме договора: sus.instalments."
+      pl: "Urząd może się zgodzić, ale nie musi; trzeba opisać ważny powód. Przedsiębiorcy urząd udziela tej ulgi z uwzględnieniem przepisów o pomocy publicznej, na przykład jako pomoc de minimis (art. 67b). Od podatku budżetu państwa dolicza się opłatę prolongacyjną według obniżonej stawki odsetek, chyba że powodem była klęska żywiołowa lub wypadek losowy (art. 57). ZUS ma własne raty, w formie umowy: sus.instalments."
+      en: "The office may agree, but need not; an important reason has to be described. To a business the office gives this relief under the rules on state aid, for example as de minimis aid (art. 67b). A prolongation fee at the reduced interest rate is added to taxes of the state budget, unless the reason was a natural disaster or an accident (art. 57). ZUS has instalments of its own, in the form of a contract: sus.instalments."
+      uk: "Податкова може погодитися, але не зобов'язана; треба описати вагому причину. Підприємцеві податкова дає цю пільгу за правилами державної допомоги, наприклад як допомогу de minimis (art. 67b). До податків державного бюджету додають пролонгаційну плату за зниженою ставкою пені, хіба що причиною було стихійне лихо чи нещасний випадок (art. 57). ZUS має власну розстрочку, у формі договору: sus.instalments."
+      ru: "Налоговая может согласиться, но не обязана; надо описать важную причину. Предпринимателю налоговая даёт эту льготу по правилам о государственной помощи, например как помощь de minimis (art. 67b). К налогам государственного бюджета прибавляют пролонгационную плату по сниженной ставке пени, если только причиной не были стихийное бедствие или несчастный случай (art. 57). У ZUS своя рассрочка, в форме договора: sus.instalments."
   sus.instalments:
     topic: zus
     title:
@@ -2263,10 +2275,10 @@ rules:
       uk: "Прострочені внески ZUS: розстрочка або відстрочка за заявою, у формі договору"
       ru: "Просроченные взносы ZUS: рассрочка или отсрочка по заявлению, в форме договора"
     note:
-      pl: "ZUS może się zgodzić, ale nie musi. Odsetki przestają rosnąć od dnia po wpływie wniosku, a dolicza się opłatę prolongacyjną. Rata niezapłacona w terminie: cała reszta staje się wymagalna od razu, z odsetkami (ust. 3)."
-      en: "ZUS may agree, but need not. Interest stops growing from the day after the application came in, and a prolongation fee is added instead. An instalment not paid on time: all the rest falls due at once, with interest (ust. 3)."
-      uk: "ZUS може погодитися, але не зобов'язаний. Пеня перестає рости з наступного дня після надходження заяви, натомість додають пролонгаційну плату. Внесок розстрочки не сплачено вчасно: увесь залишок стає належним одразу, з пенею (ust. 3)."
-      ru: "ZUS может согласиться, но не обязан. Пеня перестаёт расти со дня после поступления заявления, зато прибавляют пролонгационную плату. Платёж рассрочки не внесён вовремя: весь остаток становится подлежащим уплате сразу, с пеней (ust. 3)."
+      pl: "ZUS może się zgodzić, ale nie musi. Gdy ZUS rozłoży składki na raty, odsetek od nich nie nalicza się od dnia po wpływie wniosku, a dolicza się opłatę prolongacyjną; po odmowie odsetki biegną bez przerwy (odczytanie ust. 2). Rata niezapłacona w terminie: cała reszta staje się wymagalna od razu, z odsetkami (ust. 3)."
+      en: "ZUS may agree, but need not. When ZUS grants instalments, no interest is charged on those contributions from the day after the application came in, and a prolongation fee is added instead; after a refusal the interest has been running all the time (a reading of ust. 2). An instalment not paid on time: all the rest falls due at once, with interest (ust. 3)."
+      uk: "ZUS може погодитися, але не зобов'язаний. Коли ZUS дає розстрочку, пеню на ці внески не нараховують з наступного дня після надходження заяви, натомість додають пролонгаційну плату; після відмови пеня йде без перерви (прочитання ust. 2). Внесок розстрочки не сплачено вчасно: увесь залишок стає належним одразу, з пенею (ust. 3)."
+      ru: "ZUS может согласиться, но не обязан. Когда ZUS даёт рассрочку, пеню на эти взносы не начисляют со дня после поступления заявления, зато прибавляют пролонгационную плату; после отказа пеня идёт без перерыва (прочтение ust. 2). Платёж рассрочки не внесён вовремя: весь остаток становится подлежащим уплате сразу, с пеней (ust. 3)."
   kks.czynny_zal_how:
     topic: corrections
     title:
@@ -2275,10 +2287,10 @@ rules:
       uk: "Czynny żal: самому повідомити про запізнення, письмово, усно або в e-Urząd Skarbowy"
       ru: "Czynny żal: самому сообщить об опоздании, письменно, устно или в e-Urząd Skarbowy"
     note:
-      pl: "Pisze się, czego nie zrobiono, dlaczego i że to już nadrobiono. Brakujący podatek trzeba zapłacić. Zwalnia z kary, nie z odsetek. Działa, zanim urząd sam udokumentuje sprawę: kks.czynny_zal_ineffective. Przy samej korekcie zwykle nie jest potrzebny: kks.correction_protection."
-      en: "One writes what was not done, why, and that it has been made up for by now. The missing tax has to be paid. It frees from a fine, not from interest. It works before the office itself has the matter on record: kks.czynny_zal_ineffective. For a mere correction it is usually not needed: kks.correction_protection."
-      uk: "Пишуть, чого не зробили, чому і що це вже надолужили. Нестачу податку треба сплатити. Звільняє від покарання, не від пені. Діє, доки податкова сама не задокументувала справу: kks.czynny_zal_ineffective. При самому виправленні зазвичай не потрібен: kks.correction_protection."
-      ru: "Пишут, чего не сделали, почему и что это уже наверстали. Недостающий налог надо заплатить. Освобождает от наказания, не от пени. Действует, пока налоговая сама не задокументировала дело: kks.czynny_zal_ineffective. При одном исправлении обычно не нужен: kks.correction_protection."
+      pl: "Pisze się, czego nie zrobiono, dlaczego i że to już nadrobiono. Brakujący podatek trzeba zapłacić. Zwalnia z kary, nie z odsetek. Działa, zanim urząd sam udokumentuje sprawę (kks.czynny_zal_ineffective), więc najlepiej złożyć go tego samego dnia co spóźniony plik. Przy samej korekcie zwykle nie jest potrzebny: kks.correction_protection."
+      en: "One writes what was not done, why, and that it has been made up for by now. The missing tax has to be paid. It frees from a fine, not from interest. It works before the office itself has the matter on record (kks.czynny_zal_ineffective), so it is best filed on the same day as the late file. For a mere correction it is usually not needed: kks.correction_protection."
+      uk: "Пишуть, чого не зробили, чому і що це вже надолужили. Нестачу податку треба сплатити. Звільняє від покарання, не від пені. Діє, доки податкова сама не задокументувала справу (kks.czynny_zal_ineffective), тому найкраще подати його того самого дня, що й прострочений файл. При самому виправленні зазвичай не потрібен: kks.correction_protection."
+      ru: "Пишут, чего не сделали, почему и что это уже наверстали. Недостающий налог надо заплатить. Освобождает от наказания, не от пени. Действует, пока налоговая сама не задокументировала дело (kks.czynny_zal_ineffective), поэтому лучше подать его в тот же день, что и просроченный файл. При одном исправлении обычно не нужен: kks.correction_protection."
   kks.jpk_late:
     topic: corrections
     title:
@@ -2287,10 +2299,10 @@ rules:
       uk: "Реєстр JPK, надісланий із запізненням чи з вадами: дрібне податкове порушення"
       ru: "Реестр JPK, отправленный с опозданием или с изъянами: мелкое налоговое нарушение"
     note:
-      pl: "Wysłanie zaległego pliku razem z czynnym żalem chroni przed karą: kks.czynny_zal_how. Granice grzywny: kks.fine_range."
-      en: "Sending the overdue file together with a letter of regret protects from the fine: kks.czynny_zal_how. The limits of the fine: kks.fine_range."
-      uk: "Надсилання простроченого файлу разом із czynny żal захищає від покарання: kks.czynny_zal_how. Межі штрафу: kks.fine_range."
-      ru: "Отправка просроченного файла вместе с czynny żal защищает от наказания: kks.czynny_zal_how. Пределы штрафа: kks.fine_range."
+      pl: "Niewysłanie ewidencji wcale albo wysłanie nierzetelnej to czyn cięższy: grzywna do 240 stawek dziennych, a wykroczenie tylko w wypadku mniejszej wagi (§ 1 i 2). Wysłanie zaległego pliku razem z czynnym żalem chroni przed karą: kks.czynny_zal_how. Granice grzywny: kks.fine_range."
+      en: "Not sending the records at all, or sending untrue ones, is graver: a fine of up to 240 daily rates, and a petty offence only in a case of lesser weight (§ 1 and 2). Sending the overdue file together with a letter of regret protects from the fine: kks.czynny_zal_how. The limits of the fine: kks.fine_range."
+      uk: "Зовсім не надіслати реєстр або надіслати неправдивий це тяжче: штраф до 240 денних ставок, а дрібне порушення лише в менш значному випадку (§ 1 і 2). Надсилання простроченого файлу разом із czynny żal захищає від покарання: kks.czynny_zal_how. Межі штрафу: kks.fine_range."
+      ru: "Вовсе не отправить реестр или отправить недостоверный это тяжелее: штраф до 240 дневных ставок, а мелкое нарушение только в менее значительном случае (§ 1 и 2). Отправка просроченного файла вместе с czynny żal защищает от наказания: kks.czynny_zal_how. Пределы штрафа: kks.fine_range."
   kks.return_late:
     topic: corrections
     title:
@@ -2306,15 +2318,15 @@ rules:
   kks.payment_late:
     topic: corrections
     title:
-      pl: "Podatek zapłacony po terminie: karalne jest dopiero uporczywe niepłacenie"
-      en: "Tax paid late: only persistent non-payment can be fined"
-      uk: "Податок, сплачений із запізненням: карають лише за вперту несплату"
-      ru: "Налог, уплаченный с опозданием: наказывают только за упорную неуплату"
+      pl: "Własny podatek zapłacony po terminie: karalne jest dopiero uporczywe niepłacenie"
+      en: "One's own tax paid late: only persistent non-payment can be fined"
+      uk: "Власний податок, сплачений із запізненням: карають лише за вперту несплату"
+      ru: "Свой налог, уплаченный с опозданием: наказывают только за упорную неуплату"
     note:
-      pl: "Jedno spóźnienie, nadrobione z odsetkami, to zwykle sprawa samych odsetek; ustawa nie podaje, od ilu razy niepłacenie jest uporczywe. Sąd może nie wymierzać kary, gdy cały podatek wpłacono przed wszczęciem postępowania."
-      en: "One delay, made up for with interest, is usually a matter of the interest alone; the act does not say from how many times non-payment is persistent. The court may refrain from a fine when all the tax was paid before proceedings began."
-      uk: "Одне запізнення, надолужене з пенею, це зазвичай справа самої пені; закон не каже, від скількох разів несплата вперта. Суд може не призначати покарання, коли весь податок сплатили до початку провадження."
-      ru: "Одно опоздание, наверстанное с пеней, это обычно дело одной пени; закон не говорит, со скольких раз неуплата упорная. Суд может не назначать наказание, когда весь налог уплатили до начала производства."
+      pl: "Jedno spóźnienie, nadrobione z odsetkami, to zwykle sprawa samych odsetek; ustawa nie podaje, od ilu razy niepłacenie jest uporczywe. Sąd może nie wymierzać kary, gdy cały podatek wpłacono przed wszczęciem postępowania. Inaczej podatek pobrany od pracowników i zleceniobiorców: niewpłacenie go w terminie jest karalne także za pierwszym razem (art. 77)."
+      en: "One delay, made up for with interest, is usually a matter of the interest alone; the act does not say from how many times non-payment is persistent. The court may refrain from a fine when all the tax was paid before proceedings began. It is different for tax withheld from employees and contractors: not paying it in on time can be punished the first time too (art. 77)."
+      uk: "Одне запізнення, надолужене з пенею, це зазвичай справа самої пені; закон не каже, від скількох разів несплата вперта. Суд може не призначати покарання, коли весь податок сплатили до початку провадження. Інакше з податком, утриманим із працівників і виконавців за umowa zlecenia: за несплату його вчасно можуть покарати й першого разу (art. 77)."
+      ru: "Одно опоздание, наверстанное с пеней, это обычно дело одной пени; закон не говорит, со скольких раз неуплата упорная. Суд может не назначать наказание, когда весь налог уплатили до начала производства. Иначе с налогом, удержанным с работников и исполнителей по umowa zlecenia: за неуплату его в срок могут наказать и в первый раз (art. 77)."
   kks.fine_range:
     topic: corrections
     title:
@@ -2349,10 +2361,10 @@ rules:
       uk: "Фірма, звільнена від VAT, не надсилає JPK_V7M (є винятки)"
       ru: "Фирма, освобождённая от VAT, не отправляет JPK_V7M (есть исключения)"
     note:
-      pl: "Wyjątki: zwrot VAT, korekta wcześniej odliczonego VAT i ulga na złe długi z czasu, gdy firma była czynnym podatnikiem. Kto kupuje usługi z zagranicy, składa za taki miesiąc osobną deklarację VAT i płaci VAT; w miesiącu bez takiego zakupu jej nie ma."
-      en: "The exceptions: a VAT refund, a correction of VAT deducted earlier, and bad debt relief from the time when the business was an active taxpayer. Whoever buys services from abroad files a separate VAT return for such a month and pays the VAT; in a month without such a purchase there is none."
-      uk: "Винятки: повернення VAT, виправлення раніше відрахованого VAT і пільга на безнадійні борги з часу, коли фірма була активним платником. Хто купує послуги з-за кордону, подає за такий місяць окрему декларацію VAT і платить VAT; у місяці без такої покупки її немає."
-      ru: "Исключения: возврат VAT, исправление ранее вычтенного VAT и льгота на безнадёжные долги с того времени, когда фирма была активным плательщиком. Кто покупает услуги из-за границы, подаёт за такой месяц отдельную декларацию VAT и платит VAT; в месяце без такой покупки её нет."
+      pl: "Wyjątki: zwrot VAT, korekta wcześniej odliczonego VAT i ulga na złe długi z czasu, gdy firma była czynnym podatnikiem. Kto kupuje usługi z zagranicy albo towary, od których VAT rozlicza kupujący, składa za taki miesiąc osobną deklarację VAT do 25. dnia następnego miesiąca i płaci VAT (ust. 9); tak samo przy zakupach towarów z UE ponad limit albo po wyborze ich opodatkowania (ust. 8). W miesiącu bez takiego zakupu tej deklaracji nie ma."
+      en: "The exceptions: a VAT refund, a correction of VAT deducted earlier, and bad debt relief from the time when the business was an active taxpayer. Whoever buys services from abroad, or goods on which the buyer accounts for VAT, files a separate VAT return for such a month by day 25 of the next month and pays the VAT (ust. 9); the same for goods bought from the EU above the limit or after choosing to tax them (ust. 8). In a month without such a purchase there is no such return."
+      uk: "Винятки: повернення VAT, виправлення раніше відрахованого VAT і пільга на безнадійні борги з часу, коли фірма була активним платником. Хто купує послуги з-за кордону або товари, з яких VAT розраховує покупець, подає за такий місяць окрему декларацію VAT до 25 числа наступного місяця і платить VAT (ust. 9); так само при купівлі товарів з ЄС понад ліміт або після вибору їх оподаткування (ust. 8). У місяці без такої покупки цієї декларації немає."
+      ru: "Исключения: возврат VAT, исправление ранее вычтенного VAT и льгота на безнадёжные долги с того времени, когда фирма была активным плательщиком. Кто покупает услуги из-за границы или товары, с которых VAT рассчитывает покупатель, подаёт за такой месяц отдельную декларацию VAT до 25 числа следующего месяца и платит VAT (ust. 9); так же при покупке товаров из ЕС сверх лимита или после выбора их налогообложения (ust. 8). В месяце без такой покупки этой декларации нет."
   pit.advance_up_to_1000:
     topic: pit
     title:

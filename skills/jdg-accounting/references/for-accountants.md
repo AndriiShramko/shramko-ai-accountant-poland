@@ -17,7 +17,7 @@ Only `verified` rules leave with a value. The others say what is missing.
 ## Test a rule
 1. Open its link and search for the words of the quote.
 2. Does the period fit? Look for later acts that change the article: https://isap.sejm.gov.pl, https://dziennikustaw.gov.pl.
-3. Does the title say the same as the article, no more and no less? Titles are in four languages.
+3. Does the title say the same as the article, no more and no less? Titles are in five languages.
 4. Does a note miss an exception your clients meet every month?
 
 ## What counts as a source

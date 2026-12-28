@@ -2390,6 +2390,128 @@ rules:
       uk: "Соціальні внески не залежать від продажу, а медичний має мінімум або, на ryczałt, річний поріг. Їх немає за час призупинення (suspension.zus); у місяці канікул від внесків DRA надсилають і далі, а медичний платять."
       ru: "Социальные взносы не зависят от продаж, а у медицинского есть минимум или, на ryczałt, годовой порог. Их нет за время приостановки (suspension.zus); в месяце каникул от взносов DRA отправляют и дальше, а медицинский платят."
 
+  # Selling to consumers in other EU countries: the limit and OSS
+  oss.limit:
+    topic: vat-ue
+    title:
+      pl: "Sprzedaż osobom prywatnym w innych krajach UE: do jakiej kwoty wystarcza polski VAT"
+      en: "Sales to private persons in other EU countries: up to what amount Polish VAT is enough"
+      uk: "Продаж приватним особам в інших країнах ЄС: до якої суми досить польського VAT"
+      ru: "Продажи частным лицам в других странах ЕС: до какой суммы достаточно польского VAT"
+    note:
+      pl: "Jedna kwota na rok bez VAT, wspólna dla wszystkich krajów UE razem, liczona także za poprzedni rok. Wchodzą do niej tylko wysłane towary i usługi elektroniczne, telekomunikacyjne i nadawcze: oss.which_sales. Kto ma w innym kraju UE stałe miejsce działalności, z tego limitu nie korzysta."
+      en: "One amount for a year without VAT, shared by all the EU countries together, counted for the previous year too. Only shipped goods and electronic, telecommunications and broadcasting services go into it: oss.which_sales. Whoever has a fixed establishment in another EU country may not use this limit."
+      uk: "Одна сума на рік без VAT, спільна для всіх країн ЄС разом, її рахують і за попередній рік. До неї входять лише надіслані товари та електронні, телекомунікаційні й мовленнєві послуги: oss.which_sales. Хто має в іншій країні ЄС постійне місце діяльності, цим лімітом не користується."
+      ru: "Одна сумма на год без VAT, общая для всех стран ЕС вместе, её считают и за прошлый год. В неё входят только отправленные товары и электронные, телекоммуникационные и вещательные услуги: oss.which_sales. У кого в другой стране ЕС есть постоянное место деятельности, тот этим лимитом не пользуется."
+  oss.limit_goods_from_poland_2027:
+    topic: vat-ue
+    title:
+      pl: "Limit sprzedaży do UE od 2027 r.: liczą się tylko towary wysłane z Polski"
+      en: "The limit for sales to the EU from 2027: only goods sent from Poland count"
+      uk: "Ліміт продажу до ЄС від 2027 року: рахують лише товари, надіслані з Польщі"
+      ru: "Лимит продаж в ЕС с 2027 года: считают только товары, отправленные из Польши"
+    note:
+      pl: "Towar wysłany osobie prywatnej z magazynu w innym kraju UE nie korzysta z limitu i do niego nie wchodzi: VAT należy się w kraju, do którego trafia, od pierwszej sztuki."
+      en: "Goods sent to a private person from a warehouse in another EU country do not use the limit and do not go into it: VAT is due in the country they go to, from the first item."
+      uk: "Товар, надісланий приватній особі зі складу в іншій країні ЄС, лімітом не користується і до нього не входить: VAT належить у країні, куди він прямує, від першої одиниці."
+      ru: "Товар, отправленный частному лицу со склада в другой стране ЕС, лимитом не пользуется и в него не входит: VAT положен в стране, куда он идёт, с первой штуки."
+  oss.which_sales:
+    topic: vat-ue
+    title:
+      pl: "Limit do UE dotyczy wysłanych towarów i usług elektronicznych, nie wszystkich usług"
+      en: "The EU limit concerns shipped goods and electronic services, not all services"
+      uk: "Ліміт для ЄС стосується надісланих товарів та електронних послуг, не всіх послуг"
+      ru: "Лимит для ЕС касается отправленных товаров и электронных услуг, не всех услуг"
+    note:
+      pl: "Usługa elektroniczna to na przykład aplikacja, plik do pobrania albo kurs, który działa sam, bez udziału człowieka. Inna usługa dla osoby prywatnej, na przykład projekt, konsultacja lub montaż filmu, ma zwykle polski VAT bez względu na kraj klienta. Osobne zasady mają między innymi nieruchomości, przewóz osób, wstęp na imprezy i gastronomia."
+      en: "An electronic service is for example an app, a file to download or a course that runs by itself, without a human. Another service for a private person, for example a design, a consultation or film editing, usually has Polish VAT whatever the country of the client. Real estate, passenger transport, admission to events and catering, among others, have rules of their own."
+      uk: "Електронна послуга це, наприклад, застосунок, файл для завантаження або курс, який працює сам, без участі людини. Інша послуга для приватної особи, наприклад дизайн, консультація чи монтаж фільму, зазвичай має польський VAT, незалежно від країни клієнта. Окремі правила мають, зокрема, нерухомість, перевезення людей, вхід на заходи і громадське харчування."
+      ru: "Электронная услуга это, например, приложение, файл для скачивания или курс, который работает сам, без участия человека. Другая услуга для частного лица, например дизайн, консультация или монтаж фильма, обычно облагается польским VAT, независимо от страны клиента. Отдельные правила есть, в частности, для недвижимости, перевозки людей, входа на мероприятия и общественного питания."
+  oss.over_limit:
+    topic: vat-ue
+    title:
+      pl: "Po przekroczeniu limitu: VAT kraju kupującego, już od tej sprzedaży"
+      en: "Once the limit is exceeded: the VAT of the buyer's country, from that very sale"
+      uk: "Після перевищення ліміту: VAT країни покупця, вже від цього продажу"
+      ru: "После превышения лимита: VAT страны покупателя, уже с этой продажи"
+    note:
+      pl: "Stawkę bierze się z kraju kupującego. VAT rozlicza się tam albo jedną deklaracją w Polsce, w procedurze OSS: oss.what_it_is. Gdy limit przekroczono w poprzednim roku, VAT kraju kupującego obowiązuje od pierwszej sprzedaży."
+      en: "The rate comes from the buyer's country. VAT is settled there or with one return in Poland, in the OSS scheme: oss.what_it_is. When the limit was exceeded in the previous year, the VAT of the buyer's country applies from the first sale."
+      uk: "Ставку беруть із країни покупця. VAT розраховують там або однією декларацією в Польщі, у процедурі OSS: oss.what_it_is. Коли ліміт перевищили в попередньому році, VAT країни покупця діє від першого продажу."
+      ru: "Ставку берут из страны покупателя. VAT рассчитывают там или одной декларацией в Польше, в процедуре OSS: oss.what_it_is. Когда лимит превысили в прошлом году, VAT страны покупателя действует с первой продажи."
+  oss.what_it_is:
+    topic: vat-ue
+    title:
+      pl: "OSS (procedura unijna): VAT wszystkich krajów UE w jednej deklaracji w Polsce"
+      en: "OSS (the Union scheme): the VAT of all EU countries in one return in Poland"
+      uk: "OSS (процедура ЄС): VAT усіх країн ЄС в одній декларації в Польщі"
+      ru: "OSS (процедура ЕС): VAT всех стран ЕС в одной декларации в Польше"
+    note:
+      pl: "Jest dobrowolna: zamiast rejestrować się do VAT w każdym kraju. Zgłoszenie składa się elektronicznie w Polsce, najlepiej jeszcze przed taką sprzedażą. Kto z niej korzysta, obejmuje nią całą taką sprzedaż, a nie wybrane kraje. Sprzedaż firmom do OSS nie wchodzi."
+      en: "It is voluntary: instead of registering for VAT in each country. The application is filed electronically in Poland, best before such sales begin. Whoever uses it covers all such sales with it, not chosen countries. Sales to firms do not go into OSS."
+      uk: "Вона добровільна: замість реєстрації платником VAT у кожній країні. Заяву подають електронно в Польщі, найкраще ще до такого продажу. Хто нею користується, охоплює нею весь такий продаж, а не вибрані країни. Продаж фірмам до OSS не входить."
+      ru: "Она добровольная: вместо регистрации плательщиком VAT в каждой стране. Заявление подают электронно в Польше, лучше ещё до таких продаж. Кто ею пользуется, охватывает ею все такие продажи, а не выбранные страны. Продажи фирмам в OSS не входят."
+  oss.return:
+    topic: vat-ue
+    title:
+      pl: "Deklaracja OSS: co kwartał, do końca następnego miesiąca, także w weekend i zerowa"
+      en: "The OSS return: every quarter, by the end of the next month, weekends too, even zero"
+      uk: "Декларація OSS: щокварталу, до кінця наступного місяця, також у вихідні й нульова"
+      ru: "Декларация OSS: каждый квартал, до конца следующего месяца, и в выходной, и нулевая"
+    note:
+      pl: "Inaczej niż przy innych podatkach termin nie przesuwa się z soboty ani ze święta. Kwoty podaje się i wpłaca w euro, w tym samym terminie, według kraju i stawki. Kto jest w OSS, składa ją także za kwartał bez sprzedaży."
+      en: "Unlike with other taxes, the deadline does not move from a Saturday or a holiday. The amounts are given and paid in euro, by the same day, by country and rate. Whoever is in OSS files it also for a quarter without sales."
+      uk: "Інакше, ніж з іншими податками, строк не переносять із суботи чи свята. Суми вказують і сплачують у євро, у той самий строк, за країною і ставкою. Хто в OSS, подає її також за квартал без продажу."
+      ru: "Иначе, чем с другими налогами, срок не переносят с субботы или праздника. Суммы указывают и платят в евро, в тот же срок, по стране и ставке. Кто в OSS, подаёт её и за квартал без продаж."
+  oss.own_choice:
+    topic: vat-ue
+    title:
+      pl: "VAT kraju kupującego z własnego wyboru, przed limitem: na ile lat to wiąże"
+      en: "The VAT of the buyer's country by one's own choice, below the limit: binding years"
+      uk: "VAT країни покупця за власним вибором, до ліміту: на скільки років це зобов'язує"
+      ru: "VAT страны покупателя по своему выбору, до лимита: на сколько лет это обязывает"
+    note:
+      pl: "Wybór zgłasza się urzędowi elektronicznie do 10. dnia następnego miesiąca. Od 1.01.2027 samo wejście do OSS jest takim wyborem: oss.registration_is_choice_2027."
+      en: "The choice is reported to the office electronically by day 10 of the next month. From 1.01.2027 joining OSS is itself such a choice: oss.registration_is_choice_2027."
+      uk: "Про вибір повідомляють податкову електронно до 10 числа наступного місяця. Від 1.01.2027 сам вхід до OSS є таким вибором: oss.registration_is_choice_2027."
+      ru: "О выборе сообщают налоговой электронно до 10 числа следующего месяца. С 1.01.2027 сам вход в OSS является таким выбором: oss.registration_is_choice_2027."
+  oss.registration_is_choice_2027:
+    topic: vat-ue
+    title:
+      pl: "Od 2027 r. kto jest w OSS, płaci VAT kraju kupującego także poniżej limitu"
+      en: "From 2027 whoever is in OSS pays the buyer country's VAT also below the limit"
+      uk: "Від 2027 року хто в OSS, платить VAT країни покупця також нижче ліміту"
+      ru: "С 2027 года кто в OSS, платит VAT страны покупателя и ниже лимита"
+    note:
+      pl: "Dotyczy towarów i usług elektronicznych. Zmienić to można najwcześniej po 2 latach: oss.own_choice. Kto wszedł do OSS na zapas, a sprzedaje mało, sprawdza z księgowym, czy w niej zostaje."
+      en: "It covers goods and electronic services. It can be changed after 2 years at the earliest: oss.own_choice. Whoever joined OSS just in case and sells little checks with the accountant whether to stay in it."
+      uk: "Стосується товарів і електронних послуг. Змінити це можна найраніше через 2 роки: oss.own_choice. Хто увійшов до OSS про запас, а продає мало, перевіряє з бухгалтером, чи лишається в ній."
+      ru: "Относится к товарам и электронным услугам. Изменить это можно не раньше чем через 2 года: oss.own_choice. Кто вошёл в OSS про запас, а продаёт мало, проверяет с бухгалтером, остаётся ли в ней."
+  oss.records:
+    topic: vat-ue
+    title:
+      pl: "Ewidencja sprzedaży w OSS: ile lat się ją przechowuje"
+      en: "Records of sales in OSS: for how many years they are kept"
+      uk: "Реєстр продажу в OSS: скільки років його зберігають"
+      ru: "Реестр продаж в OSS: сколько лет его хранят"
+    note:
+      pl: "Dłużej niż zwykłe papiery podatkowe. Prowadzi się ją elektronicznie, osobno od JPK_V7M."
+      en: "Longer than ordinary tax papers. They are kept electronically, apart from JPK_V7M."
+      uk: "Довше, ніж звичайні податкові документи. Його ведуть електронно, окремо від JPK_V7M."
+      ru: "Дольше, чем обычные налоговые документы. Его ведут электронно, отдельно от JPK_V7M."
+  oss.not_in_jpk:
+    topic: vat-ue
+    title:
+      pl: "Sprzedaż rozliczona w OSS nie wchodzi do pola K_11 w JPK_V7M"
+      en: "Sales settled in OSS do not go into field K_11 of JPK_V7M"
+      uk: "Продаж, розрахований в OSS, не входить до поля K_11 у JPK_V7M"
+      ru: "Продажи, рассчитанные в OSS, не входят в поле K_11 в JPK_V7M"
+    note:
+      pl: "Tak podaje Ministerstwo Finansów. Sprzedaż poniżej limitu, z polskim VAT, wpisuje się do JPK jak krajową i oznacza WSTO_EE. Do VAT-UE sprzedaży osobom prywatnym się nie wpisuje."
+      en: "So the Ministry of Finance says. Sales below the limit, with Polish VAT, go into the JPK like domestic ones, with the mark WSTO_EE. Sales to private persons do not go into VAT-UE."
+      uk: "Так пише Міністерство фінансів. Продаж нижче ліміту, з польським VAT, записують у JPK, як внутрішній, з позначкою WSTO_EE. До VAT-UE продаж приватним особам не записують."
+      ru: "Так пишет Министерство финансов. Продажи ниже лимита, с польским VAT, записывают в JPK, как внутренние, с пометкой WSTO_EE. В VAT-UE продажи частным лицам не записывают."
+
 year_values:
   minimum_wage:
     topic: parameters

@@ -10,8 +10,15 @@ A separate list sent next to JPK_V7M. When and by which day: `vat.ue.only_months
 
 ## What stays out
 - **Services bought from EU firms** (software, advertising). They go only into JPK_V7M. This is the most frequent confusion.
-- Sales to private persons.
+- Sales to private persons: see the next chapter.
 - Anything with firms outside the EU.
+
+## Sales to private persons in the EU
+Ask what is sold: goods sent there, an electronic service, or work done by a person? `oss.which_sales`.
+1. Goods and electronic services, all countries together: `oss.limit`; which goods count by the new rule: `oss.limit_goods_from_poland_2027`.
+2. Below it: Polish VAT, in JPK_V7M with the mark WSTO_EE. Above it: `oss.over_limit`, `oss.what_it_is`.
+3. In OSS: `oss.return` (its day does not move from a weekend), `oss.not_in_jpk`, `oss.records`.
+4. Before joining OSS early: `oss.own_choice`, `oss.registration_is_choice_2027`.
 
 ## Before the first transaction
 The person registers for EU VAT in the tax office with the form VAT-R, before the first sale or purchase (art. 97). From then on they use the number with the prefix PL. Not sure whether they are registered? They look themselves up in VIES: https://ec.europa.eu/taxation_customs/vies/.

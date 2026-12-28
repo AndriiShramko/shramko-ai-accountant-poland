@@ -148,6 +148,9 @@ SAID = [
     ("pit.advance_up_to_1000 note", "not the simplified advances", ("pit.advance_simplified",) * 4),
     ("month-without-sales a", "simplified advances", ("zaliczki uproszczone", "simplified advances", "спрощені аванси", "упрощённые авансы")),
     ("month-without-sales a", "an exempt firm that bought abroad", ("chyba że kupiła", "unless it bought", "хіба що купила", "разве что купила")),
+    ("oss.which_sales note", "ordinary services stay in Poland", ("ma zwykle polski VAT", "usually has Polish VAT", "зазвичай має польський VAT", "обычно облагается польским VAT")),
+    ("oss.return note", "no move from a Saturday", ("nie przesuwa się z soboty", "does not move from a Saturday", "не переносять із суботи", "не переносят с субботы")),
+    ("sell-to-eu-consumers a", "OSS binds below the limit from 2027", ("poniżej limitu", "below the limit", "нижче ліміту", "ниже лимита")),
     ("correct-an-invoice a", "outside KSeF only after the confirmation", ("po potwierdzeniu odbioru", "receipt is confirmed", "після підтвердження отримання", "после подтверждения получения")),
 ]
 
@@ -182,6 +185,8 @@ def test_negative_control_an_exception_lost_in_one_language_is_caught():
     ("vat.bad_debt.buyer_days", "Przepisu ust. 1 nie stosuje się, jeżeli dłużnik uregulował należność"),
     ("pit.bad_debt.conditions", "nie jest w trakcie postępowania restrukturyzacyjnego"),
     ("kks.payment_late", "uporczywie nie wpłaca"),
+    ("oss.return", "przypada na sobotę lub dzień ustawowo wolny od pracy"),
+    ("oss.limit_goods_from_poland_2027", "nie posiada stałego miejsca prowadzenia działalności gospodarczej"),
     ("vat.correction.in_ksef", "dla których nie został nadany numer identyfikujący"),
     ("vat.cash_register.paid_by_bank", "na czyją rzecz została dokonana (dane nabywcy, w tym jego adres) 42 Świadczenie usług"),
 ])

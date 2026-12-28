@@ -373,6 +373,23 @@ def test_the_watch_reads_the_new_zus_table_the_next_morning(watch):
     assert any("społeczne w 2027 r." in row for row in new) and "2000,00 zł" in new and len(new) == 2
 
 
+@pytest.mark.regression
+def test_lines_kept_by_an_older_watch_are_not_new(watch, tmp_path):
+    """The state of the older version holds the lines with zero-width spaces: 59 of the 106 lines of the JPK page came as new, and a report keeps 50.
+    The rows of the acts hold empty fields, two spaces in a row, and must stay known as they are."""
+    lines = [f"Struktura logiczna JPK numer {i} obowiązuje w tym roku" for i in range(60)]
+    page = "".join(f"<p>{line}</p>\n" for line in lines)
+    pages = {"/struktury-jpk": page, "/DU/2027": acts("Ustawa o zmianie ustawy o podatku dochodowym od osób fizycznych")}
+    watch(date(2027, 2, 1), pages)
+    path = tmp_path / "watch" / "state.json"
+    state = json.loads(path.read_text(encoding="utf-8"))
+    assert len(state["jpk-structures"]["items"]) == 60 and "  " in state["eli-du"]["items"][0]
+    state["jpk-structures"]["items"] = [f"\u200b{line} \u200b".replace(" numer ", "\u200b numer \u200b") for line in lines]
+    path.write_text(json.dumps(state), encoding="utf-8")
+    new = "Struktura logiczna JPK_V7M(4) obowiązuje od następnego roku"
+    assert watch(date(2027, 2, 8), pages | {"/struktury-jpk": f"{page}<p>{new}</p>"}) == {"jpk-structures": [new]}
+
+
 def test_a_page_without_its_own_text_is_an_error_and_not_a_silence():
     with pytest.raises(ValueError, match="main-content"):
         detector().items_of("html", "<p>moved</p>", 'id="main-content"')

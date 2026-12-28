@@ -147,14 +147,14 @@ late_payment_interest:            # odsetki za zwłokę; rates in interest_rates
 exchange_rates:
   pit:
     rate_day: "NBP average rate (table A) of the last working day before the day the revenue arises, the cost is incurred, or the deductible expense or the tax is paid."
-    source: "Ustawa o PIT, art. 11a ust. 1–3, art. 22 ust. 6b i art. 24c ust. 1 (Dz.U. 2026 poz. 592)"
+    source: "Ustawa o PIT, art. 11a ust. 1–3, art. 22 ust. 6b i art. 24c ust. 1–3 (Dz.U. 2026 poz. 592); ustawa o zryczałtowanym podatku dochodowym, art. 6 ust. 1c (Dz.U. 2025 poz. 843)"
     quote: "Przychody w walutach obcych przelicza się na złote według kursu średniego walut obcych ogłaszanego przez Narodowy Bank Polski z ostatniego dnia roboczego poprzedzającego dzień uzyskania przychodu. (...) Koszty poniesione w walutach obcych (...) z ostatniego dnia roboczego poprzedzającego dzień poniesienia kosztu."
     url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text/U/D20260592Lj.pdf
     status: verified
     checked: 2026-12-28
   vat:
-    rate_day: "NBP average rate of the last working day before the day the tax obligation arises; for an invoice issued before that day, of the last working day before the day of the invoice. By choice: the last rate published by the European Central Bank before the same day, or the rules of income tax for at least 12 months in a row. Import of goods: customs rules."
-    source: "Ustawa o VAT, art. 31a ust. 1–3 i art. 31b ust. 1 (Dz.U. 2026 poz. 1263)"
+    rate_day: "NBP average rate of the last working day before the day the tax obligation arises; for an invoice the taxpayer issues before that day, of the last working day before the day of the invoice (not for the invoice of a foreign seller in an import of services). By choice: the last rate published by the European Central Bank before the same day, or the rules of income tax for at least 12 months in a row. Import of goods: customs rules."
+    source: "Ustawa o VAT, art. 31a ust. 1–3 i art. 31b ust. 1, 2 i 4 (Dz.U. 2026 poz. 1263)"
     quote: "przeliczenia na złote dokonuje się według kursu średniego danej waluty obcej ogłoszonego przez Narodowy Bank Polski na ostatni dzień roboczy poprzedzający dzień powstania obowiązku podatkowego (...) W przypadku gdy podatnik wystawia fakturę przed powstaniem obowiązku podatkowego (...) na ostatni dzień roboczy poprzedzający dzień wystawienia faktury"
     url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text/U/D20261263Lj.pdf
     status: verified

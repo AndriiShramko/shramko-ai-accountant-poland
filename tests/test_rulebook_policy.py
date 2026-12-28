@@ -174,6 +174,8 @@ def test_the_day_of_the_exchange_rate_and_its_exceptions_are_verified():
         rates = rulebook.load(year)["exchange_rates"]
         assert all(rates[tax]["status"] == "verified" and "poprzedzając" in rates[tax]["quote"] for tax in ("pit", "vat"))
         assert "before the day of the invoice" in rates["vat"]["rate_day"] and "przed powstaniem obowiązku podatkowego" in rates["vat"]["quote"]
+        assert "the taxpayer issues before" in rates["vat"]["rate_day"] and "not for the invoice of a foreign seller in an import of services" in rates["vat"]["rate_day"]
+        assert "art. 6 ust. 1c" in rates["pit"]["source"]                              # an exchange loss on ryczałt
         assert "European Central Bank" in rates["vat"]["rate_day"] and "12 months" in rates["vat"]["rate_day"]
 
 

@@ -56,6 +56,10 @@ def fetch(url):
         return r.read().decode("utf-8", errors="replace")
 
 
+def squeeze(line):
+    return re.sub(r"[\s\u200b]+", " ", line).strip()
+
+
 def items_of(kind, body, start=None):
     """Return a list of human-readable items whose set defines the fingerprint. `start` cuts the menus of an HTML page:
     the ZUS page has 600 lines of them, more than the 400 kept here, so its table was never read."""
@@ -83,7 +87,7 @@ def items_of(kind, body, start=None):
         body = body[body.index(start) + len(start):].partition(">")[2]
     text = re.sub(r"(?is)<(script|style|nav|footer|header)\b.*?</\1>", " ", body)
     text = html.unescape(re.sub(r"<[^>]+>", " ", text))
-    lines = [re.sub(r"[\s\u200b]+", " ", ln).strip() for ln in text.splitlines()]
+    lines = [squeeze(ln) for ln in text.splitlines()]
     return [ln for ln in lines if len(ln) > 30 or start and re.search(r"\d,\d\d", ln)][:400]
 
 
@@ -118,7 +122,8 @@ def main(argv=None):
             continue
         kw = [k.lower() for k in src.get("keywords", [])]
         relevant = [i for i in items if not kw or any(k in i.lower() for k in kw)]
-        prev = set(state.get(src["id"], {}).get("items", []))
+        kept = state.get(src["id"], {}).get("items", [])
+        prev = {*kept, *(squeeze(i) for i in kept)}               # a state of an older version kept the lines of a page with zero-width spaces
         new = [i for i in relevant if i not in prev]
         digest = hashlib.sha256("\n".join(sorted(relevant)).encode()).hexdigest()
         first_run = src["id"] not in state

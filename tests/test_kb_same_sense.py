@@ -128,6 +128,11 @@ SAID = [
     ("cash-register a", "an exempt kind of sale", ("rodzaj sprzedaży jest zwolniony", "kind of sale is exempt", "звільнений сам вид продажу", "освобождён сам вид продажи")),
     ("ksef-who-stays-outside a", "self-billing without a NIP", ("bez NIP", "without a NIP", "без NIP", "без NIP")),
     ("ksef-does-not-work a", "a certificate in advance", ("zawczasu", "in advance", "заздалегідь", "заранее")),
+    ("vat.correction.seller_less_outside note", "no confirmation when the buyer knows", ("ust. 15 pkt 6",) * 4),
+    ("vat.correction.seller_less_ksef note", "a correction issued offline", ("ust. 13b", "ust. 13b", "ust. 13b", "ust. 13b")),
+    ("vat.correction.seller_more note", "it is a reading, not the words of the act", ("Zwykłe odczytanie", "usually read", "зазвичай читають", "обычно читают")),
+    ("pit.correction.revenue note", "an obvious slip goes back", ("oczywista omyłka", "obvious slip", "очевидна помилка", "очевидная ошибка")),
+    ("correct-an-invoice a", "outside KSeF only after the confirmation", ("po potwierdzeniu odbioru", "receipt is confirmed", "після підтвердження отримання", "после подтверждения получения")),
 ]
 
 
@@ -155,6 +160,8 @@ def test_negative_control_an_exception_lost_in_one_language_is_caught():
     ("ksef.exceptions_by_decree", "wystawianymi przez nabywcę towarów lub usług zgodnie z art. 106d ust. 1"),
     ("ksef.offline_send_by", "obowiązany pobrać z Krajowego Systemu e-Faktur certyfikat"),
     ("vat.cash_register.first_sale_goods", "m) wyrobów z metali szlachetnych lub z udziałem tych metali, których dostawa nie może korzystać"),
+    ("pit.correction.revenue", "nie jest spowodowana błędem rachunkowym lub inną oczywistą omyłką"),
+    ("vat.correction.in_ksef", "dla których nie został nadany numer identyfikujący"),
     ("vat.cash_register.paid_by_bank", "na czyją rzecz została dokonana (dane nabywcy, w tym jego adres) 42 Świadczenie usług"),
 ])
 def test_the_quote_holds_the_exception(rule_id, words):

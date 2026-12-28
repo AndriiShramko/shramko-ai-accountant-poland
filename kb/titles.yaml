@@ -1836,6 +1836,104 @@ rules:
       uk: "Звільнені види називає додаток, зокрема фінансові й страхові, поштові та кур'єрські послуги, більшість сільськогосподарських послуг, оренду нерухомості з фактурою чи оплатою через банк. Сам такий продаж не потребує каси, незалежно від частки. Частку (частина I додатка) рахують від продажу приватним особам і фермерам, звільненим від VAT (rolnik ryczałtowy), за попередній рік, а на початку діяльності від очікуваного. Не для продажу зі списку § 4."
       ru: "Освобождённые виды называет приложение, в том числе финансовые и страховые, почтовые и курьерские услуги, большинство сельскохозяйственных услуг, аренду недвижимости с фактурой или оплатой через банк. Сама такая продажа не требует кассы, независимо от доли. Долю (часть I приложения) считают от продаж частным лицам и фермерам, освобождённым от VAT (rolnik ryczałtowy), за прошлый год, а в начале деятельности от ожидаемых. Не для продаж из списка § 4."
 
+  # Correcting an invoice
+  vat.correction.when:
+    topic: corrections
+    title:
+      pl: "Faktura korygująca: zmiana ceny lub VAT, zwrot towaru lub zapłaty, każda pomyłka"
+      en: "A correcting invoice: a changed price or VAT, returned goods or money, any slip"
+      uk: "Коригувальна фактура: зміна ціни чи VAT, повернення товару чи оплати, будь-яка помилка"
+      ru: "Корректировочная фактура: изменение цены или VAT, возврат товара или денег, любая ошибка"
+    note:
+      pl: "Wystawia ją sprzedawca, także przy pomyłce w adresie. Ustawa nie wymienia pomyłek, których nie trzeba poprawiać. Kupujący sam faktury nie poprawia: noty korygującej już nie ma (art. 106k uchylono). Korekty nie wymaga plik odrzucony przez KSeF, bo nie jest fakturą: wysyła się poprawiony. Gdy faktura jest dobra, a błąd jest tylko w JPK_V7M, poprawia się JPK: vat.jpk.correction_14d. Faktura w KSeF na zły NIP kupującego: Ministerstwo Finansów w swoich odpowiedziach o KSeF każe wystawić korektę do zera i nową fakturę: https://ksef.podatki.gov.pl/pytania-i-odpowiedzi-ksef-20"
+      en: "The seller issues it, for a slip in the address too. The act names no slips that may stay as they are. The buyer does not correct the invoice: the buyer's correcting note is gone (art. 106k repealed). A file that KSeF rejected needs no correcting invoice, because it is not an invoice: send the repaired file. When the invoice is right and only JPK_V7M is wrong, correct the JPK: vat.jpk.correction_14d. An invoice in KSeF with the wrong NIP of the buyer: the Ministry of Finance, in its answers about KSeF, says to issue a correction down to zero and a new invoice: https://ksef.podatki.gov.pl/pytania-i-odpowiedzi-ksef-20"
+      uk: "Її виставляє продавець, також при помилці в адресі. Закон не називає помилок, які можна не виправляти. Покупець сам фактуру не виправляє: коригувальної ноти вже немає (art. 106k скасовано). Не потребує коригування файл, який KSeF відхилив, бо це не фактура: надсилають виправлений. Коли фактура правильна, а помилка лише в JPK_V7M, виправляють JPK: vat.jpk.correction_14d. Фактура в KSeF на чужий NIP покупця: Міністерство фінансів у своїх відповідях про KSeF каже виставити коригування до нуля і нову фактуру: https://ksef.podatki.gov.pl/pytania-i-odpowiedzi-ksef-20"
+      ru: "Её выставляет продавец, в том числе при ошибке в адресе. Закон не называет ошибок, которые можно не исправлять. Покупатель сам фактуру не исправляет: корректирующей ноты больше нет (art. 106k отменён). Не требует корректировки файл, который KSeF отклонил, потому что это не фактура: отправляют исправленный. Когда фактура верна, а ошибка только в JPK_V7M, исправляют JPK: vat.jpk.correction_14d. Фактура в KSeF на чужой NIP покупателя: Министерство финансов в своих ответах о KSeF велит выставить корректировку до нуля и новую фактуру: https://ksef.podatki.gov.pl/pytania-i-odpowiedzi-ksef-20"
+  vat.correction.in_ksef:
+    topic: corrections
+    title:
+      pl: "Korekta faktury z KSeF: także w KSeF, z numerem KSeF poprawianej faktury"
+      en: "Correcting an invoice from KSeF: also in KSeF, with the KSeF number of that invoice"
+      uk: "Коригування фактури з KSeF: теж у KSeF, з номером KSeF виправленої фактури"
+      ru: "Корректировка фактуры из KSeF: тоже в KSeF, с номером KSeF исправляемой фактуры"
+    note:
+      pl: "Tak samo, gdy kupującym jest osoba prywatna, a faktura była w KSeF. Wolno użyć trybu offline: ksef.offline_send_by. Do faktury sprzed KSeF, która numeru KSeF nie ma, tego numeru się nie podaje; Ministerstwo Finansów potwierdza, że także ją można skorygować w KSeF."
+      en: "The same when the buyer is a private person and the invoice was in KSeF. The offline mode is allowed: ksef.offline_send_by. For an invoice from before KSeF, which has no KSeF number, no such number is given; the Ministry of Finance confirms that it can be corrected in KSeF as well."
+      uk: "Так само, коли покупець приватна особа, а фактура була в KSeF. Можна скористатися режимом офлайн: ksef.offline_send_by. Для фактури, виставленої до KSeF, яка номера KSeF не має, цей номер не вказують; Міністерство фінансів підтверджує, що її теж можна виправити в KSeF."
+      ru: "Так же, когда покупатель частное лицо, а фактура была в KSeF. Можно использовать режим офлайн: ksef.offline_send_by. Для фактуры, выставленной до KSeF, у которой номера KSeF нет, этот номер не указывают; Министерство финансов подтверждает, что её тоже можно исправить в KSeF."
+  vat.correction.seller_less_ksef:
+    topic: corrections
+    title:
+      pl: "Korekta w dół w KSeF: sprzedawca zmniejsza VAT za okres, w którym ją wystawił"
+      en: "A correction downwards in KSeF: the seller lowers VAT for the period when it was issued"
+      uk: "Коригування на зменшення в KSeF: продавець зменшує VAT за період, у якому його виставив"
+      ru: "Корректировка на уменьшение в KSeF: продавец уменьшает VAT за период, когда её выставил"
+    note:
+      pl: "Przy rabacie, zwrocie towaru lub zaliczki i przy za wysokim VAT na fakturze (ust. 14). Potwierdzenia odbioru nie trzeba. Korekta wystawiona offline: okres, w którym przesłano ją do KSeF (ust. 13b i 13c)."
+      en: "For a discount, returned goods or a returned advance payment, and when the invoice showed too much VAT (ust. 14). No confirmation of receipt is needed. A correction issued offline: the period when it was sent to KSeF (ust. 13b and 13c)."
+      uk: "При знижці, поверненні товару чи авансу і при завищеному VAT у фактурі (ust. 14). Підтвердження отримання не потрібне. Коригування, виставлене офлайн: період, у якому його надіслали до KSeF (ust. 13b і 13c)."
+      ru: "При скидке, возврате товара или аванса и при завышенном VAT в фактуре (ust. 14). Подтверждение получения не нужно. Корректировка, выставленная офлайн: период, когда её отправили в KSeF (ust. 13b и 13c)."
+  vat.correction.seller_less_outside:
+    topic: corrections
+    title:
+      pl: "Korekta w dół poza KSeF: okres, w którym przyszło potwierdzenie jej odbioru"
+      en: "A correction downwards outside KSeF: the period when its receipt was confirmed"
+      uk: "Коригування на зменшення поза KSeF: період, коли прийшло підтвердження отримання"
+      ru: "Корректировка на уменьшение вне KSeF: период, когда пришло подтверждение получения"
+    note:
+      pl: "Na przykład faktura dla osoby prywatnej. Bez potwierdzenia między innymi: eksport, dostawa towarów do firm z UE, sprzedaż opodatkowana za granicą, prąd, gaz i telekomunikacja. Także gdy próba doręczenia jest udokumentowana, a z dokumentów wynika, że kupujący zna warunki korekty (ust. 15 pkt 6)."
+      en: "For example an invoice for a private person. No confirmation is needed, among others, for exports, supplies of goods to firms in the EU, sales taxed abroad, electricity, gas and telecoms. Nor when an attempt to deliver it is documented and the papers show that the buyer knows the terms of the correction (ust. 15 pkt 6)."
+      uk: "Наприклад, фактура для приватної особи. Підтвердження не потрібне, зокрема, для експорту, постачання товарів фірмам з ЄС, продажу, оподаткованого за кордоном, електрики, газу і телекомунікацій. Також коли спроба вручення задокументована, а з документів видно, що покупець знає умови коригування (ust. 15 pkt 6)."
+      ru: "Например, фактура для частного лица. Подтверждение не нужно, в частности, для экспорта, поставки товаров фирмам из ЕС, продаж, облагаемых за границей, электричества, газа и телекоммуникаций. Также когда попытка вручения подтверждена документами и из них видно, что покупатель знает условия корректировки (ust. 15 pkt 6)."
+  vat.correction.seller_more:
+    topic: corrections
+    title:
+      pl: "Korekta w górę: sprzedawca zwiększa VAT za okres, w którym powstała jej przyczyna"
+      en: "A correction upwards: the seller raises VAT for the period when its cause arose"
+      uk: "Коригування на збільшення: продавець збільшує VAT за період, коли виникла причина"
+      ru: "Корректировка на увеличение: продавец увеличивает VAT за период, когда возникла причина"
+    note:
+      pl: "Zwykłe odczytanie tego przepisu: cena podniesiona później to okres podwyżki; kwota zaniżona od początku przez pomyłkę to okres sprzedaży, więc poprawia się JPK_V7M za tamten okres i dopłaca VAT z odsetkami. Przy eksporcie i dostawie towarów do firm z UE nie wcześniej niż w okresie, w którym je wykazano (ust. 18)."
+      en: "How this provision is usually read: a price raised later belongs to the period of the rise; an amount too low from the start by mistake belongs to the period of the sale, so the JPK_V7M of that period is corrected and the VAT is paid with interest. For exports and supplies of goods to firms in the EU not earlier than the period in which they were reported (ust. 18)."
+      uk: "Як цю норму зазвичай читають: ціна, підвищена пізніше, це період підвищення; сума, занижена від початку через помилку, це період продажу, тому виправляють JPK_V7M за той період і доплачують VAT з пенею. Для експорту і постачання товарів фірмам з ЄС не раніше періоду, у якому їх показали (ust. 18)."
+      ru: "Как эту норму обычно читают: цена, повышенная позже, это период повышения; сумма, заниженная с самого начала по ошибке, это период продажи, поэтому исправляют JPK_V7M за тот период и доплачивают VAT с пеней. Для экспорта и поставки товаров фирмам из ЕС не раньше периода, в котором их показали (ust. 18)."
+  vat.correction.buyer_less:
+    topic: corrections
+    title:
+      pl: "Korekta w dół u kupującego: mniej VAT do odliczenia w okresie jej otrzymania"
+      en: "A correction downwards at the buyer: less input VAT in the period it was received"
+      uk: "Коригування на зменшення у покупця: менше VAT до відрахування в періоді отримання"
+      ru: "Корректировка на уменьшение у покупателя: меньше VAT к вычету в периоде получения"
+    note:
+      pl: "Korektę z KSeF uważa się za otrzymaną w dniu nadania jej numeru KSeF, także gdy nikt jej jeszcze nie otworzył. Kto VAT z tej faktury jeszcze nie odliczył, uwzględnia korektę przy odliczeniu. Korekta w górę daje prawo do odliczenia najwcześniej w okresie jej otrzymania (ust. 10b). Usługa kupiona za granicą: okres, w którym powstała przyczyna obniżki (art. 29a ust. 15a)."
+      en: "A correction from KSeF counts as received on the day it gets its KSeF number, even when nobody has opened it yet. Whoever has not deducted the VAT of that invoice yet takes the correction into account when deducting. A correction upwards gives the right to deduct in the period it was received at the earliest (ust. 10b). A service bought abroad: the period when the cause of the lower price arose (art. 29a ust. 15a)."
+      uk: "Коригування з KSeF вважають отриманим у день надання йому номера KSeF, навіть коли його ще ніхто не відкрив. Хто VAT з цієї фактури ще не відрахував, враховує коригування при відрахуванні. Коригування на збільшення дає право на відрахування найраніше в періоді отримання (ust. 10b). Послуга, куплена за кордоном: період, коли виникла причина зменшення (art. 29a ust. 15a)."
+      ru: "Корректировку из KSeF считают полученной в день присвоения ей номера KSeF, даже если её ещё никто не открыл. Кто VAT из этой фактуры ещё не вычел, учитывает корректировку при вычете. Корректировка на увеличение даёт право на вычет не раньше периода её получения (ust. 10b). Услуга, купленная за границей: период, когда возникла причина уменьшения (art. 29a ust. 15a)."
+  pit.correction.revenue:
+    topic: corrections
+    title:
+      pl: "Korekta przychodu w PIT: okres wystawienia korekty, a przy pomyłce okres sprzedaży"
+      en: "Correcting revenue in PIT: the period of the correction, for a slip that of the sale"
+      uk: "Коригування виручки в PIT: період коригування, а при помилці період продажу"
+      ru: "Корректировка выручки в PIT: период корректировки, а при ошибке период продажи"
+    note:
+      pl: "Rabat, zwrot towaru, późniejsza zmiana ceny: okres wystawienia korekty. Błąd rachunkowy lub inna oczywista omyłka: wraca się do okresu, w którym przychód wykazano. Gdy przychodów w okresie jest za mało, resztą zwiększa się koszty (ust. 1n). Po zamknięciu firmy lub przejściu na ryczałt: ostatni okres przed zmianą (ust. 1p). Nie dotyczy zobowiązań przedawnionych i cen transferowych (ust. 1o). Na ryczałcie okres ustala się tak samo, bo ustawa o ryczałcie odsyła do tych samych przychodów (art. 6 ust. 1)."
+      en: "A discount, returned goods, a price changed later: the period when the correction was issued. An arithmetic error or another obvious slip: back to the period in which the revenue was reported. When the period has too little revenue, the rest is added to costs (ust. 1n). After closing the business or moving to ryczałt: the last period before the change (ust. 1p). Not for time-barred tax or transfer prices (ust. 1o). On ryczałt the period is found in the same way, because the act on ryczałt refers to the same revenue (art. 6 ust. 1)."
+      uk: "Знижка, повернення товару, пізніша зміна ціни: період виставлення коригування. Арифметична чи інша очевидна помилка: повертаються до періоду, у якому виручку показали. Коли виручки в періоді замало, решту додають до витрат (ust. 1n). Після закриття фірми чи переходу на ryczałt: останній період перед зміною (ust. 1p). Не стосується зобов'язань, за якими минула давність, і трансфертних цін (ust. 1o). На ryczałt період визначають так само, бо закон про ryczałt посилається на ту саму виручку (art. 6 ust. 1)."
+      ru: "Скидка, возврат товара, изменение цены позже: период выставления корректировки. Арифметическая или другая очевидная ошибка: возвращаются к периоду, в котором выручку показали. Когда выручки в периоде мало, остаток прибавляют к расходам (ust. 1n). После закрытия фирмы или перехода на ryczałt: последний период перед изменением (ust. 1p). Не относится к обязательствам с истёкшей давностью и трансфертным ценам (ust. 1o). На ryczałt период определяют так же, потому что закон о ryczałt ссылается на ту же выручку (art. 6 ust. 1)."
+  pit.correction.cost:
+    topic: corrections
+    title:
+      pl: "Korekta kosztu w PIT: okres otrzymania korekty, a przy pomyłce okres kosztu"
+      en: "Correcting a cost in PIT: the period the correction came, for a slip that of the cost"
+      uk: "Коригування витрат у PIT: період отримання коригування, а при помилці період витрат"
+      ru: "Корректировка расхода в PIT: период её получения, а при ошибке период расхода"
+    note:
+      pl: "Dotyczy też odpisów amortyzacyjnych. Gdy kosztów w okresie jest za mało, resztą zwiększa się przychody (ust. 7d). Po zamknięciu firmy lub przejściu na ryczałt: ostatni okres przed zmianą (ust. 7f). Na samym ryczałcie kosztów się nie odlicza, więc korekty kosztu nie ma."
+      en: "It covers depreciation too. When the period has too few costs, the rest is added to revenue (ust. 7d). After closing the business or moving to ryczałt: the last period before the change (ust. 7f). On ryczałt itself costs are not deducted, so there is no cost to correct."
+      uk: "Стосується й амортизації. Коли витрат у періоді замало, решту додають до виручки (ust. 7d). Після закриття фірми чи переходу на ryczałt: останній період перед зміною (ust. 7f). На самому ryczałt витрат не відраховують, тож і виправляти нічого."
+      ru: "Относится и к амортизации. Когда расходов в периоде мало, остаток прибавляют к выручке (ust. 7d). После закрытия фирмы или перехода на ryczałt: последний период перед изменением (ust. 7f). На самом ryczałt расходы не вычитают, поэтому и исправлять нечего."
+
 year_values:
   minimum_wage:
     topic: parameters

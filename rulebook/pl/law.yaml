@@ -896,6 +896,38 @@ rules:
     source: "Rozporządzenie w sprawie zwolnień z obowiązku prowadzenia ewidencji sprzedaży przy zastosowaniu kas rejestrujących, § 2 ust. 1, § 3 ust. 1 pkt 3 i 4 oraz załącznik (Dz.U. 2024 poz. 1902)"
     quote: "czynności wymienione w załączniku do rozporządzenia. (...) w poprzednim roku podatkowym był wyższy niż 80 %"
     used_by: []
+  - rule_id: vat.correction.when
+    source: "Ustawa o VAT, art. 106j ust. 1 (Dz.U. 2026 poz. 1263)"
+    quote: "W przypadku gdy po wystawieniu faktury: 1) podstawa opodatkowania lub kwota podatku wskazana w fakturze uległa zmianie, 2) (uchylony) 3) dokonano zwrotu podatnikowi towarów i opakowań, 4) dokonano zwrotu nabywcy całości lub części zapłaty, o której mowa w art. 106b ust. 1 pkt 4, 5) stwierdzono pomyłkę w jakiejkolwiek pozycji faktury – podatnik wystawia fakturę korygującą"
+    used_by: []
+  - rule_id: vat.correction.in_ksef
+    source: "Ustawa o VAT, art. 106j ust. 2 pkt 2a i ust. 4 (Dz.U. 2026 poz. 1263)"
+    quote: "numer identyfikujący w Krajowym Systemie e-Faktur fakturę, której dotyczy faktura korygująca, z wyjątkiem faktur korygujących wystawianych do faktur, dla których nie został nadany numer identyfikujący w Krajowym Systemie e-Faktur (...) Fakturę korygującą fakturę ustrukturyzowaną wystawia się w postaci faktury ustrukturyzowanej albo faktury, o której mowa w art. 106nda ust. 1"
+    used_by: []
+  - rule_id: vat.correction.seller_less_ksef
+    source: "Ustawa o VAT, art. 29a ust. 13 (Dz.U. 2026 poz. 1263)"
+    quote: "dokonuje się za okres rozliczeniowy, w którym podatnik wystawił fakturę korygującą w postaci faktury ustrukturyzowanej, z zastrzeżeniem ust. 13a–13c"
+    used_by: []
+  - rule_id: vat.correction.seller_less_outside
+    source: "Ustawa o VAT, art. 29a ust. 13a i 15 (Dz.U. 2026 poz. 1263)"
+    quote: "dokonuje się w rozliczeniu za okres rozliczeniowy, w którym podatnik otrzymał potwierdzenie otrzymania faktury korygującej przez nabywcę towaru lub usługi, jeżeli podatnik wystawił fakturę korygującą inną niż faktura ustrukturyzowana, z zastrzeżeniem ust. 13b i 13c (...) Warunku posiadania potwierdzenia otrzymania faktury korygującej przez nabywcę towaru lub usługi, o którym mowa w ust. 13a, nie stosuje się w przypadku: 1) eksportu towarów i wewnątrzwspólnotowej dostawy towarów; 2) dostawy towarów i świadczenia usług, dla których miejsce opodatkowania znajduje się poza terytorium kraju"
+    used_by: []
+  - rule_id: vat.correction.seller_more
+    source: "Ustawa o VAT, art. 29a ust. 17 (Dz.U. 2026 poz. 1263)"
+    quote: "W przypadku gdy podstawa opodatkowania uległa zwiększeniu, korekty tej podstawy dokonuje się w rozliczeniu za okres rozliczeniowy, w którym zaistniała przyczyna zwiększenia podstawy opodatkowania"
+    used_by: []
+  - rule_id: vat.correction.buyer_less
+    source: "Ustawa o VAT, art. 86 ust. 19a i art. 106na ust. 3 (Dz.U. 2026 poz. 1263)"
+    quote: "nabywca towaru lub usługi jest obowiązany do zmniejszenia kwoty podatku naliczonego w rozliczeniu za okres, w którym otrzymał fakturę korygującą. (...) Faktura ustrukturyzowana jest uznana za otrzymaną przy użyciu Krajowego Systemu e-Faktur w dniu przydzielenia w tym systemie numeru identyfikującego tę fakturę"
+    used_by: []
+  - rule_id: pit.correction.revenue
+    source: "Ustawa o PIT, art. 14 ust. 1m–1p (Dz.U. 2026 poz. 592)"
+    quote: "Jeżeli korekta przychodu nie jest spowodowana błędem rachunkowym lub inną oczywistą omyłką, korekty dokonuje się poprzez zmniejszenie lub zwiększenie przychodów osiągniętych w okresie rozliczeniowym, w którym została wystawiona faktura korygująca"
+    used_by: []
+  - rule_id: pit.correction.cost
+    source: "Ustawa o PIT, art. 22 ust. 7c–7f (Dz.U. 2026 poz. 592)"
+    quote: "Jeżeli korekta kosztu uzyskania przychodów, w tym odpisu amortyzacyjnego, nie jest spowodowana błędem rachunkowym lub inną oczywistą omyłką, korekty dokonuje się poprzez zmniejszenie lub zwiększenie kosztów uzyskania przychodów poniesionych w okresie rozliczeniowym, w którym została otrzymana faktura korygująca"
+    used_by: []
 
 open_questions:
   - id: OQ-HEALTH-LOSS

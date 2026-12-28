@@ -17,6 +17,15 @@ Calm the person first. Mistakes are corrected every day, and a correction made b
 | ZUS base or rate | the DRA of that month |
 
 ## 3. Correct each paper
+- **The invoice itself:** the seller corrects it, `vat.correction.when`; one from KSeF in KSeF, `vat.correction.in_ksef`. The period:
+
+| | VAT | PIT |
+|---|---|---|
+| seller, amount down | `vat.correction.seller_less_ksef`, `vat.correction.seller_less_outside` | `pit.correction.revenue` |
+| seller, amount up | `vat.correction.seller_more` | `pit.correction.revenue` |
+| buyer | `vat.correction.buyer_less` | `pit.correction.cost` |
+
+Ask first why the amount changed: a discount given later and a slip on the first day belong to different months.
 - **JPK_V7M:** the whole file again, marked as a correction (korekta). The period for an error in the records: `vat.jpk.correction_14d`.
 - **VAT-UE:** form VAT-UEK.
 - **KPiR:** correct the entry so that the old text stays readable.

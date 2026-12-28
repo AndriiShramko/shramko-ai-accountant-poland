@@ -1370,8 +1370,8 @@ rules:
     quote: "Podatnicy, którzy otrzymali fakturę z wykazaną kwotą podatku, przy dokonywaniu płatności kwoty należności wynikającej z tej faktury mogą zastosować mechanizm podzielonej płatności"
     used_by: []
   - rule_id: vat.split_payment.protects
-    source: "Ustawa o VAT, art. 108c ust. 1–3 (Dz.U. 2026 poz. 1263); Ordynacja podatkowa, art. 117ba § 3 pkt 4 (Dz.U. 2026 poz. 622)"
-    quote: "Do zaległości w podatku powstałej za okres rozliczeniowy, za który podatnik w złożonej deklaracji podatkowej wykazał kwotę podatku naliczonego, której co najmniej 95 % wynika z otrzymanych przez podatnika faktur, które zostały zapłacone z zastosowaniem mechanizmu podzielonej płatności, przepisu art. 56b Ordynacji podatkowej nie stosuje się"
+    source: "Ustawa o VAT, art. 108c ust. 1–4 (Dz.U. 2026 poz. 1263); Ordynacja podatkowa, art. 117ba § 3 pkt 4 (Dz.U. 2026 poz. 622)"
+    quote: "Do zaległości w podatku powstałej za okres rozliczeniowy, za który podatnik w złożonej deklaracji podatkowej wykazał kwotę podatku naliczonego, której co najmniej 95 % wynika z otrzymanych przez podatnika faktur, które zostały zapłacone z zastosowaniem mechanizmu podzielonej płatności, przepisu art. 56b Ordynacji podatkowej nie stosuje się (...) Przepisu ust. 2 nie stosuje się do zaległości podatkowej w podatku przekraczającej dwukrotność kwoty podatku naliczonego wykazanej w złożonej deklaracji podatkowej"
     used_by: []
   - rule_id: vat.split_payment.business_account
     source: "Ustawa o VAT, art. 108e (Dz.U. 2026 poz. 1263)"
@@ -1423,8 +1423,8 @@ rules:
     value: 14
     unit: days
     effective_to: 2026-12-31
-    source: "Ustawa o VAT, art. 103 ust. 3–5 w brzmieniu do 31.12.2026 (Dz.U. 2026 poz. 1263)"
-    quote: "do obliczania i wpłacania podatku w terminie 14 dni od dnia powstania obowiązku podatkowego na rachunek urzędu skarbowego. 4. Przepis ust. 3 stosuje się również w przypadku wewnątrzwspólnotowego nabycia nowych środków transportu lub innych środków transportu, od których podatek jest rozliczany zgodnie z art. 99 ust. 1–3 lub 8, jeżeli środek transportu ma być przez nabywcę zarejestrowany na terytorium kraju"
+    source: "Ustawa o VAT, art. 103 ust. 3–5 w brzmieniu do 31.12.2026, art. 9 ust. 3 pkt 2 i art. 2 pkt 10 (Dz.U. 2026 poz. 1263)"
+    quote: "dokonującym dostawy towarów jest podmiot inny niż wymieniony w ust. 2 pkt 2 – jeżeli przedmiotem nabycia są nowe środki transportu (...) do obliczania i wpłacania podatku w terminie 14 dni od dnia powstania obowiązku podatkowego na rachunek urzędu skarbowego. 4. Przepis ust. 3 stosuje się również w przypadku wewnątrzwspólnotowego nabycia nowych środków transportu lub innych środków transportu, od których podatek jest rozliczany zgodnie z art. 99 ust. 1–3 lub 8, jeżeli środek transportu ma być przez nabywcę zarejestrowany na terytorium kraju"
     used_by: []
   - rule_id: vat.vehicle_from_eu.from_2027
     effective_from: 2027-01-01

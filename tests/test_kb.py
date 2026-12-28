@@ -168,7 +168,7 @@ def test_every_line_of_the_calendar_has_its_words():
 
 # ---------------- answers ----------------
 
-FORMS = r"JPK_V7M|JPK_PKPIR|PIT-\d+|VAT-\w+|K_\d+"
+FORMS = r"JPK_V7M|JPK_PKPIR|PIT-\d+|VAT-\w+|K_\d+|PKD 20(?:07|25)\b"
 HOLE = re.compile(r"\{(?:(?:from|to):)?([a-z][a-z0-9_.-]*)\}|\{due:([a-z0-9_]+):(\d{4}(?:-\d\d)?)\}")
 
 
@@ -410,6 +410,8 @@ PERIOD = {k: (r.get("effective_from"), r.get("effective_to")) for k, r in LAW.it
 SAYS_ITS_END = {("ksef-duty-2027", "ksef.outside_limit_2026"): "{to:ksef.outside_limit_2026}",
                 ("what-changes-2027", "ksef.outside_limit_2026"): "{to:ksef.outside_limit_2026}",
                 ("zus-2027", "zus.monthly.health_skala_minimum.2027-01-01"): "{from:zus.monthly.health_skala_minimum.2027-02-01}"}
+# A rule whose value is a later day than its own first day -> the hole that says this day, in every language of the answer.
+SAYS_ITS_DAY = {("what-changes-2027", "ksef.penalties_from"): "{ksef.penalties_from}"}
 
 
 def out_of_force(answers, today, status=STATUS):
@@ -423,7 +425,8 @@ def out_of_force(answers, today, status=STATUS):
             said = SAYS_ITS_END.get((row["id"], rule_id))
             if last and last < today and not (said and all(said in text for text in row["a"].values())):
                 out.append(f"{row['id']}: {rule_id} ended on {last}")
-            if first and first > today and not all(str(first.year) in row["q"][lang] or f"{{from:{rule_id}}}" in row["a"][lang] for lang in LANGS):
+            day = SAYS_ITS_DAY.get((row["id"], rule_id), f"{{from:{rule_id}}}")
+            if first and first > today and not all(str(first.year) in row["q"][lang] or day in row["a"][lang] for lang in LANGS):
                 out.append(f"{row['id']}: {rule_id} starts on {first}, and neither the question nor the answer says so")
     return out
 
@@ -443,6 +446,10 @@ def test_negative_control_an_ended_or_unverified_rule_is_caught():
     silent = row | {"q": {lang: "?" for lang in LANGS}}
     assert out_of_force([silent], date(2026, 12, 28)) == ["vat-exemption-2027: vat.exemption_limit.2027 starts on 2027-01-01, and neither the question nor the answer says so"]
     assert out_of_force([row], date(2027, 1, 2), STATUS | {"vat.exemption_limit.2027": "pending"}) == ["vat-exemption-2027: vat.exemption_limit.2027 is pending"]
+    (row,) = [r for r in ANSWERS if r["id"] == "what-changes-2027"]
+    silent = row | {"a": row["a"] | {"uk": row["a"]["uk"].replace("{ksef.penalties_from}", "")}}
+    assert out_of_force([silent], date(2026, 12, 28)) == ["what-changes-2027: ksef.penalties_from starts on 2026-12-31, and neither the question nor the answer says so"]
+    assert all(LAW[rule]["value"] > LAW[rule]["effective_from"] for _, rule in SAYS_ITS_DAY)
 
 
 # ---------------- the questions people ask most ----------------

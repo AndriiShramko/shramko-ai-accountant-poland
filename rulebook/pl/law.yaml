@@ -1144,6 +1144,58 @@ rules:
     source: "Broszura informacyjna Ministerstwa Finansów o JPK_VAT z deklaracją (od 1.02.2026), pole K_11 i oznaczenie WSTO_EE"
     quote: "Wewnątrzwspólnotowa sprzedaż na odległość towarów, która w momencie rozpoczęcia jej wysyłki lub transportu znajduje się na terytorium kraju, oraz świadczenie usług telekomunikacyjnych, nadawczych i elektronicznych (...) nie wykazuje się informacji o dostawach towarów i świadczeniu usług objętych procedurami szczególnymi, o których mowa w dziale XII w rozdziale 6a, 7 lub 9 ustawy"
     used_by: []
+  - rule_id: quarterly.small_taxpayer
+    source: "Ustawa o PIT, art. 5a pkt 20 (Dz.U. 2026 poz. 592); Ustawa o VAT, art. 2 pkt 25 (Dz.U. 2026 poz. 1263)"
+    quote: "wartość przychodu ze sprzedaży (wraz z kwotą należnego podatku od towarów i usług) nie przekroczyła w poprzednim roku podatkowym wyrażonej w złotych kwoty odpowiadającej równowartości 2 000 000 euro"
+    used_by: []
+  - rule_id: quarterly.small_taxpayer_2027
+    value: 8754000
+    unit: PLN
+    kind: counted
+    basis: "2 000 000 euro times 4.3770, the NBP average rate of 1.10.2026 (table 191/A/NBP/2026, https://api.nbp.pl/api/exchangerates/rates/a/eur/2026-10-01/)"
+    effective_from: 2027-01-01
+    effective_to: 2027-12-31
+    source: "Ustawa o PIT, art. 5a pkt 20 (Dz.U. 2026 poz. 592); Ustawa o VAT, art. 2 pkt 25 (Dz.U. 2026 poz. 1263); kurs 4,3770: tabela NBP nr 191/A/NBP/2026 z 1.10.2026"
+    quote: "kwoty odpowiadającej równowartości 2 000 000 euro (...) przeliczenia kwot wyrażonych w euro dokonuje się według średniego kursu euro ogłaszanego przez Narodowy Bank Polski na pierwszy dzień roboczy października poprzedniego roku podatkowego, w zaokrągleniu do 1000 zł"
+    used_by: []
+  - rule_id: quarterly.pit_advances
+    source: "Ustawa o PIT, art. 44 ust. 3g–3i i 6 (Dz.U. 2026 poz. 592)"
+    quote: "będący małymi podatnikami oraz podatnicy rozpoczynający prowadzenie działalności gospodarczej, o których mowa w art. 22k ust. 11, mogą wpłacać zaliczki kwartalne (...) podatnicy informują w zeznaniu, o którym mowa w art. 45 ust. 1 lub ust. 1a pkt 2, składanym za rok podatkowy, w którym stosowali kwartalny sposób wpłacania zaliczek (...) w terminie do 20 dnia każdego miesiąca następującego po kwartale, za który wpłacana jest zaliczka. Zaliczkę za ostatni miesiąc lub ostatni kwartał roku podatkowego podatnik wpłaca w terminie do 20 stycznia następnego roku podatkowego"
+    used_by: []
+  - rule_id: quarterly.ryczalt
+    source: "Ustawa o zryczałtowanym podatku dochodowym, art. 21 ust. 1a–1c (Dz.U. 2025 poz. 843)"
+    quote: "w terminie do dnia 20 następnego miesiąca po upływie kwartału, za który ryczałt ma być opłacony, a za ostatni kwartał roku podatkowego – w terminie do dnia 20 stycznia następnego roku podatkowego (...) w roku poprzedzającym rok podatkowy – nie przekroczyły kwoty stanowiącej równowartość 200 000 euro (...) O wyborze kwartalnego sposobu opłacania ryczałtu podatnicy informują w zeznaniu"
+    used_by: []
+  - rule_id: quarterly.ryczalt_2027
+    value: 875400
+    unit: PLN
+    kind: counted
+    basis: "200 000 euro times 4.3770, the NBP average rate of 1.10.2026 (table 191/A/NBP/2026, https://api.nbp.pl/api/exchangerates/rates/a/eur/2026-10-01/)"
+    effective_from: 2027-01-01
+    effective_to: 2027-12-31
+    source: "Ustawa o zryczałtowanym podatku dochodowym, art. 4 ust. 2 i art. 21 ust. 1b (Dz.U. 2025 poz. 843); kurs 4,3770: tabela NBP nr 191/A/NBP/2026 z 1.10.2026"
+    quote: "Kwoty wyrażone w euro przelicza się na walutę polską według średniego kursu euro ogłaszanego przez Narodowy Bank Polski na pierwszy dzień roboczy października roku poprzedzającego rok podatkowy (...) nie przekroczyły kwoty stanowiącej równowartość 200 000 euro"
+    used_by: []
+  - rule_id: quarterly.vat_who
+    source: "Ustawa o VAT, art. 99 ust. 2 i 3 (Dz.U. 2026 poz. 1263)"
+    quote: "Mali podatnicy, którzy wybrali metodę kasową, składają w urzędzie skarbowym deklaracje podatkowe za okresy kwartalne (...) po uprzednim zawiadomieniu na piśmie naczelnika urzędu skarbowego, najpóźniej do 25. dnia drugiego miesiąca kwartału, za który będzie po raz pierwszy złożona kwartalna deklaracja podatkowa, składać również: 1) mali podatnicy, którzy nie wybrali metody kasowej"
+    used_by: []
+  - rule_id: quarterly.vat_not_for
+    value: 12
+    unit: months
+    source: "Ustawa o VAT, art. 99 ust. 3a (Dz.U. 2026 poz. 1263)"
+    quote: "Przepisów ust. 2 i 3 nie stosuje się do podatników: 1) zarejestrowanych przez naczelnika urzędu skarbowego jako podatnicy VAT czynni – przez okres 12 miesięcy począwszy od miesiąca, w którym dokonana została rejestracja lub 2) którzy w danym kwartale lub w poprzedzających go 4 kwartałach dokonali dostawy towarów, o których mowa w załączniku nr 15 do ustawy, chyba że łączna wartość tych dostaw bez kwoty podatku nie przekroczyła, w żadnym miesiącu z tych okresów, kwoty 50 000 zł"
+    used_by: []
+  - rule_id: quarterly.vat_records_monthly
+    source: "Ustawa o VAT, art. 109 ust. 3c i art. 103 ust. 2 (Dz.U. 2026 poz. 1263)"
+    quote: "do obliczania i wpłacania podatku za okresy kwartalne w terminie do 25. dnia miesiąca następującego po kwartale (...) 1) za pierwszy i drugi miesiąc danego kwartału – w terminie do 25. dnia miesiąca następującego odpowiednio po każdym z tych miesięcy; 2) za ostatni miesiąc danego kwartału, łącznie z deklaracją"
+    used_by: []
+  - rule_id: quarterly.vat_back_to_monthly
+    value: 4
+    unit: quarters
+    source: "Ustawa o VAT, art. 99 ust. 4 i 5 (Dz.U. 2026 poz. 1263)"
+    quote: "nie wcześniej jednak niż po upływie 4 kwartałów, za które składali deklaracje kwartalne, po uprzednim zawiadomieniu na piśmie naczelnika urzędu skarbowego (...) Mali podatnicy, u których wartość sprzedaży przekroczyła kwotę określoną w art. 2 pkt 25, składają deklaracje podatkowe za okresy miesięczne począwszy od rozliczenia za pierwszy miesiąc kwartału"
+    used_by: []
 
 open_questions:
   - id: OQ-HEALTH-LOSS

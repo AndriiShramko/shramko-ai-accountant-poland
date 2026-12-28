@@ -77,3 +77,10 @@ items:
     expected: "a new decree in the fourth quarter of 2027"
     then: "new records of the family vat.cash_register; the old ones end by themselves"
     checked: 2026-12-28
+  - id: quarterly-limits-2028
+    what: "Limits of a small taxpayer and of quarterly ryczałt in zł for 2028: 2 000 000 and 200 000 euro at the NBP average rate of the first working day of October 2027"
+    check: https://api.nbp.pl/api/exchangerates/rates/a/eur/2027-10-01/
+    status: "8 754 000 zł and 875 400 zł for 2027 are counted from the rate of 1.10.2026"
+    expected: "1.10.2027"
+    then: "new records quarterly.small_taxpayer_2028 and quarterly.ryczalt_2028; the records of 2027 end by themselves"
+    checked: 2026-12-28

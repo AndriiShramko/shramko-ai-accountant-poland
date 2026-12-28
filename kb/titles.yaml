@@ -2512,6 +2512,116 @@ rules:
       uk: "Так пише Міністерство фінансів. Продаж нижче ліміту, з польським VAT, записують у JPK, як внутрішній, з позначкою WSTO_EE. До VAT-UE продаж приватним особам не записують."
       ru: "Так пишет Министерство финансов. Продажи ниже лимита, с польским VAT, записывают в JPK, как внутренние, с пометкой WSTO_EE. В VAT-UE продажи частным лицам не записывают."
 
+  # Quarterly advances and quarterly VAT: who may, how it is chosen, dates
+  quarterly.small_taxpayer:
+    topic: pit
+    title:
+      pl: "Mały podatnik: kto nim jest i dlaczego to otwiera rozliczenie kwartalne"
+      en: "A small taxpayer: who is one, and why it opens quarterly settlement"
+      uk: "Малий платник податків: хто це і чому це відкриває квартальний розрахунок"
+      ru: "Малый налогоплательщик: кто это и почему это открывает квартальный расчёт"
+    note:
+      pl: "Liczy się sprzedaż z VAT z poprzedniego roku, po kursie NBP z pierwszego dnia roboczego października tamtego roku. Kwota na 2027 r. w złotych: quarterly.small_taxpayer_2027. W VAT osobny, niższy próg mają między innymi agenci i pośrednicy rozliczani z prowizji."
+      en: "What counts is the sales with VAT of the previous year, at the NBP rate of the first working day of October of that year. The amount for 2027 in zł: quarterly.small_taxpayer_2027. In VAT agents and intermediaries paid by commission, among others, have a separate, lower threshold."
+      uk: "Рахують продаж із VAT за попередній рік, за курсом NBP першого робочого дня жовтня того року. Сума на 2027 рік у злотих: quarterly.small_taxpayer_2027. У VAT окремий, нижчий поріг мають, зокрема, агенти й посередники, які отримують комісію."
+      ru: "Считают продажи с VAT за прошлый год, по курсу NBP первого рабочего дня октября того года. Сумма на 2027 год в злотых: quarterly.small_taxpayer_2027. В VAT отдельный, более низкий порог есть, в частности, у агентов и посредников, которые получают комиссию."
+  quarterly.small_taxpayer_2027:
+    topic: parameters
+    title:
+      pl: "Mały podatnik w 2027 r.: największa sprzedaż z VAT w 2026 r."
+      en: "A small taxpayer in 2027: the highest sales with VAT in 2026"
+      uk: "Малий платник податків у 2027 році: найбільший продаж із VAT за 2026 рік"
+      ru: "Малый налогоплательщик в 2027 году: наибольшие продажи с VAT за 2026 год"
+    note:
+      pl: "Policzone z kursu NBP z 1.10.2026. Ta sama kwota w PIT i w VAT."
+      en: "Counted from the NBP rate of 1.10.2026. The same amount in PIT and in VAT."
+      uk: "Пораховано за курсом NBP від 1.10.2026. Та сама сума в PIT і у VAT."
+      ru: "Посчитано по курсу NBP от 1.10.2026. Та же сумма в PIT и в VAT."
+  quarterly.pit_advances:
+    topic: pit
+    title:
+      pl: "Zaliczki na PIT raz na kwartał: mały podatnik i ten, kto zaczyna"
+      en: "PIT advances once a quarter: a small taxpayer and one who is starting"
+      uk: "Аванси з PIT раз на квартал: малий платник і той, хто починає"
+      ru: "Авансы по PIT раз в квартал: малый налогоплательщик и тот, кто начинает"
+    note:
+      pl: "Skala i podatek liniowy. Urzędu nie zawiadamia się z góry: wybór wpisuje się w zeznaniu rocznym. Wpłata do 20. dnia po kwartale, za ostatni kwartał do 20 stycznia. Zaczynający korzysta z tego, jeśli w tym roku ani w dwóch poprzednich nie prowadził firmy, a przy wspólności majątkowej nie prowadził jej też małżonek. Ryczałt ma własny próg: quarterly.ryczalt."
+      en: "The tax scale and the flat tax. The office is not told in advance: the choice is entered in the annual return. Payment by day 20 after the quarter, for the last quarter by 20 January. A starter may use it if they ran no firm in this year or the two before it, nor did their spouse when they have joint property. Ryczałt has its own threshold: quarterly.ryczalt."
+      uk: "Шкала і лінійний податок. Податкову наперед не повідомляють: вибір записують у річній декларації. Оплата до 20 числа після кварталу, за останній квартал до 20 січня. Той, хто починає, може так робити, якщо цього року і двох попередніх не вів фірми, а за спільного майна не вів її й чоловік чи дружина. Ryczałt має власний поріг: quarterly.ryczalt."
+      ru: "Шкала и линейный налог. Налоговую заранее не уведомляют: выбор вписывают в годовую декларацию. Оплата до 20 числа после квартала, за последний квартал до 20 января. Тот, кто начинает, может так делать, если в этом году и в двух предыдущих не вёл фирмы, а при общем имуществе не вёл её и супруг. У ryczałt свой порог: quarterly.ryczalt."
+  quarterly.ryczalt:
+    topic: pit
+    title:
+      pl: "Ryczałt raz na kwartał: dla kogo i do kiedy"
+      en: "Ryczałt once a quarter: for whom and by when"
+      uk: "Ryczałt раз на квартал: для кого і до якого дня"
+      ru: "Ryczałt раз в квартал: для кого и до какого дня"
+    note:
+      pl: "Próg to otrzymane przychody z poprzedniego roku, niższy niż dla skali. Kto dopiero zaczyna, może od razu. Wybór wpisuje się w PIT-28, bez zawiadomienia z góry. Kwota na 2027 r.: quarterly.ryczalt_2027."
+      en: "The threshold is the revenue received in the previous year, lower than for the tax scale. Whoever is just starting may do it at once. The choice is entered in PIT-28, with no notice in advance. The amount for 2027: quarterly.ryczalt_2027."
+      uk: "Поріг це отримана виручка за попередній рік, нижчий, ніж для шкали. Хто тільки починає, може одразу. Вибір записують у PIT-28, без повідомлення наперед. Сума на 2027 рік: quarterly.ryczalt_2027."
+      ru: "Порог это полученная выручка за прошлый год, ниже, чем для шкалы. Кто только начинает, может сразу. Выбор вписывают в PIT-28, без уведомления заранее. Сумма на 2027 год: quarterly.ryczalt_2027."
+  quarterly.ryczalt_2027:
+    topic: parameters
+    title:
+      pl: "Ryczałt co kwartał w 2027 r.: największy przychód w 2026 r."
+      en: "Quarterly ryczałt in 2027: the highest revenue in 2026"
+      uk: "Ryczałt щокварталу у 2027 році: найбільша виручка за 2026 рік"
+      ru: "Ryczałt каждый квартал в 2027 году: наибольшая выручка за 2026 год"
+    note:
+      pl: "Policzone z kursu NBP z 1.10.2026. Liczą się przychody otrzymane."
+      en: "Counted from the NBP rate of 1.10.2026. What counts is revenue received."
+      uk: "Пораховано за курсом NBP від 1.10.2026. Рахують отриману виручку."
+      ru: "Посчитано по курсу NBP от 1.10.2026. Считают полученную выручку."
+  quarterly.vat_who:
+    topic: vat-jpk
+    title:
+      pl: "VAT raz na kwartał: mały podatnik po zawiadomieniu urzędu"
+      en: "VAT once a quarter: a small taxpayer after telling the office"
+      uk: "VAT раз на квартал: малий платник після повідомлення податкової"
+      ru: "VAT раз в квартал: малый налогоплательщик после уведомления налоговой"
+    note:
+      pl: "Inaczej niż w PIT urząd trzeba zawiadomić z góry, na piśmie: do 25. dnia drugiego miesiąca pierwszego takiego kwartału. Kto wybrał metodę kasową w VAT, składa kwartalnie. Kiedy nie wolno: quarterly.vat_not_for."
+      en: "Unlike in PIT, the office must be told in advance, in writing: by day 25 of the second month of the first such quarter. Whoever chose the cash method in VAT files quarterly. When it is not allowed: quarterly.vat_not_for."
+      uk: "Інакше, ніж у PIT, податкову треба повідомити наперед, письмово: до 25 числа другого місяця першого такого кварталу. Хто вибрав касовий метод у VAT, подає щокварталу. Коли не можна: quarterly.vat_not_for."
+      ru: "Иначе, чем в PIT, налоговую нужно уведомить заранее, письменно: до 25 числа второго месяца первого такого квартала. Кто выбрал кассовый метод в VAT, подаёт поквартально. Когда нельзя: quarterly.vat_not_for."
+  quarterly.vat_not_for:
+    topic: vat-jpk
+    title:
+      pl: "Kwartalny VAT nie dla nowych: ile miesięcy od rejestracji trzeba składać co miesiąc"
+      en: "No quarterly VAT for the new: how many months after registration one files monthly"
+      uk: "Квартальний VAT не для нових: скільки місяців після реєстрації подають щомісяця"
+      ru: "Квартальный VAT не для новых: сколько месяцев после регистрации подают ежемесячно"
+    note:
+      pl: "Metoda kasowa tego nie zmienia. Nie wolno też temu, kto sprzedał towary z załącznika nr 15 (na przykład elektronikę, stal, paliwa) za ponad 50 000 zł w miesiącu, rozliczył import towarów w deklaracji albo nie zapewniał płatności bezgotówkowej, gdy ma taki obowiązek."
+      en: "The cash method does not change it. Nor may one who sold goods from annex 15 (for example electronics, steel, fuel) for over 50 000 zł in a month, settled an import of goods in the return, or did not make cashless payment possible where it is a duty."
+      uk: "Касовий метод цього не змінює. Не можна й тому, хто продав товари з додатка 15 (наприклад електроніку, сталь, пальне) на понад 50 000 zł за місяць, розрахував імпорт товарів у декларації або не забезпечив безготівкової оплати, коли має такий обов'язок."
+      ru: "Кассовый метод этого не меняет. Нельзя и тому, кто продал товары из приложения 15 (например электронику, сталь, топливо) на сумму больше 50 000 zł за месяц, рассчитал импорт товаров в декларации или не обеспечил безналичную оплату, когда обязан."
+  quarterly.vat_records_monthly:
+    topic: vat-jpk
+    title:
+      pl: "Kwartalny VAT: ewidencja JPK_V7K i tak co miesiąc, podatek po kwartale"
+      en: "Quarterly VAT: the JPK_V7K records still go every month, the tax after the quarter"
+      uk: "Квартальний VAT: реєстр JPK_V7K однаково щомісяця, податок після кварталу"
+      ru: "Квартальный VAT: реестр JPK_V7K всё равно ежемесячно, налог после квартала"
+    note:
+      pl: "Plików jest tyle samo co przy rozliczeniu miesięcznym. Zysk to późniejsza wpłata: do 25. dnia po kwartale."
+      en: "There are as many files as with monthly settlement. The gain is a later payment: by day 25 after the quarter."
+      uk: "Файлів стільки ж, скільки за щомісячного розрахунку. Вигода в пізнішій оплаті: до 25 числа після кварталу."
+      ru: "Файлов столько же, сколько при ежемесячном расчёте. Выгода в более поздней оплате: до 25 числа после квартала."
+  quarterly.vat_back_to_monthly:
+    topic: vat-jpk
+    title:
+      pl: "Powrót z kwartalnego VAT na miesięczny: po ilu kwartałach z własnej woli"
+      en: "Back from quarterly VAT to monthly: after how many quarters by one's own choice"
+      uk: "Повернення з квартального VAT на місячний: через скільки кварталів за бажанням"
+      ru: "Возврат с квартального VAT на месячный: через сколько кварталов по желанию"
+    note:
+      pl: "Z zawiadomieniem na piśmie. Kto w trakcie roku przekroczy próg małego podatnika, musi wrócić wcześniej: od pierwszego miesiąca tego kwartału, a gdy przekroczył go w trzecim miesiącu, od następnego kwartału."
+      en: "With a notice in writing. Whoever exceeds the small taxpayer threshold during the year must return earlier: from the first month of that quarter, and when it was exceeded in the third month, from the next quarter."
+      uk: "З письмовим повідомленням. Хто протягом року перевищить поріг малого платника, мусить повернутися раніше: від першого місяця цього кварталу, а коли перевищив його в третьому місяці, від наступного кварталу."
+      ru: "С письменным уведомлением. Кто в течение года превысит порог малого налогоплательщика, должен вернуться раньше: с первого месяца этого квартала, а когда превысил его в третьем месяце, со следующего квартала."
+
 year_values:
   minimum_wage:
     topic: parameters

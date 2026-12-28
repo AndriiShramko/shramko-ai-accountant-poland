@@ -151,6 +151,9 @@ SAID = [
     ("oss.which_sales note", "ordinary services stay in Poland", ("ma zwykle polski VAT", "usually has Polish VAT", "зазвичай має польський VAT", "обычно облагается польским VAT")),
     ("oss.return note", "no move from a Saturday", ("nie przesuwa się z soboty", "does not move from a Saturday", "не переносять із суботи", "не переносят с субботы")),
     ("sell-to-eu-consumers a", "OSS binds below the limit from 2027", ("poniżej limitu", "below the limit", "нижче ліміту", "ниже лимита")),
+    ("quarterly.pit_advances note", "no notice in advance in PIT", ("nie zawiadamia się z góry", "is not told in advance", "наперед не повідомляють", "заранее не уведомляют")),
+    ("quarterly.vat_who note", "a notice in advance in VAT", ("trzeba zawiadomić z góry", "must be told in advance", "треба повідомити наперед", "нужно уведомить заранее")),
+    ("settle-quarterly a", "ZUS stays monthly", ("ZUS zostaje miesięczny", "ZUS stays monthly", "ZUS лишається щомісячним", "ZUS остаётся ежемесячным")),
     ("correct-an-invoice a", "outside KSeF only after the confirmation", ("po potwierdzeniu odbioru", "receipt is confirmed", "після підтвердження отримання", "после подтверждения получения")),
 ]
 
@@ -187,6 +190,8 @@ def test_negative_control_an_exception_lost_in_one_language_is_caught():
     ("kks.payment_late", "uporczywie nie wpłaca"),
     ("oss.return", "przypada na sobotę lub dzień ustawowo wolny od pracy"),
     ("oss.limit_goods_from_poland_2027", "nie posiada stałego miejsca prowadzenia działalności gospodarczej"),
+    ("quarterly.vat_not_for", "nie przekroczyła, w żadnym miesiącu z tych okresów, kwoty 50 000 zł"),
+    ("quarterly.pit_advances", "o których mowa w art. 22k ust. 11"),
     ("vat.correction.in_ksef", "dla których nie został nadany numer identyfikujący"),
     ("vat.cash_register.paid_by_bank", "na czyją rzecz została dokonana (dane nabywcy, w tym jego adres) 42 Świadczenie usług"),
 ])

@@ -160,6 +160,23 @@ def test_status_values_and_sources_in_the_year_files():
                 assert (date.today() - node["checked"]).days <= rules.MAX_AGE_DAYS, node
 
 
+def test_the_tax_interest_threshold_is_three_fees_of_the_tariff_in_force():
+    """Ordynacja art. 54 § 1 pkt 5: the fee stands in the quote of the tariff of Poczta Polska that is in force in that year."""
+    for year, first in ((2026, "1.03.2025"), (2027, "1.01.2027")):
+        group = rulebook.load(year)["late_payment_interest"]
+        fee = Decimal(re.search(r"jako poleconej w wysokości (\d+,\d\d) zł", group["quote"]).group(1).replace(",", "."))
+        assert Decimal(group["not_charged_up_to"]) == 3 * fee and group["not_charged_status"] == "verified"
+        assert f"Poczty Polskiej od {first}" in group["not_charged_source"] and "poczta-polska.pl/" in group["url"]
+
+
+def test_the_day_of_the_exchange_rate_and_its_exceptions_are_verified():
+    for year in (2026, 2027):
+        rates = rulebook.load(year)["exchange_rates"]
+        assert all(rates[tax]["status"] == "verified" and "poprzedzając" in rates[tax]["quote"] for tax in ("pit", "vat"))
+        assert "before the day of the invoice" in rates["vat"]["rate_day"] and "przed powstaniem obowiązku podatkowego" in rates["vat"]["quote"]
+        assert "European Central Bank" in rates["vat"]["rate_day"] and "12 months" in rates["vat"]["rate_day"]
+
+
 def test_interest_rates_are_appended_in_order():
     rows = rulebook.load_file("interest_rates.yaml")["rates_percent"]
     days = [r["effective_from"] for r in rows]

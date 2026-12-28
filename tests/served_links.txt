@@ -17,6 +17,8 @@ www.podatki.gov.pl
 ksef.podatki.gov.pl
 www.zus.pl
 api.nbp.pl
+www.poczta-polska.pl
+cennik.poczta-polska.pl
 crd.gov.pl
 www.w3.org/2001
 

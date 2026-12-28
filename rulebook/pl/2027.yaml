@@ -163,14 +163,29 @@ deadlines:
   weekend_holiday_shift: "Ordynacja podatkowa art. 12 §5 — a deadline falling on Saturday, Sunday or a public holiday moves to the next working day."
 
 late_payment_interest:
-  not_charged_up_to: "8.70"       # value of 2026; follows the postal tariff
-  not_charged_source: "Ordynacja podatkowa, art. 54 § 1 pkt 5 (Dz.U. 2026 poz. 622); kwota zależy od cennika operatora pocztowego"
-  not_charged_status: unverified
+  not_charged_up_to: "8.70"       # Ordynacja art. 54 § 1 pkt 5: 3 x 2.90, the fee for treating a letter in Poland as registered
+  not_charged_source: "Ordynacja podatkowa, art. 54 § 1 pkt 5 (Dz.U. 2026 poz. 622); 3 × 2,90 zł: Cennik usług powszechnych Poczty Polskiej od 1.01.2027, poz. 3"
+  not_charged_status: verified
+  quote: "Opłata za przesyłkę poleconą zawiera opłatę za traktowanie przesyłki listowej jako poleconej w wysokości 2,90 zł."
+  url: https://www.poczta-polska.pl/wp-content/uploads/2026/12/Cennik-uslug-powszechnych-w-obrocie-krajowym-i-zagranicznym.pdf   # the tariff from 1.01.2027
+  checked: 2026-12-28
   zus_not_charged_share_of_minimum_wage: "0.01"
   zus_source: "Ustawa o systemie ubezpieczeń społecznych, art. 23 ust. 1 i 1a (Dz.U. 2026 poz. 1474)"
   rounding: ordynacja_art_63
 
 exchange_rates:
-  pit: "Art. 11a ust. 1 PIT: NBP average rate from the last working day preceding the day the revenue/cost arises."
-  vat: "Art. 31a ust. 1 VAT: NBP average rate from the last working day preceding the day the tax obligation arises."
+  pit:
+    rate_day: "NBP average rate (table A) of the last working day before the day the revenue arises, the cost is incurred, or the deductible expense or the tax is paid."
+    source: "Ustawa o PIT, art. 11a ust. 1–3, art. 22 ust. 6b i art. 24c ust. 1 (Dz.U. 2026 poz. 592)"
+    quote: "Przychody w walutach obcych przelicza się na złote według kursu średniego walut obcych ogłaszanego przez Narodowy Bank Polski z ostatniego dnia roboczego poprzedzającego dzień uzyskania przychodu. (...) Koszty poniesione w walutach obcych (...) z ostatniego dnia roboczego poprzedzającego dzień poniesienia kosztu."
+    url: https://api.sejm.gov.pl/eli/acts/DU/2026/592/text/U/D20260592Lj.pdf
+    status: verified
+    checked: 2026-12-28
+  vat:
+    rate_day: "NBP average rate of the last working day before the day the tax obligation arises; for an invoice issued before that day, of the last working day before the day of the invoice. By choice: the last rate published by the European Central Bank before the same day, or the rules of income tax for at least 12 months in a row. Import of goods: customs rules."
+    source: "Ustawa o VAT, art. 31a ust. 1–3 i art. 31b ust. 1 (Dz.U. 2026 poz. 1263)"
+    quote: "przeliczenia na złote dokonuje się według kursu średniego danej waluty obcej ogłoszonego przez Narodowy Bank Polski na ostatni dzień roboczy poprzedzający dzień powstania obowiązku podatkowego (...) W przypadku gdy podatnik wystawia fakturę przed powstaniem obowiązku podatkowego (...) na ostatni dzień roboczy poprzedzający dzień wystawienia faktury"
+    url: https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text/U/D20261263Lj.pdf
+    status: verified
+    checked: 2026-12-28
   source_api: "https://api.nbp.pl/api/exchangerates/rates/a/{code}/{date}/?format=json"

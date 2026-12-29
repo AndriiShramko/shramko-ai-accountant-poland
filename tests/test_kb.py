@@ -463,7 +463,7 @@ def test_what_changes_in_a_year_names_a_rule_that_starts_or_ends_there():
     """A list of changes that stands on rules of any year tells nobody what is new; the two sums no act has yet are said in words."""
     (row,) = [r for r in ANSWERS if r["id"] == "what-changes-2027"]
     changed = [r for r in row["rules"] if "2027" in r or any(str(d).startswith(("2026-12-31", "2027-")) for d in (*PERIOD[r], LAW.get(r, {}).get("value"), LAW.get(r, {}).get("invoices_issued_until")))]
-    assert set(row["rules"]) - set(changed) == {"ksef.duty_exceptions", "pit.art22p.cash_limit"}      # what stays, said to be so
+    assert set(row["rules"]) - set(changed) == {"ksef.duty_exceptions", "pit.art22p.cash_limit", "vat.cash_register.invoice_needs_nip_on_receipt"}      # what stays, and what to do now
     for lang, word in {"pl": "Nie ogłoszono jeszcze", "en": "Not published yet", "es": "Todavía no se han publicado", "uk": "Ще не оголошено", "ru": "Ещё не объявлены"}.items():
         assert word in row["a"][lang] and "Fundusz" in row["a"][lang], lang
 

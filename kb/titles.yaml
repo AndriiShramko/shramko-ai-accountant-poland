@@ -3563,7 +3563,7 @@ rules:
     note:
       pl: "Tylko przez dwa kolejne lata w życiu, na skali podatkowej albo na ryczałcie, nie na podatku liniowym. Nie wtedy, gdy ten sam wydatek jest już kosztem firmy. Zeznanie za 2026 r. jest dla większości ostatnim: pit.internet_relief_ends_2027."
       en: "Only for two consecutive years in a lifetime, on the tax scale or on ryczałt, not on the flat tax. Not when the same expense is already a cost of the business. For most people the return for 2026 is the last one: pit.internet_relief_ends_2027."
-      es: "Solo durante dos años seguidos en la vida, en la escala progresiva o en el ryczałt, no en el impuesto lineal. No cuando ese mismo gasto ya es gasto de la empresa. La declaración de 2026 es para la mayoría la última: pit.internet_relief_ends_2027."
+      es: "Solo durante dos años seguidos en la vida, en la escala progresiva o en el ryczałt, no en el impuesto lineal. No cuando ese mismo gasto ya es gasto de la empresa. La declaración correspondiente a 2026 es para la mayoría la última: pit.internet_relief_ends_2027."
       uk: "Лише два роки поспіль за все життя, на податковій шкалі або на ryczałt, не на лінійному податку. Не тоді, коли той самий видаток уже є витратою фірми. Декларація за 2026 рік для більшості остання: pit.internet_relief_ends_2027."
       ru: "Только два года подряд за всю жизнь, на налоговой шкале или на ryczałt, не на линейном налоге. Не тогда, когда тот же расход уже стал расходом фирмы. Декларация за 2026 год для большинства последняя: pit.internet_relief_ends_2027."
   pit.internet_relief_ends_2027:
@@ -3578,7 +3578,7 @@ rules:
     note:
       pl: "Zaczyna ten, kto odliczy ją po raz pierwszy w życiu w zeznaniu za 2026 r., także na ryczałcie. Kto zaczął w zeznaniu za 2025 r., kończy na 2026 r. Internet używany w firmie to osobna sprawa: jako jej koszt zostaje."
       en: "To start means to deduct it for the first time in life in the return for 2026, also on ryczałt. Whoever started in the return for 2025 ends with 2026. Internet used in the business is a separate matter: as its cost it stays."
-      es: "Empieza quien la deduzca por primera vez en su vida en la declaración de 2026, también en el ryczałt. Quien empezó en la declaración de 2025 termina con 2026. El internet usado en la empresa es otra cuestión: sigue siendo un gasto de la empresa."
+      es: "Empieza quien la deduzca por primera vez en su vida en la declaración correspondiente a 2026, también en el ryczałt. Quien empezó en la declaración correspondiente a 2025 termina con 2026. El internet usado en la empresa es otra cuestión: sigue siendo un gasto de la empresa."
       uk: "Починає той, хто відрахує її вперше в житті в декларації за 2026 рік, також на ryczałt. Хто почав у декларації за 2025 рік, закінчує на 2026. Інтернет, який використовує фірма, це окрема справа: як її витрата він залишається."
       ru: "Начинает тот, кто вычтет её впервые в жизни в декларации за 2026 год, также на ryczałt. Кто начал в декларации за 2025 год, заканчивает на 2026. Интернет, которым пользуется фирма, это отдельное дело: как её расход он остаётся."
   pit.depreciation_rate_change_2027:
@@ -3593,7 +3593,7 @@ rules:
     note:
       pl: "Pierwszy raz dla 2027 r., a nie dla zeznania za 2026 r.: tam zmiana działa po staremu, od pierwszego miesiąca następnego roku. Chodzi o podwyższanie i obniżanie stawek z Wykazu stawek amortyzacyjnych (art. 22i ust. 2–5), w granicach, które daje ustawa. Nie dla majątku firmy na ryczałcie."
       en: "For the first time for 2027, not for the return for 2026: there a change works the old way, from the first month of the next year. It is about raising and lowering the rates of the official table (Wykaz stawek amortyzacyjnych, art. 22i ust. 2–5), within the limits of the act. Not for the assets of a business on ryczałt."
-      es: "Por primera vez para 2027, y no para la declaración de 2026: ahí el cambio funciona como antes, desde el primer mes del año siguiente. Se trata de subir y bajar los tipos de la lista oficial (Wykaz stawek amortyzacyjnych, art. 22i ust. 2–5), dentro de los límites que da la ley. No para los bienes de una empresa en el ryczałt."
+      es: "Por primera vez para 2027, y no para la declaración correspondiente a 2026: ahí el cambio funciona como antes, desde el primer mes del año siguiente. Se trata de subir y bajar los tipos de la lista oficial (Wykaz stawek amortyzacyjnych, art. 22i ust. 2–5), dentro de los límites que da la ley. No para los bienes de una empresa en el ryczałt."
       uk: "Уперше для 2027 року, а не для декларації за 2026 рік: там зміна діє по-старому, з першого місяця наступного року. Ідеться про підвищення і зниження ставок з офіційної таблиці (Wykaz stawek amortyzacyjnych, art. 22i ust. 2–5), у межах, які дає закон. Не для майна фірми на ryczałt."
       ru: "Впервые для 2027 года, а не для декларации за 2026 год: там изменение действует по-старому, с первого месяца следующего года. Речь о повышении и понижении ставок из официальной таблицы (Wykaz stawek amortyzacyjnych, art. 22i ust. 2–5), в пределах, которые даёт закон. Не для имущества фирмы на ryczałt."
   ordynacja.remission_silent_2027:

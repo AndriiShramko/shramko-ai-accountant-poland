@@ -109,8 +109,8 @@ rules:
     used_by: [ksiegowy-deklaracje]
   - rule_id: vat.ue.wdt_zero_rate
     checked: 2026-12-31
-    source: "Ustawa o VAT, art. 42 ust. 1, 1a i 2, art. 100 ust. 1 pkt 1, ust. 3 pkt 1 i ust. 8 oraz art. 101 (Dz.U. 2026 poz. 1263)"
-    quote: "Stawka podatku, o której mowa w ust. 1, nie ma zastosowania, jeżeli: 1) podatnik nie dopełnił obowiązku, o którym mowa w art. 100 ust. 1 pkt 1 lub ust. 3 pkt 1, lub 2) złożona informacja podsumowująca nie zawiera prawidłowych danych dotyczących wewnątrzwspólnotowych dostaw towarów zgodnie z wymogami, o których mowa w art. 100 ust. 8 – chyba że podatnik należycie na piśmie wyjaśnił uchybienie naczelnikowi urzędu skarbowego (...) W przypadku stwierdzenia jakichkolwiek błędów w złożonej informacji podsumowującej podmiot, który złożył informację podsumowującą, jest obowiązany złożyć niezwłocznie korektę tej informacji"
+    source: "Ustawa o VAT, art. 13 ust. 6 i 7, art. 42 ust. 1, 1a i 2, art. 100 ust. 1 pkt 1, ust. 3 pkt 1 i ust. 8 oraz art. 101 (Dz.U. 2026 poz. 1263)"
+    quote: "Wewnątrzwspólnotowa dostawa towarów występuje, jeżeli dokonującym dostawy jest podatnik, o którym mowa w art. 15, u którego sprzedaż nie jest zwolniona od podatku na podstawie art. 113 ust. 1 i 9 albo art. 113a ust. 1, z zastrzeżeniem ust. 7 (...) również wówczas, gdy dokonującymi dostawy towarów są inne niż wymienione w ust. 6 podmioty, jeżeli przedmiotem dostawy są nowe środki transportu (...) Stawka podatku, o której mowa w ust. 1, nie ma zastosowania, jeżeli: 1) podatnik nie dopełnił obowiązku, o którym mowa w art. 100 ust. 1 pkt 1 lub ust. 3 pkt 1, lub 2) złożona informacja podsumowująca nie zawiera prawidłowych danych dotyczących wewnątrzwspólnotowych dostaw towarów zgodnie z wymogami, o których mowa w art. 100 ust. 8 – chyba że podatnik należycie na piśmie wyjaśnił uchybienie naczelnikowi urzędu skarbowego (...) W przypadku stwierdzenia jakichkolwiek błędów w złożonej informacji podsumowującej podmiot, który złożył informację podsumowującą, jest obowiązany złożyć niezwłocznie korektę tej informacji"
     used_by: []
   - rule_id: vat.exemption_started_during_year
     source: "Ustawa o VAT, art. 113 ust. 9 (Dz.U. 2026 poz. 1263)"
@@ -605,8 +605,8 @@ rules:
     value: "30 April"
     unit: date_of_year
     checked: 2026-12-31
-    source: "Ustawa o zryczałtowanym podatku dochodowym, art. 21 ust. 2 pkt 2, ust. 6 i 10 (Dz.U. 2025 poz. 843)"
-    quote: "zeznanie według ustalonego wzoru o wysokości uzyskanego przychodu, wysokości dokonanych odliczeń i należnego ryczałtu od przychodów ewidencjonowanych – w terminie od dnia 15 lutego do dnia 30 kwietnia roku następującego po roku podatkowym; zeznanie złożone przed początkiem terminu uznaje się za złożone w dniu 15 lutego roku następującego po roku podatkowym (...) w wysokości 20 % należnego ryczałtu wykazanego w zeznaniu za rok objęty zwolnieniem; ryczałt ten płatny jest przed upływem terminów określonych na złożenie zeznań za pięć kolejnych lat podatkowych następujących bezpośrednio po roku objętym tym zwolnieniem"
+    source: "Ustawa o zryczałtowanym podatku dochodowym, art. 21 ust. 2 pkt 2, ust. 6, 8 i 10 (Dz.U. 2025 poz. 843)"
+    quote: "zeznanie według ustalonego wzoru o wysokości uzyskanego przychodu, wysokości dokonanych odliczeń i należnego ryczałtu od przychodów ewidencjonowanych – w terminie od dnia 15 lutego do dnia 30 kwietnia roku następującego po roku podatkowym; zeznanie złożone przed początkiem terminu uznaje się za złożone w dniu 15 lutego roku następującego po roku podatkowym (...) w okresie poprzedzającym rok korzystania ze zwolnienia zatrudniali, na podstawie umowy o pracę, w każdym miesiącu co najmniej 5 osób w przeliczeniu na pełne etaty (...) oświadczenie składa się na piśmie w terminie do dnia 31 stycznia roku podatkowego, w którym podatnik będzie korzystał z tego zwolnienia (...) w wysokości 20 % należnego ryczałtu wykazanego w zeznaniu za rok objęty zwolnieniem; ryczałt ten płatny jest przed upływem terminów określonych na złożenie zeznań za pięć kolejnych lat podatkowych następujących bezpośrednio po roku objętym tym zwolnieniem"
     used_by: []
   - rule_id: pit.ryczalt.on_revenue
     source: "Ustawa o zryczałtowanym podatku dochodowym, art. 6 ust. 1 i art. 11 (Dz.U. 2025 poz. 843)"

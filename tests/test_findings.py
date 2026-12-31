@@ -150,6 +150,156 @@ def test_consequence_needs_alternatives_and_amounts():
     assert "alternatives" in problems and "amounts" in problems
 
 
+PORTAL = {"source": "tax_portal", "where": "e-Urząd Skarbowy, returns sent, 2026", "found": "nothing", "result": "absent"}
+MAIL = {"source": "mail", "where": "mail of the previous accountant, 2026, words UPO, JPK, KSeF", "found": "nothing", "result": "absent"}
+
+
+def _absent(tmp_path, *checks, what="not_filed", **more):
+    f = _good(tmp_path)
+    del f["amounts"], f["money"], f["counterparty"]
+    return {**f, "claim": "An invented return was not filed.", "verdict": "error_accountant", "severity": "S2",
+            "absence": {"what": what, "checks": list(checks)}, **more}
+
+
+def _said(f):
+    return " ".join(findings.check_finding(f))
+
+
+@pytest.mark.regression
+def test_an_empty_portal_alone_proves_nothing(tmp_path):
+    # The same file passed before: the gate asked where the history was searched, not whether the claim is one of absence.
+    problems = _said(_absent(tmp_path, PORTAL))
+    assert "tax_portal alone proves nothing" in problems and "search next: mail or papers or program" in problems
+    assert findings.check_finding(_absent(tmp_path, PORTAL, MAIL)) == []
+
+
+@pytest.mark.regression
+@pytest.mark.parametrize("second", [
+    {**PORTAL, "source": "zus_portal", "where": "eZUS, 2026"},                             # two portals
+    PORTAL,                                                                                # one source twice
+    {**PORTAL, "source": "ledger", "where": "ledger status, 2026"},                        # our own books hold what we entered
+    {**MAIL, "source": "papers", "where": "e-Urząd Skarbowy, documents, 2026"},            # a portal under another name
+    {**MAIL, "where": PORTAL["where"] + ", words UPO"},
+], ids=["two portals", "one source twice", "the ledger", "a portal called papers", "a portal called mail"])
+def test_two_checks_of_one_side_are_one_check(tmp_path, second):
+    assert "absence" in _said(_absent(tmp_path, PORTAL, second))
+
+
+@pytest.mark.regression
+def test_one_mailbox_searched_twice_is_one_check(tmp_path):
+    notice = {**PORTAL, "where": "e-US notices in the mail of the owner, 2026"}
+    assert "one place" in _said(_absent(tmp_path, notice, MAIL))
+
+
+@pytest.mark.regression
+def test_a_confirmation_found_in_the_mail_ends_the_claim(tmp_path):
+    f = _absent(tmp_path, PORTAL, {**MAIL, "found": "UPO in a letter of the accountant", "result": "present"})
+    assert "the claim falls" in _said(f)
+    assert "the claim falls" in _said({**f, "verdict": "open"})
+    f["absence"]["checks"][1]["result"] = "absent"          # the same words, and the result says the opposite
+    assert "result says absent" in _said(f)
+
+
+@pytest.mark.regression
+@pytest.mark.parametrize("second", [
+    {**MAIL, "found": None, "result": "not_reached"},
+    {**MAIL, "found": "nothing, could not open the mailbox"},
+    {**MAIL, "found": "nic, brak dostępu"},
+    {**MAIL, "found": "ничего, нет доступа к ящику"},
+], ids=["not_reached", "nothing, English", "nothing, Polish", "nothing, Russian"])
+def test_a_place_nobody_reached_is_not_a_check(tmp_path, second):
+    f = _absent(tmp_path, PORTAL, second)
+    assert "keep the verdict open" in _said(f)
+    assert "keep the verdict open" in _said(_absent(tmp_path, PORTAL, MAIL, {**second, "source": "papers", "where": "folder of returns, 2026"}))
+    assert findings.check_finding({**f, "verdict": "open"}) == []
+
+
+@pytest.mark.regression
+@pytest.mark.parametrize("field,value,word", [
+    ("found", None, "no «found»"), ("found", " - ", "no «found»"), ("where", None, "whose mailbox"),
+    ("where", "mail of the previous accountant, words UPO", "the period"), ("where", "mail of the previous accountant, 2026", "the words searched"),
+    ("result", "nothing", "result must be"), ("source", "somewhere", "source must be"),
+])
+def test_a_check_says_where_when_and_what(tmp_path, field, value, word):
+    assert word in _said(_absent(tmp_path, PORTAL, {**MAIL, field: value}))
+
+
+@pytest.mark.regression
+def test_an_absence_is_refuted_at_every_severity(tmp_path):
+    for result in (None, "changed", "fell"):
+        assert "result stands" in _said(_absent(tmp_path, PORTAL, MAIL, severity="S3", refuted={"result": result}))
+
+
+@pytest.mark.regression
+def test_a_payment_is_looked_for_in_the_bank(tmp_path):
+    balance = {**PORTAL, "source": "official_balance", "where": "Stan rozliczeń, 2026"}
+    bank = {**PORTAL, "source": "bank_statement", "where": "bank account of the firm, 2026", "found": "no transfer to the office"}
+    unpaid = {"what": "not_paid", "claim": "An invented advance is unpaid."}
+    assert "bank_statement" in _said(_absent(tmp_path, balance, MAIL, **unpaid))
+    assert findings.check_finding(_absent(tmp_path, balance, bank, **unpaid)) == []
+    assert "not filed" in _said(_absent(tmp_path, balance, bank, what="not_paid"))          # the bank says nothing about a return
+    assert "two findings" in _said(_absent(tmp_path, PORTAL, MAIL, claim="The return was not filed and the tax was not paid."))
+    letters = {**PORTAL, "source": "counterparty", "where": "mail with Example Ltd, 2026", "found": "no word of a payment"}
+    assert findings.check_finding(_absent(tmp_path, bank, letters, what="not_received", claim="Example Ltd has not paid the invoice.")) == []
+
+
+@pytest.mark.regression
+@pytest.mark.parametrize("claim", [
+    "The return was not filed.", "The return hasn’t been submitted.", "An advance is unpaid.", "A return is missing from the portal.",
+    "JPK не подан.", "Декларация так и не была сдана.", "Взнос не оплачен.", "Фирмы нет в реестре.", "UPO отсутствует.",
+    "Nie złożono deklaracji.", "Nie zlozono deklaracji.", "Brak UPO.", "Brak podstawowej deklaracji.", "Składki niezapłacone.", "Firma nie figuruje w wykazie.",
+    "Декларацію не подано.", "Внески несплачені.", "Немає UPO.", "Відсутня декларація.",
+])
+def test_a_claim_that_sounds_like_absence_names_itself(tmp_path, claim):
+    f = _absent(tmp_path, claim=claim)
+    del f["absence"]
+    assert "add absence with what and two checks" in _said(f)
+    assert findings.check_finding({**f, "verdict": "open"}) == []
+
+
+@pytest.mark.parametrize("claim", [
+    "The return was filed two days late.", "The invoice was paid in full.", "No duty to file VAT-UE for this month.", "No arrears.",
+    "Декларация подана позже срока.", "Нет задолженности.", "Не нужно подавать VAT-UE.", "Незначительная разница в округлении.",
+    "Deklarację złożono po terminie.", "Brak zaległości.", "Nie ma obowiązku składania VAT-UE.",
+    "Декларацію подано із запізненням.", "Немає заборгованості.", "Не потрібно подавати VAT-UE.",
+])
+def test_a_claim_about_a_duty_or_a_late_deed_is_no_absence(claim):
+    assert findings.sounds_absent(claim) == ("", set())
+
+
+@pytest.mark.regression
+def test_a_false_alarm_passes_with_its_reason(tmp_path):
+    f = _absent(tmp_path, claim="Brak VAT na fakturze.", absence=False)          # `absence: no` in YAML
+    assert "absence_reason" in _said(f)
+    f["absence_reason"] = "the invoice is held and read, the claim is about its content"
+    assert findings.check_finding(f) == []
+    assert "Brak" in findings.notes([f])[0] and "held and read" in findings.notes([f])[0]
+
+
+@pytest.mark.regression
+@pytest.mark.parametrize("absence", [True, {}, "the portal is empty", {"what": "not_filed", "checks": ["the portal"]}, {"what": "late", "checks": [PORTAL, MAIL]}])
+def test_a_half_written_absence_gets_a_message_and_no_traceback(tmp_path, absence):
+    assert "absence: w" in _said(_absent(tmp_path, absence=absence))
+
+
+@pytest.mark.regression
+def test_the_report_shows_an_open_absence_as_not_proved(tmp_path, capsys):
+    path = tmp_path / "open.yaml"
+    path.write_text("findings:\n  - {id: F7, claim: UPO отсутствует., verdict: open, severity: S2}\n"
+                    "  - {id: F8, claim: Origin of a gap unknown., verdict: open, severity: S2}\n", encoding="utf-8")
+    assert findings.main(["check", str(path)]) == 0
+    out = capsys.readouterr().out
+    assert "OPEN F7: not proved, do not act, do not pass on" in out and "F8" not in out
+
+
+@pytest.mark.regression
+def test_an_empty_field_of_yaml_is_not_an_answer(tmp_path):
+    f = _good(tmp_path)
+    f["context"][0]["found"] = None                          # `found:` with nothing behind it
+    f["action"]["if_nothing"] = None
+    assert "no «found»" in _said(f) and "if_nothing" in _said(f)
+
+
 @pytest.mark.regression
 def test_vat_ue_parts_follow_the_form():
     # The map once sent EU services to part C, which on VAT-UE(5) is for goods supplied.

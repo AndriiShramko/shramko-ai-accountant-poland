@@ -1463,7 +1463,7 @@ rules:
     value: 60
     unit: months
     checked: 2026-12-31
-    source: "Ustawa – Prawo przedsiębiorców, art. 5 ust. 1, 5 i 7 (Dz.U. 2026 poz. 1484)"
+    source: "Ustawa – Prawo przedsiębiorców, art. 5 ust. 1, 5 i 7 (Dz.U. 2026 poz. 1484); Ustawa o zasadach uczestnictwa przedsiębiorców zagranicznych, art. 4 ust. 1–3 (Dz.U. 2026 poz. 1313)"
     quote: "która w okresie ostatnich 60 miesięcy nie wykonywała działalności gospodarczej (...) 5. Przepisu ust. 1 nie stosuje się do działalności wykonywanej w ramach umowy spółki cywilnej. (...) 7. Przepisu ust. 1 nie stosuje się do działalności wykonywanej przez osoby fizyczne będące osobami zagranicznymi innymi niż wymienione w art. 4 ust. 1 i 2 ustawy z dnia 6 marca 2018 r. o zasadach uczestnictwa przedsiębiorców zagranicznych"
     used_by: []
   - rule_id: unregistered.limit_passed
@@ -1475,7 +1475,7 @@ rules:
     used_by: []
   - rule_id: unregistered.pit
     checked: 2026-12-31
-    source: "Ustawa o PIT, art. 20 ust. 1ba, art. 27 ust. 1, art. 44 ust. 1–1c i art. 45 ust. 1 (Dz.U. 2026 poz. 592)"
+    source: "Ustawa o PIT, art. 11 ust. 1, art. 20 ust. 1ba, art. 22 ust. 4, art. 27 ust. 1, art. 44 ust. 1–1c i art. 45 ust. 1 (Dz.U. 2026 poz. 592)"
     quote: "Za przychody z innych źródeł, o których mowa w art. 10 ust. 1 pkt 9, uważa się również przychody osiągane z działalności, o której mowa w art. 5 ust. 1 ustawy z dnia 6 marca 2018 r. – Prawo przedsiębiorców"
     used_by: []
   - rule_id: unregistered.vat
@@ -1491,7 +1491,7 @@ rules:
   - rule_id: sick_leave.gainful_work
     effective_from: 2026-04-13   # Dz.U. 2026 poz. 26 art. 43: three months after the day of publication, 12.01.2026
     checked: 2026-12-31
-    source: "Ustawa o świadczeniach pieniężnych z ubezpieczenia społecznego w razie choroby i macierzyństwa, art. 17 ust. 1–1b (Dz.U. 2026 poz. 854)"
+    source: "Ustawa o świadczeniach pieniężnych z ubezpieczenia społecznego w razie choroby i macierzyństwa, art. 17 ust. 1–1b i art. 68 ust. 1–1e (Dz.U. 2026 poz. 854); przed 13.04.2026: art. 17 ust. 1 (Dz.U. 2025 poz. 501)"
     quote: "Ubezpieczony traci prawo do zasiłku chorobowego za cały okres zwolnienia od pracy, w przypadku gdy w okresie orzeczonej niezdolności do pracy: 1) wykonuje pracę zarobkową lub 2) podejmuje aktywność niezgodną z celem tego zwolnienia. 1a. Pracą zarobkową, o której mowa w ust. 1 pkt 1, jest każda czynność mająca charakter zarobkowy, niezależnie od stosunku prawnego będącego podstawą jej wykonania, z wyłączeniem czynności incydentalnych, których podjęcia w okresie zwolnienia od pracy wymagają istotne okoliczności. Istotną okolicznością nie może być polecenie pracodawcy"
     used_by: []
   - rule_id: sick_leave.two_titles_until_2026
@@ -1522,7 +1522,7 @@ rules:
     value: 14
     unit: days
     checked: 2026-12-31
-    source: "Rozporządzenie w sprawie podatkowej księgi przychodów i rozchodów, § 20 ust. 1, § 21 i § 22 (Dz.U. 2025 poz. 1299)"
+    source: "Rozporządzenie w sprawie podatkowej księgi przychodów i rozchodów, § 20 ust. 1, § 21 i § 22 (Dz.U. 2025 poz. 1299); Ustawa o PIT, art. 22 ust. 4a (Dz.U. 2026 poz. 592)"
     quote: "łączną wartość spisu z natury oraz klauzulę „Spis zakończono na pozycji ...”, podpis właściciela zakładu (wspólników) (...) 1. Podatnik jest obowiązany wycenić materiały (surowce) i towary handlowe objęte spisem z natury według cen zakupu lub nabycia albo według cen rynkowych z dnia sporządzenia spisu, jeżeli są one niższe od cen zakupu lub nabycia (...) 7. Podatnik jest obowiązany dokonać wyceny najpóźniej w terminie 14 dni od dnia zakończenia spisu z natury"
     used_by: []
   - rule_id: kpir.cost_columns

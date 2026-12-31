@@ -75,6 +75,22 @@ def test_one_line_per_customer_and_kind_in_whole_zloty():
     assert len(before) == 6 and {"part": "E", "vat_id": ANNA, "net_pln": "100.25"} in before
 
 
+def test_the_short_numbers_of_romania_and_northern_ireland_are_customers():
+    """VIES, questions and answers, Q11: Romania 2 to 10 digits, XIGD999 and XIHA999; no other country is under 8."""
+    register = [doc("FS/1", "10.00", "RO12"), doc("FS/2", "20.00", "RO 1234567"), doc("FS/3", "30.00", "RO1234567890"),
+                doc("FS/4", "40.00", "XIGD123", "wdt", counterparty_country="GB")]
+    lines = made(register, jpk_xml=jpk_file(register))["lines"]           # through the close, the JPK file and both schemas
+    assert short(lines) == [("C", "XIGD123", "40"), ("E", "RO12", "10"), ("E", "RO1234567", "20"), ("E", "RO1234567890", "30")]
+    for wrong in ("RO1", "RO12345678901", "ROAB12", "DE1234567", "XIAB123", "BE1234567890123"):
+        with pytest.raises(ValueError, match="EU VAT ID"):
+            lines_of([doc("FS/1", "10.00", wrong, "wdt")])
+
+
+def test_a_firm_of_northern_ireland_has_one_number_in_both_files():
+    register = [doc("FS/1", "10.00", "XI" + ANNA[2:], "wdt", counterparty_country="GB")]
+    assert short(made(register, jpk_xml=jpk_file(register))["lines"]) == [("C", "XI" + ANNA[2:], "10")]
+
+
 def test_the_documents_behind_a_line_stay_in_reach():
     line = next(x for x in lines_of(MONTH) if x["part"] == "E" and x["country"] == "DE")
     assert line["documents"] == ["FS/1", "FS/2"] and line["net_pln"] == "300.50"

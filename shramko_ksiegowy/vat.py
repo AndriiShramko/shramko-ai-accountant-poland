@@ -27,11 +27,16 @@ NO_DEDUCTION_EXCEPTIONS = {
 
 
 # Lines that feed VAT-UE need the customer's or supplier's EU VAT ID: a two-letter prefix (EL for Greece,
-# XI for Northern Ireland) and an 8-12 character body. PL is not a counterparty of another Member State.
+# XI for Northern Ireland) and a body of 8-12 characters. Shorter ones, by the table «VAT identification number
+# structure» of VIES (questions and answers, Q11, https://ec.europa.eu/taxation_customs/vies/#/faq, read 31.12.2026):
+# Romania 2-10 digits, government departments (GD) and health authorities (HA) of Northern Ireland 5 characters.
+# PL is not a counterparty of another Member State.
 VAT_UE_TREATMENTS = {t for part in ("sales", "reverse_charge_purchases") for t, m in FIELDS[part].items() if "vat_ue" in m}
 EU_VAT_PREFIXES = ("AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "EL", "ES", "FI", "FR", "HR", "HU", "IE", "IT",
                    "LT", "LU", "LV", "MT", "NL", "PT", "RO", "SE", "SI", "SK", "XI")
-EU_VAT_ID = re.compile(r"^(" + "|".join(EU_VAT_PREFIXES) + r")[0-9A-Z+*]{8,12}$")
+_LONG = r"[0-9A-Z+*]{8,12}"
+_BODY = {"RO": r"[0-9]{2,10}", "XI": rf"(?:(?:GD|HA)[0-9]{{3}}|{_LONG})"}
+EU_VAT_ID = re.compile("^(?:" + "|".join(p + _BODY.get(p, _LONG) for p in EU_VAT_PREFIXES) + ")$")
 PREFIX_OF_COUNTRY = {"GR": "EL", "GB": "XI"}
 
 
@@ -47,7 +52,7 @@ def check_eu_vat_id(e: dict) -> tuple[str, str] | None:
     raw, vat_id = e.get("counterparty_vat_id"), plain_vat_id(e)
     if not EU_VAT_ID.match(vat_id):
         raise ValueError(f"{e.get('number')}: {e['vat_treatment']} feeds VAT-UE and needs the counterparty's EU VAT ID "
-                         f"(two-letter EU prefix + 8-12 characters), got {raw!r}")
+                         f"(two-letter EU prefix + 8-12 characters, RO + 2-10 digits), got {raw!r}")
     country = str(e.get("counterparty_country") or "").upper()
     if country and PREFIX_OF_COUNTRY.get(country, country) != vat_id[:2]:
         raise ValueError(f"{e.get('number')}: EU VAT ID {raw!r} does not match counterparty_country {country}")

@@ -204,6 +204,8 @@ def _party(entry: dict) -> tuple[str, str]:
     country = str(entry.get("counterparty_country") or "").upper()
     greek = {"GR": "EL"}                                  # the XSD documents EL, not GR, for Greece
     country = greek.get(country, country)
+    if country == "GB" and vat_id.startswith("XI"):       # a firm of Northern Ireland, trading in goods
+        country = "XI"
     if not vat_id:
         return "", "brak"
     if country:

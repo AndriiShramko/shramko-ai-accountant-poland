@@ -9,7 +9,7 @@
 languages: [pl, en, es, uk, ru]
 
 topics: [vat-jpk, ksef, vat-ue, pit, zus, kpir, corrections, deadlines, parameters,
-         invoice-correction, suspension, unpaid-invoices, late, no-sales, oss, quarterly, refunds, revenue-day, split-payment]
+         invoice-correction, suspension, unpaid-invoices, late, no-sales, oss, quarterly, refunds, revenue-day, split-payment, unregistered, sick-leave]
 
 # First words of `source` in law.yaml -> key of `sources` there, for the link. A rule whose quote stands in another text names it in `quote_in`.
 source_keys:
@@ -34,6 +34,7 @@ source_keys:
   "Ustawa o CEIDG": EWID
   "Ustawa – Prawo bankowe": PB
   "Rozporządzenie w sprawie kas rejestrujących": KASY-R
+  "Ustawa o świadczeniach pieniężnych z ubezpieczenia społecznego": ZAS
 
 rules:
   # VAT and JPK_V7M
@@ -3731,6 +3732,210 @@ rules:
       uk: "Стосується фірми, яка за договором приймає гроші від клієнта і передає їх продавцеві з VAT. Коли в угоді між фірмами понад 15 000 zł вона передасть їх готівкою або на рахунок поза білим списком і не повідомить податкову протягом 7 днів від першого переказу на цей рахунок, має з цього виручку, але лише для фактур, виставлених до 1 січня 2027 року. Повідомлення допомагає лише при переказі, не при готівці; при розділеному платежі такої виручки теж немає. Для пізніших фактур такої виручки вже немає. Відповідальність за VAT продавця при рахунку поза білим списком залишається (Ordynacja podatkowa, art. 117ba § 2)."
       ru: "Касается фирмы, которая по договору принимает деньги от клиента и передаёт их продавцу с VAT. Когда в сделке между фирмами больше 15 000 zł она передаст их наличными или на счёт вне белого списка и не сообщит налоговой в течение 7 дней с первого перевода на этот счёт, у неё из этого выручка, но только по фактурам, выставленным до 1 января 2027 года. Уведомление помогает только при переводе, не при наличных; при раздельном платеже такой выручки тоже нет. По более поздним фактурам такой выручки уже нет. Ответственность за VAT продавца при счёте вне белого списка остаётся (Ordynacja podatkowa, art. 117ba § 2)."
 
+  # Selling without a registered business
+  unregistered.limit_share:
+    topic: unregistered
+    title:
+      pl: "Sprzedaż bez rejestracji firmy: limit przychodu na kwartał jako część płacy minimalnej"
+      en: "Selling without a registered business: quarterly revenue limit as a share of minimum wage"
+      es: "Vender sin registrar empresa: límite trimestral de ingresos según el salario mínimo"
+      uk: "Продаж без реєстрації фірми: ліміт виручки за квартал як частка мінімальної зарплати"
+      ru: "Продажа без регистрации фирмы: лимит выручки за квартал как доля минимальной зарплаты"
+    note:
+      pl: "Każdy kwartał liczy się osobno. Liczy się przychód należny: także kwoty, których klient jeszcze nie zapłacił, bez zwróconych towarów i udzielonych rabatów. Limit na 2027 r. w złotych jest w tym samym dziale."
+      en: "Each quarter counts on its own. What counts is the revenue due: also sums the client has not paid yet, without returned goods and discounts given. The limit for 2027 in zł stands in the same section."
+      es: "Cada trimestre se cuenta por separado. Cuentan los ingresos que le corresponden: también los importes que el cliente aún no ha pagado, sin las mercancías devueltas ni los descuentos concedidos. El límite de 2027 en zł está en la misma sección."
+      uk: "Кожен квартал рахують окремо. Рахують належну виручку: також суми, яких клієнт ще не заплатив, без повернених товарів і наданих знижок. Ліміт на 2027 рік у злотих є в цьому ж розділі."
+      ru: "Каждый квартал считают отдельно. Считают причитающуюся выручку: также суммы, которые клиент ещё не заплатил, без возвращённых товаров и предоставленных скидок. Лимит на 2027 год в злотых есть в этом же разделе."
+  unregistered.who:
+    topic: unregistered
+    title:
+      pl: "Sprzedaż bez rejestracji firmy: ile ostatnich miesięcy musi być bez firmy"
+      en: "Selling without a registered business: how many past months must be free of one"
+      es: "Vender sin registrar empresa: cuántos meses anteriores deben haber pasado sin empresa"
+      uk: "Продаж без реєстрації фірми: скільки останніх місяців не можна було вести фірму"
+      ru: "Продажа без регистрации фирмы: сколько последних месяцев нельзя было вести фирму"
+    note:
+      pl: "Firma zamknięta wcześniej nie przeszkadza. Bez rejestracji nie wolno działać w spółce cywilnej ani cudzoziemcowi spoza listy w ustawie (art. 5 ust. 7). Na liście są obywatele UE i na przykład osoby z pobytem stałym, ochroną czasową lub Kartą Polaka, a wśród osób z pobytem czasowym na przykład te, które mają go na studia lub jako Niebieską Kartę UE, oraz małżonkowie obywateli polskich mieszkających w Polsce. Samo zezwolenie na pobyt czasowy i pracę nie wystarcza. Prawo do JDG tylko z umowy międzynarodowej, jak u obywateli USA, według słów ustawy też nie wystarcza; to nasze odczytanie. Rządowy serwis dla przedsiębiorców mówi szerzej: wolno każdemu, kto może prowadzić JDG na takich zasadach jak Polak, także z kartą CUKR. Ten przepis nie mówi o koncesjach. Według rządowego serwisu dla przedsiębiorców działalność, która wymaga koncesji, zezwolenia lub wpisu do rejestru działalności regulowanej, trzeba zarejestrować, a czas zawieszenia firmy liczy się jak czas bez firmy."
+      en: "A business closed before that is no obstacle. Without registration you may not work in a civil partnership (spółka cywilna), nor as a foreigner who is not on the list in the act (art. 5 ust. 7). On the list are EU citizens and, for example, people with permanent residence, temporary protection or a Karta Polaka, and among people with temporary residence, for example, those who have it for studies or as an EU Blue Card, and the spouses of Polish citizens who live in Poland. A temporary residence and work permit alone is not enough. A right to a JDG that comes only from an international agreement, as with US citizens, is not enough either by the wording of the act; this is our reading. The government's website for business speaks more widely: whoever may run a JDG on the same terms as a Polish citizen may do it, also with a CUKR card. This provision does not speak of licences. According to the government's website for business an activity that needs a licence, a permit or an entry in the register of regulated activity has to be registered, and the time a business was suspended counts as time without one."
+      es: "Una empresa cerrada antes de ese plazo no impide hacerlo. Sin registro no se puede trabajar en una sociedad civil (spółka cywilna), ni puede hacerlo un extranjero que no figure en la lista de la ley (art. 5 ust. 7). En la lista están los ciudadanos de la UE y, por ejemplo, quienes tienen residencia permanente, protección temporal o la Karta Polaka; entre quienes tienen residencia temporal, por ejemplo, los que la tienen por estudios o como Tarjeta Azul UE, y los cónyuges de ciudadanos polacos que viven en Polonia. No basta con un permiso de residencia temporal y trabajo. El derecho a una JDG que viene solo de un acuerdo internacional, como el de los ciudadanos de Estados Unidos, tampoco basta según las palabras de la ley; es nuestra lectura. El portal del Gobierno polaco para empresas es más amplio: puede hacerlo todo el que pueda tener una JDG en las mismas condiciones que un ciudadano polaco, también con la tarjeta CUKR. Esta disposición no habla de licencias. Según el portal del Gobierno polaco para empresas, una actividad que exige licencia, permiso o inscripción en el registro de actividades reguladas debe registrarse, y el tiempo en que la empresa estuvo suspendida cuenta como tiempo sin empresa."
+      uk: "Фірма, закрита раніше, не заважає. Без реєстрації не можна працювати в spółka cywilna (просте товариство), і не може іноземець, якого немає у списку закону (art. 5 ust. 7). У списку є громадяни ЄС і, наприклад, люди з постійним проживанням, тимчасовим захистом або документом Karta Polaka, а серед людей із тимчасовим проживанням, наприклад, ті, хто має його для навчання у виші або як Блакитну карту ЄС, і чоловік чи дружина громадянина Польщі, який живе в Польщі. Самого дозволу на тимчасове проживання і роботу не досить. Права на JDG лише з міжнародного договору, як у громадян США, за словами закону теж не досить; це наше прочитання. Урядовий портал для підприємців говорить ширше: можна кожному, хто може вести JDG на тих самих умовах, що й поляк, також із карткою CUKR. Про ліцензії цей припис не говорить. За поясненням урядового порталу для підприємців діяльність, яка потребує ліцензії, дозволу або запису в реєстрі регульованої діяльності, треба зареєструвати, а час призупинення фірми рахується як час без фірми."
+      ru: "Фирма, закрытая раньше, не мешает. Без регистрации нельзя работать в spółka cywilna (простое товарищество), и не может иностранец, которого нет в списке закона (art. 5 ust. 7). В списке есть граждане ЕС и, например, люди с постоянным проживанием, временной защитой или документом Karta Polaka, а среди людей с временным проживанием, например, те, у кого оно для учёбы в вузе или как Голубая карта ЕС, и муж или жена гражданина Польши, который живёт в Польше. Одного разрешения на временное проживание и работу недостаточно. Права на JDG только из международного договора, как у граждан США, по словам закона тоже недостаточно; это наше прочтение. Правительственный портал для предпринимателей говорит шире: можно каждому, кто вправе вести JDG на тех же условиях, что и поляк, также с картой CUKR. О лицензиях это положение не говорит. По разъяснению правительственного портала для предпринимателей деятельность, которой нужна лицензия, разрешение или запись в реестре регулируемой деятельности, надо зарегистрировать, а время приостановки фирмы считается временем без фирмы."
+  unregistered.limit_passed:
+    topic: unregistered
+    title:
+      pl: "Limit sprzedaży bez rejestracji przekroczony: ile dni na wniosek do CEIDG"
+      en: "The limit of selling without registration is passed: days to file with CEIDG"
+      es: "Límite de venta sin registro superado: días para presentar la solicitud al CEIDG"
+      uk: "Ліміт продажу без реєстрації перевищено: скільки днів на заяву до CEIDG"
+      ru: "Лимит продажи без регистрации превышен: сколько дней на заявление в CEIDG"
+    note:
+      pl: "Firmą jesteś od dnia, w którym limit został przekroczony, a nie od dnia wniosku. W PIT firma zaczyna się w dniu wniosku, a gdy wniosku nie było w terminie, następnego dnia po jego upływie; wcześniejszy przychód należy jeszcze do innych źródeł. Zarejestrować się wcześniej, z własnego wyboru, też wolno."
+      en: "You are a business from the day the limit was passed, not from the day of the application. In PIT the business begins on the day of the application, or, when there was none in time, on the day after the deadline ran out; earlier revenue still belongs to other sources. You may also register earlier, by choice."
+      es: "Usted es empresa desde el día en que se superó el límite, no desde el día de la solicitud. En el PIT la empresa empieza el día de la solicitud o, si no se presentó a tiempo, el día siguiente al fin del plazo; los ingresos anteriores pertenecen todavía a otras fuentes. También puede registrarse antes por decisión propia."
+      uk: "Фірмою ви є з дня, коли ліміт перевищено, а не з дня заяви. У PIT фірма починається в день заяви, а якщо її не подали вчасно, наступного дня після кінця строку; давніша виручка ще належить до інших джерел. Зареєструватися раніше, за власним вибором, теж можна."
+      ru: "Фирмой вы являетесь со дня, когда лимит превышен, а не со дня заявления. В PIT фирма начинается в день заявления, а если его не подали вовремя, на следующий день после конца срока; более ранняя выручка ещё относится к другим источникам. Зарегистрироваться раньше, по своему выбору, тоже можно."
+  unregistered.pit:
+    topic: unregistered
+    title:
+      pl: "Sprzedaż bez rejestracji firmy w PIT: przychód z innych źródeł w rocznym zeznaniu"
+      en: "Selling without a registered business in PIT: revenue from other sources, annual return"
+      es: "Vender sin registrar empresa en el PIT: ingresos de otras fuentes, declaración anual"
+      uk: "Продаж без реєстрації фірми в PIT: виручка з інших джерел у річній декларації"
+      ru: "Продажа без регистрации фирмы в PIT: выручка из других источников в годовой декларации"
+    note:
+      pl: "Zeznanie PIT-36 na skali podatkowej, w zwykłym terminie; udokumentowane koszty można odjąć. Inaczej niż w limicie liczą się tu pieniądze otrzymane lub postawione do Twojej dyspozycji w danym roku (art. 11 ust. 1), a koszty odejmuje się w roku, w którym je poniesiono (art. 22 ust. 4). Zaliczek w ciągu roku nie musisz wpłacać. Podatku liniowego ani ryczałtu tu nie ma, bo są dla firm."
+      en: "The return is PIT-36 on the tax scale, by the usual day; documented costs may be deducted. Unlike in the limit, what counts here is the money received or put at your disposal in the year (art. 11 ust. 1), and costs are deducted in the year in which they were incurred (art. 22 ust. 4). You do not have to pay advances during the year. The flat tax and ryczałt are not available here, because they are for businesses."
+      es: "La declaración es el PIT-36 en la escala progresiva, en el plazo habitual; los gastos documentados se pueden deducir. A diferencia del límite, aquí cuenta el dinero recibido o puesto a su disposición en el año (art. 11 ust. 1), y los gastos se deducen en el año en que se hicieron (art. 22 ust. 4). No es obligatorio pagar anticipos durante el año. El impuesto lineal y el ryczałt no se aplican aquí, porque son para empresas."
+      uk: "Декларація PIT-36 за податковою шкалою, у звичайний строк; документально підтверджені витрати можна відрахувати. Інакше ніж у ліміті, тут рахують гроші, отримані або доступні вам за рік (art. 11 ust. 1), а витрати відраховують у тому році, в якому їх понесено (art. 22 ust. 4). Авансів протягом року платити не обов'язково. Лінійного податку і ryczałt тут немає, бо вони для фірм."
+      ru: "Декларация PIT-36 по налоговой шкале, в обычный срок; подтверждённые документами расходы можно вычесть. Иначе, чем в лимите, здесь считают деньги, полученные или доступные вам за год (art. 11 ust. 1), а расходы вычитают в том году, в котором они понесены (art. 22 ust. 4). Авансы в течение года платить не обязательно. Линейного налога и ryczałt здесь нет, потому что они для фирм."
+  unregistered.vat:
+    topic: unregistered
+    title:
+      pl: "Sprzedaż bez rejestracji firmy a VAT: zwolnienie i ewidencja sprzedaży za każdy dzień"
+      en: "Selling without a registered business and VAT: the exemption and a daily record of sales"
+      es: "Vender sin registrar empresa y el VAT: exención y registro diario de ventas"
+      uk: "Продаж без реєстрації фірми і VAT: звільнення та облік продажу за кожен день"
+      ru: "Продажа без регистрации фирмы и VAT: освобождение и учёт продаж за каждый день"
+    note:
+      pl: "VAT ma własną definicję działalności, więc jesteś podatnikiem, zwykle zwolnionym. Zwolnienia nie mają niektóre towary i usługi, na przykład doradztwo: vat.exemption_not_for. Sprzedaż z danego dnia wpisujesz najpóźniej przed sprzedażą w dniu następnym. Gdy sprzedajesz osobom prywatnym, sprawdź kasę fiskalną: vat.cash_register.exempt_up_to i vat.cash_register.lost_at_once."
+      en: "VAT has its own definition of a business, so you are a taxpayer, usually an exempt one. Some goods and services have no exemption, for example consulting: vat.exemption_not_for. The sales of a day are written down at the latest before a sale on the next day. When you sell to private persons, check the cash register: vat.cash_register.exempt_up_to and vat.cash_register.lost_at_once."
+      es: "El VAT tiene su propia definición de actividad, así que usted es contribuyente, normalmente exento. Algunos bienes y servicios no tienen exención, por ejemplo la asesoría: vat.exemption_not_for. Las ventas de un día se anotan, como tarde, antes de vender al día siguiente. Si vende a particulares, compruebe la caja registradora: vat.cash_register.exempt_up_to y vat.cash_register.lost_at_once."
+      uk: "VAT має власне визначення діяльності, тож ви платник, зазвичай звільнений. Деякі товари й послуги звільнення не мають, наприклад консультування: vat.exemption_not_for. Продаж за день записують найпізніше перед продажем наступного дня. Коли продаєте приватним особам, перевірте касовий апарат: vat.cash_register.exempt_up_to і vat.cash_register.lost_at_once."
+      ru: "У VAT своё определение деятельности, поэтому вы плательщик, обычно освобождённый. У некоторых товаров и услуг освобождения нет, например у консультирования: vat.exemption_not_for. Продажи за день записывают самое позднее перед продажей на следующий день. Если продаёте частным лицам, проверьте кассовый аппарат: vat.cash_register.exempt_up_to и vat.cash_register.lost_at_once."
+  unregistered.zus:
+    topic: unregistered
+    title:
+      pl: "Sprzedaż bez rejestracji firmy: bez ZUS z firmy, ale umowa zlecenia może mieć swój ZUS"
+      en: "Selling without a registered business: no business ZUS, but a mandate may bring its own"
+      es: "Vender sin registrar empresa: sin ZUS de empresa; un contrato de mandato lo puede dar"
+      uk: "Продаж без реєстрації фірми: без ZUS з фірми, але umowa zlecenia може мати свій ZUS"
+      ru: "Продажа без регистрации фирмы: без ZUS с фирмы, но у umowa zlecenia может быть свой ZUS"
+    note:
+      pl: "Kto w limicie sprzedaje rzeczy, nie płaci z tego składek. Kto świadczy usługi na umowę zlecenia lub podobną, jest zleceniobiorcą: do ZUS zgłasza tę osobę i składki płaci ten, kto zleca pracę, także osoba prywatna. Są wyjątki, na przykład dla uczniów i studentów do 26 lat."
+      en: "Whoever sells things within the limit pays no contributions on that. Whoever provides services under a contract of mandate or a similar one is a contractor: the one who orders the work registers them with ZUS and pays the contributions, also a private person. There are exceptions, for example for pupils and students up to the age of 26."
+      es: "Quien vende cosas dentro del límite no paga cotizaciones por ello. Quien presta servicios con un contrato de mandato (umowa zlecenia) o uno parecido es trabajador por encargo: lo da de alta en ZUS y paga las cotizaciones quien encarga el trabajo, también un particular. Hay excepciones, por ejemplo para alumnos y estudiantes de hasta 26 años."
+      uk: "Хто в межах ліміту продає речі, не платить із цього внесків. Хто надає послуги за umowa zlecenia чи подібним договором, є виконавцем: у ZUS його реєструє і внески платить той, хто замовляє роботу, також приватна особа. Є винятки, наприклад для учнів і студентів до 26 років."
+      ru: "Кто в пределах лимита продаёт вещи, не платит с этого взносов. Кто оказывает услуги по umowa zlecenia или похожему договору, является исполнителем: в ZUS его регистрирует и взносы платит тот, кто заказывает работу, также частное лицо. Есть исключения, например для учеников и студентов до 26 лет."
+
+  # Sick leave with a job and a business
+  sick_leave.gainful_work:
+    topic: sick-leave
+    title:
+      pl: "Zwolnienie lekarskie: praca zarobkowa odbiera zasiłek za cały okres zwolnienia"
+      en: "Sick leave: gainful work takes away the benefit for the whole period of the leave"
+      es: "Baja médica: el trabajo remunerado quita la prestación de todo el periodo de la baja"
+      uk: "Лікарняний: праця заради заробітку забирає допомогу за весь період лікарняного"
+      ru: "Больничный: работа ради заработка отнимает пособие за весь период больничного"
+    note:
+      pl: "Tak było też przed 13.04.2026; od tego dnia ustawa mówi, czym jest praca zarobkowa, i nazywa wyjątek. Pracą zarobkową jest każda czynność dla zarobku, bez względu na umowę. Wyjątek: czynność incydentalna, której wymagają istotne okoliczności; polecenie pracodawcy taką okolicznością nie jest. Zasiłek odbiera też aktywność, która utrudnia lub wydłuża leczenie, ale nie zwykłe czynności dnia codziennego. Wynagrodzenie chorobowe od pracodawcy przepada tak samo (art. 92 Kodeksu pracy). Ustawa nie podaje przykładów. Kontroluje ZUS, a także pracodawca: każdy za czas, za który sam płaci wynagrodzenie chorobowe, a za czas zasiłku tylko ten, który zgłasza do ubezpieczenia chorobowego ponad 20 osób. Gdy są wątpliwości, czy zwolnienia użyto zgodnie z jego celem, rozstrzyga ZUS (art. 68 ust. 1e)."
+      en: "This was so before 13 April 2026 too; since that day the act says what gainful work is and names an exception. Gainful work is any act done to earn, whatever the contract. The exception: an incidental act that important circumstances call for; an order of the employer is not such a circumstance. An activity that hinders or prolongs the treatment takes the benefit away too, but ordinary daily acts do not. Sick pay from the employer is lost in the same way (art. 92 of the Labour Code). The act gives no examples. ZUS checks, and so may the employer: any employer for the time for which he pays the sick pay himself, but for the time of the benefit only one who has more than 20 people registered for sickness insurance. When there is a doubt whether the leave was used for its purpose, ZUS settles it (art. 68 ust. 1e)."
+      es: "También era así antes del 13 de abril de 2026; desde ese día la ley dice qué es trabajo remunerado y nombra una excepción. Trabajo remunerado es todo acto hecho para ganar dinero, sea cual sea el contrato. La excepción: un acto ocasional que exigen circunstancias importantes; una orden del empleador no es una circunstancia así. También quita la prestación una actividad que dificulta o alarga el tratamiento, pero no los actos normales de la vida diaria. El salario por enfermedad que paga el empleador se pierde igual (art. 92 del Código de Trabajo polaco). La ley no da ejemplos. Lo controla ZUS y también puede hacerlo el empleador: cualquiera, por el tiempo en que paga él mismo el salario por enfermedad; por el tiempo de la prestación, solo el que tiene a más de 20 personas dadas de alta en el seguro por enfermedad. Si hay dudas de que la baja se haya usado conforme a su finalidad, decide ZUS (art. 68 ust. 1e)."
+      uk: "Так було й до 13 квітня 2026 року; з цього дня закон каже, що таке праця заради заробітку, і називає виняток. Праця заради заробітку це кожна дія для заробітку, незалежно від договору. Виняток: випадкова дія, якої вимагають важливі обставини; доручення роботодавця такою обставиною не є. Допомогу забирає й активність, яка ускладнює або подовжує лікування, але не звичайні щоденні справи. Лікарняні від роботодавця втрачають так само (art. 92 Кодексу праці Польщі). Закон прикладів не дає. Перевіряє ZUS, а також роботодавець: кожен за час, за який сам платить лікарняні, а за час допомоги лише той, хто має понад 20 людей, застрахованих на випадок хвороби. Коли є сумніви, чи лікарняний використано за його метою, вирішує ZUS (art. 68 ust. 1e)."
+      ru: "Так было и до 13 апреля 2026 года; с этого дня закон говорит, что такое работа ради заработка, и называет исключение. Работа ради заработка это любое действие для заработка, независимо от договора. Исключение: случайное действие, которого требуют важные обстоятельства; поручение работодателя таким обстоятельством не является. Пособие отнимает и активность, которая затрудняет или удлиняет лечение, но не обычные повседневные дела. Больничные от работодателя теряют так же (art. 92 Трудового кодекса Польши). Закон примеров не даёт. Проверяет ZUS, а также работодатель: каждый за время, за которое сам платит больничные, а за время пособия только тот, у кого больше 20 человек, застрахованных на случай болезни. Когда есть сомнения, использован ли больничный по его назначению, решает ZUS (art. 68 ust. 1e)."
+  sick_leave.two_titles_until_2026:
+    topic: sick-leave
+    title:
+      pl: "Etat i firma do końca 2026 r.: choroba dotyczy obu, a praca w firmie odbiera zasiłek"
+      en: "Employment contract and JDG until the end of 2026: the illness counts for both"
+      es: "Contrato laboral y empresa hasta el final de 2026: la enfermedad cuenta para los dos"
+      uk: "Трудовий договір (etat) і фірма до кінця 2026 року: хвороба стосується обох"
+      ru: "Трудовой договор (etat) и фирма до конца 2026 года: болезнь касается обоих"
+    note:
+      pl: "Lekarz wystawia zwolnienie osobno dla etatu i dla firmy. Kto ma zwolnienie z etatu, a pracuje w firmie, traci zasiłek, także gdy o zwolnienie z firmy nie poprosił. Od 1.01.2027 jest wyjątek: sick_leave.two_titles_2027."
+      en: "The doctor writes the leave separately for the job and for the business. Whoever is on leave from the job and works in the business loses the benefit, also when they did not ask for a leave from the business. From 1 January 2027 there is an exception: sick_leave.two_titles_2027."
+      es: "El médico emite la baja por separado para el contrato laboral y para la empresa. Quien está de baja en el contrato laboral y trabaja en la empresa pierde la prestación, también cuando no pidió la baja para la empresa. Desde el 1 de enero de 2027 hay una excepción: sick_leave.two_titles_2027."
+      uk: "Лікар виписує лікарняний окремо для роботи за трудовим договором і для фірми. Хто має лікарняний з роботи, а працює у фірмі, втрачає допомогу, навіть якщо не просив лікарняного для фірми. З 1 січня 2027 року є виняток: sick_leave.two_titles_2027."
+      ru: "Врач выписывает больничный отдельно для работы по трудовому договору и для фирмы. Кто на больничном с работы, а работает в фирме, теряет пособие, даже если не просил больничный для фирмы. С 1 января 2027 года есть исключение: sick_leave.two_titles_2027."
+  sick_leave.two_titles_2027:
+    topic: sick-leave
+    title:
+      pl: "Zwolnienie z etatu od 2027 r.: kiedy mimo niego wolno pracować w firmie"
+      en: "Sick leave from an employment contract from 2027: when you may still work in your JDG"
+      es: "Baja en el contrato laboral desde 2027: cuándo se puede seguir trabajando en la empresa"
+      uk: "Лікарняний за трудовим договором (etat) з 2027 року: коли можна працювати у фірмі"
+      ru: "Больничный по трудовому договору (etat) с 2027 года: когда можно работать в фирме"
+    note:
+      pl: "Wolno tylko wtedy, gdy rodzaj pracy w firmie na to pozwala, prosisz o to lekarza i lekarz nie wystawi zwolnienia z firmy. Lekarz może, ale nie musi się zgodzić. Bez tego choroba dotyczy też firmy i praca w niej odbiera zasiłek. Tak samo w drugą stronę: zwolnienie z firmy i praca na etacie. Praca nie może utrudniać leczenia (sick_leave.gainful_work). Okres zasiłkowy jest jeden dla obu. Przepis mówi o niewystawieniu zwolnienia, więc zwolnienia już wystawionego dla firmy sam nie znosi: to nasze odczytanie."
+      en: "You may only when the kind of work in the business allows it, you ask the doctor for it, and the doctor writes no leave for the business. The doctor may agree but does not have to. Without this the illness counts for the business too, and work in it takes the benefit away. The same the other way round: leave from the business and work under an employment contract. The work may not hinder the treatment (sick_leave.gainful_work). The benefit period is one for both. The provision speaks of not writing a leave, so by itself it does not undo a leave already written for the business: this is our reading."
+      es: "Solo se puede cuando el tipo de trabajo en la empresa lo permite, usted se lo pide al médico y el médico no emite la baja para la empresa. El médico puede aceptar, pero no está obligado. Sin esto, la enfermedad cuenta también para la empresa y trabajar en ella quita la prestación. Lo mismo al revés: baja en la empresa y trabajo con contrato laboral. El trabajo no puede dificultar el tratamiento (sick_leave.gainful_work). El periodo de prestación es uno para los dos. La disposición habla de no emitir la baja, así que por sí sola no anula una baja ya emitida para la empresa: es nuestra lectura."
+      uk: "Можна лише тоді, коли вид роботи у фірмі це дозволяє, ви просите про це лікаря і лікар не виписує лікарняного для фірми. Лікар може погодитися, але не мусить. Без цього хвороба стосується й фірми, а праця в ній забирає допомогу. Так само навпаки: лікарняний з фірми і праця за трудовим договором. Праця не може ускладнювати лікування (sick_leave.gainful_work). Період допомоги один для обох. Припис говорить про невиписування лікарняного, тож уже виписаного для фірми сам не скасовує: це наше прочитання."
+      ru: "Можно только тогда, когда вид работы в фирме это позволяет, вы просите об этом врача и врач не выписывает больничный для фирмы. Врач может согласиться, но не обязан. Без этого болезнь касается и фирмы, а работа в ней отнимает пособие. Так же наоборот: больничный с фирмы и работа по трудовому договору. Работа не может затруднять лечение (sick_leave.gainful_work). Период пособия один для обоих. Положение говорит о невыписывании больничного, поэтому уже выписанный для фирмы само не отменяет: это наше прочтение."
+  sick_leave.tell_payer_2027:
+    topic: sick-leave
+    title:
+      pl: "Zwolnienie z firmy i dalsza praca u pracodawcy od 2027 r.: kogo zawiadomić"
+      en: "Sick leave from the business and work for an employer from 2027: whom to tell"
+      es: "Baja en la empresa y trabajo para un empleador desde 2027: a quién avisar"
+      uk: "Лікарняний з фірми і праця в роботодавця з 2027 року: кого повідомити"
+      ru: "Больничный с фирмы и работа у работодателя с 2027 года: кого уведомить"
+    note:
+      pl: "Pracodawcę, który sam wypłaca zasiłki, czyli zgłasza do ubezpieczenia chorobowego ponad 20 osób. Mówisz mu, na jaki okres masz zwolnienie. Przepis nie podaje terminu, więc najlepiej od razu. Nie dotyczy to mniejszego pracodawcy, za którego zasiłki wypłaca ZUS. To nasze odczytanie: przepis mówi o płatniku, a nie wprost o pracodawcy."
+      en: "The employer who pays the benefits himself, that is, who has more than 20 people registered for sickness insurance. You tell him for which period you have the leave. The provision gives no deadline, so best at once. This does not cover a smaller employer, for whom ZUS pays the benefits. This is our reading: the provision speaks of the payer of contributions, not directly of the employer."
+      es: "Al empleador que paga él mismo las prestaciones, es decir, que tiene a más de 20 personas dadas de alta en el seguro por enfermedad. Se le dice para qué periodo se tiene la baja. La disposición no fija plazo, así que lo mejor es hacerlo enseguida. No se aplica a un empleador más pequeño, cuyas prestaciones paga ZUS. Es nuestra lectura: la disposición habla del pagador de cotizaciones, no directamente del empleador."
+      uk: "Роботодавця, який сам виплачує допомогу, тобто має понад 20 людей, застрахованих на випадок хвороби. Йому кажуть, на який період є лікарняний. Строку припис не дає, тож найкраще одразу. Меншого роботодавця, за якого допомогу виплачує ZUS, це не стосується. Це наше прочитання: припис говорить про платника внесків, а не прямо про роботодавця."
+      ru: "Работодателя, который сам выплачивает пособия, то есть имеет больше 20 человек, застрахованных на случай болезни. Ему сообщают, на какой период есть больничный. Срока положение не даёт, поэтому лучше сразу. Меньшего работодателя, за которого пособия выплачивает ZUS, это не касается. Это наше прочтение: положение говорит о плательщике взносов, а не прямо о работодателе."
+
+  # KPiR: the stock-taking and the columns
+  kpir.spis_days:
+    topic: kpir
+    title:
+      pl: "Spis z natury w ciągu roku: start firmy, utrata ryczałtu, zmiana wspólnika, likwidacja"
+      en: "Stock-taking within a year: a new business, loss of ryczałt, a change of partner, closing"
+      es: "Inventario durante el año: inicio, pérdida del ryczałt, cambio de socio y cierre"
+      uk: "Інвентаризація протягом року: початок фірми, втрата ryczałt, зміна партнера, закриття"
+      ru: "Инвентаризация в течение года: начало фирмы, потеря ryczałt, смена партнёра, закрытие"
+    note:
+      pl: "Spis na koniec roku zastępuje spis na 1 stycznia. Rozporządzenie nie zwalnia firmy, która nic nie ma na stanie, i nie mówi o spisie zerowym; bezpiecznie jest zrobić arkusz z zerem i wpisać go do księgi. Zawiadamiać urzędu skarbowego o spisie to rozporządzenie nie każe. Przy likwidacji osobny spis do VAT robi podatnik VAT (art. 14 ustawy o VAT)."
+      en: "The stock-taking at the end of the year stands in for the one on 1 January. The regulation does not free a business that has nothing in stock and says nothing of a zero sheet; it is safe to make a sheet with zero and enter it in the book. The regulation does not require telling the tax office about it. On closing, a VAT taxpayer makes a separate stock-taking for VAT (art. 14 of the VAT act)."
+      es: "El inventario del final del año sustituye al del 1 de enero. El reglamento no libera a la empresa que no tiene existencias ni habla de un inventario a cero; lo seguro es hacer una hoja con cero y anotarla en el libro. El reglamento no exige avisar de él a la oficina tributaria. Al cerrar, el contribuyente del VAT hace un inventario aparte para el VAT (art. 14 de la ley del VAT)."
+      uk: "Інвентаризація на кінець року замінює ту, що на 1 січня. Постанова не звільняє фірму, яка нічого не має на складі, і не говорить про нульовий аркуш; безпечно зробити аркуш із нулем і вписати його до книги. Повідомляти податкову про інвентаризацію ця постанова не вимагає. При закритті платник VAT робить окрему інвентаризацію для VAT (art. 14 закону про VAT)."
+      ru: "Инвентаризация на конец года заменяет ту, что на 1 января. Постановление не освобождает фирму, у которой ничего нет на складе, и не говорит о нулевом листе; безопасно сделать лист с нулём и вписать его в книгу. Уведомлять налоговую об инвентаризации это постановление не требует. При закрытии плательщик VAT делает отдельную инвентаризацию для VAT (art. 14 закона о VAT)."
+  kpir.spis_sheet:
+    topic: kpir
+    title:
+      pl: "Spis z natury: ile dni na wycenę i co musi być na arkuszu"
+      en: "Stock-taking: days to value it and what the sheet must hold"
+      es: "Inventario: días para valorarlo y qué debe figurar en la hoja"
+      uk: "Інвентаризація: скільки днів на оцінку і що має бути на аркуші"
+      ru: "Инвентаризация: сколько дней на оценку и что должно быть на листе"
+    note:
+      pl: "Spisujesz towary handlowe, materiały, półwyroby, produkcję w toku, wyroby gotowe, braki i odpady, także swoje poza firmą. Cudze towary u siebie spisujesz bez wyceny, z nazwą właściciela. Na arkuszu są: właściciel firmy, data, numery pozycji, opis, jednostka, ilość, cena, wartość, suma, słowa „Spis zakończono na pozycji ...” i podpis. Towary i materiały wycenia się po cenie zakupu lub nabycia, a gdy cena rynkowa jest niższa, po rynkowej; własne wyroby po koszcie wytworzenia. Kto stosuje metodę kasową w PIT, odejmuje od wartości niezapłaconą część zakupów od innych firm, bo nie jest ona jeszcze kosztem (§ 22 ust. 5 pkt 2)."
+      en: "You list goods for sale, materials, semi-finished goods, work in progress, finished goods, rejects and waste, also your own kept elsewhere. Goods of others kept at your place are listed without a value, with the owner's name. On the sheet stand: the owner of the business, the date, item numbers, description, unit, quantity, price, value, total, the words „Spis zakończono na pozycji ...” and the signature. Goods and materials are valued at the purchase price, or at the market price when it is lower; your own products at the cost of making them. Whoever uses the cash method in PIT takes off the value the unpaid part of purchases from other businesses, because it is not a cost yet (§ 22 ust. 5 pkt 2)."
+      es: "Se anotan mercancías, materiales, productos semielaborados, producción en curso, productos terminados, defectuosos y residuos, también los propios que están en otro lugar. Las mercancías ajenas que usted guarda se anotan sin valorar, con el nombre del dueño. En la hoja figuran: el titular de la empresa, la fecha, los números de línea, la descripción, la unidad, la cantidad, el precio, el valor, el total, las palabras „Spis zakończono na pozycji ...”, y la hoja va firmada por el titular. Mercancías y materiales se valoran al precio de compra o, si el de mercado es más bajo, al de mercado; los productos propios, al coste de producción. Quien usa el método de caja en el PIT resta del valor la parte no pagada de las compras a otras empresas, porque todavía no es gasto (§ 22 ust. 5 pkt 2)."
+      uk: "Записують товари, матеріали, напівфабрикати, незавершене виробництво, готові вироби, брак і відходи, також свої поза фірмою. Чужі товари у себе записують без оцінки, з назвою власника. На аркуші є: власник фірми, дата, номери позицій, опис, одиниця, кількість, ціна, вартість, сума, слова „Spis zakończono na pozycji ...” і підпис. Товари й матеріали оцінюють за ціною купівлі, а якщо ринкова ціна нижча, за ринковою; власні вироби за собівартістю. Хто застосовує касовий метод у PIT, зменшує вартість на незаплачену частину закупівель в інших фірм, бо ця частина ще не є витратою (§ 22 ust. 5 pkt 2)."
+      ru: "Записывают товары, материалы, полуфабрикаты, незавершённое производство, готовые изделия, брак и отходы, также свои вне фирмы. Чужие товары у себя записывают без оценки, с именем владельца. На листе есть: владелец фирмы, дата, номера позиций, описание, единица, количество, цена, стоимость, сумма, слова „Spis zakończono na pozycji ...” и подпись. Товары и материалы оценивают по цене покупки, а если рыночная цена ниже, по рыночной; свои изделия по себестоимости. Кто применяет кассовый метод в PIT, вычитает из стоимости неоплаченную часть покупок у других фирм, потому что она ещё не расход (§ 22 ust. 5 pkt 2)."
+  kpir.cost_columns:
+    topic: kpir
+    title:
+      pl: "Kolumny kosztów w KPiR od 2026 r.: co wpisać do 12, 13, 14 i 15"
+      en: "Cost columns of the KPiR from 2026: what goes into 12, 13, 14 and 15"
+      es: "Columnas de gastos del KPiR desde 2026: qué se anota en la 12, 13, 14 y 15"
+      uk: "Колонки витрат у KPiR з 2026 року: що вписувати до 12, 13, 14 і 15"
+      ru: "Колонки расходов в KPiR с 2026 года: что вписывать в 12, 13, 14 и 15"
+    note:
+      pl: "12: towary handlowe i materiały według cen zakupu. 13: koszty uboczne zakupu, na przykład transport. 14: wynagrodzenia brutto, także z umów o dzieło. 15: pozostałe wydatki, na przykład czynsz, telefon, paliwo i amortyzacja. 16: suma kolumn 14 i 15, bez 12 i 13. W księdze za lata do 2025 r. te same koszty miały numery od 10 do 13."
+      en: "12: goods for sale and materials at purchase prices. 13: incidental costs of the purchase, for example transport. 14: gross wages, also from contracts for a specific work. 15: other expenses, for example rent, phone, fuel and depreciation. 16: the sum of columns 14 and 15, without 12 and 13. In the book for years up to 2025 the same costs had the numbers from 10 to 13."
+      es: "12: mercancías y materiales a precio de compra. 13: gastos accesorios de la compra, por ejemplo el transporte. 14: salarios brutos, también de contratos de obra. 15: otros gastos, por ejemplo alquiler, teléfono, combustible y amortización. 16: la suma de las columnas 14 y 15, sin la 12 ni la 13. En el libro de los años hasta 2025, los mismos gastos tenían los números del 10 al 13."
+      uk: "12: товари й матеріали за цінами купівлі. 13: супутні витрати купівлі, наприклад транспорт. 14: зарплати брутто, також з umowa o dzieło. 15: інші витрати, наприклад оренда, телефон, пальне й амортизація. 16: сума колонок 14 і 15, без 12 і 13. У книзі за роки до 2025 ті самі витрати мали номери від 10 до 13."
+      ru: "12: товары и материалы по ценам покупки. 13: сопутствующие расходы покупки, например транспорт. 14: зарплаты брутто, также по umowa o dzieło. 15: прочие расходы, например аренда, телефон, топливо и амортизация. 16: сумма колонок 14 и 15, без 12 и 13. В книге за годы до 2025 те же расходы имели номера от 10 до 13."
+
+  # The end of Mały ZUS Plus
+  sus.mzp.leaving:
+    topic: zus
+    title:
+      pl: "Koniec Małego ZUS Plus: nowe zgłoszenie do końca stycznia, a w ciągu roku w 7 dni"
+      en: "Mały ZUS Plus ends: register again by the end of January, within the year in 7 days"
+      es: "Fin de Mały ZUS Plus: nueva alta antes de que acabe enero o, durante el año, en 7 días"
+      uk: "Кінець Mały ZUS Plus: нова реєстрація до кінця січня, а протягом року за 7 днів"
+      ru: "Конец Mały ZUS Plus: новая регистрация до конца января, а в течение года за 7 дней"
+    note:
+      pl: "Koniec stycznia jest dla tego, kto traci ulgę od 1 stycznia: przychód poprzedniego roku był ponad limit albo miesiące ulgi skończyły się w grudniu. Gdy miesiące skończą się w ciągu roku albo ktoś sam rezygnuje, jest 7 dni od zmiany. Składa się wyrejestrowanie i nowe zgłoszenie z kodem pełnego ZUS. Ustawa mówi o zmianie tego tytułu ubezpieczenia i nie wymienia osobno utraty ulgi, dlatego ostrożnie jest zmieścić się w 7 dniach także w styczniu."
+      en: "The end of January is for whoever loses the relief from 1 January: the revenue of the previous year was over the limit, or the months of the relief ran out in December. When the months run out within the year, or somebody gives the relief up, it is 7 days from the change. You deregister and register again with the code of full ZUS. The act speaks of a change of this ground for insurance and does not name the loss of the relief on its own, so it is careful to keep to the 7 days in January too."
+      es: "El final de enero es para quien pierde la reducción desde el 1 de enero: los ingresos del año anterior superaron el límite o los meses de reducción se agotaron en diciembre. Si los meses se agotan durante el año o la persona renuncia, son 7 días desde el cambio. Se presenta la baja y una nueva alta con el código del ZUS completo. La ley habla de un cambio de este motivo de seguro y no nombra aparte la pérdida de la reducción, así que lo prudente es cumplir los 7 días también en enero."
+      uk: "Кінець січня для того, хто втрачає пільгу з 1 січня: виручка попереднього року була понад ліміт або місяці пільги скінчилися у грудні. Коли місяці скінчаться протягом року або хтось сам відмовляється, є 7 днів від зміни. Подають зняття з обліку і нову реєстрацію з кодом повного ZUS. Закон говорить про зміну цієї підстави страхування і не називає окремо втрати пільги, тому обережно вкластися в 7 днів і в січні."
+      ru: "Конец января для того, кто теряет льготу с 1 января: выручка прошлого года была выше лимита или месяцы льготы кончились в декабре. Когда месяцы кончаются в течение года или кто-то сам отказывается, есть 7 дней со дня изменения. Подают снятие с учёта и новую регистрацию с кодом полного ZUS. Закон говорит об изменении этого основания страхования и не называет отдельно потерю льготы, поэтому осторожно уложиться в 7 дней и в январе."
+
 year_values:
   minimum_wage:
     topic: parameters
@@ -3946,11 +4151,11 @@ year_values:
       uk: "Mały ZUS Plus у {year} році: ліміт виручки за попередній рік"
       ru: "Mały ZUS Plus в {year} году: лимит выручки за предыдущий год"
     note:
-      pl: "Gdy działalność trwała krócej niż cały rok, limit maleje stosownie do liczby dni."
-      en: "For a business that ran less than the whole year the limit shrinks with the number of days."
-      es: "Cuando la actividad duró menos de un año completo, el límite se reduce en proporción al número de días."
-      uk: "Якщо діяльність велася менше ніж рік, ліміт зменшується відповідно до кількості днів."
-      ru: "Если деятельность велась меньше года, лимит уменьшается по числу дней."
+      pl: "Gdy działalność trwała krócej niż cały rok, limit maleje stosownie do liczby dni. Projekt podniesienia limitu do 200 000 zł (druk sejmowy 1940) na 31.12.2026 nie jest prawem: czeka w komisji Sejmu."
+      en: "For a business that ran less than the whole year the limit shrinks with the number of days. The bill to raise the limit to 200,000 zł (Sejm print 1940) is not law as of 31 December 2026: it waits in a committee of the Sejm."
+      es: "Cuando la actividad duró menos de un año completo, el límite se reduce en proporción al número de días. El proyecto de subir el límite a 200 000 zł (documento 1940 del Sejm) no es ley a 31 de diciembre de 2026: espera en una comisión del Sejm."
+      uk: "Якщо діяльність велася менше ніж рік, ліміт зменшується відповідно до кількості днів. Проєкт підняти ліміт до 200 000 zł (druk sejmowy 1940) станом на 31 грудня 2026 року не є законом: він чекає в комісії Сейму."
+      ru: "Если деятельность велась меньше года, лимит уменьшается по числу дней. Проект поднять лимит до 200 000 zł (druk sejmowy 1940) на 31 декабря 2026 года не закон: он ждёт в комиссии Сейма."
   zus.health.skala.rate_percent:
     topic: zus
     unit: percent
@@ -4118,6 +4323,22 @@ year_values:
       es: "Intereses de demora en impuestos y ZUS: tipo anual desde el {from}"
       uk: "Відсотки за прострочення податків і внесків ZUS: річна ставка з {from}"
       ru: "Проценты за просрочку налогов и взносов ZUS: годовая ставка с {from}"
+  unregistered.quarter_limit:
+    topic: unregistered
+    unit: PLN
+    url_key: PP
+    title:
+      pl: "Sprzedaż bez rejestracji firmy w {year} r.: limit przychodu na kwartał"
+      en: "Selling without a registered business in {year}: revenue limit for a quarter"
+      es: "Vender sin registrar empresa en {year}: límite de ingresos por trimestre"
+      uk: "Продаж без реєстрації фірми у {year} році: ліміт виручки за квартал"
+      ru: "Продажа без регистрации фирмы в {year} году: лимит выручки за квартал"
+    note:
+      pl: "Wyliczenie: 225 % miesięcznej płacy minimalnej. Kwartał to kwartał kalendarzowy; niewykorzystany limit nie przechodzi na następny."
+      en: "Counted: 225 % of the monthly minimum wage. A quarter is a calendar quarter; the unused part of the limit does not move to the next one."
+      es: "Cálculo: el 225 % del salario mínimo mensual. El trimestre es el trimestre natural; la parte no usada del límite no pasa al siguiente."
+      uk: "Розрахунок: 225 % місячної мінімальної зарплати. Квартал календарний; невикористана частина ліміту не переходить на наступний."
+      ru: "Расчёт: 225 % месячной минимальной зарплаты. Квартал календарный; неиспользованная часть лимита не переходит на следующий."
 
 # Values of the year files that are not rules of the base, each with the reason.
 not_published:
@@ -4192,6 +4413,14 @@ deadlines:
       es: "Mały ZUS Plus desde enero de {year}, si se pasa a él: nueva alta en ZUS"
       uk: "Mały ZUS Plus із січня {year} року, якщо на нього переходять: повторна реєстрація в ZUS"
       ru: "Mały ZUS Plus с января {year} года, если на него переходят: повторная регистрация в ZUS"
+  mzp_leave:
+    who: zus
+    what:
+      pl: "Koniec Małego ZUS Plus od stycznia {year} (przychód ponad limit albo wykorzystane miesiące): ponowne zgłoszenie do ZUS"
+      en: "Mały ZUS Plus ends from January {year} (revenue over the limit or the months used up): registering with ZUS again"
+      es: "Fin de Mały ZUS Plus desde enero de {year} (ingresos por encima del límite o meses agotados): nueva alta en ZUS"
+      uk: "Кінець Mały ZUS Plus із січня {year} року (виручка понад ліміт або вичерпані місяці): повторна реєстрація в ZUS"
+      ru: "Конец Mały ZUS Plus с января {year} года (выручка выше лимита или исчерпанные месяцы): повторная регистрация в ZUS"
   zdr_refund:
     who: zus
     what:

@@ -14,6 +14,13 @@ minimum_wage:
     status: verified
     checked: 2026-11-06
 
+unregistered:                  # selling without a registered business: counted, tests/test_rules_and_gates.py counts it again
+  quarter_limit: "11137.50"
+  source: "Wyliczenie: 225 % płacy minimalnej (Dz.U. 2026 poz. 1213); Ustawa – Prawo przedsiębiorców, art. 5 ust. 1 (Dz.U. 2026 poz. 1484)"
+  url: https://api.sejm.gov.pl/eli/acts/DU/2026/1484/text/U/D20261484Lj.pdf
+  status: verified
+  checked: 2026-12-31
+
 forecast_average_wage:
   - value: "10033.00"
     effective_from: 2027-01-01
@@ -30,11 +37,12 @@ zus:
     rentowe_source: "Ustawa o systemie ubezpieczeń społecznych, art. 22 ust. 1 pkt 2 (Dz.U. 2026 poz. 1474)"
     chorobowe: "2.45"          # voluntary for a JDG owner
     chorobowe_source: "Ustawa o systemie ubezpieczeń społecznych, art. 22 ust. 1 pkt 3 (Dz.U. 2026 poz. 1474)"
-    wypadkowe:                 # up to 9 insured persons: half of the highest rate, 3.33 until the end of its contribution year
+    wypadkowe:                 # up to 9 insured persons: half of the highest rate, 3.33 for the contribution year until 31.03.2027.
+                               # A payer registered before 31.12.2026: annex 2, Dz.U. 2025 poz. 1874. Registered 31.12.2026 - 31.03.2027: annex 2b, Dz.U. 2026 poz. 1773. The highest is the same.
       - value: "1.67"
         effective_from: 2027-01-01
-        source: "Ustawa o ubezpieczeniu społecznym z tytułu wypadków przy pracy i chorób zawodowych, art. 28 ust. 1 (Dz.U. 2025 poz. 1644); najwyższa stopa 3,33 % do 31.03.2027: Dz.U. 2026 poz. 1773"
-        url: https://api.sejm.gov.pl/eli/acts/DU/2026/1773/text.pdf
+        source: "Ustawa o ubezpieczeniu społecznym z tytułu wypadków przy pracy i chorób zawodowych, art. 28 ust. 1 (Dz.U. 2025 poz. 1644); najwyższa stopa 3,33 % do 31.03.2027: Dz.U. 2025 poz. 1874, a dla zgłoszonych w ZUS od 31.12.2026: Dz.U. 2026 poz. 1773"
+        url: https://api.sejm.gov.pl/eli/acts/DU/2025/1874/text.pdf
       - value: "1.67"          # carried over: the rates of the next contribution year are not published
         effective_from: 2027-04-01
         source: "Ustawa o ubezpieczeniu społecznym z tytułu wypadków przy pracy i chorób zawodowych, art. 28 ust. 1 (Dz.U. 2025 poz. 1644); stopy od 1.04.2027 nie są jeszcze ogłoszone"
@@ -61,7 +69,7 @@ zus:
     full_base_source: "Wyliczenie: 60 % kwoty z M.P. 2026 poz. 1098; ustawa o systemie ubezpieczeń społecznych, art. 18 ust. 8 (Dz.U. 2026 poz. 1474)"
     preferential_base: "1485.00"
     preferential_base_source: "Wyliczenie: 30 % płacy minimalnej (Dz.U. 2026 poz. 1213); ustawa o systemie ubezpieczeń społecznych, art. 18a ust. 1 (Dz.U. 2026 poz. 1474)"
-    source: "Wyliczenie ze stóp i podstaw: ustawa o systemie ubezpieczeń społecznych, art. 18 ust. 8, art. 18a ust. 1, art. 22 ust. 1 (Dz.U. 2026 poz. 1474); stopa wypadkowa do 31.03.2027: Dz.U. 2026 poz. 1773"
+    source: "Wyliczenie ze stóp i podstaw: ustawa o systemie ubezpieczeń społecznych, art. 18 ust. 8, art. 18a ust. 1, art. 22 ust. 1 (Dz.U. 2026 poz. 1474); stopa wypadkowa do 31.03.2027: Dz.U. 2025 poz. 1874 i Dz.U. 2026 poz. 1773"
     url: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text/U/D20261474Lj.pdf
     status: verified
     checked: 2026-12-28

@@ -179,7 +179,7 @@ SAID = [
     ("suspension.resume_zus note", "the start relief has run out", ("po raz pierwszy", "for the first time", "por primera vez", "вперше", "впервые")),
     ("suspend-business a", "a day before the application", ("wcześniejszego niż wniosek", "earlier than the application", "anterior a la solicitud", "ранішого за заяву", "раньше заявления")),
     ("suspend-business a", "old debts have to be paid", ("trzeba płacić", "must be paid", "hay que pagarlas", "треба платити", "надо платить")),
-    ("vat.bad_debt.paid_later title", "the seller owes the VAT again", ("trzeba znowu wykazać", "is due again", "otra vez el VAT", "знову треба сплатити", "снова надо заплатить")),
+    ("vat.bad_debt.paid_later title", "the seller owes the VAT again", ("trzeba znowu wykazać", "is due again", "otra vez el VAT", "знову показують", "снова показывают")),
     ("pit.bad_debt.buyer note", "a debtor with a loss", ("Przy stracie", "With a loss", "Con pérdida", "При збитку", "При убытке")),
     ("client-does-not-pay a", "the debtor raises the PIT base", ("niezapłacony koszt", "unpaid cost", "gasto no pagado", "неоплачені витрати", "неоплаченный расход")),
     ("client-does-not-pay a", "a client taxed abroad", ("podatek dochodowy w Polsce", "income tax in Poland", "impuesto sobre la renta en Polonia", "податок на доходи в Польщі", "подоходный налог в Польше")),
@@ -281,14 +281,14 @@ SAID = [
     ("sick_leave.gainful_work note", "the benefit was lost before that day too", ("Tak było też przed 13.04.2026", "This was so before 13 April 2026 too", "También era así antes del 13 de abril de 2026", "Так було й до 13 квітня 2026", "Так было и до 13 апреля 2026")),
     ("sick_leave.gainful_work note", "a small employer checks only his own sick pay", ("a za czas zasiłku tylko ten, który zgłasza do ubezpieczenia chorobowego ponad 20 osób", "but for the time of the benefit only one who has more than 20 people registered", "por el tiempo de la prestación, solo el que tiene a más de 20 personas", "а за час допомоги лише той, хто має понад 20 людей", "а за время пособия только тот, у кого больше 20 человек")),
     ("sick_leave.gainful_work note", "ZUS settles a doubt", ("zgodnie z jego celem, rozstrzyga ZUS", "was used for its purpose, ZUS settles it", "conforme a su finalidad, decide ZUS", "за його метою, вирішує ZUS", "по его назначению, решает ZUS")),
-    ("sick_leave.gainful_work note", "an incidental act", ("Wyjątek: czynność incydentalna", "The exception: an incidental act", "La excepción: un acto ocasional", "Виняток: випадкова дія", "Исключение: случайное действие")),
+    ("sick_leave.gainful_work note", "an incidental act", ("Wyjątek: czynność incydentalna", "The exception: an incidental act", "La excepción: un acto ocasional", "Виняток: разова, епізодична дія (czynność incydentalna)", "Исключение: разовое, эпизодическое действие (czynność incydentalna)")),
     ("sick_leave.gainful_work note", "an order of the employer is no reason", ("polecenie pracodawcy taką okolicznością nie jest", "an order of the employer is not such a circumstance", "una orden del empleador no es una circunstancia así", "доручення роботодавця такою обставиною не є", "поручение работодателя таким обстоятельством не является")),
     ("sick_leave.two_titles_2027 note", "the doctor may refuse", ("Lekarz może, ale nie musi się zgodzić", "The doctor may agree but does not have to", "El médico puede aceptar, pero no está obligado", "Лікар може погодитися, але не мусить", "Врач может согласиться, но не обязан")),
     ("sick_leave.two_titles_2027 note", "a leave already written stays", ("zwolnienia już wystawionego dla firmy sam nie znosi", "by itself it does not undo a leave already written", "por sí sola no anula una baja ya emitida", "уже виписаного для фірми сам не скасовує", "уже выписанный для фирмы само не отменяет")),
     ("sick_leave.tell_payer_2027 note", "not a small employer", ("Nie dotyczy to mniejszego pracodawcy", "This does not cover a smaller employer", "No se aplica a un empleador más pequeño", "за якого допомогу виплачує ZUS, це не стосується", "за которого пособия выплачивает ZUS, это не касается")),
     ("kpir.spis_days note", "an empty stock is no exception", ("nie zwalnia firmy, która nic nie ma na stanie", "does not free a business that has nothing in stock", "no libera a la empresa que no tiene existencias", "не звільняє фірму, яка нічого не має на складі", "не освобождает фирму, у которой ничего нет на складе")),
     ("kpir.spis_sheet note", "the cash method and what is not paid", ("Kto stosuje metodę kasową w PIT, odejmuje od wartości niezapłaconą część zakupów od innych firm", "Whoever uses the cash method in PIT takes off the value the unpaid part of purchases from other businesses", "Quien usa el método de caja en el PIT resta del valor la parte no pagada de las compras a otras empresas", "Хто застосовує касовий метод у PIT, зменшує вартість на незаплачену частину закупівель в інших фірм", "Кто применяет кассовый метод в PIT, вычитает из стоимости неоплаченную часть покупок у других фирм")),
-    ("kpir.spis_sheet note", "the lower market price", ("a gdy cena rynkowa jest niższa, po rynkowej", "at the purchase price, or at the market price when it is lower", "si el de mercado es más bajo, al de mercado", "якщо ринкова ціна нижча, за ринковою", "если рыночная цена ниже, по рыночной")),
+    ("kpir.spis_sheet note", "the lower market price", ("a gdy cena rynkowa jest niższa, po rynkowej", "or at the market price when it is lower", "si el de mercado es más bajo, al de mercado", "якщо ринкова ціна нижча, за ринковою", "если рыночная цена ниже, по рыночной")),
     ("kpir.cost_columns note", "the sum leaves two columns out", ("bez 12 i 13", "without 12 and 13", "sin la 12 ni la 13", "без 12 і 13", "без 12 и 13")),
     ("sus.mzp.leaving note", "seven days within the year", ("jest 7 dni od zmiany", "it is 7 days from the change", "o la persona renuncia, son 7 días desde el cambio", "є 7 днів від зміни", "есть 7 дней со дня изменения")),
     ("sus.mzp.leaving note", "the act does not name the loss of the relief", ("nie wymienia osobno utraty ulgi", "does not name the loss of the relief on its own", "no nombra aparte la pérdida de la reducción", "не називає окремо втрати пільги", "не называет отдельно потерю льготы")),
@@ -302,6 +302,45 @@ SAID = [
     ("sick-leave-job-and-jdg a", "the other way round needs the doctor too", ("zgoda lekarza jest potrzebna tak samo", "you need the doctor's consent just the same", "el acuerdo del médico hace falta igualmente", "згода лікаря потрібна так само", "согласие врача нужно так же")),
     ("sick-leave-job-and-jdg a", "the doctor may refuse", ("Lekarz może odmówić", "The doctor may refuse", "El médico puede negarse", "Лікар може відмовити", "Врач может отказать")),
     ("sick-leave-job-and-jdg a", "without the consent the benefit is lost", ("Bez zgody lekarza choroba dotyczy także firmy, a praca w niej odbiera zasiłek", "Without the doctor's consent the illness counts for the business too, and work in it takes away the benefit", "Sin el acuerdo del médico, la enfermedad cuenta también para la empresa y trabajar en ella quita la prestación", "Без згоди лікаря хвороба стосується й фірми, а праця в ній забирає допомогу", "Без согласия врача болезнь касается и фирмы, а работа в ней отнимает пособие")),
+    # A translation that can be read the other way round: before or after, a ceiling or a minimum, get back or give back, a condition left out.
+    ("vat.bad_debt.seller_days title", "days after the due date, not before it", ("po ilu dniach od terminu", "days after the due date", "cuántos días tras el vencimiento", "через скільки днів після строку", "через сколько дней после срока")),
+    ("vat.bad_debt.seller_days title", "the seller gets the VAT back, not gives it back", ("może odzyskać VAT", "may take VAT back", "puede recuperar el VAT", "може повернути собі VAT", "может вернуть себе VAT")),
+    ("client-does-not-pay q", "getting back, not giving back", ("Czy odzyskam VAT", "Can I get the VAT and the tax back", "¿Puedo recuperar el VAT", "Чи отримаю я назад VAT", "Получу ли я обратно VAT")),
+    ("vat.bad_debt.buyer_days title", "days after the due date, not before it", ("po ilu dniach od terminu", "days after the due date", "cuántos días tras el vencimiento", "через скільки днів після строку", "через сколько дней после срока")),
+    ("pit.bad_debt.seller_days title", "days after the due date, not before it", ("po ilu dniach od terminu", "days after the due date", "cuántos días tras el vencimiento", "через скільки днів після строку", "через сколько дней после срока")),
+    ("vat.bad_debt.seller_conditions title", "years to use the relief, not to wait for it", ("przez ile lat", "for how many years", "durante cuántos años", "протягом скількох років", "в течение скольких лет")),
+    ("pit.bad_debt.conditions title", "years to use the relief, not to wait for it", ("przez ile lat", "for how many years", "durante cuántos años", "протягом скількох років", "сколько лет доступна")),
+    ("vat.bad_debt.paid_later title", "in the period of the payment", ("w okresie zapłaty", "in the period of payment", "en el periodo de pago", "у періоді оплати", "в периоде оплаты")),
+    ("pit.revenue_day.cash_method title", "a ceiling, not a minimum", ("do jakiego przychodu", "up to what revenue", "hasta qué ingresos", "до якої виручки", "до какой выручки")),
+    ("sus.mzp.leaving title", "within seven days after, not seven days before", ("w ciągu roku w 7 dni", "during the year within 7 days", "durante el año, en 7 días", "серед року протягом 7 днів", "среди года в течение 7 дней")),
+    ("vat.vehicle_from_eu.from_2027 title", "a vehicle, not carriage", ("VAT od pojazdu", "VAT on a vehicle", "VAT de vehículos", "VAT за транспортний засіб", "VAT за транспортное средство")),
+    ("vat.vehicle_from_eu.from_2027 title", "within fourteen days, not fourteen days before", ("nie w 14 dni", "not in 14 days", "no en 14 días", "не протягом 14 днів", "не в течение 14 дней")),
+    ("what-changes-2027 a", "a vehicle, not carriage", ("kupujący pojazd w UE", "vehicle", "vehículo", "купує транспортний засіб", "покупает транспортное средство")),
+    ("vat.exemption_register_before note", "the day itself is too late", ("przed dniem, w którym zwolnienie przepada", "before the day the exemption ends", "antes del día en que se pierde", "не пізніше ніж за день до втрати", "не позже чем за день до потери")),
+    ("vat.exemption_give_up note", "the day itself is too late", ("przed dniem pierwszej sprzedaży", "before the day of its first sale", "antes del día de la primera venta", "не пізніше ніж за день до першого продажу", "не позже чем за день до первой продажи")),
+    ("vat-exemption-lost a", "the day itself is too late", ("przed dniem utraty zwolnienia", "before the day the exemption is lost", "antes del día en que se pierde", "не пізніше ніж за день до втрати", "не позже чем за день до потери")),
+    ("ksef.token_made_before_2027 title", "1 January is not before 1 January", ("przed 1 stycznia 2027", "before 1 January 2027", "antes del 1 de enero de 2027", "раніше 1 січня 2027", "раньше 1 января 2027")),
+    ("pit.art22p.white_list_until_2026 title", "1 January is not before 1 January", ("przed 1.01.2027", "before 1 January 2027", "antes del 1 de enero de 2027", "раніше 1.01.2027", "раньше 1.01.2027")),
+    ("pit.art22p.white_list_until_2026 note", "issued in December, not for December", ("Faktura z grudnia 2026", "issued in December 2026", "emitida en diciembre de 2026", "виставлена в грудні 2026", "выставленная в декабре 2026")),
+    ("vat.split_payment.list_transition note", "issued in the month, not for the month", ("z fakturą ze stycznia i faktura z grudnia", "issued in January, and an invoice issued in December", "emitida en enero, y factura emitida en diciembre", "виставленою в січні, і фактура, виставлена в грудні", "выставленной в январе, и фактура, выставленная в декабре")),
+    ("pit.revenue_day.done note", "issued in January, not for January", ("faktura ze stycznia", "issued in January", "emitida en enero", "фактура із січня", "фактура выставлена в январе")),
+    ("which-month-is-revenue a", "issued in January, not for January", ("z fakturą ze stycznia", "issued in January", "emitida en enero", "з фактурою із січня", "выставленной в январе")),
+    ("vat.jpk.penalty_per_error title", "only when the summons brought nothing", ("gdy wezwanie pozostało bez skutku", "left after its summons", "si el requerimiento de la oficina no tuvo efecto", "якщо вимогу податкової не виконано", "если требование налоговой не выполнено")),
+    ("kks.correction_protection title", "there are conditions", ("są warunki", "conditions apply", "hay requisitos", "є умови", "есть условия")),
+    ("pit.flat.lost_former_employer title", "a job of this year", ("w tym roku", "in that year's job", "su empleo ese año", "цього року", "в этом году")),
+    ("pit.ryczalt.lost_former_employer title", "a job of this year or the last", ("w tym lub zeszłym roku", "this or last year's job", "este año o el pasado", "цього чи минулого року", "в этом или прошлом году")),
+    ("sick_leave.two_titles_until_2026 title", "work in the firm takes the benefit away", ("praca w firmie odbiera zasiłek", "JDG work loses the benefit", "trabajar en ella quita la prestación", "праця у фірмі забирає допомогу", "работа в фирме отнимает пособие")),
+    ("sick-leave-job-and-jdg a", "an incidental act", ("czynność incydentalna", "an incidental act", "un acto ocasional", "разова, епізодична дія (czynność incydentalna)", "разовое, эпизодическое действие (czynność incydentalna)")),
+    ("kpir.spis_sheet note", "two prices are allowed", ("po cenie zakupu lub nabycia", "at the purchase price or the acquisition price (cena nabycia", "al precio de compra o de adquisición (cena nabycia", "за ціною купівлі або придбання (cena nabycia", "по цене покупки или приобретения (cena nabycia")),
+    ("vat.customer_status.vies title", "the customer gave the number", ("gdy podał numer VAT", "if it gave a VAT number", "si dio un n.º VAT", "якщо він дав номер VAT", "если он дал номер VAT")),
+    ("vat.correction.in_ksef title", "the number of the invoice being corrected", ("poprawianej faktury", "of that invoice", "de la corregida", "фактури, яку виправляють", "исправляемой фактуры")),
+    ("ordynacja.deadline_shift title", "a public holiday too, not a day off of one's own", ("dzień wolny od pracy", "Saturday, Sunday or public holiday", "día no laborable", "неробочий день", "нерабочий день")),
+    ("jpk-december-2026 a", "a public holiday too, not a day off of one's own", ("dzień wolny od pracy", "Saturday, Sunday or public holiday", "día no laborable", "неробочий день", "нерабочий день")),
+    ("ordynacja.instalments note", "any chance event, not only an injury", ("wypadek losowy", "wypadek losowy", "suceso fortuito", "wypadek losowy", "wypadek losowy")),
+    ("oss.limit note", "broadcasting, not speech", ("nadawcze", "broadcasting", "radiodifusión", "радіомовлення", "вещательные")),
+    ("sell-to-eu-consumers a", "each of the two years on its own", ("w roku ani w poprzednim roku", "nor", " ni ", "ані за попередній рік", "ни в этом году, ни в прошлом")),
+    ("sus.mzp.months title", "sixty months of the business, not of the calendar", ("60 miesięcy działalności", "60 months of the business", "60 meses de actividad", "60 місяців діяльності", "60 месяцев деятельности")),
+    ("maly-zus-plus-2027 a", "sixty months of the business, not of the calendar", ("60 miesięcy działalności", "60 months of the business", "60 meses de actividad", "60 місяців діяльності", "60 месяцев деятельности")),
 ]
 
 
@@ -327,6 +366,29 @@ def test_negative_control_the_opposite_sentence_is_caught():
     opposite = {"pl": "Sankcja jest także, gdy sprzedawca rozliczył cały VAT", "en": "There is one also when the seller settled all the VAT", "es": "Hay sanción también cuando el vendedor liquidó ante la oficina tributaria todo el VAT",
                 "uk": "Санкція є і тоді, коли продавець відзвітував податковій за весь VAT", "ru": "Санкция есть и тогда, когда продавец отчитался перед налоговой за весь VAT"}
     assert unsaid(where, words, {where: opposite}) == list(LANGS)
+
+
+# ---------------- before a day ----------------
+
+# "до 20 числа" takes the 20th in, "przed dniem" leaves the day out: who files VAT-R on the very day is late.
+BEFORE_THE_DAY = r"\b[Pp]rzed (?:dniem\b|1\.01\.|1 stycznia)"
+DAY_TAKEN_IN = {"en": r"\b(?:by|until|up to) (?:the day\b|1 January)", "es": r"\bhasta el (?:día\b|1 de enero)", "uk": r"\bдо (?:дня\b|1\.01\.|1 січня)", "ru": r"\bдо (?:дня\b|1\.01\.|1 января)"}
+
+
+def day_taken_in(text):
+    return [lang for lang, words in DAY_TAKEN_IN.items() if re.search(BEFORE_THE_DAY, text["pl"]) and re.search(words, text[lang])]
+
+
+@pytest.mark.parametrize("where", TEXTS)
+def test_before_a_day_leaves_the_day_out(where):
+    assert not day_taken_in(TEXTS[where]), where
+
+
+def test_negative_control_the_day_itself_taken_in_is_caught():
+    late = {"pl": "przed dniem utraty zwolnienia", "en": "by the day the exemption is lost", "es": "hasta el día en que se pierde la exención", "uk": "до дня втрати звільнення", "ru": "до дня потери освобождения"}
+    right = {"pl": late["pl"], "en": "before the day the exemption is lost", "es": "antes del día en que se pierde la exención", "uk": "не пізніше ніж за день до втрати звільнення", "ru": "не позже чем за день до потери освобождения"}
+    assert day_taken_in(late) == ["en", "es", "uk", "ru"] and not day_taken_in(right)
+    assert day_taken_in(late | {"pl": "do dnia utraty zwolnienia"}) == []
 
 
 # The provision that holds the exception stands in the quote, so that nobody has to believe the note.

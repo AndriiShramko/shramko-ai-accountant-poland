@@ -60,8 +60,8 @@ rules:
       pl: "Kara, którą urząd może nałożyć za każdy błąd w JPK_V7M, gdy wezwanie pozostało bez skutku"
       en: "Penalty the tax office may impose for each JPK_V7M error left after its summons"
       es: "Sanción posible por cada error en JPK_V7M si el requerimiento de la oficina no tuvo efecto"
-      uk: "Штраф, який податкова може накласти за кожну помилку в JPK_V7M після своєї вимоги"
-      ru: "Штраф, который налоговая может наложить за каждую ошибку в JPK_V7M после требования"
+      uk: "Можливий штраф за кожну помилку в JPK_V7M, якщо вимогу податкової не виконано"
+      ru: "Возможный штраф за каждую ошибку в JPK_V7M, если требование налоговой не выполнено"
   vat.jpk.penalty_not_with_kks:
     topic: vat-jpk
     title:
@@ -198,10 +198,10 @@ rules:
     topic: vat-ue
     title:
       pl: "Nabywcę z UE można uznać za podatnika, gdy podał numer VAT potwierdzony w VIES"
-      en: "An EU customer may be treated as a business once its VAT number is confirmed in VIES"
+      en: "An EU customer may be treated as a business if it gave a VAT number confirmed in VIES"
       es: "Un cliente de la UE puede tratarse como contribuyente si dio un n.º VAT confirmado en VIES"
-      uk: "Покупця з ЄС можна вважати платником VAT, якщо його номер VAT підтверджено у VIES"
-      ru: "Покупателя из ЕС можно считать плательщиком VAT, если его номер VAT подтверждён в VIES"
+      uk: "Покупця з ЄС можна вважати платником VAT, якщо він дав номер VAT, підтверджений у VIES"
+      ru: "Клиента из ЕС можно считать плательщиком VAT, если он дал номер VAT, подтверждённый в VIES"
   kks.vat_ue_late:
     topic: vat-ue
     title:
@@ -291,16 +291,16 @@ rules:
       pl: "Stary typ to token według rozporządzenia z 2021 r. Wytworzony od 1 stycznia do 30 września 2027 r. jest ważny 90 dni. Token wytworzony przed 1 stycznia 2027 r. działa tylko do 30 listopada 2027 r. Nowy token KSeF: ksef.token_days_max."
       en: "The old type is the token of the 2021 regulation. Made from 1 January to 30 September 2027 it is valid for 90 days. A token made before 1 January 2027 works only until 30 November 2027. The new KSeF token: ksef.token_days_max."
       es: "El tipo antiguo es el token según el reglamento de 2021. El generado del 1 de enero al 30 de septiembre de 2027 es válido 90 días. El token generado antes del 1 de enero de 2027 funciona solo hasta el 30 de noviembre de 2027. El nuevo token KSeF: ksef.token_days_max."
-      uk: "Старий тип: токен за постановою міністра (rozporządzenie) 2021 року. Створений з 1 січня до 30 вересня 2027 року, він діє 90 днів. Токен, створений до 1 січня 2027 року, діє лише до 30 листопада 2027 року. Новий токен KSeF: ksef.token_days_max."
-      ru: "Старый тип: токен по постановлению министра (rozporządzenie) 2021 года. Созданный с 1 января по 30 сентября 2027 года, он действует 90 дней. Токен, созданный до 1 января 2027 года, действует только до 30 ноября 2027 года. Новый токен KSeF: ksef.token_days_max."
+      uk: "Старий тип: токен за постановою міністра (rozporządzenie) 2021 року. Створений з 1 січня до 30 вересня 2027 року, він діє 90 днів. Токен, створений раніше 1 січня 2027 року, діє лише до 30 листопада 2027 року. Новий токен KSeF: ksef.token_days_max."
+      ru: "Старый тип: токен по постановлению министра (rozporządzenie) 2021 года. Созданный с 1 января по 30 сентября 2027 года, он действует 90 дней. Токен, созданный раньше 1 января 2027 года, действует только до 30 ноября 2027 года. Новый токен KSeF: ksef.token_days_max."
   ksef.token_made_before_2027:
     topic: ksef
     title:
       pl: "Token KSeF wytworzony przed 1 stycznia 2027 r.: do kiedy jest ważny"
       en: "KSeF token made before 1 January 2027: the last day it is valid"
       es: "Token KSeF generado antes del 1 de enero de 2027: hasta cuándo es válido"
-      uk: "Токен KSeF, створений до 1 січня 2027 року: до якої дати діє"
-      ru: "Токен KSeF, созданный до 1 января 2027 года: до какой даты действует"
+      uk: "Токен KSeF, створений раніше 1 січня 2027 року: до якої дати діє"
+      ru: "Токен KSeF, созданный раньше 1 января 2027 года: до какой даты действует"
     quote_in: KSEF-R-Z1771
   ksef.token_days_max:
     topic: ksef
@@ -392,10 +392,10 @@ rules:
     topic: deadlines
     title:
       pl: "Termin podatkowy w sobotę lub dzień wolny od pracy przechodzi na następny dzień roboczy"
-      en: "A tax deadline on a Saturday or a day off work moves to the next working day"
+      en: "A tax deadline on a Saturday, Sunday or public holiday moves to the next working day"
       es: "Un plazo fiscal en sábado o día no laborable pasa al siguiente día hábil"
-      uk: "Податковий строк, що припав на суботу чи вихідний, переходить на наступний робочий день"
-      ru: "Налоговый срок, выпавший на субботу или выходной, переходит на следующий рабочий день"
+      uk: "Податковий строк у суботу чи неробочий день переходить на наступний робочий день"
+      ru: "Налоговый срок в субботу или нерабочий день переходит на следующий рабочий день"
   ceidg.pkd2007_until:
     topic: deadlines
     title:
@@ -478,10 +478,10 @@ rules:
     topic: corrections
     title:
       pl: "Prawnie skuteczna korekta deklaracji lub księgi chroni przed karą skarbową (są warunki)"
-      en: "A legally effective correction of a return or book protects from a fiscal penalty"
+      en: "A legally effective correction of a return or book: no fiscal penalty (conditions apply)"
       es: "Corrección legalmente válida de declaración o libro: evita sanción fiscal (hay requisitos)"
-      uk: "Юридично дієве виправлення декларації чи книги захищає від фіскального покарання"
-      ru: "Юридически действительное исправление декларации или книги защищает от наказания"
+      uk: "Юридично дієве виправлення декларації чи книги захищає від покарання (є умови)"
+      ru: "Действительное по закону исправление декларации или книги: наказания нет (есть условия)"
     note:
       pl: "Uszczuploną należność trzeba niezwłocznie wpłacić (§ 2); korekta nie chroni, gdy wcześniej wszczęto postępowanie o ten czyn (§ 3)."
       en: "The missing amount must be paid at once (§ 2); a correction does not protect once proceedings about the act have started (§ 3)."
@@ -553,11 +553,11 @@ rules:
   sus.mzp.months:
     topic: zus
     title:
-      pl: "Mały ZUS Plus: przez ile miesięcy można z niego korzystać w każdym okresie 60 miesięcy"
+      pl: "Mały ZUS Plus: ile miesięcy ulgi przysługuje w każdym okresie 60 miesięcy działalności"
       en: "Mały ZUS Plus: months it can be used in every period of 60 months of the business"
-      es: "Mały ZUS Plus: cuántos meses se puede usar en cada periodo de 60 meses"
-      uk: "Mały ZUS Plus: скільки місяців можна користуватися в кожному періоді з 60 місяців"
-      ru: "Mały ZUS Plus: сколько месяцев можно пользоваться в каждом периоде из 60 месяцев"
+      es: "Mały ZUS Plus: cuántos meses se puede usar en cada periodo de 60 meses de actividad"
+      uk: "Mały ZUS Plus: скільки місяців пільги в кожному періоді з 60 місяців діяльності"
+      ru: "Mały ZUS Plus: сколько месяцев льготы в каждом периоде из 60 месяцев деятельности"
   sus.mzp.registration_in_january:
     topic: zus
     title:
@@ -568,10 +568,10 @@ rules:
       ru: "Переход на Mały ZUS Plus с января: повторная регистрация в ZUS до конца января"
     note:
       pl: "Składa się wyrejestrowanie i nowe zgłoszenie z właściwym kodem. Gdy ostatni dzień stycznia wypada w dzień wolny, bezpieczniej złożyć dokumenty przed nim."
-      en: "You deregister and register again with the right code. When the last day of January is a day off, it is safer to file before it."
+      en: "You deregister and register again with the right code. When the last day of January is a Saturday, Sunday or public holiday, it is safer to file before it."
       es: "Se presenta la baja y una nueva alta con el código correcto. Si el último día de enero cae en un día no laborable, es más seguro presentar los documentos antes."
-      uk: "Подають зняття з обліку і нову реєстрацію з правильним кодом. Якщо останній день січня вихідний, безпечніше подати документи до нього."
-      ru: "Подают снятие с учёта и новую регистрацию с правильным кодом. Если последний день января выходной, безопаснее подать документы до него."
+      uk: "Подають зняття з обліку і нову реєстрацію з правильним кодом. Якщо останній день січня неробочий, безпечніше подати документи до нього."
+      ru: "Подают снятие с учёта и новую регистрацию с правильным кодом. Если последний день января нерабочий, безопаснее подать документы до него."
   sus.mzp.min_days_previous_year:
     topic: zus
     title:
@@ -770,15 +770,15 @@ rules:
       pl: "Biała lista a koszty PIT: dotychczasowe zasady dla faktur wystawionych przed 1.01.2027 r."
       en: "White list and PIT costs: the old rules apply to invoices issued before 1 January 2027"
       es: "Lista blanca y gastos PIT: reglas previas si se facturó antes del 1 de enero de 2027"
-      uk: "Білий список і витрати PIT: старі правила для фактур, виставлених до 1 січня 2027 року"
-      ru: "Белый список и расходы PIT: старые правила для фактур, выставленных до 1 января 2027 года"
+      uk: "Білий список і витрати PIT: старі правила для фактур, виставлених раніше 1.01.2027"
+      ru: "Белый список и расходы PIT: старые правила для фактур, выставленных раньше 1.01.2027"
     quote_in: PIT-Z1371
     note:
       pl: "Decyduje data wystawienia faktury, a nie data zapłaty. Faktura z grudnia 2026 r. zapłacona w styczniu 2027 r. podlega więc jeszcze dotychczasowym zasadom."
-      en: "What counts is the date of issue of the invoice, not the date of payment. So an invoice of December 2026 paid in January 2027 still follows the old rules."
-      es: "Decide la fecha de emisión de la factura, no la fecha de pago. Por tanto, una factura de diciembre de 2026 pagada en enero de 2027 se rige todavía por las reglas anteriores."
-      uk: "Вирішує дата виставлення фактури, а не дата оплати. Тож фактура за грудень 2026 року, оплачена в січні 2027 року, ще підпадає під старі правила."
-      ru: "Решает дата выставления фактуры, а не дата оплаты. Значит, фактура от декабря 2026 года, оплаченная в январе 2027 года, ещё подчиняется старым правилам."
+      en: "What counts is the date of issue of the invoice, not the date of payment. So an invoice issued in December 2026 and paid in January 2027 still follows the old rules."
+      es: "Decide la fecha de emisión de la factura, no la fecha de pago. Por tanto, una factura emitida en diciembre de 2026 y pagada en enero de 2027 se rige todavía por las reglas anteriores."
+      uk: "Вирішує дата виставлення фактури, а не дата оплати. Тож фактура, виставлена в грудні 2026 року й оплачена в січні 2027 року, ще підпадає під старі правила."
+      ru: "Решает дата выставления фактуры, а не дата оплаты. Значит, фактура, выставленная в декабре 2026 года и оплаченная в январе 2027 года, ещё подчиняется старым правилам."
 
   # The book
   kpir.entries_due:
@@ -897,8 +897,8 @@ rules:
       pl: "Limit dla auta wpisanego do ewidencji środków trwałych przed 1.01.2026"
       en: "Limit for a car entered in the register of fixed assets before 1.01.2026"
       es: "Límite para coche inscrito en el registro de activos fijos antes del 1 de enero de 2026"
-      uk: "Ліміт для авто, внесеного до реєстру основних засобів до 1.01.2026"
-      ru: "Лимит для автомобиля, внесённого в реестр основных средств до 1.01.2026"
+      uk: "Ліміт для авто, внесеного до реєстру основних засобів раніше 1.01.2026"
+      ru: "Лимит для автомобиля, внесённого в реестр основных средств раньше 1.01.2026"
     note:
       pl: "Takie auto zachowuje dawny limit niezależnie od emisji CO2; elektryczne: pit.car.limit_electric. Przepis mówi o ewidencji środków trwałych i nie wymienia aut w leasingu, których leasingobiorca do niej nie wpisał."
       en: "Such a car keeps the earlier limit whatever its CO2 emission; an electric one: pit.car.limit_electric. The provision speaks of the register of fixed assets and does not name leased cars that the user has not entered there."
@@ -1073,10 +1073,10 @@ rules:
       ru: "До какого числа выбрать линейный налог: день месяца после первой выручки в году"
     note:
       pl: "Pierwszy przychód w grudniu: do końca roku. W tym samym terminie rezygnuje się z podatku liniowego. Dzień wolny przesuwa termin: ordynacja.deadline_shift."
-      en: "First revenue in December: by the end of the year. The flat tax is given up by the same day. A day off moves the deadline: ordynacja.deadline_shift."
+      en: "First revenue in December: by the end of the year. The flat tax is given up by the same day. A Saturday, Sunday or public holiday moves the deadline: ordynacja.deadline_shift."
       es: "Primer ingreso en diciembre: hasta el final del año. En el mismo plazo se renuncia al impuesto lineal. Un día no laborable mueve el plazo: ordynacja.deadline_shift."
-      uk: "Перша виручка у грудні: до кінця року. У той самий строк відмовляються від лінійного податку. Вихідний переносить строк: ordynacja.deadline_shift."
-      ru: "Первая выручка в декабре: до конца года. В тот же срок отказываются от линейного налога. Выходной переносит срок: ordynacja.deadline_shift."
+      uk: "Перша виручка у грудні: до кінця року. У той самий строк відмовляються від лінійного податку. Неробочий день переносить строк: ordynacja.deadline_shift."
+      ru: "Первая выручка в декабре: до конца года. В тот же срок отказываются от линейного налога. Нерабочий день переносит срок: ordynacja.deadline_shift."
   pit.form.ryczalt_due_day:
     topic: pit
     title:
@@ -1087,10 +1087,10 @@ rules:
       ru: "До какого числа выбрать ryczałt: день месяца после первой выручки в году"
     note:
       pl: "Pierwszy przychód w grudniu: do końca roku. W tym samym terminie rezygnuje się z ryczałtu. Dzień wolny przesuwa termin: ordynacja.deadline_shift."
-      en: "First revenue in December: by the end of the year. Ryczałt is given up by the same day. A day off moves the deadline: ordynacja.deadline_shift."
+      en: "First revenue in December: by the end of the year. Ryczałt is given up by the same day. A Saturday, Sunday or public holiday moves the deadline: ordynacja.deadline_shift."
       es: "Primer ingreso en diciembre: hasta el final del año. En el mismo plazo se renuncia al ryczałt. Un día no laborable mueve el plazo: ordynacja.deadline_shift."
-      uk: "Перша виручка у грудні: до кінця року. У той самий строк відмовляються від ryczałt. Вихідний переносить строк: ordynacja.deadline_shift."
-      ru: "Первая выручка в декабре: до конца года. В тот же срок отказываются от ryczałt. Выходной переносит срок: ordynacja.deadline_shift."
+      uk: "Перша виручка у грудні: до кінця року. У той самий строк відмовляються від ryczałt. Неробочий день переносить строк: ordynacja.deadline_shift."
+      ru: "Первая выручка в декабре: до конца года. В тот же срок отказываются от ryczałt. Нерабочий день переносит срок: ordynacja.deadline_shift."
   pit.form.change_before_due_day:
     topic: pit
     title:
@@ -1169,8 +1169,8 @@ rules:
       pl: "Kto traci podatek liniowy: te same usługi dla pracodawcy co na etacie w tym roku"
       en: "You lose the flat tax by doing the same work for your employer as in that year's job"
       es: "Quién pierde el impuesto lineal: mismos servicios al empleador que en su empleo ese año"
-      uk: "Лінійний податок втрачає той, хто робить для роботодавця те саме, що за трудовим договором"
-      ru: "Линейный налог теряет тот, кто делает для работодателя то же, что по трудовому договору"
+      uk: "Хто втрачає лінійний податок: для роботодавця те саме, що цього року за трудовим договором"
+      ru: "Кто теряет линейный налог: для работодателя то же, что в этом году по трудовому договору"
     note:
       pl: "Liczy się praca na etacie w tym samym roku podatkowym. Zaliczki przelicza się wtedy według skali od początku roku, z odsetkami."
       en: "What counts is employment in the same tax year. The advances are then counted again by the tax scale from the start of the year, with interest."
@@ -1239,8 +1239,8 @@ rules:
       pl: "Kto traci ryczałt: to samo dla pracodawcy co na etacie w tym lub zeszłym roku"
       en: "You lose ryczałt by doing the same work for an employer as in this or last year's job"
       es: "Pierde ryczałt quien hace para el empleador lo mismo que en su empleo este año o el pasado"
-      uk: "Ryczałt втрачає той, хто робить для роботодавця те саме, що за трудовим договором"
-      ru: "Ryczałt теряет тот, кто делает для работодателя то же, что по трудовому договору"
+      uk: "Хто втрачає ryczałt: роботодавцю те саме, що цього чи минулого року за трудовим договором"
+      ru: "Кто теряет ryczałt: работодателю то же, что в этом или прошлом году по трудовому договору"
     note:
       pl: "Liczy się etat w tym samym albo w poprzednim roku podatkowym. Od dnia takiego przychodu do końca roku płaci się podatek na zasadach ogólnych."
       en: "What counts is employment in the same or the previous tax year. From the day of such revenue to the end of the year tax is paid on general terms."
@@ -1437,7 +1437,7 @@ rules:
     note:
       pl: "Kto w poprzednim roku prowadził też działalność z art. 8 ust. 6 pkt 2–5: jako twórca lub artysta, w wolnym zawodzie, jako wspólnik wymienionej tam spółki albo prowadząc szkołę; kto robi dla byłego pracodawcy to samo co na etacie w tym lub poprzednim roku; kto był na karcie podatkowej ze zwolnieniem z VAT. Także: sus.mzp.min_days_previous_year."
       en: "Whoever in the previous year also ran an activity of art. 8 ust. 6 pkt 2–5: as an author or artist, in a liberal profession (wolny zawód), as a partner in a company named there or by running a school; whoever does for a former employer the work of a job held in this or the previous year; whoever had the tax card with the VAT exemption. Also: sus.mzp.min_days_previous_year."
-      es: "Quien el año anterior ejerció además una actividad del art. 8 ust. 6 pkt 2–5: como creador o artista, en una profesión liberal (wolny zawód), como socio de una sociedad allí mencionada o dirigiendo una escuela; quien hace para un antiguo empleador lo mismo que en su contrato laboral de este año o del anterior; quien tuvo la cuota fija (karta podatkowa) con exención de VAT. También: sus.mzp.min_days_previous_year."
+      es: "Quien el año anterior ejerció además una actividad del art. 8 ust. 6 pkt 2–5: como creador o artista, en una profesión liberal (wolny zawód), como socio de una sociedad allí mencionada o como titular de una escuela; quien hace para un antiguo empleador lo mismo que en su contrato laboral de este año o del anterior; quien tuvo la cuota fija (karta podatkowa) con exención de VAT. También: sus.mzp.min_days_previous_year."
       uk: "Хто торік вів також діяльність з art. 8 ust. 6 pkt 2–5: як автор чи артист, за вільною професією (wolny zawód), як учасник названого там товариства або утримував школу; хто робить для колишнього роботодавця те саме, що за трудовим договором у цьому чи попередньому році; хто мав податкову картку зі звільненням від VAT. Також: sus.mzp.min_days_previous_year."
       ru: "Кто в прошлом году вёл также деятельность из art. 8 ust. 6 pkt 2–5: как автор или артист, по свободной профессии (wolny zawód), как участник названного там товарищества или содержал школу; кто делает для бывшего работодателя то же, что по трудовому договору в этом или прошлом году; у кого была налоговая карта с освобождением от VAT. Также: sus.mzp.min_days_previous_year."
   sus.mzp.give_up:
@@ -2038,8 +2038,8 @@ rules:
       pl: "Utrata: przed dniem, w którym zwolnienie przepada, czyli przed sprzedażą przekraczającą limit. Rezygnacja: przed początkiem miesiąca. Kto już jest zarejestrowany jako VAT zwolniony, aktualizuje zgłoszenie."
       en: "Lost: before the day the exemption ends, so before the sale that crosses the limit. Given up: before the month begins. Whoever is already registered as exempt updates the registration."
       es: "Pérdida: antes del día en que se pierde la exención, es decir, antes de la venta que supera el límite. Renuncia: antes de que empiece el mes. Quien ya está registrado como exento de VAT actualiza su alta."
-      uk: "Втрата: до дня, коли звільнення зникає, тобто до продажу, що перевищує ліміт. Відмова: до початку місяця. Хто вже зареєстрований як звільнений від VAT, оновлює заяву."
-      ru: "Потеря: до дня, когда освобождение пропадает, то есть до продажи, превышающей лимит. Отказ: до начала месяца. Кто уже зарегистрирован как освобождённый от VAT, обновляет заявление."
+      uk: "Втрата: не пізніше ніж за день до втрати звільнення, тобто до продажу, що перевищує ліміт. Відмова: до початку місяця. Хто вже зареєстрований як звільнений від VAT, оновлює заяву."
+      ru: "Потеря: не позже чем за день до потери освобождения, то есть до продажи, превышающей лимит. Отказ: до начала месяца. Кто уже зарегистрирован как освобождённый от VAT, обновляет заявление."
   vat.exemption_give_up:
     topic: vat-jpk
     title:
@@ -2052,8 +2052,8 @@ rules:
       pl: "Nowa firma, która chce VAT od początku, zawiadamia przed dniem pierwszej sprzedaży."
       en: "A new business that wants VAT from the start gives the notice before the day of its first sale."
       es: "La empresa nueva que quiere VAT desde el principio avisa antes del día de la primera venta."
-      uk: "Нова фірма, яка хоче VAT від початку, повідомляє до дня першого продажу."
-      ru: "Новая фирма, которая хочет VAT с начала, уведомляет до дня первой продажи."
+      uk: "Нова фірма, яка хоче VAT від початку, повідомляє не пізніше ніж за день до першого продажу."
+      ru: "Новая фирма, которая хочет VAT с начала, уведомляет не позже чем за день до первой продажи."
   vat.exemption_return_after:
     topic: vat-jpk
     title:
@@ -2154,15 +2154,15 @@ rules:
       pl: "Wystawia ją sprzedawca, także przy pomyłce w adresie. Ustawa nie wymienia pomyłek, których nie trzeba poprawiać. Kupujący sam faktury nie poprawia: noty korygującej już nie ma (art. 106k uchylono). Korekty nie wymaga plik odrzucony przez KSeF, bo nie jest fakturą: wysyła się poprawiony. Gdy faktura jest dobra, a błąd jest tylko w JPK_V7M, poprawia się JPK: vat.jpk.correction_14d. Faktura w KSeF na zły NIP kupującego: Ministerstwo Finansów w swoich odpowiedziach o KSeF każe wystawić korektę do zera i nową fakturę: https://ksef.podatki.gov.pl/pytania-i-odpowiedzi-ksef-20"
       en: "The seller issues it, for a slip in the address too. The act names no slips that may stay as they are. The buyer does not correct the invoice: the buyer's correcting note is gone (art. 106k repealed). A file that KSeF rejected needs no correcting invoice, because it is not an invoice: send the repaired file. When the invoice is right and only JPK_V7M is wrong, correct the JPK: vat.jpk.correction_14d. An invoice in KSeF with the wrong NIP of the buyer: the Ministry of Finance, in its answers about KSeF, says to issue a correction down to zero and a new invoice: https://ksef.podatki.gov.pl/pytania-i-odpowiedzi-ksef-20"
       es: "La emite el vendedor, también por un error en la dirección. La ley no enumera errores que no sea obligatorio corregir. El comprador no corrige la factura por sí mismo: la nota correctora del comprador (nota korygująca) ya no existe (el art. 106k está derogado). No requiere rectificativa el archivo rechazado por KSeF, porque no es una factura: se envía corregido. Cuando la factura está bien y el error está solo en el JPK_V7M, se corrige el JPK: vat.jpk.correction_14d. Factura en KSeF a un NIP equivocado del comprador: el Ministerio de Finanzas, en sus respuestas sobre KSeF, manda emitir una rectificativa a cero y una factura nueva: https://ksef.podatki.gov.pl/pytania-i-odpowiedzi-ksef-20"
-      uk: "Її виставляє продавець, також при помилці в адресі. Закон не називає помилок, які можна не виправляти. Покупець сам фактуру не виправляє: коригувальної ноти вже немає (art. 106k скасовано). Не потребує коригування файл, який KSeF відхилив, бо це не фактура: надсилають виправлений. Коли фактура правильна, а помилка лише в JPK_V7M, виправляють JPK: vat.jpk.correction_14d. Фактура в KSeF на чужий NIP покупця: Міністерство фінансів у своїх відповідях про KSeF каже виставити коригування до нуля і нову фактуру: https://ksef.podatki.gov.pl/pytania-i-odpowiedzi-ksef-20"
-      ru: "Её выставляет продавец, в том числе при ошибке в адресе. Закон не называет ошибок, которые можно не исправлять. Покупатель сам фактуру не исправляет: корректирующей ноты больше нет (art. 106k отменён). Не требует корректировки файл, который KSeF отклонил, потому что это не фактура: отправляют исправленный. Когда фактура верна, а ошибка только в JPK_V7M, исправляют JPK: vat.jpk.correction_14d. Фактура в KSeF на чужой NIP покупателя: Министерство финансов в своих ответах о KSeF велит выставить корректировку до нуля и новую фактуру: https://ksef.podatki.gov.pl/pytania-i-odpowiedzi-ksef-20"
+      uk: "Її виставляє продавець, також при помилці в адресі. Закон не називає помилок, які можна не виправляти. Покупець сам фактуру не виправляє: коригувальної ноти вже немає (art. 106k скасовано). Не потребує коригування файл, який KSeF відхилив, бо це не фактура: надсилають виправлений. Коли фактура правильна, а помилка лише в JPK_V7M, виправляють JPK: vat.jpk.correction_14d. Фактура в KSeF з неправильним NIP покупця: Міністерство фінансів у своїх відповідях про KSeF каже виставити коригування до нуля і нову фактуру: https://ksef.podatki.gov.pl/pytania-i-odpowiedzi-ksef-20"
+      ru: "Её выставляет продавец, в том числе при ошибке в адресе. Закон не называет ошибок, которые можно не исправлять. Покупатель сам фактуру не исправляет: корректирующей ноты больше нет (art. 106k отменён). Не требует корректировки файл, который KSeF отклонил, потому что это не фактура: отправляют исправленный. Когда фактура верна, а ошибка только в JPK_V7M, исправляют JPK: vat.jpk.correction_14d. Фактура в KSeF с неверным NIP покупателя: Министерство финансов в своих ответах о KSeF велит выставить корректировку до нуля и новую фактуру: https://ksef.podatki.gov.pl/pytania-i-odpowiedzi-ksef-20"
   vat.correction.in_ksef:
     topic: invoice-correction
     title:
       pl: "Korekta faktury z KSeF: także w KSeF, z numerem KSeF poprawianej faktury"
       en: "Correcting an invoice from KSeF: also in KSeF, with the KSeF number of that invoice"
       es: "Rectificativa de una factura de KSeF: también en KSeF, con el número KSeF de la corregida"
-      uk: "Коригування фактури з KSeF: теж у KSeF, з номером KSeF виправленої фактури"
+      uk: "Коригування фактури з KSeF: теж у KSeF, з номером KSeF фактури, яку виправляють"
       ru: "Корректировка фактуры из KSeF: тоже в KSeF, с номером KSeF исправляемой фактуры"
     note:
       pl: "Tak samo, gdy kupującym jest osoba prywatna, a faktura była w KSeF. Wolno użyć trybu offline: ksef.offline_send_by. Do faktury sprzed KSeF, która numeru KSeF nie ma, tego numeru się nie podaje. Kto ma obowiązek KSeF i nie korzysta z ksef.outside_limit_2026, także taką korektę dla firmy wystawia w KSeF (to odczytanie art. 106ga ust. 1; Ministerstwo Finansów potwierdza, że system to umożliwia)."
@@ -2341,7 +2341,7 @@ rules:
       en: "The lowest base of the social contributions is cut to the active days; whoever declares a higher base pays on the declared amount (a reading of art. 18 ust. 9). The health contribution is monthly and indivisible, so one active day in a month is enough for it to be due. Whoever suspends from the first day of a month for the whole month does not pay it for that month at all."
       es: "La base mínima de las cotizaciones sociales se reduce en proporción a los días de actividad; quien declara una base mayor paga sobre el importe declarado (lectura del art. 18 ust. 9). La cotización de salud es mensual e indivisible, así que un solo día de actividad en el mes basta para que se deba. Quien suspende la empresa desde el primer día del mes por todo el mes no la paga en absoluto por ese mes."
       uk: "До днів роботи зменшують найнижчу базу соціальних внесків; хто декларує вищу базу, платить від задекларованої суми (прочитання art. 18 ust. 9). Медичний внесок місячний і неподільний, тому досить одного дня роботи в місяці, щоб він був належний. Хто призупиняє фірму з першого дня місяця на весь місяць, за цей місяць його не платить зовсім."
-      ru: "До дней работы уменьшают самую низкую базу социальных взносов; кто декларирует базу выше, платит с задекларированной суммы (прочтение art. 18 ust. 9). Медицинский взнос месячный и неделимый, поэтому достаточно одного дня работы в месяце, чтобы он был положен. Кто приостанавливает фирму с первого дня месяца на весь месяц, за этот месяц его не платит вовсе."
+      ru: "До дней работы уменьшают самую низкую базу социальных взносов; кто декларирует базу выше, платит с задекларированной суммы (прочтение art. 18 ust. 9). Медицинский взнос месячный и неделимый, поэтому достаточно одного дня работы в месяце, чтобы его надо было заплатить. Кто приостанавливает фирму с первого дня месяца на весь месяц, за этот месяц его не платит вовсе."
   suspension.health_cover:
     topic: suspension
     title:
@@ -2425,8 +2425,8 @@ rules:
       pl: "Chorobowe wraca samo tylko u tych, którzy mieli je do dnia zawieszenia; inni zgłaszają się do niego od nowa. Kto zawiesił firmę na uldze na start, a jej 6 miesięcy już minęło, zgłasza się do ubezpieczeń społecznych po raz pierwszy, w ciągu 7 dni od wznowienia (odczytanie art. 36 ust. 4). Zgłoszenie w ZUS warto sprawdzić po wznowieniu: kod tytułu ma odpowiadać uldze, z której się teraz korzysta."
       en: "The sickness insurance comes back by itself only for those who had it up to the day of the suspension; others register for it anew. Whoever suspended while on the start relief, and its 6 months are over by now, registers for social insurance for the first time, within 7 days of resuming (a reading of art. 36 ust. 4). Check the registration at ZUS after resuming: the title code has to match the relief in use now."
       es: "El seguro de enfermedad (chorobowe) vuelve por sí mismo solo para quienes lo tenían hasta el día de la suspensión; los demás se dan de alta en él de nuevo. Quien suspendió la empresa durante la ulga na start y ya han pasado sus 6 meses se da de alta en los seguros sociales por primera vez, en el plazo de 7 días desde la reanudación (lectura del art. 36 ust. 4). Conviene comprobar el alta en ZUS tras la reanudación: el código del motivo de seguro debe corresponder al beneficio de ZUS (ulga) que se usa ahora."
-      uk: "Страхування на випадок хвороби повертається саме лише в тих, хто мав його до дня призупинення; інші реєструються заново. Хто призупинив фірму на стартовій пільзі, а її 6 місяців уже минули, реєструється в соціальному страхуванні вперше, протягом 7 днів від відновлення (прочитання art. 36 ust. 4). Реєстрацію в ZUS варто перевірити після відновлення: код підстави має відповідати пільзі, якою користуються тепер."
-      ru: "Страхование на случай болезни возвращается само только у тех, у кого оно было до дня приостановки; остальные регистрируются заново. Кто приостановил фирму на стартовой льготе, а её 6 месяцев уже прошли, регистрируется в социальном страховании впервые, в течение 7 дней с возобновления (прочтение art. 36 ust. 4). Регистрацию в ZUS стоит проверить после возобновления: код основания должен соответствовать льготе, которой пользуются теперь."
+      uk: "Страхування на випадок хвороби повертається саме лише в тих, хто мав його до дня призупинення; інші подають на нього заяву заново. Хто призупинив фірму на стартовій пільзі, а її 6 місяців уже минули, реєструється в соціальному страхуванні вперше, протягом 7 днів від відновлення (прочитання art. 36 ust. 4). Реєстрацію в ZUS варто перевірити після відновлення: код підстави має відповідати пільзі, якою користуються тепер."
+      ru: "Страхование на случай болезни возвращается само только у тех, у кого оно было до дня приостановки; остальные подают на него заявление заново. Кто приостановил фирму на стартовой льготе, а её 6 месяцев уже прошли, регистрируется в социальном страховании впервые, в течение 7 дней с возобновления (прочтение art. 36 ust. 4). Регистрацию в ZUS стоит проверить после возобновления: код основания должен соответствовать льготе, которой пользуются теперь."
 
   # A client who does not pay: bad debt relief (ulga na złe długi)
   vat.bad_debt.seller_days:
@@ -2434,9 +2434,9 @@ rules:
     title:
       pl: "Klient nie płaci: po ilu dniach od terminu płatności sprzedawca może odzyskać VAT"
       en: "A client does not pay: days after the due date before the seller may take VAT back"
-      es: "El cliente no paga: a cuántos días del vencimiento el vendedor puede recuperar el VAT"
-      uk: "Клієнт не платить: через скільки днів після строку оплати продавець може повернути VAT"
-      ru: "Клиент не платит: через сколько дней после срока оплаты продавец может вернуть VAT"
+      es: "El cliente no paga: cuántos días tras el vencimiento el vendedor puede recuperar el VAT"
+      uk: "Клієнт не платить: через скільки днів після строку продавець може повернути собі VAT"
+      ru: "Клиент не платит: через сколько дней после срока оплаты продавец может вернуть себе VAT"
     note:
       pl: "To prawo, nie obowiązek. VAT zmniejsza się w JPK_V7M za okres, w którym minął ten czas, jeżeli do dnia wysłania pliku nikt nie zapłacił i wierzytelności nie sprzedano. Przy zapłacie części korekta dotyczy reszty. Dotyczy sprzedaży w Polsce. Warunki: vat.bad_debt.seller_conditions."
       en: "It is a right, not a duty. VAT is lowered in the JPK_V7M for the period in which this time passed, if by the day the file is sent nobody has paid and the claim has not been sold. When a part was paid, the correction covers the rest. For sales in Poland. The conditions: vat.bad_debt.seller_conditions."
@@ -2448,9 +2448,9 @@ rules:
     title:
       pl: "Ulga na złe długi w VAT: przez ile lat od końca roku wystawienia faktury"
       en: "Bad debt relief in VAT: for how many years from the end of the year of the invoice"
-      es: "Ajuste por impago en VAT: cuántos años desde el fin del año de emisión de la factura"
-      uk: "Пільга на безнадійні борги у VAT: скільки років від кінця року виставлення фактури"
-      ru: "Льгота на безнадёжные долги в VAT: сколько лет от конца года выставления фактуры"
+      es: "Ajuste por impago en VAT: durante cuántos años desde el fin del año de la factura"
+      uk: "Пільга на безнадійні борги у VAT: протягом скількох років від кінця року фактури"
+      ru: "Льгота на безнадёжные долги в VAT: в течение скольких лет с конца года фактуры"
     note:
       pl: "Dzień przed wysłaniem deklaracji sprzedawca musi być czynnym podatnikiem VAT. Gdy kupujący nim nie jest, na przykład to osoba prywatna albo firma zwolniona z VAT, trzeba jeszcze jednego z trzech: prawomocny wyrok i skierowanie do egzekucji, wpis do krajowego rejestru długów albo upadłość konsumencka dłużnika."
       en: "On the day before the return is sent the seller must be an active VAT taxpayer. When the buyer is not one, for example a private person or a business exempt from VAT, one more thing out of three is needed: a final judgment and a case with the bailiff, an entry in a national register of debts, or the consumer bankruptcy of the debtor."
@@ -2461,10 +2461,10 @@ rules:
     topic: unpaid-invoices
     title:
       pl: "Klient zapłacił po uldze na złe długi: VAT trzeba znowu wykazać, w okresie zapłaty"
-      en: "The client paid after the bad debt relief: the VAT is due again"
+      en: "The client paid after the bad debt relief: VAT is due again, in the period of payment"
       es: "El cliente pagó tras el ajuste por impago: declare otra vez el VAT, en el periodo de pago"
-      uk: "Клієнт заплатив після пільги на безнадійні борги: VAT знову треба сплатити"
-      ru: "Клиент заплатил после льготы на безнадёжные долги: VAT снова надо заплатить"
+      uk: "Клієнт заплатив після пільги на безнадійні борги: VAT знову показують у періоді оплати"
+      ru: "Клиент заплатил после льготы на безнадёжные долги: VAT снова показывают в периоде оплаты"
     note:
       pl: "Liczy się okres, w którym klient zapłacił. Tak samo przy sprzedaży wierzytelności, na przykład firmie windykacyjnej. Zapłata części: VAT od tej części."
       en: "The period in which the client paid decides. The same when the claim is sold, for example to a debt collection firm. A payment of a part: the VAT on that part."
@@ -2490,7 +2490,7 @@ rules:
     title:
       pl: "Ty nie zapłaciłeś faktury: po ilu dniach od terminu oddaje się odliczony VAT"
       en: "You did not pay an invoice: days after the due date when deducted VAT is given back"
-      es: "Usted no pagó una factura: a cuántos días del vencimiento debe devolver el VAT deducido"
+      es: "Usted no pagó una factura: cuántos días tras el vencimiento debe devolver el VAT deducido"
       uk: "Ти не заплатив фактуру: через скільки днів після строку віддають відрахований VAT"
       ru: "Ты не заплатил по фактуре: через сколько дней после срока отдают вычтенный VAT"
     note:
@@ -2504,7 +2504,7 @@ rules:
     title:
       pl: "Klient nie płaci: po ilu dniach od terminu płatności można obniżyć podstawę PIT"
       en: "A client does not pay: days after the due date before the PIT base may be lowered"
-      es: "El cliente no paga: a cuántos días del vencimiento se puede reducir la base del PIT"
+      es: "El cliente no paga: cuántos días tras el vencimiento se puede reducir la base del PIT"
       uk: "Клієнт не платить: через скільки днів після строку оплати можна зменшити базу PIT"
       ru: "Клиент не платит: через сколько дней после срока оплаты можно уменьшить базу PIT"
     note:
@@ -2531,10 +2531,10 @@ rules:
     topic: unpaid-invoices
     title:
       pl: "Ulga na złe długi w PIT: przez ile lat od końca roku faktury lub umowy"
-      en: "PIT bad debt relief: how many years from the end of the year of the invoice or contract"
-      es: "Ajuste por impago en PIT: cuántos años desde el fin del año de la factura o del contrato"
-      uk: "Пільга на безнадійні борги в PIT: скільки років від кінця року фактури чи договору"
-      ru: "Льгота на безнадёжные долги в PIT: сколько лет от конца года фактуры или договора"
+      en: "PIT bad debt relief: for how many years from the end of the invoice or contract year"
+      es: "Ajuste por impago en PIT: durante cuántos años desde el fin del año de factura o contrato"
+      uk: "Пільга на безнадійні борги в PIT: протягом скількох років з кінця року фактури чи договору"
+      ru: "Льгота на безнадёжные долги в PIT: сколько лет доступна с конца года фактуры или договора"
     note:
       pl: "Liczy się rok późniejszej z dwóch dat: faktury albo umowy. Tylko między firmami, których dochód jest opodatkowany w Polsce: nie przy sprzedaży osobie prywatnej, firmie powiązanej ani gdy dłużnik jest w upadłości, restrukturyzacji lub likwidacji. Nie dotyczy kwot rozliczanych kasowym PIT w dniu zapłaty, bo te przychodem jeszcze nie były."
       en: "The later of the two dates decides: the invoice or the contract. Only between businesses whose income is taxed in Poland: not for a sale to a private person or a related firm, nor when the debtor is in bankruptcy, restructuring or liquidation. Not for amounts settled under the PIT cash method on the day of payment, because they were not revenue yet."
@@ -2623,10 +2623,10 @@ rules:
       ru: "Нечем заплатить налог: можно попросить налоговую о рассрочке или отсрочке"
     note:
       pl: "Urząd może się zgodzić, ale nie musi; trzeba opisać ważny powód. Przedsiębiorcy urząd udziela tej ulgi z uwzględnieniem przepisów o pomocy publicznej, na przykład jako pomoc de minimis (art. 67b). Od podatku budżetu państwa dolicza się opłatę prolongacyjną według obniżonej stawki odsetek, chyba że powodem była klęska żywiołowa lub wypadek losowy (art. 57). ZUS ma własne raty, w formie umowy: sus.instalments."
-      en: "The office may agree, but need not; an important reason has to be described. To a business the office gives this relief under the rules on state aid, for example as de minimis aid (art. 67b). A prolongation fee at the reduced interest rate is added to taxes of the state budget, unless the reason was a natural disaster or an accident (art. 57). ZUS has instalments of its own, in the form of a contract: sus.instalments."
+      en: "The office may agree, but need not; an important reason has to be described. To a business the office gives this relief under the rules on state aid, for example as de minimis aid (art. 67b). A prolongation fee at the reduced interest rate is added to taxes of the state budget, unless the reason was a natural disaster or an unforeseen event (wypadek losowy, art. 57). ZUS has instalments of its own, in the form of a contract: sus.instalments."
       es: "La oficina tributaria puede aceptar, pero no está obligada; hay que describir un motivo importante. A un empresario la oficina le concede este beneficio teniendo en cuenta las normas sobre ayudas públicas, por ejemplo como ayuda de minimis (art. 67b). En los impuestos del presupuesto del Estado se añade un recargo por aplazamiento (opłata prolongacyjna) según el tipo reducido de los intereses, salvo que la causa haya sido una catástrofe natural o un suceso fortuito (art. 57). ZUS tiene su propio pago a plazos, en forma de contrato: sus.instalments."
-      uk: "Податкова може погодитися, але не зобов'язана; треба описати вагому причину. Підприємцеві податкова дає цю пільгу за правилами державної допомоги, наприклад як допомогу de minimis (art. 67b). До податків державного бюджету додають пролонгаційну плату за зниженою ставкою пені, хіба що причиною було стихійне лихо чи нещасний випадок (art. 57). ZUS має власну розстрочку, у формі договору: sus.instalments."
-      ru: "Налоговая может согласиться, но не обязана; надо описать важную причину. Предпринимателю налоговая даёт эту льготу по правилам о государственной помощи, например как помощь de minimis (art. 67b). К налогам государственного бюджета прибавляют пролонгационную плату по сниженной ставке пени, если только причиной не были стихийное бедствие или несчастный случай (art. 57). У ZUS своя рассрочка, в форме договора: sus.instalments."
+      uk: "Податкова може погодитися, але не зобов'язана; треба описати вагому причину. Підприємцеві податкова дає цю пільгу за правилами державної допомоги, наприклад як допомогу de minimis (art. 67b). До податків державного бюджету додають пролонгаційну плату за зниженою ставкою пені, хіба що причиною було стихійне лихо чи непередбачена подія (wypadek losowy, art. 57). ZUS має власну розстрочку, у формі договору: sus.instalments."
+      ru: "Налоговая может согласиться, но не обязана; надо описать важную причину. Предпринимателю налоговая даёт эту льготу по правилам о государственной помощи, например как помощь de minimis (art. 67b). К налогам государственного бюджета прибавляют пролонгационную плату по сниженной ставке пени, если только причиной не были стихийное бедствие или непредвиденное событие (wypadek losowy, art. 57). У ZUS своя рассрочка, в форме договора: sus.instalments."
   sus.instalments:
     topic: late
     title:
@@ -2645,7 +2645,7 @@ rules:
     topic: late
     title:
       pl: "Czynny żal: samemu zgłosić spóźnienie, na piśmie, ustnie lub w e-Urzędzie Skarbowym"
-      en: "Letter of regret (czynny żal): report the delay oneself, on paper, orally or online"
+      en: "Letter of regret (czynny żal): report your delay on paper, orally or in e-Urząd Skarbowy"
       es: "Czynny żal: avise usted del retraso, por escrito, de palabra o en e-Urząd Skarbowy"
       uk: "Czynny żal: самому повідомити про запізнення, письмово, усно або в e-Urząd Skarbowy"
       ru: "Czynny żal: самому сообщить об опоздании, письменно, устно или в e-Urząd Skarbowy"
@@ -2767,8 +2767,8 @@ rules:
       pl: "Liczy się je od dochodu z wcześniejszego zeznania, dlatego słaby miesiąc ich nie zmniejsza. Wybiera się je na cały rok. Nie wolno w pierwszym i drugim roku firmy (ust. 6e) ani wtedy, gdy ani zeznanie złożone rok wcześniej, ani złożone dwa lata wcześniej nie pokazuje dochodu z firmy powyżej 30 000 zł (to 3600 zł podzielone przez 12%). Przy podatku liniowym zaliczkę można obniżyć o 19% składki zdrowotnej zapłaconej w tym samym miesiącu, w granicach rocznego limitu składek (ust. 6j; na 2027 r.: pit.flat.health_deduction_limit_2027). W okresie zawieszenia ich nie ma: suspension.pit_advances."
       en: "They are counted from the income of an earlier annual return, so a weak month does not lower them. They are chosen for a whole year. They are not allowed in the first and second year of a business (ust. 6e), nor when neither the return filed one year earlier nor the one filed two years earlier shows business income above 30 000 zł (which is 3600 zł divided by 12%). With the flat tax the advance may be lowered by 19% of the health contribution paid in the same month, within the yearly limit of contributions (ust. 6j; for 2027: pit.flat.health_deduction_limit_2027). There are none while the business is suspended: suspension.pit_advances."
       es: "Se calculan a partir de la renta de una declaración anterior, por eso un mes flojo no los reduce. Se eligen para todo el año. No se permiten en el primer y segundo año de la empresa (ust. 6e), ni cuando ni la declaración presentada un año antes ni la presentada dos años antes muestra una renta de la empresa superior a 30 000 zł (son 3600 zł divididos entre el 12%). En el impuesto lineal el anticipo se puede reducir en el 19% de la cotización de salud pagada ese mismo mes, dentro del límite anual de cotizaciones (ust. 6j; para 2027: pit.flat.health_deduction_limit_2027). Durante la suspensión no los hay: suspension.pit_advances."
-      uk: "Їх рахують від доходу з попередньої річної декларації, тому слабкий місяць їх не зменшує. Обирають їх на цілий рік. Не можна в перший і другий рік фірми (ust. 6e), а також коли ні декларація, подана рік тому, ні подана два роки тому не показує доходу фірми понад 30 000 zł (це 3600 zł, поділені на 12%). При лінійному податку аванс можна зменшити на 19% медичного внеску, сплаченого в тому самому місяці, у межах річного ліміту внесків (ust. 6j; на 2027 рік: pit.flat.health_deduction_limit_2027). Під час призупинення їх немає: suspension.pit_advances."
-      ru: "Их считают от дохода из прежней годовой декларации, поэтому слабый месяц их не уменьшает. Выбирают их на весь год. Нельзя в первый и второй год фирмы (ust. 6e), а также когда ни декларация, поданная год назад, ни поданная два года назад не показывает дохода фирмы больше 30 000 zł (это 3600 zł, разделённые на 12%). При линейном налоге аванс можно уменьшить на 19% медицинского взноса, уплаченного в том же месяце, в пределах годового лимита взносов (ust. 6j; на 2027 год: pit.flat.health_deduction_limit_2027). Во время приостановки их нет: suspension.pit_advances."
+      uk: "Їх рахують від доходу з давнішої річної декларації, тому слабкий місяць їх не зменшує. Обирають їх на цілий рік. Не можна в перший і другий рік фірми (ust. 6e), а також коли ні декларація, подана рік тому, ні подана два роки тому не показує доходу фірми понад 30 000 zł (це 3600 zł, поділені на 12%). При лінійному податку аванс можна зменшити на 19% медичного внеску, сплаченого в тому самому місяці, у межах річного ліміту внесків (ust. 6j; на 2027 рік: pit.flat.health_deduction_limit_2027). Під час призупинення їх немає: suspension.pit_advances."
+      ru: "Их считают от дохода из более ранней годовой декларации, поэтому слабый месяц их не уменьшает. Выбирают их на весь год. Нельзя в первый и второй год фирмы (ust. 6e), а также когда ни декларация, поданная год назад, ни поданная два года назад не показывает дохода фирмы больше 30 000 zł (это 3600 zł, разделённые на 12%). При линейном налоге аванс можно уменьшить на 19% медицинского взноса, уплаченного в том же месяце, в пределах годового лимита взносов (ust. 6j; на 2027 год: pit.flat.health_deduction_limit_2027). Во время приостановки их нет: suspension.pit_advances."
   sus.dra_every_month:
     topic: no-sales
     title:
@@ -2797,7 +2797,7 @@ rules:
       pl: "Jedna kwota na rok bez VAT, wspólna dla wszystkich krajów UE razem, liczona także za poprzedni rok. Wchodzą do niej tylko wysłane towary i usługi elektroniczne, telekomunikacyjne i nadawcze: oss.which_sales. Kto ma w innym kraju UE stałe miejsce działalności, z tego limitu nie korzysta. Zwolniony z VAT w Polsce nie dolicza go poniżej limitu, ale ta sprzedaż wchodzi do limitu jego zwolnienia."
       en: "One amount for a year without VAT, shared by all the EU countries together, counted for the previous year too. Only shipped goods and electronic, telecommunications and broadcasting services go into it: oss.which_sales. Whoever has a fixed establishment in another EU country may not use this limit. One exempt from VAT in Poland adds none below the limit, but these sales go into the limit of that exemption."
       es: "Una sola cantidad anual sin VAT, común para todos los países de la UE juntos, que se mira también respecto al año anterior. Solo entran en ella los bienes enviados y los servicios electrónicos, de telecomunicaciones y de radiodifusión: oss.which_sales. Quien tiene un establecimiento permanente en otro país de la UE no usa este límite. Quien está exento de VAT en Polonia no lo añade por debajo del límite, pero esas ventas cuentan para el límite de su exención."
-      uk: "Одна сума на рік без VAT, спільна для всіх країн ЄС разом, її рахують і за попередній рік. До неї входять лише надіслані товари та електронні, телекомунікаційні й мовленнєві послуги: oss.which_sales. Хто має в іншій країні ЄС постійне місце діяльності, цим лімітом не користується. Звільнений від VAT у Польщі нижче ліміту його не додає, але цей продаж входить до ліміту його звільнення."
+      uk: "Одна сума на рік без VAT, спільна для всіх країн ЄС разом, її рахують і за попередній рік. До неї входять лише надіслані товари, електронні й телекомунікаційні послуги та послуги теле- і радіомовлення: oss.which_sales. Хто має в іншій країні ЄС постійне місце діяльності, цим лімітом не користується. Звільнений від VAT у Польщі нижче ліміту його не додає, але цей продаж входить до ліміту його звільнення."
       ru: "Одна сумма на год без VAT, общая для всех стран ЕС вместе, её считают и за прошлый год. В неё входят только отправленные товары и электронные, телекоммуникационные и вещательные услуги: oss.which_sales. У кого в другой стране ЕС есть постоянное место деятельности, тот этим лимитом не пользуется. Освобождённый от VAT в Польше ниже лимита его не добавляет, но эти продажи входят в лимит его освобождения."
   oss.limit_goods_from_poland_2027:
     topic: oss
@@ -2811,7 +2811,7 @@ rules:
       pl: "Towar wysłany osobie prywatnej z magazynu w innym kraju UE nie korzysta z limitu i do niego nie wchodzi: VAT należy się w kraju, do którego trafia, od pierwszej sztuki. Usługi elektroniczne, telekomunikacyjne i nadawcze liczą się do limitu jak dotąd."
       en: "Goods sent to a private person from a warehouse in another EU country do not use the limit and do not go into it: VAT is due in the country they go to, from the first item. Electronic, telecommunications and broadcasting services count towards the limit as before."
       es: "Un bien enviado a un particular desde un almacén en otro país de la UE no puede usar el límite ni entra en él: el VAT se debe en el país de destino desde la primera unidad. Los servicios electrónicos, de telecomunicaciones y de radiodifusión cuentan para el límite como hasta ahora."
-      uk: "Товар, надісланий приватній особі зі складу в іншій країні ЄС, лімітом не користується і до нього не входить: VAT належить у країні, куди він прямує, від першої одиниці. Електронні, телекомунікаційні та мовленнєві послуги рахують до ліміту, як і досі."
+      uk: "Товар, надісланий приватній особі зі складу в іншій країні ЄС, лімітом не користується і до нього не входить: VAT належить у країні, куди він прямує, від першої одиниці. Електронні й телекомунікаційні послуги та послуги теле- і радіомовлення рахують до ліміту, як і досі."
       ru: "Товар, отправленный частному лицу со склада в другой стране ЕС, лимитом не пользуется и в него не входит: VAT положен в стране, куда он идёт, с первой штуки. Электронные, телекоммуникационные и вещательные услуги считают в лимит, как и раньше."
   oss.which_sales:
     topic: oss
@@ -3207,10 +3207,10 @@ rules:
       ru: "Выручка в PIT возникает в день выполнения, а не в день перевода"
     note:
       pl: "Praca skończona w grudniu, faktura ze stycznia: przychód grudnia. Klient jeszcze nie zapłacił: przychód i tak jest. Faktura lub zapłata wcześniejsza niż wykonanie przesuwa dzień na siebie, chyba że chodzi o zaliczkę: pit.revenue_day.prepayment. Usługi rozliczane okresami: pit.revenue_day.periods. Metoda kasowa: pit.revenue_day.cash_method. Tak samo przy ryczałcie."
-      en: "Work finished in December, invoice of January: revenue of December. The client has not paid yet: the revenue is there all the same. An invoice or a payment earlier than the work moves the day to itself, unless it is a prepayment: pit.revenue_day.prepayment. Services settled in periods: pit.revenue_day.periods. The cash method: pit.revenue_day.cash_method. The same with ryczałt."
-      es: "Trabajo terminado en diciembre, factura de enero: ingreso de diciembre. El cliente aún no ha pagado: el ingreso existe igual. Una factura o un pago anterior a la ejecución adelanta el ingreso a su propia fecha, salvo que se trate de un anticipo: pit.revenue_day.prepayment. Servicios liquidados por periodos: pit.revenue_day.periods. Método de caja: pit.revenue_day.cash_method. Lo mismo en ryczałt."
+      en: "Work finished in December, invoice issued in January: revenue of December. The client has not paid yet: the revenue is there all the same. An invoice or a payment earlier than the work moves the day to itself, unless it is a prepayment: pit.revenue_day.prepayment. Services settled in periods: pit.revenue_day.periods. The cash method: pit.revenue_day.cash_method. The same with ryczałt."
+      es: "Trabajo terminado en diciembre, factura emitida en enero: ingreso de diciembre. El cliente aún no ha pagado: el ingreso existe igual. Una factura o un pago anterior a la ejecución adelanta el ingreso a su propia fecha, salvo que se trate de un anticipo: pit.revenue_day.prepayment. Servicios liquidados por periodos: pit.revenue_day.periods. Método de caja: pit.revenue_day.cash_method. Lo mismo en ryczałt."
       uk: "Роботу закінчено в грудні, фактура із січня: виручка грудня. Клієнт іще не заплатив: виручка однаково є. Фактура чи оплата, раніша за виконання, переносить день на себе, якщо це не передоплата: pit.revenue_day.prepayment. Послуги, які розраховують періодами: pit.revenue_day.periods. Касовий метод: pit.revenue_day.cash_method. Так само з ryczałt."
-      ru: "Работа закончена в декабре, фактура января: выручка декабря. Клиент ещё не заплатил: выручка всё равно есть. Фактура или оплата раньше выполнения переносит день на себя, если это не предоплата: pit.revenue_day.prepayment. Услуги, которые рассчитывают периодами: pit.revenue_day.periods. Кассовый метод: pit.revenue_day.cash_method. Так же с ryczałt."
+      ru: "Работа закончена в декабре, фактура выставлена в январе: выручка декабря. Клиент ещё не заплатил: выручка всё равно есть. Фактура или оплата раньше выполнения переносит день на себя, если это не предоплата: pit.revenue_day.prepayment. Услуги, которые рассчитывают периодами: pit.revenue_day.periods. Кассовый метод: pit.revenue_day.cash_method. Так же с ryczałt."
   pit.revenue_day.no_invoice:
     topic: revenue-day
     title:
@@ -3272,7 +3272,7 @@ rules:
     title:
       pl: "Metoda kasowa w PIT: do jakiego przychodu z poprzedniego roku wolno ją wybrać"
       en: "The cash method in PIT: up to what revenue of the previous year it may be chosen"
-      es: "Método de caja en el PIT: con qué ingresos del año anterior se puede elegir"
+      es: "Método de caja en el PIT: hasta qué ingresos del año anterior se puede elegir"
       uk: "Касовий метод у PIT: до якої виручки за попередній рік його можна вибрати"
       ru: "Кассовый метод в PIT: до какой выручки за прошлый год его можно выбрать"
     note:
@@ -3393,10 +3393,10 @@ rules:
     quote_in: VAT-Z1270
     note:
       pl: "W obie strony: praca z grudnia z fakturą ze stycznia i faktura z grudnia za pracę ze stycznia. Stara lista działa tu tylko dla pozycji, które na niej są. Gdy pozycja jest tylko na nowej liście albo gdy sprzedaż i faktura są z 2026 r., a zapłata dopiero z 2027 r., ustawa nie mówi, która lista działa; bezpiecznie jest zapłacić w podzielonej płatności, gdy pozycja jest na starej albo na nowej liście (odczytanie)."
-      en: "Both ways: work of December with an invoice of January, and an invoice of December for work of January. The old list works here only for the items that are on it. When the item is only on the new list, or when the sale and the invoice are of 2026 and only the payment is of 2027, the act does not say which list works; it is safe to pay by split payment when the item is on the old list or on the new one (a reading)."
-      es: "En los dos sentidos: trabajo de diciembre con factura de enero, y factura de diciembre por trabajo de enero. La lista anterior se aplica aquí solo a las líneas que están en ella. Cuando la línea está solo en la lista nueva, o cuando la venta y la factura son de 2026 y el pago ya es de 2027, la ley no dice qué lista se aplica; lo seguro es pagar con pago dividido cuando la línea está en la lista anterior o en la nueva (una lectura)."
-      uk: "В обидва боки: робота за грудень із фактурою за січень і фактура за грудень за роботу в січні. Старий список діє тут лише для позицій, які в ньому є. Коли позиція є тільки в новому списку або коли продаж і фактура з 2026 року, а оплата вже у 2027 році, закон не каже, який список діє; безпечно заплатити розділеним платежем, коли позиція є в старому або в новому списку (це прочитання)."
-      ru: "В обе стороны: работа за декабрь с фактурой января и фактура декабря за работу в январе. Старый список действует здесь только для позиций, которые в нём есть. Когда позиция есть только в новом списке или когда продажа и фактура 2026 года, а оплата уже в 2027 году, закон не говорит, какой список действует; безопасно заплатить раздельным платежом, когда позиция есть в старом или в новом списке (это прочтение)."
+      en: "Both ways: work of December with an invoice issued in January, and an invoice issued in December for work of January. The old list works here only for the items that are on it. When the item is only on the new list, or when the sale and the invoice are of 2026 and only the payment is of 2027, the act does not say which list works; it is safe to pay by split payment when the item is on the old list or on the new one (a reading)."
+      es: "En los dos sentidos: trabajo de diciembre con factura emitida en enero, y factura emitida en diciembre por trabajo de enero. La lista anterior se aplica aquí solo a las líneas que están en ella. Cuando la línea está solo en la lista nueva, o cuando la venta y la factura son de 2026 y el pago ya es de 2027, la ley no dice qué lista se aplica; lo seguro es pagar con pago dividido cuando la línea está en la lista anterior o en la nueva (una lectura)."
+      uk: "В обидва боки: робота в грудні з фактурою, виставленою в січні, і фактура, виставлена в грудні за роботу в січні. Старий список діє тут лише для позицій, які в ньому є. Коли позиція є тільки в новому списку або коли продаж і фактура з 2026 року, а оплата вже у 2027 році, закон не каже, який список діє; безпечно заплатити розділеним платежем, коли позиція є в старому або в новому списку (це прочитання)."
+      ru: "В обе стороны: работа в декабре с фактурой, выставленной в январе, и фактура, выставленная в декабре за работу в январе. Старый список действует здесь только для позиций, которые в нём есть. Когда позиция есть только в новом списке или когда продажа и фактура 2026 года, а оплата уже в 2027 году, закон не говорит, какой список действует; безопасно заплатить раздельным платежом, когда позиция есть в старом или в новом списке (это прочтение)."
   vat.split_payment.words_on_invoice:
     topic: split-payment
     title:
@@ -3465,8 +3465,8 @@ rules:
       pl: "Gdy faktura wystawiona przed 1.01.2027 ma słowa „mechanizm podzielonej płatności”, a zapłacono ją zwykłym przelewem, ta część nie jest kosztem, także gdy zapłata jest z 2027 r. Przy fakturach wystawionych od 1.01.2027 koszt z tego powodu nie przepada, ale sankcja w VAT i grzywna zostają: vat.split_payment.buyer_penalty."
       en: "When an invoice issued before 1 January 2027 carries the words „mechanizm podzielonej płatności” and was paid by an ordinary transfer, that part is not a cost, also when the payment is made in 2027. For invoices issued from 1 January 2027 the cost is not lost for this reason, but the sanction in VAT and the fine stay: vat.split_payment.buyer_penalty."
       es: "Cuando una factura emitida antes del 1 de enero de 2027 lleva las palabras «mechanizm podzielonej płatności» y se pagó con una transferencia normal, esa parte no es gasto, también si el pago es de 2027. En las facturas emitidas a partir del 1 de enero de 2027 el gasto no se pierde por este motivo, pero la sanción del VAT y la multa siguen: vat.split_payment.buyer_penalty."
-      uk: "Коли фактура, виставлена до 1 січня 2027 року, має слова „mechanizm podzielonej płatności”, а сплатили її звичайним переказом, ця частина не є витратою, також коли оплата вже у 2027 році. Для фактур, виставлених з 1 січня 2027 року, витрата з цієї причини не пропадає, але санкція у VAT і штраф залишаються: vat.split_payment.buyer_penalty."
-      ru: "Когда на фактуре, выставленной до 1 января 2027 года, есть слова „mechanizm podzielonej płatności”, а оплатили её обычным переводом, эта часть не расход, также когда оплата уже в 2027 году. Для фактур, выставленных с 1 января 2027 года, расход по этой причине не пропадает, но санкция в VAT и штраф остаются: vat.split_payment.buyer_penalty."
+      uk: "Коли фактура, виставлена раніше 1 січня 2027 року, має слова „mechanizm podzielonej płatności”, а сплатили її звичайним переказом, ця частина не є витратою, також коли оплата вже у 2027 році. Для фактур, виставлених з 1 січня 2027 року, витрата з цієї причини не пропадає, але санкція у VAT і штраф залишаються: vat.split_payment.buyer_penalty."
+      ru: "Когда на фактуре, выставленной раньше 1 января 2027 года, есть слова „mechanizm podzielonej płatności”, а оплатили её обычным переводом, эта часть не расход, также когда оплата уже в 2027 году. Для фактур, выставленных с 1 января 2027 года, расход по этой причине не пропадает, но санкция в VAT и штраф остаются: vat.split_payment.buyer_penalty."
   vat.split_payment.vat_account_pays:
     topic: split-payment
     title:
@@ -3662,8 +3662,8 @@ rules:
       pl: "Od 2027 r. VAT od pojazdu z UE płaci się w zwykłym terminie deklaracji, nie w 14 dni"
       en: "From 2027 VAT on a vehicle from the EU is paid with the usual return, not in 14 days"
       es: "VAT de vehículos de la UE desde 2027: en el plazo normal de la declaración, no en 14 días"
-      uk: "З 2027 року VAT за транспорт з ЄС платять у звичайний строк декларації, не за 14 днів"
-      ru: "С 2027 года VAT за транспорт из ЕС платят в обычный срок декларации, не за 14 дней"
+      uk: "З 2027 року VAT за транспортний засіб з ЄС: у строк декларації, а не протягом 14 днів"
+      ru: "С 2027 года VAT за транспортное средство из ЕС: в срок декларации, а не в течение 14 дней"
     quote_in: VAT-Z1270
     note:
       pl: "Dla kupujących, którzy składają deklaracje VAT. Jak dotąd chodzi o zakup od firmy z VAT innego kraju UE, a nowego pojazdu (samochód: do 6 miesięcy albo do 6000 km) od każdego, także od osoby prywatnej. Informację o pojeździe z kopią faktury wysyła się elektronicznie najpóźniej z tą deklaracją. Kto deklaracji nie składa i kupuje tylko nowy pojazd, na przykład firma zwolniona z VAT, nadal ma 14 dni (art. 99 ust. 10 i art. 103 ust. 3). Dla zakupów z grudnia 2026 r. ustawa nie ma przepisu przejściowego; bezpiecznie jest zapłacić po staremu (odczytanie)."
@@ -3729,8 +3729,8 @@ rules:
       pl: "Dotyczy firmy, która z umowy odbiera pieniądze od klienta i przekazuje je sprzedawcy z VAT. Gdy przy transakcji między firmami powyżej 15 000 zł przekaże je gotówką albo na konto spoza białej listy i nie zawiadomi urzędu w 7 dni od pierwszego przelewu na to konto, ma z tego przychód, ale tylko przy fakturach wystawionych przed 1.01.2027. Zawiadomienie pomaga tylko przy przelewie, nie przy gotówce; przychodu nie ma też przy podzielonej płatności. Przy późniejszych fakturach przychodu już nie ma. Odpowiedzialność za VAT sprzedawcy przy koncie spoza białej listy zostaje (Ordynacja podatkowa, art. 117ba § 2)."
       en: "It covers a business that by contract takes money from a client and passes it to a seller with VAT. When in a transaction between businesses above 15,000 zł it passes the money in cash or to an account outside the white list, and does not notify the tax office within 7 days of the first transfer to that account, it has revenue from this, but only for invoices issued before 1 January 2027. The notice helps only with a transfer, not with cash; with split payment there is no such revenue either. For later invoices there is no such revenue. The liability for the seller's VAT with an account outside the white list stays (Ordynacja podatkowa, art. 117ba § 2)."
       es: "Afecta a la empresa que por contrato recibe el dinero del cliente y lo entrega a un vendedor con VAT. Cuando en una operación entre empresas de más de 15 000 zł lo entrega en efectivo o a una cuenta fuera de la lista blanca y no avisa a la oficina tributaria en el plazo de 7 días desde la primera transferencia a esa cuenta, tiene por ello ingresos, pero solo con facturas emitidas antes del 1 de enero de 2027. El aviso ayuda solo con una transferencia, no con efectivo; tampoco hay ingresos con pago dividido. Con facturas posteriores ya no hay ingresos por este motivo. La responsabilidad por el VAT del vendedor si se paga a una cuenta fuera de la lista blanca sigue (Ordynacja podatkowa, art. 117ba § 2)."
-      uk: "Стосується фірми, яка за договором приймає гроші від клієнта і передає їх продавцеві з VAT. Коли в угоді між фірмами понад 15 000 zł вона передасть їх готівкою або на рахунок поза білим списком і не повідомить податкову протягом 7 днів від першого переказу на цей рахунок, має з цього виручку, але лише для фактур, виставлених до 1 січня 2027 року. Повідомлення допомагає лише при переказі, не при готівці; при розділеному платежі такої виручки теж немає. Для пізніших фактур такої виручки вже немає. Відповідальність за VAT продавця при рахунку поза білим списком залишається (Ordynacja podatkowa, art. 117ba § 2)."
-      ru: "Касается фирмы, которая по договору принимает деньги от клиента и передаёт их продавцу с VAT. Когда в сделке между фирмами больше 15 000 zł она передаст их наличными или на счёт вне белого списка и не сообщит налоговой в течение 7 дней с первого перевода на этот счёт, у неё из этого выручка, но только по фактурам, выставленным до 1 января 2027 года. Уведомление помогает только при переводе, не при наличных; при раздельном платеже такой выручки тоже нет. По более поздним фактурам такой выручки уже нет. Ответственность за VAT продавца при счёте вне белого списка остаётся (Ordynacja podatkowa, art. 117ba § 2)."
+      uk: "Стосується фірми, яка за договором приймає гроші від клієнта і передає їх продавцеві з VAT. Коли в угоді між фірмами понад 15 000 zł вона передасть їх готівкою або на рахунок поза білим списком і не повідомить податкову протягом 7 днів від першого переказу на цей рахунок, має з цього виручку, але лише для фактур, виставлених раніше 1 січня 2027 року. Повідомлення допомагає лише при переказі, не при готівці; при розділеному платежі такої виручки теж немає. Для пізніших фактур такої виручки вже немає. Відповідальність за VAT продавця при рахунку поза білим списком залишається (Ordynacja podatkowa, art. 117ba § 2)."
+      ru: "Касается фирмы, которая по договору принимает деньги от клиента и передаёт их продавцу с VAT. Когда в сделке между фирмами больше 15 000 zł она передаст их наличными или на счёт вне белого списка и не сообщит налоговой в течение 7 дней с первого перевода на этот счёт, у неё из этого выручка, но только по фактурам, выставленным раньше 1 января 2027 года. Уведомление помогает только при переводе, не при наличных; при раздельном платеже такой выручки тоже нет. По более поздним фактурам такой выручки уже нет. Ответственность за VAT продавца при счёте вне белого списка остаётся (Ordynacja podatkowa, art. 117ba § 2)."
 
   # Selling without a registered business
   unregistered.limit_share:
@@ -3831,16 +3831,16 @@ rules:
       pl: "Tak było też przed 13.04.2026; od tego dnia ustawa mówi, czym jest praca zarobkowa, i nazywa wyjątek. Pracą zarobkową jest każda czynność dla zarobku, bez względu na umowę. Wyjątek: czynność incydentalna, której wymagają istotne okoliczności; polecenie pracodawcy taką okolicznością nie jest. Zasiłek odbiera też aktywność, która utrudnia lub wydłuża leczenie, ale nie zwykłe czynności dnia codziennego. Wynagrodzenie chorobowe od pracodawcy przepada tak samo (art. 92 Kodeksu pracy). Ustawa nie podaje przykładów. Kontroluje ZUS, a także pracodawca: każdy za czas, za który sam płaci wynagrodzenie chorobowe, a za czas zasiłku tylko ten, który zgłasza do ubezpieczenia chorobowego ponad 20 osób. Gdy są wątpliwości, czy zwolnienia użyto zgodnie z jego celem, rozstrzyga ZUS (art. 68 ust. 1e)."
       en: "This was so before 13 April 2026 too; since that day the act says what gainful work is and names an exception. Gainful work is any act done to earn, whatever the contract. The exception: an incidental act that important circumstances call for; an order of the employer is not such a circumstance. An activity that hinders or prolongs the treatment takes the benefit away too, but ordinary daily acts do not. Sick pay from the employer is lost in the same way (art. 92 of the Labour Code). The act gives no examples. ZUS checks, and so may the employer: any employer for the time for which he pays the sick pay himself, but for the time of the benefit only one who has more than 20 people registered for sickness insurance. When there is a doubt whether the leave was used for its purpose, ZUS settles it (art. 68 ust. 1e)."
       es: "También era así antes del 13 de abril de 2026; desde ese día la ley dice qué es trabajo remunerado y nombra una excepción. Trabajo remunerado es todo acto hecho para ganar dinero, sea cual sea el contrato. La excepción: un acto ocasional que exigen circunstancias importantes; una orden del empleador no es una circunstancia así. También quita la prestación una actividad que dificulta o alarga el tratamiento, pero no los actos normales de la vida diaria. El salario por enfermedad que paga el empleador se pierde igual (art. 92 del Código de Trabajo polaco). La ley no da ejemplos. Lo controla ZUS y también puede hacerlo el empleador: cualquiera, por el tiempo en que paga él mismo el salario por enfermedad; por el tiempo de la prestación, solo el que tiene a más de 20 personas dadas de alta en el seguro por enfermedad. Si hay dudas de que la baja se haya usado conforme a su finalidad, decide ZUS (art. 68 ust. 1e)."
-      uk: "Так було й до 13 квітня 2026 року; з цього дня закон каже, що таке праця заради заробітку, і називає виняток. Праця заради заробітку це кожна дія для заробітку, незалежно від договору. Виняток: випадкова дія, якої вимагають важливі обставини; доручення роботодавця такою обставиною не є. Допомогу забирає й активність, яка ускладнює або подовжує лікування, але не звичайні щоденні справи. Лікарняні від роботодавця втрачають так само (art. 92 Кодексу праці Польщі). Закон прикладів не дає. Перевіряє ZUS, а також роботодавець: кожен за час, за який сам платить лікарняні, а за час допомоги лише той, хто має понад 20 людей, застрахованих на випадок хвороби. Коли є сумніви, чи лікарняний використано за його метою, вирішує ZUS (art. 68 ust. 1e)."
-      ru: "Так было и до 13 апреля 2026 года; с этого дня закон говорит, что такое работа ради заработка, и называет исключение. Работа ради заработка это любое действие для заработка, независимо от договора. Исключение: случайное действие, которого требуют важные обстоятельства; поручение работодателя таким обстоятельством не является. Пособие отнимает и активность, которая затрудняет или удлиняет лечение, но не обычные повседневные дела. Больничные от работодателя теряют так же (art. 92 Трудового кодекса Польши). Закон примеров не даёт. Проверяет ZUS, а также работодатель: каждый за время, за которое сам платит больничные, а за время пособия только тот, у кого больше 20 человек, застрахованных на случай болезни. Когда есть сомнения, использован ли больничный по его назначению, решает ZUS (art. 68 ust. 1e)."
+      uk: "Так було й до 13 квітня 2026 року; з цього дня закон каже, що таке праця заради заробітку, і називає виняток. Праця заради заробітку це кожна дія для заробітку, незалежно від договору. Виняток: разова, епізодична дія (czynność incydentalna), якої вимагають важливі обставини; доручення роботодавця такою обставиною не є. Допомогу забирає й активність, яка ускладнює або подовжує лікування, але не звичайні щоденні справи. Лікарняні від роботодавця втрачають так само (art. 92 Кодексу праці Польщі). Закон прикладів не дає. Перевіряє ZUS, а також роботодавець: кожен за час, за який сам платить лікарняні, а за час допомоги лише той, хто має понад 20 людей, застрахованих на випадок хвороби. Коли є сумніви, чи лікарняний використано за його метою, вирішує ZUS (art. 68 ust. 1e)."
+      ru: "Так было и до 13 апреля 2026 года; с этого дня закон говорит, что такое работа ради заработка, и называет исключение. Работа ради заработка это любое действие для заработка, независимо от договора. Исключение: разовое, эпизодическое действие (czynność incydentalna), которого требуют важные обстоятельства; поручение работодателя таким обстоятельством не является. Пособие отнимает и активность, которая затрудняет или удлиняет лечение, но не обычные повседневные дела. Больничные от работодателя теряют так же (art. 92 Трудового кодекса Польши). Закон примеров не даёт. Проверяет ZUS, а также работодатель: каждый за время, за которое сам платит больничные, а за время пособия только тот, у кого больше 20 человек, застрахованных на случай болезни. Когда есть сомнения, использован ли больничный по его назначению, решает ZUS (art. 68 ust. 1e)."
   sick_leave.two_titles_until_2026:
     topic: sick-leave
     title:
       pl: "Etat i firma do końca 2026 r.: choroba dotyczy obu, a praca w firmie odbiera zasiłek"
-      en: "Employment contract and JDG until the end of 2026: the illness counts for both"
-      es: "Contrato laboral y empresa hasta el final de 2026: la enfermedad cuenta para los dos"
-      uk: "Трудовий договір (etat) і фірма до кінця 2026 року: хвороба стосується обох"
-      ru: "Трудовой договор (etat) и фирма до конца 2026 года: болезнь касается обоих"
+      en: "Employment and JDG until end of 2026: illness counts for both, JDG work loses the benefit"
+      es: "Empleo y empresa hasta fin de 2026: enfermo en ambos, trabajar en ella quita la prestación"
+      uk: "Трудовий договір і фірма до кінця 2026: хвороба для обох, праця у фірмі забирає допомогу"
+      ru: "Трудовой договор и фирма до конца 2026: болезнь для обоих, работа в фирме отнимает пособие"
     note:
       pl: "Lekarz wystawia zwolnienie osobno dla etatu i dla firmy. Kto ma zwolnienie z etatu, a pracuje w firmie, traci zasiłek, także gdy o zwolnienie z firmy nie poprosił. Od 1.01.2027 jest wyjątek: sick_leave.two_titles_2027."
       en: "The doctor writes the leave separately for the job and for the business. Whoever is on leave from the job and works in the business loses the benefit, also when they did not ask for a leave from the business. From 1 January 2027 there is an exception: sick_leave.two_titles_2027."
@@ -3901,10 +3901,10 @@ rules:
       ru: "Инвентаризация: сколько дней на оценку и что должно быть на листе"
     note:
       pl: "Spisujesz towary handlowe, materiały, półwyroby, produkcję w toku, wyroby gotowe, braki i odpady, także swoje poza firmą. Cudze towary u siebie spisujesz bez wyceny, z nazwą właściciela. Na arkuszu są: właściciel firmy, data, numery pozycji, opis, jednostka, ilość, cena, wartość, suma, słowa „Spis zakończono na pozycji ...” i podpis. Towary i materiały wycenia się po cenie zakupu lub nabycia, a gdy cena rynkowa jest niższa, po rynkowej; własne wyroby po koszcie wytworzenia. Kto stosuje metodę kasową w PIT, odejmuje od wartości niezapłaconą część zakupów od innych firm, bo nie jest ona jeszcze kosztem (§ 22 ust. 5 pkt 2)."
-      en: "You list goods for sale, materials, semi-finished goods, work in progress, finished goods, rejects and waste, also your own kept elsewhere. Goods of others kept at your place are listed without a value, with the owner's name. On the sheet stand: the owner of the business, the date, item numbers, description, unit, quantity, price, value, total, the words „Spis zakończono na pozycji ...” and the signature. Goods and materials are valued at the purchase price, or at the market price when it is lower; your own products at the cost of making them. Whoever uses the cash method in PIT takes off the value the unpaid part of purchases from other businesses, because it is not a cost yet (§ 22 ust. 5 pkt 2)."
-      es: "Se anotan mercancías, materiales, productos semielaborados, producción en curso, productos terminados, defectuosos y residuos, también los propios que están en otro lugar. Las mercancías ajenas que usted guarda se anotan sin valorar, con el nombre del dueño. En la hoja figuran: el titular de la empresa, la fecha, los números de línea, la descripción, la unidad, la cantidad, el precio, el valor, el total, las palabras „Spis zakończono na pozycji ...”, y la hoja va firmada por el titular. Mercancías y materiales se valoran al precio de compra o, si el de mercado es más bajo, al de mercado; los productos propios, al coste de producción. Quien usa el método de caja en el PIT resta del valor la parte no pagada de las compras a otras empresas, porque todavía no es gasto (§ 22 ust. 5 pkt 2)."
-      uk: "Записують товари, матеріали, напівфабрикати, незавершене виробництво, готові вироби, брак і відходи, також свої поза фірмою. Чужі товари у себе записують без оцінки, з назвою власника. На аркуші є: власник фірми, дата, номери позицій, опис, одиниця, кількість, ціна, вартість, сума, слова „Spis zakończono na pozycji ...” і підпис. Товари й матеріали оцінюють за ціною купівлі, а якщо ринкова ціна нижча, за ринковою; власні вироби за собівартістю. Хто застосовує касовий метод у PIT, зменшує вартість на незаплачену частину закупівель в інших фірм, бо ця частина ще не є витратою (§ 22 ust. 5 pkt 2)."
-      ru: "Записывают товары, материалы, полуфабрикаты, незавершённое производство, готовые изделия, брак и отходы, также свои вне фирмы. Чужие товары у себя записывают без оценки, с именем владельца. На листе есть: владелец фирмы, дата, номера позиций, описание, единица, количество, цена, стоимость, сумма, слова „Spis zakończono na pozycji ...” и подпись. Товары и материалы оценивают по цене покупки, а если рыночная цена ниже, по рыночной; свои изделия по себестоимости. Кто применяет кассовый метод в PIT, вычитает из стоимости неоплаченную часть покупок у других фирм, потому что она ещё не расход (§ 22 ust. 5 pkt 2)."
+      en: "You list goods for sale, materials, semi-finished goods, work in progress, finished goods, rejects and waste, also your own kept elsewhere. Goods of others kept at your place are listed without a value, with the owner's name. On the sheet stand: the owner of the business, the date, item numbers, description, unit, quantity, price, value, total, the words „Spis zakończono na pozycji ...” and the signature. Goods and materials are valued at the purchase price or the acquisition price (cena nabycia, with incidental costs), or at the market price when it is lower; your own products at the cost of making them. Whoever uses the cash method in PIT takes off the value the unpaid part of purchases from other businesses, because it is not a cost yet (§ 22 ust. 5 pkt 2)."
+      es: "Se anotan mercancías, materiales, productos semielaborados, producción en curso, productos terminados, defectuosos y residuos, también los propios que están en otro lugar. Las mercancías ajenas que usted guarda se anotan sin valorar, con el nombre del dueño. En la hoja figuran: el titular de la empresa, la fecha, los números de línea, la descripción, la unidad, la cantidad, el precio, el valor, el total, las palabras „Spis zakończono na pozycji ...”, y la hoja va firmada por el titular. Mercancías y materiales se valoran al precio de compra o de adquisición (cena nabycia, con los gastos accesorios) o, si el de mercado es más bajo, al de mercado; los productos propios, al coste de producción. Quien usa el método de caja en el PIT resta del valor la parte no pagada de las compras a otras empresas, porque todavía no es gasto (§ 22 ust. 5 pkt 2)."
+      uk: "Записують товари, матеріали, напівфабрикати, незавершене виробництво, готові вироби, брак і відходи, також свої поза фірмою. Чужі товари у себе записують без оцінки, з назвою власника. На аркуші є: власник фірми, дата, номери позицій, опис, одиниця, кількість, ціна, вартість, сума, слова „Spis zakończono na pozycji ...” і підпис. Товари й матеріали оцінюють за ціною купівлі або придбання (cena nabycia, із супутніми витратами), а якщо ринкова ціна нижча, за ринковою; власні вироби за собівартістю. Хто застосовує касовий метод у PIT, зменшує вартість на незаплачену частину закупівель в інших фірм, бо ця частина ще не є витратою (§ 22 ust. 5 pkt 2)."
+      ru: "Записывают товары, материалы, полуфабрикаты, незавершённое производство, готовые изделия, брак и отходы, также свои вне фирмы. Чужие товары у себя записывают без оценки, с именем владельца. На листе есть: владелец фирмы, дата, номера позиций, описание, единица, количество, цена, стоимость, сумма, слова „Spis zakończono na pozycji ...” и подпись. Товары и материалы оценивают по цене покупки или приобретения (cena nabycia, с сопутствующими расходами), а если рыночная цена ниже, по рыночной; свои изделия по себестоимости. Кто применяет кассовый метод в PIT, вычитает из стоимости неоплаченную часть покупок у других фирм, потому что она ещё не расход (§ 22 ust. 5 pkt 2)."
   kpir.cost_columns:
     topic: kpir
     title:
@@ -3916,7 +3916,7 @@ rules:
     note:
       pl: "12: towary handlowe i materiały według cen zakupu. 13: koszty uboczne zakupu, na przykład transport. 14: wynagrodzenia brutto, także z umów o dzieło. 15: pozostałe wydatki, na przykład czynsz, telefon, paliwo i amortyzacja. 16: suma kolumn 14 i 15, bez 12 i 13. W księdze za lata do 2025 r. te same koszty miały numery od 10 do 13."
       en: "12: goods for sale and materials at purchase prices. 13: incidental costs of the purchase, for example transport. 14: gross wages, also from contracts for a specific work. 15: other expenses, for example rent, phone, fuel and depreciation. 16: the sum of columns 14 and 15, without 12 and 13. In the book for years up to 2025 the same costs had the numbers from 10 to 13."
-      es: "12: mercancías y materiales a precio de compra. 13: gastos accesorios de la compra, por ejemplo el transporte. 14: salarios brutos, también de contratos de obra. 15: otros gastos, por ejemplo alquiler, teléfono, combustible y amortización. 16: la suma de las columnas 14 y 15, sin la 12 ni la 13. En el libro de los años hasta 2025, los mismos gastos tenían los números del 10 al 13."
+      es: "12: mercancías y materiales a precio de compra. 13: gastos accesorios de la compra, por ejemplo el transporte. 14: salarios brutos, también de contratos por un resultado (umowa o dzieło). 15: otros gastos, por ejemplo alquiler, teléfono, combustible y amortización. 16: la suma de las columnas 14 y 15, sin la 12 ni la 13. En el libro de los años hasta 2025, los mismos gastos tenían los números del 10 al 13."
       uk: "12: товари й матеріали за цінами купівлі. 13: супутні витрати купівлі, наприклад транспорт. 14: зарплати брутто, також з umowa o dzieło. 15: інші витрати, наприклад оренда, телефон, пальне й амортизація. 16: сума колонок 14 і 15, без 12 і 13. У книзі за роки до 2025 ті самі витрати мали номери від 10 до 13."
       ru: "12: товары и материалы по ценам покупки. 13: сопутствующие расходы покупки, например транспорт. 14: зарплаты брутто, также по umowa o dzieło. 15: прочие расходы, например аренда, телефон, топливо и амортизация. 16: сумма колонок 14 и 15, без 12 и 13. В книге за годы до 2025 те же расходы имели номера от 10 до 13."
 
@@ -3925,10 +3925,10 @@ rules:
     topic: zus
     title:
       pl: "Koniec Małego ZUS Plus: nowe zgłoszenie do końca stycznia, a w ciągu roku w 7 dni"
-      en: "Mały ZUS Plus ends: register again by the end of January, within the year in 7 days"
+      en: "Mały ZUS Plus ends: register again by the end of January, during the year within 7 days"
       es: "Fin de Mały ZUS Plus: nueva alta antes de que acabe enero o, durante el año, en 7 días"
-      uk: "Кінець Mały ZUS Plus: нова реєстрація до кінця січня, а протягом року за 7 днів"
-      ru: "Конец Mały ZUS Plus: новая регистрация до конца января, а в течение года за 7 дней"
+      uk: "Кінець Mały ZUS Plus: нова реєстрація до кінця січня, а серед року протягом 7 днів"
+      ru: "Конец Mały ZUS Plus: новая регистрация до конца января, а среди года в течение 7 дней"
     note:
       pl: "Koniec stycznia jest dla tego, kto traci ulgę od 1 stycznia: przychód poprzedniego roku był ponad limit albo miesiące ulgi skończyły się w grudniu. Gdy miesiące skończą się w ciągu roku albo ktoś sam rezygnuje, jest 7 dni od zmiany. Składa się wyrejestrowanie i nowe zgłoszenie z kodem pełnego ZUS. Ustawa mówi o zmianie tego tytułu ubezpieczenia i nie wymienia osobno utraty ulgi, dlatego ostrożnie jest zmieścić się w 7 dniach także w styczniu."
       en: "The end of January is for whoever loses the relief from 1 January: the revenue of the previous year was over the limit, or the months of the relief ran out in December. When the months run out within the year, or somebody gives the relief up, it is 7 days from the change. You deregister and register again with the code of full ZUS. The act speaks of a change of this ground for insurance and does not name the loss of the relief on its own, so it is careful to keep to the 7 days in January too."

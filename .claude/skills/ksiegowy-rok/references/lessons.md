@@ -8,3 +8,4 @@ Only general lessons, one line each, written as a rule for any JDG and not as so
 - Two ZUS figures are compared like with like: one row with chorobowe, one without, Fundusz Pracy in both when the base reaches the minimum wage; take every row from `zus.social`.
 - Before a yearly duty is listed as an action of the owner, read the public register (CEIDG, REGON): it may be settled already.
 - Spis z natury is made by the agent on 31 December from the books and the opening remanent, with zero when there is no stock; it is filed nowhere, the owner only signs and the value goes into the book.
+- When the law asks for a signature but sets no form, the owner gets the lightest one (pen on paper) rather than an electronic signature that needs a login.

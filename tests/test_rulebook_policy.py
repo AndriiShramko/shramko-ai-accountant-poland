@@ -212,6 +212,21 @@ def test_no_jpk_pkpir_deadline_before_2027():
 
 
 @pytest.mark.regression
+def test_the_calendar_has_the_days_of_ryczalt_and_moves_them_off_a_weekend():
+    """A person on ryczałt found no day for paying it and none for PIT-28; a person on the scale must see that PIT-28 is not theirs."""
+    rows = calendar_pl.legal_deadlines(date(2027, 1, 1), date(2028, 5, 31))
+    monthly = {r["period"]: r for r in rows if r["code"] == "pit"}
+    assert all("on ryczałt: the ryczałt" in r["what"] and "на ryczałt: сам ryczałt" in r["what_ru"] for r in monthly.values())
+    assert monthly["2026-12"]["date"] == date(2027, 1, 20)                                              # December has the common day
+    assert date(2027, 2, 20).weekday() == 5 and monthly["2027-01"]["date"] == date(2027, 2, 22)
+    assert date(2027, 6, 20).weekday() == 6 and monthly["2027-05"]["date"] == date(2027, 6, 21)
+    returns = {r["period"]: r for r in rows if r["code"] == "pit28"}
+    assert {p: r["date"] for p, r in returns.items()} == {"2026": date(2027, 4, 30), "2027": date(2028, 5, 2)}     # a Sunday, then the holiday of 1 May
+    assert date(2028, 4, 30).weekday() == 6
+    assert all(r["rule_id"] == "pit.ryczalt.return_deadline" and "only for those on ryczałt" in r["what"] and "только для тех, кто на ryczałt" in r["what_ru"] for r in returns.values())
+
+
+@pytest.mark.regression
 def test_jpk_st_is_named_only_after_the_exempt_years():
     """Dz.U. 2026 poz. 1695 frees PIT payers from sending the fixed-asset register for 2026-2028; the calendar still named it."""
     def files(year):
@@ -229,6 +244,20 @@ def test_january_has_the_maly_zus_plus_day_and_may_the_refund_only_while_it_is_a
     assert day(2027, 1, "mzp") == [date(2027, 1, 31)] and date(2027, 1, 31).weekday() == 6
     assert day(2027, 5, "zdr_refund") == [date(2027, 5, 31)] and date(2027, 5, 30).weekday() == 6
     assert day(2028, 5, "zdr_refund") == [] and day(2028, 1, "mzp") == [date(2028, 1, 31)]
+
+
+@pytest.mark.regression
+def test_january_has_a_day_for_whoever_loses_maly_zus_plus():
+    """SUS art. 36 ust. 14a pkt 1: a change of 1 January has the whole of January; the 7 days of pkt 2 are for the other months.
+    The calendar knew only the one who moves in. The day is not moved off a weekend, as in the row beside it: no act read here moves it, so the day the act names is the safe one."""
+    for year, weekday in ((2026, 5), (2027, 6), (2028, 0)):                    # a Saturday, a Sunday, a Monday
+        rows = {r["code"]: r for r in calendar_pl.legal_deadlines(date(year, 1, 1), date(year, 12, 31)) if r["code"].startswith("mzp")}
+        row = rows["mzp_leave"]
+        assert row["date"] == rows["mzp"]["date"] == date(year, 1, 31) and row["date"].weekday() == weekday
+        assert row["rule_id"] == "sus.mzp.leaving" and row["period"] == str(year)
+        assert f"if Mały ZUS Plus ended with {year - 1} (revenue over the limit or the months used up)" in row["what"] and f"закончился с {year - 1} годом" in row["what_ru"]
+    quote = {r["rule_id"]: r for r in rules.law_rules()}["sus.mzp.leaving"]["quote"]
+    assert quote.index("do końca stycznia") < quote.index("następuje w styczniu tego roku") < quote.index("7 dni od zaistnienia zmiany – w pozostałych przypadkach")
 
 
 @pytest.mark.regression
@@ -276,3 +305,13 @@ def test_a_counted_rule_shows_its_factors_and_the_quote_that_orders_the_count():
         amount, rate = re.match(r"([\d ]+) euro times (\d\.\d{4}), the NBP average rate of", r["basis"]).groups()
         assert Decimal(amount.replace(" ", "")) * Decimal(rate) == r["value"] and f"{amount} euro" in r["quote"], r["rule_id"]
         assert "https://api.nbp.pl/" in r["basis"] and r.get("effective_to"), r["rule_id"]
+
+
+def test_the_january_row_of_leaving_says_that_the_deregistration_goes_first():
+    """ePłatnik refuses the new registration while the old period stands. The advice is part of the January row and no row of December:
+    every row of `legal_deadlines` is a day of the act, and the act names no day in December."""
+    rows = calendar_pl.legal_deadlines(date(2026, 12, 1), date(2027, 1, 31))
+    (leave,) = [r for r in rows if r["code"] == "mzp_leave"]
+    assert leave["date"] == date(2027, 1, 31)
+    assert "ZWUA" in leave["what"] and "December" in leave["what"] and "ZWUA" in leave["what_ru"] and "декабре" in leave["what_ru"]
+    assert not [r for r in rows if r["date"].month == 12 and "ZWUA" in r["what"]]

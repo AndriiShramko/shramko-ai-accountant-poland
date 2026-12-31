@@ -15,7 +15,7 @@
 # links only (kb/titles.yaml, `source_keys` and `quote_in`) and never stand in a `source` (tests/test_kb.py).
 #
 # Sources. An act of parliament: the consolidated text that the Sejm keeps up to date (text/U/), read on 2026-12-28. The day of each text:
-#   VAT 2026-12-21, SUS 2026-12-21, ORD 2026-12-15, PP 2026-12-15, EDOR 2026-12-10, PB 2026-12-10, KKS 2026-11-26, EWID 2026-10-16, PIT 2026-09-16, RYC 2026-08-26, ZDR 2026-08-03.
+#   VAT 2026-12-21, SUS 2026-12-21, ORD 2026-12-15, PP 2026-12-15, EDOR 2026-12-10, PB 2026-12-10, KKS 2026-11-26, EWID 2026-10-16, PIT 2026-09-16, RYC 2026-08-26, ZDR 2026-08-03, ZAS 2026-09-16, POM 2026-12-21.
 # An act that changes one of them and was published after its day was read on its own.
 # A change that is not in force yet, and a regulation: the PDF of Dziennik Ustaw.
 sources:
@@ -55,7 +55,10 @@ sources:
   ORD-Z875: https://api.sejm.gov.pl/eli/acts/DU/2026/875/text.pdf
   PB: https://api.sejm.gov.pl/eli/acts/DU/2026/38/text/U/D20260038Lj.pdf
   KASY-R: https://api.sejm.gov.pl/eli/acts/DU/2025/845/text.pdf
+  ZAS: https://api.sejm.gov.pl/eli/acts/DU/2026/854/text/U/D20260854Lj.pdf
   MF-MPP: https://podatki.gov.pl/podatki-firmowe/vat/poradniki-i-informatory/mechanizm-podzielonej-platnosci-mpp
+  POM: https://api.sejm.gov.pl/eli/acts/DU/2026/500/text/U/D20260500Lj.pdf
+  KPA: https://api.sejm.gov.pl/eli/acts/DU/2025/1691/text.pdf
 
 defaults: {status: verified, checked: 2026-12-28}
 
@@ -104,6 +107,11 @@ rules:
     source: "Ustawa o VAT, art. 100 ust. 1 i 3 (Dz.U. 2026 poz. 1263)"
     quote: "w terminie do 25. dnia miesiąca następującego po miesiącu, w którym: 1) powstał obowiązek podatkowy z tytułu dokonania transakcji, o których mowa w ust. 1 pkt 1–4"
     used_by: [ksiegowy-deklaracje]
+  - rule_id: vat.ue.wdt_zero_rate
+    checked: 2026-12-31
+    source: "Ustawa o VAT, art. 13 ust. 6 i 7, art. 42 ust. 1, 1a i 2, art. 100 ust. 1 pkt 1, ust. 3 pkt 1 i ust. 8 oraz art. 101 (Dz.U. 2026 poz. 1263)"
+    quote: "Wewnątrzwspólnotowa dostawa towarów występuje, jeżeli dokonującym dostawy jest podatnik, o którym mowa w art. 15, u którego sprzedaż nie jest zwolniona od podatku na podstawie art. 113 ust. 1 i 9 albo art. 113a ust. 1, z zastrzeżeniem ust. 7 (...) również wówczas, gdy dokonującymi dostawy towarów są inne niż wymienione w ust. 6 podmioty, jeżeli przedmiotem dostawy są nowe środki transportu (...) Stawka podatku, o której mowa w ust. 1, nie ma zastosowania, jeżeli: 1) podatnik nie dopełnił obowiązku, o którym mowa w art. 100 ust. 1 pkt 1 lub ust. 3 pkt 1, lub 2) złożona informacja podsumowująca nie zawiera prawidłowych danych dotyczących wewnątrzwspólnotowych dostaw towarów zgodnie z wymogami, o których mowa w art. 100 ust. 8 – chyba że podatnik należycie na piśmie wyjaśnił uchybienie naczelnikowi urzędu skarbowego (...) W przypadku stwierdzenia jakichkolwiek błędów w złożonej informacji podsumowującej podmiot, który złożył informację podsumowującą, jest obowiązany złożyć niezwłocznie korektę tej informacji"
+    used_by: []
   - rule_id: vat.exemption_started_during_year
     source: "Ustawa o VAT, art. 113 ust. 9 (Dz.U. 2026 poz. 1263)"
     quote: "rozpoczynającego w trakcie roku podatkowego wykonywanie czynności określonych w art. 5, jeżeli przewidywana przez niego wartość sprzedaży nie przekroczy, w proporcji do okresu prowadzonej działalności gospodarczej w roku podatkowym, kwoty określonej w ust. 1"
@@ -310,7 +318,7 @@ rules:
   - rule_id: sus.mzp.registration_in_january
     source: "Ustawa o systemie ubezpieczeń społecznych, art. 36 ust. 14a pkt 1 (Dz.U. 2026 poz. 1474)"
     quote: "przez złożenie zgłoszenia wyrejestrowania i ponownego zgłoszenia do ubezpieczeń społecznych zawierającego prawidłowe dane w terminie: 1) do końca stycznia danego roku kalendarzowego"
-    used_by: []
+    used_by: [ksiegowy-rok]
   - rule_id: sus.mzp.min_days_previous_year
     value: 60
     unit: days
@@ -586,6 +594,20 @@ rules:
     source: "Ustawa o PIT, art. 6 ust. 8 (Dz.U. 2026 poz. 592)"
     quote: "nie ma zastosowania, w przypadku gdy chociażby jeden z małżonków, osoba samotnie wychowująca dziecko lub jej dziecko: 1) stosuje przepisy: a) art. 30c lub b) ustawy o zryczałtowanym podatku dochodowym, z wyjątkiem art. 6 ust. 1a tej ustawy"
     used_by: []
+  - rule_id: pit.ryczalt.payment_due_day
+    value: 20
+    unit: day_of_month
+    checked: 2026-12-31
+    source: "Ustawa o zryczałtowanym podatku dochodowym, art. 21 ust. 1 (Dz.U. 2025 poz. 843)"
+    quote: "Podatnicy są obowiązani za każdy miesiąc obliczać ryczałt od przychodów ewidencjonowanych i wpłacać go na rachunek urzędu skarbowego w terminie do dnia 20 następnego miesiąca, a za miesiąc grudzień – w terminie do dnia 20 stycznia następnego roku podatkowego"
+    used_by: []
+  - rule_id: pit.ryczalt.return_deadline
+    value: "30 April"
+    unit: date_of_year
+    checked: 2026-12-31
+    source: "Ustawa o zryczałtowanym podatku dochodowym, art. 21 ust. 2 pkt 2, ust. 6, 8 i 10 (Dz.U. 2025 poz. 843)"
+    quote: "zeznanie według ustalonego wzoru o wysokości uzyskanego przychodu, wysokości dokonanych odliczeń i należnego ryczałtu od przychodów ewidencjonowanych – w terminie od dnia 15 lutego do dnia 30 kwietnia roku następującego po roku podatkowym; zeznanie złożone przed początkiem terminu uznaje się za złożone w dniu 15 lutego roku następującego po roku podatkowym (...) w okresie poprzedzającym rok korzystania ze zwolnienia zatrudniali, na podstawie umowy o pracę, w każdym miesiącu co najmniej 5 osób w przeliczeniu na pełne etaty (...) oświadczenie składa się na piśmie w terminie do dnia 31 stycznia roku podatkowego, w którym podatnik będzie korzystał z tego zwolnienia (...) w wysokości 20 % należnego ryczałtu wykazanego w zeznaniu za rok objęty zwolnieniem; ryczałt ten płatny jest przed upływem terminów określonych na złożenie zeznań za pięć kolejnych lat podatkowych następujących bezpośrednio po roku objętym tym zwolnieniem"
+    used_by: []
   - rule_id: pit.ryczalt.on_revenue
     source: "Ustawa o zryczałtowanym podatku dochodowym, art. 6 ust. 1 i art. 11 (Dz.U. 2025 poz. 843)"
     quote: "Opodatkowaniu ryczałtem od przychodów ewidencjonowanych podlegają przychody osób fizycznych lub przedsiębiorstw w spadku z pozarolniczej działalności gospodarczej"
@@ -706,7 +728,12 @@ rules:
     unit: days
     source: "Ustawa o systemie ubezpieczeń społecznych, art. 36 ust. 4 (Dz.U. 2026 poz. 1474)"
     quote: "Zgłoszeń, o których mowa w ust. 2 i 3, dokonuje się w terminie 7 dni od daty powstania obowiązku ubezpieczenia"
-    used_by: []
+    used_by: [ksiegowy-rok]
+  - rule_id: sus.code_change
+    checked: 2026-12-31
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 36 ust. 14 i 14a oraz art. 14 ust. 1a i 2 (Dz.U. 2026 poz. 1474); Ustawa o świadczeniach opieki zdrowotnej, art. 67 ust. 3 i 3a oraz art. 74 ust. 1 (Dz.U. 2025 poz. 1461)"
+    quote: "płatnik składek zawiadamia Zakład poprzez złożenie zgłoszenia wyrejestrowania i ponownego zgłoszenia do ubezpieczeń społecznych zawierającego prawidłowe dane (...) Objęcie dobrowolnie ubezpieczeniem chorobowym następuje od dnia wskazanego w zgłoszeniu tylko wówczas, gdy zgłoszenie do ubezpieczeń emerytalnego i rentowych zostanie dokonane w terminie określonym w art. 36 ust. 4 albo 4b (...) od dnia wskazanego w zgłoszeniu wyrejestrowania, o którym mowa w art. 36 ust. 11 albo 14, nie wcześniej jednak niż od dnia, w którym zgłoszenie zostało złożone w Zakładzie (...) ma obowiązek zgłosić do ubezpieczenia zdrowotnego członków rodziny, o których mowa w art. 3 ust. 2 pkt 5 i 6 (...) Członkowie rodziny uzyskują prawo do świadczeń opieki zdrowotnej od dnia zgłoszenia do ubezpieczenia zdrowotnego (...) wystarczy zgłoszenie do ubezpieczenia zdrowotnego przez jedną osobę podlegającą obowiązkowi ubezpieczenia zdrowotnego"
+    used_by: [ksiegowy-rok]
   - rule_id: sus.several.job_at_minimum
     source: "Ustawa o systemie ubezpieczeń społecznych, art. 9 ust. 1 i 1a (Dz.U. 2026 poz. 1474)"
     quote: "spełniające jednocześnie warunki do objęcia ich obowiązkowo ubezpieczeniami emerytalnym i rentowymi z innych tytułów, są obejmowane ubezpieczeniami tylko z tytułu stosunku pracy (...) Mogą one dobrowolnie, na swój wniosek, być objęte ubezpieczeniami emerytalnym i rentowymi również z innych tytułów, z zastrzeżeniem ust. 1a"
@@ -1064,8 +1091,23 @@ rules:
     quote: "na wniosek podatnika, z zastrzeżeniem art. 67b, w przypadkach uzasadnionych ważnym interesem podatnika lub interesem publicznym, może: 1) odroczyć termin płatności podatku lub rozłożyć zapłatę podatku na raty; 2) odroczyć lub rozłożyć na raty zapłatę zaległości podatkowej wraz z odsetkami za zwłokę lub odsetki od nieuregulowanych w terminie zaliczek na podatek (...) na wniosek podatnika prowadzącego działalność gospodarczą może udzielać ulg w spłacie zobowiązań podatkowych, określonych w art. 67a: 1) które nie stanowią pomocy publicznej; 2) które stanowią pomoc de minimis (...)"
     used_by: []
   - rule_id: sus.instalments
-    source: "Ustawa o systemie ubezpieczeń społecznych, art. 29 ust. 1–4 (Dz.U. 2026 poz. 1474)"
-    quote: "Zakład może na wniosek dłużnika odroczyć termin płatności należności z tytułu składek oraz rozłożyć należność na raty (...) Od składek, które rozłożono na raty, nie nalicza się odsetek za zwłokę począwszy od następnego dnia po dniu wpływu wniosku o udzielenie tych ulg"
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 29 ust. 1–5 oraz art. 32 ust. 1 (Dz.U. 2026 poz. 1474)"
+    quote: "Zakład może na wniosek dłużnika odroczyć termin płatności należności z tytułu składek oraz rozłożyć należność na raty (...) Od składek, które rozłożono na raty, nie nalicza się odsetek za zwłokę począwszy od następnego dnia po dniu wpływu wniosku o udzielenie tych ulg (...) uznaje się, że płatnik składek nie posiada zadłużenia z tytułu należności z tytułu składek, jeżeli: 1) opłaca należności z tytułu składek w terminach i w wysokości ustalonych w umowie, o której mowa w ust. 1a, oraz 2) nie posiada zadłużenia z tytułu należności z tytułu składek, nieobjętych umową, o której mowa w ust. 1a"
+    used_by: []
+  - rule_id: pomoc.de_minimis_papers
+    value: 3
+    unit: years
+    effective_to: 2027-12-31
+    checked: 2026-12-31
+    source: "Ustawa o postępowaniu w sprawach dotyczących pomocy publicznej, art. 37 ust. 1 i 7 (Dz.U. 2026 poz. 500), brzmienie do 31.12.2027; Ordynacja podatkowa, art. 67b § 1 pkt 1 i 2 (Dz.U. 2026 poz. 622); Ustawa o systemie ubezpieczeń społecznych, art. 17b ust. 2 (Dz.U. 2026 poz. 1474)"
+    quote: "Podmiot ubiegający się o pomoc de minimis jest zobowiązany do przedstawienia podmiotowi udzielającemu pomocy, wraz z wnioskiem o udzielenie pomocy: 1) wszystkich zaświadczeń o pomocy de minimis oraz pomocy de minimis w rolnictwie lub rybołówstwie, jakie otrzymał w okresie 3 lat poprzedzających dzień złożenia wniosku o udzielenie pomocy, albo oświadczenia o wielkości tej pomocy otrzymanej w tym okresie, albo oświadczenia o nieotrzymaniu takiej pomocy w tym okresie; 2) informacji niezbędnych do udzielenia pomocy de minimis (...) 7. Do czasu przekazania przez podmiot ubiegający się o pomoc zaświadczeń, oświadczeń lub informacji, o których mowa w ust. 1, 2 i 5, pomoc nie może być udzielona temu podmiotowi (...) Organ podatkowy na wniosek podatnika prowadzącego działalność gospodarczą może udzielać ulg w spłacie zobowiązań podatkowych, określonych w art. 67a: 1) które nie stanowią pomocy publicznej; 2) które stanowią pomoc de minimis (...) Zwolnienie z opłacenia składek, o których mowa w art. 17a, stanowi pomoc de minimis"
+    used_by: []
+  - rule_id: sus.instalments_summons
+    value: 7
+    unit: days
+    checked: 2026-12-31
+    source: "Kodeks postępowania administracyjnego, art. 64 § 2 (Dz.U. 2025 poz. 1691); Ustawa o systemie ubezpieczeń społecznych, art. 123 (Dz.U. 2026 poz. 1474)"
+    quote: "Jeżeli podanie nie spełnia innych wymagań ustalonych w przepisach prawa, należy wezwać wnoszącego do usunięcia braków w wyznaczonym terminie, nie krótszym niż siedem dni, z pouczeniem, że nieusunięcie tych braków spowoduje pozostawienie podania bez rozpoznania (...) W sprawach uregulowanych ustawą stosuje się przepisy Kodeksu postępowania administracyjnego, chyba że ustawa stanowi inaczej"
     used_by: []
   - rule_id: kks.czynny_zal_how
     source: "Kodeks karny skarbowy, art. 16 § 1, 2, 4 i 4a (Dz.U. 2025 poz. 633)"
@@ -1451,6 +1493,90 @@ rules:
     source: "Ustawa o PIT, art. 14 ust. 2h i 2i, uchylone od 1.01.2027 (Dz.U. 2026 poz. 592); Dz.U. 2026 poz. 1371, art. 1 pkt 1 i art. 3 ust. 1"
     quote: "Do zapłaty należności wynikającej z faktury wystawionej przed dniem 1 stycznia 2027 r. mają zastosowanie przepisy art. 14 ust. 2h i 2i ustawy zmienianej w art. 1, w brzmieniu dotychczasowym"
     used_by: []
+  - rule_id: unregistered.limit_share
+    value: 225
+    unit: percent
+    checked: 2026-12-31
+    source: "Ustawa – Prawo przedsiębiorców, art. 5 ust. 1 i 6 (Dz.U. 2026 poz. 1484)"
+    quote: "Nie stanowi działalności gospodarczej działalność wykonywana przez osobę fizyczną, której przychód należny z tej działalności nie przekracza w żadnym kwartale 225 % kwoty minimalnego wynagrodzenia (...) 6. Przez przychód należny, o którym mowa w ust. 1, rozumie się kwoty należne, choćby nie zostały faktycznie otrzymane, po wyłączeniu wartości zwróconych towarów, udzielonych bonifikat i skont"
+    used_by: []
+  - rule_id: unregistered.who
+    value: 60
+    unit: months
+    checked: 2026-12-31
+    source: "Ustawa – Prawo przedsiębiorców, art. 5 ust. 1, 5 i 7 (Dz.U. 2026 poz. 1484); Ustawa o zasadach uczestnictwa przedsiębiorców zagranicznych, art. 4 ust. 1–3 (Dz.U. 2026 poz. 1313)"
+    quote: "która w okresie ostatnich 60 miesięcy nie wykonywała działalności gospodarczej (...) 5. Przepisu ust. 1 nie stosuje się do działalności wykonywanej w ramach umowy spółki cywilnej. (...) 7. Przepisu ust. 1 nie stosuje się do działalności wykonywanej przez osoby fizyczne będące osobami zagranicznymi innymi niż wymienione w art. 4 ust. 1 i 2 ustawy z dnia 6 marca 2018 r. o zasadach uczestnictwa przedsiębiorców zagranicznych"
+    used_by: []
+  - rule_id: unregistered.limit_passed
+    value: 7
+    unit: days
+    checked: 2026-12-31
+    source: "Ustawa – Prawo przedsiębiorców, art. 5 ust. 2–4 (Dz.U. 2026 poz. 1484); Ustawa o PIT, art. 20 ust. 1bb i 1bc (Dz.U. 2026 poz. 592)"
+    quote: "działalność ta staje się działalnością gospodarczą, począwszy od dnia, w którym nastąpiło przekroczenie wysokości, o którym mowa w ust. 1. 4. W przypadku, o którym mowa w ust. 3, osoba wykonująca działalność gospodarczą składa wniosek o wpis do Centralnej Ewidencji i Informacji o Działalności Gospodarczej z informacją o podjęciu działalności gospodarczej w terminie 7 dni od dnia, w którym nastąpiło przekroczenie wysokości"
+    used_by: []
+  - rule_id: unregistered.pit
+    checked: 2026-12-31
+    source: "Ustawa o PIT, art. 11 ust. 1, art. 20 ust. 1ba, art. 22 ust. 4, art. 27 ust. 1, art. 44 ust. 1–1c i art. 45 ust. 1 (Dz.U. 2026 poz. 592)"
+    quote: "Za przychody z innych źródeł, o których mowa w art. 10 ust. 1 pkt 9, uważa się również przychody osiągane z działalności, o której mowa w art. 5 ust. 1 ustawy z dnia 6 marca 2018 r. – Prawo przedsiębiorców"
+    used_by: []
+  - rule_id: unregistered.vat
+    checked: 2026-12-31
+    source: "Ustawa o VAT, art. 109 ust. 1, art. 15 ust. 1 i 2 oraz art. 113 (Dz.U. 2026 poz. 1263)"
+    quote: "Podatnicy, u których sprzedaż jest zwolniona od podatku na podstawie art. 113 ust. 1 i 9 albo art. 113a ust. 1, są obowiązani prowadzić ewidencję sprzedaży za dany dzień, nie później jednak niż przed dokonaniem sprzedaży w dniu następnym"
+    used_by: []
+  - rule_id: unregistered.zus
+    checked: 2026-12-31
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 6 ust. 1 pkt 4 i art. 8 ust. 6 pkt 1 (Dz.U. 2026 poz. 1474)"
+    quote: "4) osobami wykonującymi pracę na podstawie umowy agencyjnej lub umowy zlecenia albo innej umowy o świadczenie usług, do której zgodnie z Kodeksem cywilnym stosuje się przepisy dotyczące zlecenia (...) 6. Za osobę prowadzącą pozarolniczą działalność uważa się: 1) osobę prowadzącą pozarolniczą działalność gospodarczą na podstawie przepisów ustawy z dnia 6 marca 2018 r. – Prawo przedsiębiorców lub innych przepisów szczególnych"
+    used_by: []
+  - rule_id: sick_leave.gainful_work
+    effective_from: 2026-04-13   # Dz.U. 2026 poz. 26 art. 43: three months after the day of publication, 12.01.2026
+    checked: 2026-12-31
+    source: "Ustawa o świadczeniach pieniężnych z ubezpieczenia społecznego w razie choroby i macierzyństwa, art. 17 ust. 1–1b i art. 68 ust. 1–1e (Dz.U. 2026 poz. 854); przed 13.04.2026: art. 17 ust. 1 (Dz.U. 2025 poz. 501)"
+    quote: "Ubezpieczony traci prawo do zasiłku chorobowego za cały okres zwolnienia od pracy, w przypadku gdy w okresie orzeczonej niezdolności do pracy: 1) wykonuje pracę zarobkową lub 2) podejmuje aktywność niezgodną z celem tego zwolnienia. 1a. Pracą zarobkową, o której mowa w ust. 1 pkt 1, jest każda czynność mająca charakter zarobkowy, niezależnie od stosunku prawnego będącego podstawą jej wykonania, z wyłączeniem czynności incydentalnych, których podjęcia w okresie zwolnienia od pracy wymagają istotne okoliczności. Istotną okolicznością nie może być polecenie pracodawcy"
+    used_by: []
+  - rule_id: sick_leave.two_titles_until_2026
+    effective_from: 2026-04-13
+    effective_to: 2026-12-31     # art. 17 ust. 1c stays; from 1.01.2027 ust. 1d adds the way out of it
+    checked: 2026-12-31
+    source: "Ustawa o świadczeniach pieniężnych z ubezpieczenia społecznego w razie choroby i macierzyństwa, art. 17 ust. 1–1c (Dz.U. 2026 poz. 854), stan do 31.12.2026"
+    quote: "W przypadku spełniania warunków podlegania ubezpieczeniom społecznym z co najmniej dwóch tytułów do tych ubezpieczeń niezdolność do pracy z powodu choroby dotyczy każdego z tych tytułów, dla których odrębnie wystawia się zwolnienie od pracy"
+    used_by: []
+  - rule_id: sick_leave.two_titles_2027
+    effective_from: 2027-01-01
+    checked: 2026-12-31
+    source: "Ustawa o świadczeniach pieniężnych z ubezpieczenia społecznego w razie choroby i macierzyństwa, art. 17 ust. 1c i 1d oraz art. 9 ust. 4, brzmienie od 1.01.2027 (Dz.U. 2026 poz. 854, zm. 2026 poz. 26)"
+    quote: "1d. Jeżeli jednak praca zarobkowa w ramach określonego tytułu może być wykonywana z uwagi na rodzaj tej pracy, na żądanie ubezpieczonego można nie wystawić zwolnienia od pracy z tego tytułu"
+    used_by: []
+  - rule_id: sick_leave.tell_payer_2027
+    effective_from: 2027-01-01
+    checked: 2026-12-31
+    source: "Ustawa o świadczeniach pieniężnych z ubezpieczenia społecznego w razie choroby i macierzyństwa, art. 17 ust. 1e, brzmienie od 1.01.2027, i art. 61 ust. 1 pkt 1 (Dz.U. 2026 poz. 854, zm. 2026 poz. 26)"
+    quote: "W przypadku, o którym mowa w ust. 1d, ubezpieczony jest obowiązany poinformować płatnika składek, o którym mowa w art. 61 ust. 1 pkt 1, o okresie, na który zostało mu wystawione zwolnienie od pracy z innego tytułu"
+    used_by: []
+  - rule_id: kpir.spis_days
+    checked: 2026-12-31
+    source: "Rozporządzenie w sprawie podatkowej księgi przychodów i rozchodów, § 20 ust. 1 i 2 (Dz.U. 2025 poz. 1299)"
+    quote: "na dzień rozpoczęcia działalności w ciągu roku podatkowego, a także w razie utraty w ciągu roku podatkowego prawa do opłacania podatku na podstawie ustawy z dnia 20 listopada 1998 r. o zryczałtowanym podatku dochodowym od niektórych przychodów osiąganych przez osoby fizyczne (Dz. U. z 2025 r. poz. 843), zmiany wspólnika, zmiany proporcji udziałów wspólników lub likwidacji działalności. 2. Obowiązek sporządzenia spisu z natury na dzień 1 stycznia roku podatkowego nie dotyczy podatnika, który sporządził spis z natury na koniec poprzedniego roku podatkowego"
+    used_by: []
+  - rule_id: kpir.spis_sheet
+    value: 14
+    unit: days
+    checked: 2026-12-31
+    source: "Rozporządzenie w sprawie podatkowej księgi przychodów i rozchodów, § 20 ust. 1, § 21 i § 22 (Dz.U. 2025 poz. 1299); Ustawa o PIT, art. 22 ust. 4a (Dz.U. 2026 poz. 592)"
+    quote: "łączną wartość spisu z natury oraz klauzulę „Spis zakończono na pozycji ...”, podpis właściciela zakładu (wspólników) (...) 1. Podatnik jest obowiązany wycenić materiały (surowce) i towary handlowe objęte spisem z natury według cen zakupu lub nabycia albo według cen rynkowych z dnia sporządzenia spisu, jeżeli są one niższe od cen zakupu lub nabycia (...) 7. Podatnik jest obowiązany dokonać wyceny najpóźniej w terminie 14 dni od dnia zakończenia spisu z natury"
+    used_by: []
+  - rule_id: kpir.cost_columns
+    effective_from: 2026-01-01
+    checked: 2026-12-31
+    source: "Rozporządzenie w sprawie podatkowej księgi przychodów i rozchodów, § 25 i załącznik, objaśnienia, pkt 10–14 (Dz.U. 2025 poz. 1299)"
+    quote: "Kolumna 12 jest przeznaczona do wpisywania zakupu materiałów i towarów handlowych według cen zakupu. (...) Kolumna 13 jest przeznaczona do wpisywania kosztów ubocznych związanych z zakupem (...) Kolumna 14 jest przeznaczona do wpisywania wynagrodzeń brutto wypłacanych pracownikom (w gotówce i w naturze). (...) Kolumna 15 jest przeznaczona do wpisywania pozostałych wydatków (poza wymienionymi w kolumnach 12–14) (...) Kolumna 16 jest przeznaczona do wpisywania łącznej wysokości wydatków wykazanych w kolumnach 14 i 15"
+    used_by: []
+  - rule_id: sus.mzp.leaving
+    checked: 2026-12-31
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 36 ust. 14a oraz art. 18c ust. 1, 10 i 11a (Dz.U. 2026 poz. 1474)"
+    quote: "dotyczącej tytułu ubezpieczenia związanego ze sposobem obliczania podstawy wymiaru składek, o którym mowa w art. 18c ust. 1, ubezpieczony zawiadamia Zakład przez złożenie zgłoszenia wyrejestrowania i ponownego zgłoszenia do ubezpieczeń społecznych zawierającego prawidłowe dane w terminie: 1) do końca stycznia danego roku kalendarzowego, jeżeli zmiana w stosunku do danych wykazanych w zgłoszeniu następuje w styczniu tego roku (...) 2) 7 dni od zaistnienia zmiany – w pozostałych przypadkach"
+    used_by: [ksiegowy-rok]
 
 open_questions:
   - id: OQ-HEALTH-LOSS

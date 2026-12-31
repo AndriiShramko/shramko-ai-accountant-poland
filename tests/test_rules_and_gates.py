@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from shramko_ksiegowy import interest, ledger as L, pit, rulebook, thresholds, zus
+from shramko_ksiegowy import interest, ledger as L, pit, rulebook, rules, thresholds, zus
 from shramko_ksiegowy.close import close_month
 from tests.ksef_helpers import pulled
 
@@ -40,6 +40,14 @@ def test_rulebook_2027_published_values():
     assert rulebook.forecast_average_wage(date(2027, 1, 1)) == D("10033.00")
     assert rulebook.load(2027)["zus"]["annual_base_limit"] == "300990.00"
     assert D(rulebook.load(2027)["zus"]["annual_base_limit"]) == 30 * rulebook.forecast_average_wage(date(2027, 1, 1))
+
+
+def test_the_limit_of_selling_without_a_business_is_counted_from_the_minimum_wage():
+    """Prawo przedsiębiorców art. 5 ust. 1: 225 % of the monthly minimum wage, in a quarter and not in a month."""
+    rule = {r["rule_id"]: r for r in rules.law_rules()}["unregistered.limit_share"]
+    limit = D(rulebook.load(2027)["unregistered"]["quarter_limit"])
+    assert limit == rulebook.minimum_wage(date(2027, 1, 1)) * rule["value"] / 100 == D("11137.50")
+    assert "w żadnym kwartale 225 %" in rule["quote"] and rule["unit"] == "percent"
 
 
 def test_scale_2027_is_the_scale_in_force():
@@ -290,6 +298,19 @@ def test_mzp_base_floor_and_ceiling():
     assert zus.mzp_base("1000", 365, 2027) == D("1485.00")        # 30 % of 4950
     assert zus.mzp_base("-5000", 365, 2027) == D("1485.00")
     assert zus.mzp_base("600000", 365, 2027) == D("6019.80")      # 60 % of 10033
+
+
+def test_de_minimis_window_is_three_years_before_the_application():
+    # Relief from ZUS or the tax office as de minimis aid: the papers cover 3 years back from the day
+    # of the application, not calendar years, and no relief is granted until they arrive. One rule for both offices.
+    law = yaml.safe_load((ROOT / "rulebook" / "pl" / "law.yaml").read_text(encoding="utf-8"))
+    rules_by_id = {r["rule_id"]: r for r in law["rules"]}
+    rule = rules_by_id["pomoc.de_minimis_papers"]
+    assert (rule["value"], rule["unit"], str(rule["effective_to"])) == (3, "years", "2027-12-31")
+    assert "art. 37 ust. 1 i 7" in rule["source"] and "poz. 500" in rule["source"] and "art. 67b § 1" in rule["source"]
+    assert "3 lat poprzedzających dzień złożenia wniosku" in rule["quote"]
+    assert "pomoc nie może być udzielona" in rule["quote"]
+    assert [i for i, r in rules_by_id.items() if "3 lat poprzedzających dzień złożenia wniosku" in r.get("quote", "")] == ["pomoc.de_minimis_papers"]
 
 
 # ---------------------------------------------------------------- watcher

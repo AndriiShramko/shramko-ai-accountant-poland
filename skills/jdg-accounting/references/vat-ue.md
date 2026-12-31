@@ -10,6 +10,7 @@ A separate list sent next to JPK_V7M. When and by which day: `vat.ue.only_months
 
 ## What stays out
 - **Services bought from EU firms** (software, advertising). They go only into JPK_V7M. This is the most frequent confusion.
+- Goods sold by a business exempt from VAT because its sales are small (art. 113): it has no WDT, except a new means of transport, `vat.ue.wdt_zero_rate`.
 - Sales to private persons: see the next chapter.
 - Anything with firms outside the EU.
 
@@ -43,7 +44,8 @@ The day of the VAT and the information on the vehicle: `vat.vehicle_from_eu.unti
 
 ## A mistake or a delay
 - A wrong list is corrected with the form VAT-UEK, for the month where the mistake is.
-- A forgotten list is sent as soon as it is found.
+- A list seems forgotten: look the same day for its UPO, also with whoever did the books. No UPO that day: the list is sent at once, without waiting for an answer.
+- Goods sold (WDT) were missing or wrong in the list: the zero rate is lost unless the seller properly explains the failure in writing to the head of the tax office. The explanation goes together with the list or the correction: `vat.ue.wdt_zero_rate`.
 - What the law says about it: `kks.vat_ue_late`, `kks.vat_ue_false`.
 - The order of the steps: [fix-an-error.md](fix-an-error.md).
 

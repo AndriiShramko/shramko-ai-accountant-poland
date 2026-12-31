@@ -5,11 +5,14 @@ Say what each form takes and gives, never which one is better: that depends on n
 - Nothing chosen: `pit.form.scale_by_default`. The choice stays: `pit.form.stays_next_years`.
 - By when: `pit.form.flat_due_day`, `pit.form.ryczalt_due_day`; how: `pit.form.through_ceidg`; later in the year: `pit.form.change_before_due_day`.
 - Flat tax: `pit.flat.rate`, `pit.flat.what_lowers_income`, `pit.flat.health_deduction_limit_2027`; lost: `pit.flat.lost_former_employer`. A very high income, here and on the scale: `pit.solidarity_levy`.
-- Lump sum (ryczałt): `pit.ryczalt.on_revenue`, `pit.ryczalt.revenue_limit_2027`, `pit.ryczalt.not_for`; lost: `pit.ryczalt.lost_former_employer`; new: `pit.ryczalt.related_rent_2027`. The rates by activity are not in the base: art. 12 of its act.
+- Lump sum (ryczałt): paid by `pit.ryczalt.payment_due_day`, the return PIT-28 by `pit.ryczalt.return_deadline`; `pit.form.ryczalt_due_day` is only the day for choosing it. `pit.ryczalt.on_revenue`, `pit.ryczalt.revenue_limit_2027`, `pit.ryczalt.not_for`; lost: `pit.ryczalt.lost_former_employer`; new: `pit.ryczalt.related_rent_2027`. The rates by activity are not in the base: art. 12 of its act.
 - Tax card (karta): `pit.karta.only_continued`, `pit.karta.leave_by`.
 - Only on the scale: `pit.child_relief_scale_only`. A joint return: `pit.joint_return_not_with`. The health contribution differs too: [zus.md](zus.md).
 
 What follows is the tax scale (skala). The other forms are counted differently: say so and do not carry these steps over.
+
+## Not a business yet
+Small sales can go without registration. May the person do it: `unregistered.who`. How much: `unregistered.quarter_limit.YYYY`, from `unregistered.limit_share`. Too much: `unregistered.limit_passed`. What is still owed: `unregistered.pit`, `unregistered.vat`, `unregistered.zus`.
 
 ## The rules of a year
 - `pit.skala.first_rate.YYYY`, `pit.skala.threshold.YYYY`, `pit.skala.second_rate.YYYY`
@@ -26,7 +29,7 @@ It is counted from the start of the year, not from the month alone (PIT act, art
 
 So one good month raises it, and a weak month can bring it to zero.
 
-The day: `pit.advance_due_day`, also for December (art. 44 ust. 6). No monthly form is sent, only a transfer to the person's own tax micro-account.
+The day: `pit.advance_due_day`, also for December (art. 44 ust. 6); on ryczałt `pit.ryczalt.payment_due_day`, also for December (art. 21 ust. 1 of its act). No monthly form is sent, only a transfer to the person's own tax micro-account.
 
 ## Which month
 - Revenue: the day the goods were handed over or the service was done, not later than the invoice or the payment (art. 14 ust. 1c).
@@ -36,6 +39,7 @@ The day: `pit.advance_due_day`, also for December (art. 44 ust. 6). No monthly f
 - Foreign currency: `exchange_rates.pit.YYYY`.
 
 ## Is it a cost?
+The column of the book: `kpir.cost_columns`.
 Ask three questions:
 1. Was it bought to earn, or to keep the source of the income (art. 22 ust. 1)?
 2. Is there a document?
@@ -58,7 +62,7 @@ First ask whose car it is, how it is driven and since when the firm has it. No p
 Doubtful costs are the person's decision or their accountant's. Say what the article says and what an inspector would ask.
 
 ## The year
-`pit.return_deadline` and `pit.jpk_pkpir_and_st`: [year.md](year.md).
+`pit.return_deadline`, on ryczałt `pit.ryczalt.return_deadline`, and `pit.jpk_pkpir_and_st`: [year.md](year.md).
 
 ## Let the engine count
 On the person's computer: `python -m shramko_ksiegowy.close` counts the income from the start of the year, the advance and the next health contribution from a sorted register. It refuses a final result while a rule of that year is not verified.

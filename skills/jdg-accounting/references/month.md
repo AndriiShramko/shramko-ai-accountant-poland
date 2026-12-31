@@ -19,6 +19,7 @@ Each step feeds the next one, so keep the order. Ask where the person is now and
 |---|---|
 | ZUS: DRA and contributions | `sus.due_day` |
 | PIT advance | `pit.advance_due_day` |
+| on ryczałt: the ryczałt of the month | `pit.ryczalt.payment_due_day` |
 | Entries in the KPiR | `kpir.entries_due` |
 | JPK_V7M and VAT | `vat.declaration.due_day` |
 | VAT-UE | `vat.ue.only_months_with_transactions` |

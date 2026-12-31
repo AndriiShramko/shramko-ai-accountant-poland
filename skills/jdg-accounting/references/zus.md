@@ -22,7 +22,7 @@ At the turn of the year a single rate may still be `pending`. Then do not multip
 2. Preferential ZUS: `sus.preferential.after_start_relief`. Who may: `sus.preferential.break_months`, `sus.preferential.not_for_former_employer`.
 3. Mały ZUS Plus, `sus.mzp.not_while_preferential`, or the full ZUS.
 
-Each change of the kind is a new registration with its code, within `sus.registration_days`; for the move to Mały ZUS Plus from January `sus.mzp.registration_in_january`. A missed day is an error to correct, not a detail.
+Each change of the kind is a new registration with its code, within `sus.registration_days`; for the move to Mały ZUS Plus from January `sus.mzp.registration_in_january`. A missed day is an error to correct, not a detail. Two papers, one after the other: `sus.code_change`.
 
 ## Several insurances
 Ask only what the other title is and whether its base reaches `minimum_wage.YYYY`, not the pay.
@@ -31,11 +31,13 @@ Ask only what the other title is and whether its base reaches `minimum_wage.YYYY
 - A pension: `sus.several.old_age_pension`, `sus.several.disability_pension`. A student: `sus.several.student`. Maternity benefit: `sus.several.maternity`.
 - Two businesses: `sus.several.two_businesses`, `zdr.several.two_businesses`.
 - Sickness insurance: `sus.several.sickness_voluntary`.
+- On sick leave from one of them: `sick_leave.gainful_work`, `sick_leave.two_titles_2027`, `sick_leave.tell_payer_2027`; until the end of the old year `sick_leave.two_titles_until_2026`. Ask for which of the two the doctor wrote the leave; what the illness is you do not ask.
 - The health contribution: `zdr.several.each_title`, except `zdr.several.free_small_pension`, `zdr.several.free_disability`, `zdr.several.free_minimum_wage_job`.
 
 ## Mały ZUS Plus
 - May the person use it? `zus.maly_zus_plus.revenue_limit.YYYY`, `sus.mzp.months`, `sus.mzp.min_days_previous_year`; not for: `sus.mzp.not_for`. Given up: `sus.mzp.give_up`.
 - Moving to it: `sus.mzp.registration_in_january`. The day passes before the January papers are due and is easy to miss.
+- Leaving it: `sus.mzp.leaving`. At the turn of the year the ZWUA can go already in December, and the ZUA after ZUS has processed it, in the first days of January: `sus.code_change`.
 - The base: `sus.mzp.formula`.
 - What is sent and when: `sus.mzp.data_in_january_dra`.
 - Is it worth it? A lower base also means a lower pension and lower sickness benefit. The person decides.
@@ -56,6 +58,8 @@ On the flat tax the rate is `zus.health.liniowy.rate_percent.YYYY`, on the lump 
 
 ## Paid late
 `sus.interest_threshold`, the rate `interest_rates.YYYY-MM-DD` that covers the day, and `sus.no_art_56a`. More in [fix-an-error.md](fix-an-error.md).
+
+No money for it: `sus.instalments`. Attach everything to the first application: `pomoc.de_minimis_papers`; something is missing: `sus.instalments_summons`. The current contributions are paid on time all the while.
 
 ## Papers
 `sus.documents_retention`. The person sends the DRA from their ZUS account at https://www.zus.pl or from their program.

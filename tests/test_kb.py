@@ -19,7 +19,7 @@ GUIDE = ROOT / "skills" / "jdg-accounting"
 PAGES = sorted(GUIDE.rglob("*.md"))
 KB_FILES = [ROOT / "kb" / "titles.yaml", ROOT / "kb" / "answers.yaml", *PAGES]
 LANGS = {"pl", "en", "es", "uk", "ru"}
-EVERYDAY = ["invoice-correction", "suspension", "unpaid-invoices", "late", "no-sales", "oss", "quarterly", "refunds", "revenue-day", "split-payment"]
+EVERYDAY = ["invoice-correction", "suspension", "unpaid-invoices", "late", "no-sales", "oss", "quarterly", "refunds", "revenue-day", "split-payment", "unregistered", "sick-leave"]
 TOPICS = ["vat-jpk", "ksef", "vat-ue", "pit", "zus", "kpir", "corrections", "deadlines", "parameters", *EVERYDAY]
 LONGEST = {"pl": "30 października 2026 r.", "en": "30 September 2026", "es": "30 de septiembre de 2026", "uk": "30 листопада 2026 року", "ru": "30 сентября 2026 года"}
 CALENDAR = (date(2026, 12, 1), date(2028, 1, 31))
@@ -201,7 +201,8 @@ def test_the_answers_have_ids_of_their_own():
 def test_the_answers_that_name_one_day_for_two_papers_are_right():
     day = {(r["code"], r["period"]): r["date"] for r in calendar_pl.legal_deadlines(*CALENDAR)}
     assert day["zus", "2026-12"] == day["pit", "2026-12"] and LAW["sus.due_day"]["value"] == LAW["pit.advance_due_day"]["value"]
-    assert day["pit36", "2026"] == day["jpk_pkpir", "2026"]
+    assert LAW["pit.ryczalt.payment_due_day"]["value"] == LAW["pit.advance_due_day"]["value"]          # "on ryczałt by the same day"
+    assert day["pit36", "2026"] == day["jpk_pkpir", "2026"] == day["pit28", "2026"]
 
 
 # ---------------- the guide ----------------
@@ -348,7 +349,7 @@ def test_the_guide_names_the_five_kinds_of_a_finding():
 
 # ---------------- what a person reads under a rule, and rules that are in force ----------------
 
-ACT = re.compile(r"^(Ustawa |Ordynacja podatkowa, |Kodeks karny skarbowy, |Rozporządzenie |Obwieszczenie |Broszura informacyjna |Tabela składek ZUS |Wyliczenie|ZUS, |Zasada tego projektu)")
+ACT = re.compile(r"^(Ustawa |Ordynacja podatkowa, |Kodeks karny skarbowy, |Kodeks postępowania administracyjnego, |Rozporządzenie |Obwieszczenie |Broszura informacyjna |Tabela składek ZUS |Wyliczenie|ZUS, |Zasada tego projektu)")
 CODES = [k for k in LAW_FILE["sources"] if k not in ("VAT", "PIT", "PKD")]          # these three are words of the acts too
 SERVICE_WORDS = "and or of for with until from before after under act table policy rules force added printed day set the no page note rate limit deadline".split()
 
@@ -471,7 +472,7 @@ def test_what_changes_in_a_year_names_a_rule_that_starts_or_ends_there():
 def test_a_list_that_ends_has_a_follower_and_a_rule_for_the_turn_of_the_year():
     old, new, turn = (LAW[f"vat.split_payment.list_{k}"] for k in ("until_2026", "2027", "transition"))
     assert new["effective_from"] - old["effective_to"] == timedelta(days=1) and turn["effective_from"] == new["effective_from"]
-    for old_id, new_id in (("vat.vehicle_from_eu.until_2026", "vat.vehicle_from_eu.from_2027"), ("pit.internet_relief", "pit.internet_relief_ends_2027"), ("refund.zus_set_against", "refund.zus_set_against_2027")):
+    for old_id, new_id in (("vat.vehicle_from_eu.until_2026", "vat.vehicle_from_eu.from_2027"), ("pit.internet_relief", "pit.internet_relief_ends_2027"), ("refund.zus_set_against", "refund.zus_set_against_2027"), ("sick_leave.two_titles_until_2026", "sick_leave.two_titles_2027")):
         assert LAW[new_id]["effective_from"] - LAW[old_id]["effective_to"] == timedelta(days=1), old_id
 
 
@@ -495,10 +496,11 @@ def test_negative_control_an_empty_topic_is_caught():
 
 
 FAMILIES_ASKED = [("pit.car.", 11), ("vat.car.", 5), ("pit.form.", 6), ("pit.flat.", 4), ("pit.ryczalt.", 5), ("pit.karta.", 2),
-                  ("sus.start_relief.", 4), ("sus.preferential.", 4), ("sus.mzp.", 8), ("sus.code.", 4), ("sus.several.", 10), ("zdr.several.", 5), ("vat.cash_register.", 12),
+                  ("sus.start_relief.", 4), ("sus.preferential.", 4), ("sus.mzp.", 9), ("sus.code.", 4), ("sus.several.", 10), ("zdr.several.", 5), ("vat.cash_register.", 12),
                   ("vat.exemption_", 8), ("ksef.", 22),
                   ("vat.correction.", 6), ("pit.correction.", 2), ("suspension.", 12), ("vat.bad_debt.", 5), ("pit.bad_debt.", 5), ("kks.", 9), ("vat.declaration.", 3), ("pit.advance_", 3), ("pit.withheld_", 1), ("oss.", 10), ("quarterly.", 9), ("refund.", 10), ("pit.revenue_day.", 6),
-                  ("vat.split_payment.", 15), ("vat.buyer_liability.", 1), ("pit.art22p.", 3), ("pit.internet_relief", 2), ("vat.vehicle_from_eu.", 2), ("vat.registration.", 2), ("ordynacja.remission_", 1)]
+                  ("vat.split_payment.", 15), ("vat.buyer_liability.", 1), ("pit.art22p.", 3), ("pit.internet_relief", 2), ("vat.vehicle_from_eu.", 2), ("vat.registration.", 2), ("ordynacja.remission_", 1),
+                  ("unregistered.", 6), ("sick_leave.", 4), ("sus.instalments", 2), ("pomoc.", 1), ("vat.ue.", 2)]
 
 
 @pytest.mark.parametrize("family,least", FAMILIES_ASKED)
@@ -510,7 +512,7 @@ def test_a_question_people_ask_has_rules_an_answer_and_a_place_in_the_guide(fami
     assert any(set(ids) & set(row["rules"]) for row in ANSWERS)
 
 
-IN_WORDS = {"dwóch miesięcy": "2"}
+IN_WORDS = {"dwóch miesięcy": "2", "siedem dni": "7"}
 
 
 def shown_in(quote):

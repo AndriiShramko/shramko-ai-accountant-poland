@@ -131,6 +131,7 @@ def test_a_triangular_purchase_has_a_line_of_its_own():
     ({"counterparty_vat_id": "PL1234563218"}, "EU VAT ID"), ({"counterparty_country": "FR"}, "does not match"),
     ({"counterparty_vat_id": "XI" + ANNA[2:]}, "XI is for goods only"),
     ({"procedures": ["TT_D"]}, "triangular"), ({"procedures": ["TT_WNT"]}, "triangular"),
+    ({"procedures": "TT_D"}, "must be a list"), ({"procedures": "TT_WNT", "vat_treatment": "wnt"}, "must be a list"),
 ])
 def test_a_document_without_a_certain_place_is_refused(change, words):
     (entry,) = closed([doc("FS/1", "10.00")])["jpk_input"]["sales"]
@@ -146,6 +147,47 @@ def test_a_service_to_an_eu_firm_outside_the_form_is_named():
     assert vat_ue.remarks([], [outside]) == []
 
 
+@pytest.mark.parametrize("treatment", [None, "not_vat", "no_deduction", "exempt", "domestic_0", "domestic_23", "export_goods", "services_outside_pl"])
+def test_a_sale_to_an_eu_firm_outside_the_form_is_never_silent(treatment):
+    register = [doc("FS/1", "10.00", CLARA), doc("FS/2", "500.00", treatment=treatment)]
+    done = made(register)
+    assert short(done["lines"]) == [("E", CLARA, "10")] and [x.split(":")[0] for x in done["remarks"]] == ["FS/2"]
+    assert "a sale with a firm" in done["remarks"][0] and "art. 28b" in done["remarks"][0]
+    with pytest.raises(ValueError, match=r"no VAT-UE is due for it, unless(.|\n)*CHECK: FS/2"):
+        made(register[1:])
+
+
+@pytest.mark.parametrize("party", [
+    {"counterparty_vat_id": ANNA[2:], "counterparty_country": "DE"},      # the prefix was forgotten
+    {"counterparty_vat_id": "DE12"}, {"counterparty_vat_id": None, "tax_id": ANNA},
+    {"counterparty_vat_id": "GR123456789"}, {"counterparty_vat_id": "123456789", "counterparty_country": "gr"},
+])
+def test_an_eu_firm_is_known_by_its_prefix_or_its_country(party):
+    (said,) = vat_ue.outside([{**doc("FS/1", "10.00", treatment=None), **party}])
+    assert said.startswith("FS/1: a sale with a firm")
+
+
+def test_buyers_without_a_number_share_one_line_and_others_are_left_alone():
+    private = [doc(f"FS/{i}", "10.00", None, "domestic_23", counterparty_country="DE") for i in (1, 2)]
+    marked = doc("FS/3", "10.00", None, "domestic_23", counterparty_country="DE", procedures=["WSTO_EE"])
+    (said,) = vat_ue.outside([*private, marked])
+    assert said.startswith("FS/1, FS/2: another EU country, but no VAT number")
+    assert vat_ue.outside([doc("FS/1", "10.00", "US123456789", None), doc("FS/2", "10.00", "PL1234563218", "domestic_23", counterparty_country="DE"),
+                           doc("FS/3", "10.00", None, "domestic_23"), doc("FS/4", "10.00", "BEZ NIP", "domestic_23"),
+                           doc("FS/5", "10.00", "GB123456789", "services_outside_pl", counterparty_country="GB")]) == []
+
+
+@pytest.mark.parametrize("treatment", ["other", "fixed_assets", "no_deduction", "not_vat", None, "import_goods_33a"])
+def test_goods_bought_from_an_eu_firm_and_not_booked_as_wnt_are_named(treatment):
+    bought = {**doc("K/1", "100.00", BERT, treatment), "pit": "cost"}
+    done = made([doc("FS/1", "10.00", CLARA), bought])
+    assert len(done["remarks"]) == 1 and done["remarks"][0].startswith("K/1: a purchase with a firm") and "WNT, part D" in done["remarks"][0]
+    (kept_out,) = vat_ue.outside([{**bought, "vat_treatment": None, "pit": "exclude"}])
+    assert "pit exclude" in kept_out
+    hotel = {**bought, "vat_treatment": "no_deduction", "cost_category": "accommodation"}
+    assert vat_ue.outside([hotel, {**bought, "vat_treatment": "import_services_eu_28b"}]) == []
+
+
 def test_every_treatment_of_the_field_map_has_its_part():
     assert set(vat_ue.PART_OF) == vat.VAT_UE_TREATMENTS and set(vat_ue.PART_OF.values()) == set(vat_ue.PARTS)
     fields = {**vat.FIELDS["sales"], **vat.FIELDS["reverse_charge_purchases"]}
@@ -156,7 +198,7 @@ def test_every_treatment_of_the_field_map_has_its_part():
 # ------------------------------------------------------------------ the XML and its schema
 
 def made(register=MONTH, **more):
-    return vat_ue.from_close(closed(register), TAXPAYER, **more)
+    return vat_ue.from_close(closed(register), TAXPAYER, register, **more)
 
 
 def texts(xml, name):
@@ -179,7 +221,7 @@ def test_a_company_a_minus_a_zero_and_a_triangular_mark_pass_the_schema():
     company = {"nip": "1234563218", "full_name": "Example Sp. z o.o.", "tax_office_code": "0202"}
     register = [doc("FK/1", "-200.60"), doc("FS/1", "5.00", CLARA), doc("FK/2", "-5.00", CLARA), doc("WNT/1", "50.00", BERT, "wnt"),
                 doc("WNT/2", "50.00", BERT, "wnt", procedures=["TT_WNT"])]
-    xml = vat_ue.from_close(closed(register), company)["xml"]
+    xml = vat_ue.from_close(closed(register), company, register)["xml"]
     assert vat_ue.validate(xml) == [] and texts(xml, "P_Uc") == ["0", "-201"] and texts(xml, "P_Nd") == ["1", "2"]
     assert texts(xml, "PelnaNazwa") == ["Example Sp. z o.o."]
 
@@ -217,7 +259,7 @@ def test_schema_loads_offline_from_the_catalog():
 ])
 def test_only_a_final_close_that_agrees_gives_a_file(change, words):
     with pytest.raises(ValueError, match=words):
-        vat_ue.from_close({**closed(), **change}, TAXPAYER)
+        vat_ue.from_close({**closed(), **change}, TAXPAYER, MONTH)
 
 
 def test_a_month_without_eu_lines_and_a_filed_month_give_no_file():
@@ -229,6 +271,16 @@ def test_a_month_without_eu_lines_and_a_filed_month_give_no_file():
         made(filings=filed)
     with pytest.raises(ValueError, match="stale"):
         made(stale=["stale close: the register changed"])
+
+
+@pytest.mark.parametrize("filing, words", [
+    ({"form": "VAT-UE", "submitted_on": "2026-10-20"}, "no UPO yet"), ({"form": "VAT-UE", "submitted_on": "2026-10-20", "upo": None}, "no UPO yet"),
+    ({"form": "VAT-UE(5)", "submitted_on": "2026-10-20", "upo": "UPO-2"}, "VAT-UEK"), ({"form": "vat_ue", "upo": "UPO-2"}, "VAT-UEK"),
+    ({"form": "VAT-UEK", "upo": "UPO-3"}, "VAT-UEK"),
+])
+def test_a_month_that_was_sent_gives_no_second_file(filing, words):
+    with pytest.raises(vat_ue.AlreadySent, match=words):
+        made(filings=[{"form": "JPK_V7M", "upo": "UPO-1"}, filing])
 
 
 @pytest.mark.parametrize("period, taxpayer, line, words", [
@@ -264,12 +316,20 @@ def test_the_lines_agree_with_the_jpk_file_customer_by_customer():
         made(jpk_xml=made()["xml"])
 
 
+def test_an_invoice_to_a_receipt_is_not_counted_twice():
+    """A row marked FP stands in JPK_V7M beside the sale it documents and outside its sums."""
+    receipt = doc("FP/1", "50.00", doc_type="FP")
+    assert made(jpk_xml=jpk_file([*MONTH, receipt]))["remarks"] == []
+    with pytest.raises(ValueError, match="disagree"):
+        made(jpk_xml=jpk_file([*MONTH, {**receipt, "doc_type": None}]))
+
+
 @pytest.mark.parametrize("field", ["P_12", "P_21", "P_23"])
 def test_a_field_of_the_close_that_differs_stops_the_file(field):
     close_result = closed()
     close_result["vat"][field] = str(int(close_result["vat"][field]) + 1)
     with pytest.raises(ValueError, match=field):
-        vat_ue.from_close(close_result, TAXPAYER)
+        vat_ue.from_close(close_result, TAXPAYER, MONTH)
 
 
 def test_rounding_of_the_lines_is_not_a_difference():
@@ -323,6 +383,44 @@ def test_from_a_close_file_the_register_must_be_the_same(home, tmp_path, capsys)
     argv = ["--close", str(tmp_path / "close.json"), "--taxpayer", str(ROOT / "examples" / "taxpayer.example.yaml"), "--out", str(out)]
     assert vat_ue.main([*argv, "--register", str(tmp_path / "other.json")]) == 2 and "stale close" in capsys.readouterr().err
     assert vat_ue.main([*argv, "--register", str(tmp_path / "register.json")]) == 0
-    assert "not compared with a JPK_V7M file" in capsys.readouterr().out and vat_ue.validate(out.read_bytes()) == []
+    said = capsys.readouterr().out
+    assert "not compared with a JPK_V7M file" in said and "CHECK: the forms already sent" in said and vat_ue.validate(out.read_bytes()) == []
     with pytest.raises(SystemExit):
         vat_ue.main(argv)                                                 # without the register nobody knows if the close is current
+    (tmp_path / "filings.json").write_text(json.dumps([{"form": "JPK_V7M", "upo": "UPO-1"}]), encoding="utf-8")
+    argv += ["--filings", str(tmp_path / "filings.json"), "--register"]
+    assert vat_ue.main([*argv, str(tmp_path / "register.json")]) == 0 and "the forms already sent" not in capsys.readouterr().out
+    first = out.read_bytes()
+    assert vat_ue.main([*argv, str(tmp_path / "other.json")]) == 2       # refused: the file of the first run loses the name of the new one
+    told, (aside,) = capsys.readouterr().err, tmp_path.glob("VAT-UE.xml.old-*")
+    assert not out.exists() and aside.read_bytes() == first and aside.name in told and "do not send it" in told
+    out.write_bytes(b"something else")                                    # not a VAT-UE: not touched, not named
+    assert vat_ue.main([*argv, str(tmp_path / "other.json")]) == 2
+    assert out.read_bytes() == b"something else" and "earlier run" not in capsys.readouterr().err
+
+
+def test_through_the_ledger_nothing_is_lost_and_nothing_is_sent_twice(home, tmp_path, capsys):
+    register = [doc("FS/1", "10.00", CLARA), doc("FS/2", "500.00", treatment=None)]
+    out = tmp_path / "VAT-UE.xml"
+    argv = ["--home", str(home), "--period", "2026-09", "--taxpayer", str(ROOT / "examples" / "taxpayer.example.yaml"), "--out", str(out)]
+    with L.Ledger(home, write=True) as led:
+        led.import_register(register, "2026-09", state=STATE)
+        pulled(home, "2026-09")
+        checked(home, "2026-09", register)
+        led.run_close("2026-09", final=True)
+    assert vat_ue.main(argv) == 0 and "CHECK: FS/2: a sale" in capsys.readouterr().out
+    with L.Ledger(home, write=True) as led:
+        with pytest.raises(L.LedgerError, match="only with its UPO"):    # so "sent, no UPO yet" is kept as an open question
+            led.add_filing("2026-09", "VAT-UE", "2026-10-20", "")
+        sent = led.add_decision("VAT-UE sent", "VAT-UE.xml, no UPO yet", period="2026-09")
+        led.add_decision("VAT-UE sent", "another month", period="2026-08")
+    assert vat_ue.main(argv) == 2
+    told = capsys.readouterr().err
+    assert f"open question #{sent}" in told and "do not send it again" in told and out.exists()      # what was sent stays where it is
+    with L.Ledger(home, write=True) as led:
+        led.answer(sent, "rejected, status 401")
+    assert vat_ue.main(argv) == 0
+    with L.Ledger(home, write=True) as led:
+        led.add_filing("2026-09", "VAT-UE", "2026-10-21", "UPO-1", file=out)
+    capsys.readouterr()
+    assert vat_ue.main(argv) == 2 and "VAT-UEK" in capsys.readouterr().err and out.exists()

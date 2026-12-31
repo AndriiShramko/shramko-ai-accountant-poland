@@ -131,7 +131,7 @@ def remarks(lines: list[dict], register: list[dict]) -> list[str]:
 def outside(register: list[dict]) -> list[str]:
     """The documents of firms of other EU countries that are not in VAT-UE. The whole register is read: the close hands
     nothing on that has no kind, `not_vat` or `no_deduction`, so a sale lost there is not in `jpk_input`."""
-    out, no_number = [], []
+    out, no_number, no_code = [], [], []
     for e in register:
         t, pit, number = e.get("vat_treatment"), e.get("pit"), e.get("number")
         bought = t in vat.FIELDS["purchases"] or t in vat.FIELDS["reverse_charge_purchases"] or pit in ("cost", "cost_gross")
@@ -139,8 +139,11 @@ def outside(register: list[dict]) -> list[str]:
         if t in PART_OF or t in _SERVICES_BOUGHT or (not sold and e.get("cost_category") in vat.NO_DEDUCTION_CATEGORIES):
             continue
         vat_id = re.sub(r"[\s.\-]", "", str(e.get("counterparty_vat_id") or e.get("tax_id") or "")).upper()
-        in_eu = str(e.get("counterparty_country") or e.get("country") or "").strip().upper() in _EU
-        if not re.search(r"\d", vat_id):
+        country = str(e.get("counterparty_country") or e.get("country") or "").strip().upper()
+        in_eu, has_number = country in _EU, re.search(r"\d", vat_id)
+        if len(country) > 2 and country not in ("POL", "POLAND", "POLSKA") and not (has_number and vat_id[:2] in {*_EU, "PL"}):
+            no_code.append(f"{number} ({country})")                       # "Germany", "DEU": not known whether it is in the EU
+        elif not has_number:
             if in_eu and "WSTO_EE" not in _marks(e):                      # the mark says itself: a private buyer
                 no_number.append(str(number))
         elif vat_id[:2] in _EU or (in_eu and not vat_id.startswith("PL")):
@@ -157,6 +160,9 @@ def outside(register: list[dict]) -> list[str]:
     if no_number:
         out.append(f"{', '.join(no_number)}: another EU country, but no VAT number in the register, so outside VAT-UE. Right for a private "
                    "person; the number of a firm goes into the register and the kind of the document is decided again")
+    if no_code:
+        out.append(f"{', '.join(no_code)}: outside VAT-UE, and the country is not written with two letters (DE, FR), so nobody looked "
+                   "whether it is in the EU. Write the code into the register and close again")
     return out
 
 
@@ -281,21 +287,28 @@ def _about_vat_ue(text) -> bool:
 
 def sent_before(period: str, filings=(), questions=()) -> list[str]:
     """Why a VAT-UE of the month may not be made again. A filing in the ledger always has its UPO, so a form that was sent
-    and has none yet stands there as an open question with VAT-UE as its topic; a list of filings may name it as well."""
+    and has none yet stands there as a question with VAT-UE as its topic; a list of filings may name it as well. Only an
+    answer that begins with `rejected` says that the form is not there; a dropped question is about no form that went out."""
     ours = [f for f in filings if _about_vat_ue(f.get("form"))]
     done, waiting = [f for f in ours if f.get("upo")], [f for f in ours if not f.get("upo")]
     if done:
         return [f"VAT-UE for {period} already has a UPO ({done[-1].get('submitted_on')}): a mistake in it is corrected with VAT-UEK"]
+    asked = [q for q in questions if _about_vat_ue(q.get("topic"))]
     return [f"VAT-UE for {period} was sent ({f.get('submitted_on')}) and has no UPO yet: read its status; only a rejected one is made again"
             for f in waiting[-1:]] + [
         f"open question #{q.get('id')} about VAT-UE for {period} ({q.get('topic')}: {q.get('question')}): read the status of the form, "
-        "answer the question, and only then make the file again" for q in questions if _about_vat_ue(q.get("topic"))]
+        "answer the question, and only then make the file again" for q in asked if q.get("status", "open") == "open"] + [
+        f"question #{q.get('id')} about VAT-UE for {period} ({q.get('topic')}: {q.get('question')}) was answered «{q.get('answer')}», not that the "
+        "form was rejected, and the ledger has no UPO of it, so it still counts as sent. Read its status: 200, save the UPO with `ledger file`; "
+        f"an error of the 400s, `ledger answer {q.get('id')} --text \"rejected, status <code>\"`; no form ever went out, `ledger answer "
+        f"{q.get('id')} --drop --text \"never sent\"`"
+        for q in asked if q.get("status") == "decided" and not re.match(r"\s*rejected\b", str(q.get("answer") or ""), re.I)]
 
 
 def from_close(close_result: dict, taxpayer: dict, register: list[dict], *, filings=(), questions=(), stale=(),
                jpk_xml: bytes | None = None) -> dict:
     """{xml, lines, remarks} from the result of a final close and the register it was made from. `stale` says why the close
-    no longer matches the books, `filings` are the filed forms of the period, `questions` its open questions. Raises when
+    no longer matches the books, `filings` are the filed forms of the period, `questions` its questions. Raises when
     anything stands in the way of a first VAT-UE."""
     period, jpk = close_result["period"], close_result["jpk_input"]
     problems, sent = presubmit.close_mode_problems(close_result) + list(stale), sent_before(period, filings, questions)
@@ -321,13 +334,27 @@ def _print_lines(lines: list[dict]):
         print(f"part {x['part']}  {x['country']} {x['vat_number']}  {x['amount']} PLN{'  triangular' if x['triangular'] else ''}{behind}")
 
 
-def _set_aside(path: Path, sent: bool):
-    """After a refusal: a VAT-UE of an earlier run does not keep the name of the new one. The file of a month that was sent stays."""
+def _month_of(xml_bytes: bytes) -> str | None:
+    """The month a VAT-UE file is for, YYYY-MM; None when the file does not say it."""
+    try:
+        head = etree.fromstring(xml_bytes, parser=jpk_v7m._xml_parser()).find(f"{{{NS}}}Naglowek")
+        return "{:04d}-{:02d}".format(*(int(head.findtext(f"{{{NS}}}{name}")) for name in ("Rok", "Miesiac")))
+    except (etree.XMLSyntaxError, AttributeError, TypeError, ValueError):
+        return None
+
+
+def _set_aside(path: Path, period: str | None, sent: bool | None):
+    """After a refusal: a VAT-UE that an earlier run made for this month does not keep the name of the new one. It stays when
+    the month was sent, when nobody could look whether it was (`sent` is None), and when it is not the file of this month."""
     try:
         old = path.read_bytes() if path.is_file() else b""
         if NS.encode() not in old:                                        # nothing there, or not a VAT-UE of ours to touch
             return
-        if not sent:
+        month = _month_of(old)
+        if month and period and month != period:
+            print(f"{path} is the VAT-UE of {month}, not of {period}: it stays as it is", file=sys.stderr)
+            return
+        if sent is False and month == period:
             aside = path.with_name(f"{path.name}.old-{hashlib.sha256(old).hexdigest()[:8]}")
             path.replace(aside)
             print(f"{path} was made by an earlier run and is now {aside.name}: do not send it", file=sys.stderr)
@@ -363,24 +390,30 @@ def main(argv=None) -> int:
         return 1 if errors else 0
     if not (a.taxpayer and a.out) or bool(a.close) == bool(a.period) or (a.close and not a.register):
         ap.error("--taxpayer, --out and either --period or --close with --register are required (or use --validate FILE)")
+    period, sent = a.period, None                                         # nobody knows whether it was sent until the filings are read
     try:
         if a.close:
             close_result = json.loads(a.close.read_text(encoding="utf-8"))
-            filings, questions = json.loads(a.filings.read_text(encoding="utf-8")) if a.filings else [], []
+            period, filings, questions = close_result["period"], [], []
+            if a.filings:
+                filings = json.loads(a.filings.read_text(encoding="utf-8"))
+                sent = bool(sent_before(period, filings))
             register = [normalize_entry(e) for e in read_json(a.register)]
             stale = presubmit.stale_inputs(close_result.get("inputs") or {}, {"register_sha256": sha256(canonical(register))})
         else:
             with Ledger(a.home) as led:
+                filings, questions = led.filings(a.period), led.questions(a.period)
+                sent = bool(sent_before(a.period, filings, questions))
                 row = led.latest_close(a.period)
                 if not row:
                     raise ValueError(f"no close for {a.period} in the ledger")
-                close_result, filings = dict(row["result"], mode=row["mode"]), led.filings(a.period)
-                stale, register, questions = led.close_staleness(a.period, row), led.register(a.period), led.open_decisions(a.period)
+                close_result = dict(row["result"], mode=row["mode"])
+                stale, register = led.close_staleness(a.period, row), led.register(a.period)
         made = from_close(close_result, jpk_v7m._load_taxpayer(a.taxpayer), register, filings=filings, questions=questions,
                           stale=stale, jpk_xml=a.jpk.read_bytes() if a.jpk else None)
     except (OSError, ValueError, KeyError, TypeError, LedgerError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
-        _set_aside(a.out, sent=isinstance(exc, AlreadySent))
+        _set_aside(a.out, period, sent)
         return 2
     a.out.write_bytes(made["xml"])
     _print_lines(made["lines"])

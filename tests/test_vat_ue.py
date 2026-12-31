@@ -167,6 +167,19 @@ def test_an_eu_firm_is_known_by_its_prefix_or_its_country(party):
     assert said.startswith("FS/1: a sale with a firm")
 
 
+def test_a_country_that_is_not_a_code_is_named_in_one_line():
+    words = [("123456789", "Germany"), (None, "DEU"), ("NIP DE123456789", "Germany"), ("BEZ NIP", "Niemcy")]
+    register = [doc(f"FS/{i}", "10.00", number, None, counterparty_country=country) for i, (number, country) in enumerate(words)]
+    (said,) = vat_ue.outside(register)
+    assert said.startswith("FS/0 (GERMANY), FS/1 (DEU), FS/2 (GERMANY), FS/3 (NIEMCY): outside VAT-UE") and "two letters" in said
+    known = [doc("FS/1", "10.00", "PL1234563218", "domestic_23", counterparty_country="Germany"),
+             doc("FS/2", "10.00", "1234563218", "domestic_23", counterparty_country="Polska"), doc("FS/3", "10.00", None, None, counterparty_country="US"),
+             {**doc("K/1", "10.00", None, "import_services_non_eu", counterparty_country="USA"), "pit": "cost"}]
+    assert vat_ue.outside(known) == []
+    (said,) = vat_ue.outside([doc("FS/1", "10.00", ANNA, None, counterparty_country="Germany")])
+    assert said.startswith("FS/1: a sale with a firm")
+
+
 def test_buyers_without_a_number_share_one_line_and_others_are_left_alone():
     private = [doc(f"FS/{i}", "10.00", None, "domestic_23", counterparty_country="DE") for i in (1, 2)]
     marked = doc("FS/3", "10.00", None, "domestic_23", counterparty_country="DE", procedures=["WSTO_EE"])
@@ -424,3 +437,84 @@ def test_through_the_ledger_nothing_is_lost_and_nothing_is_sent_twice(home, tmp_
         led.add_filing("2026-09", "VAT-UE", "2026-10-21", "UPO-1", file=out)
     capsys.readouterr()
     assert vat_ue.main(argv) == 2 and "VAT-UEK" in capsys.readouterr().err and out.exists()
+
+
+@pytest.fixture
+def september(home, tmp_path, capsys):
+    """A final close of September in the ledger, its VAT-UE written, and the command that wrote it."""
+    out = tmp_path / "VAT-UE.xml"
+    argv = ["--home", str(home), "--period", "2026-09", "--taxpayer", str(ROOT / "examples" / "taxpayer.example.yaml"), "--out", str(out)]
+    with L.Ledger(home, write=True) as led:
+        led.import_register(MONTH, "2026-09", state=STATE)
+        pulled(home, "2026-09")
+        checked(home, "2026-09", MONTH)
+        led.run_close("2026-09", final=True)
+    assert vat_ue.main(argv) == 0
+    capsys.readouterr()
+    return out, argv
+
+
+@pytest.mark.parametrize("early", ["UPO saved", "waiting", "not rejected, status 301", "was it rejected?"])
+def test_a_question_answered_too_early_still_counts_as_sent(home, september, capsys, early):
+    out, argv = september
+    with L.Ledger(home, write=True) as led:
+        sent = led.add_decision("VAT-UE sent", "VAT-UE.xml, no UPO yet", period="2026-09")
+        answered = led.answer(sent, early)
+        led.answer(led.add_decision("VAT-UE sent", "another month", period="2026-08"), "UPO saved")
+        led.answer(led.add_decision("VAT", "carry-over?", period="2026-09"), "yes")
+        assert led.open_decisions("2026-09") == []
+    first = out.read_bytes()
+    assert vat_ue.main(argv) == 2 and out.read_bytes() == first
+    told = capsys.readouterr().err
+    assert f"question #{answered} " in told and f"«{early}»" in told and "still counts as sent" in told
+    assert f'ledger answer {answered} --text "rejected, status <code>"' in told and "another month" not in told and "carry-over" not in told
+    with L.Ledger(home, write=True) as led:
+        led.answer(sent, "rejected, status 401")                          # the first number again, as the skill writes it
+    assert vat_ue.main(argv) == 0
+    with L.Ledger(home, write=True) as led:                               # the second sending has a question of its own
+        led.answer(led.add_decision("VAT-UE sent", "VAT-UE.xml, second", period="2026-09"), "UPO saved")
+    assert vat_ue.main(argv) == 2
+    with L.Ledger(home, write=True) as led:
+        led.add_filing("2026-09", "VAT-UE", "2026-10-21", "UPO-1", file=out)
+    capsys.readouterr()
+    assert vat_ue.main(argv) == 2
+    told = capsys.readouterr().err
+    assert "VAT-UEK" in told and "still counts" not in told               # with the UPO it is the other case
+
+
+def test_a_dropped_question_is_about_no_form_that_went_out(home, september):
+    with L.Ledger(home, write=True) as led:
+        asked = led.add_decision("VAT-UE", "is FS/1 a service of art. 28b?", period="2026-09")
+        led.answer(asked, "yes")
+    assert vat_ue.main(september[1]) == 2
+    with L.Ledger(home, write=True) as led:
+        led.answer(asked, "never sent", status="dropped")
+    assert vat_ue.main(september[1]) == 0
+
+
+@pytest.mark.parametrize("broken", ["--taxpayer", "--jpk"])
+@pytest.mark.parametrize("sent", [True, False])
+def test_the_file_that_was_sent_keeps_its_name_whatever_fails(home, september, tmp_path, capsys, broken, sent):
+    out, argv = september
+    if sent:
+        with L.Ledger(home, write=True) as led:
+            led.add_filing("2026-09", "VAT-UE", "2026-10-20", "UPO-1", file=out)
+    assert vat_ue.main([*argv, broken, str(tmp_path / "gone")]) == 2       # argparse takes the last one
+    assert out.exists() is sent and len(list(tmp_path.glob("VAT-UE.xml.old-*"))) == (not sent)
+    assert ("do not send it again" in capsys.readouterr().err) is sent
+
+
+def test_only_a_file_of_the_month_that_nobody_sent_is_renamed(home, september, tmp_path, capsys):
+    out, argv = september
+    first = out.read_bytes()
+    assert vat_ue.main([*argv, "--period", "2026-10"]) == 2               # no close of October; the file is of September
+    assert out.read_bytes() == first and "is the VAT-UE of 2026-09, not of 2026-10: it stays" in capsys.readouterr().err
+    assert vat_ue.main([*argv, "--home", str(tmp_path / "no-ledger")]) == 2
+    assert out.read_bytes() == first and "do not send it" in capsys.readouterr().err
+    for name, content in {"close.json": closed(), "register.json": MONTH[:-1]}.items():
+        (tmp_path / name).write_text(json.dumps(content), encoding="utf-8")
+    from_files = ["--close", str(tmp_path / "close.json"), "--register", str(tmp_path / "register.json"), *argv[4:]]
+    assert vat_ue.main(from_files) == 2 and out.read_bytes() == first     # no --filings: nobody looked whether it was sent
+    assert not list(tmp_path.glob("VAT-UE.xml.old-*"))
+    out.write_bytes(first.replace(b"Miesiac>9<", b"Miesiac>?<"))
+    assert vat_ue.main([*argv, "--jpk", str(tmp_path / "gone")]) == 2 and out.exists()      # a file that does not say its month

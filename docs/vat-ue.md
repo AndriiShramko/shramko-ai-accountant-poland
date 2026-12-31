@@ -44,10 +44,10 @@ Exit code `2` and the reason:
 - a service to Northern Ireland (`XI`): the code is for goods only;
 - the supply of a triangular transaction (`TT_D`): the engine has no treatment for it; or `procedures` that is a text and not a list;
 - the month has no EU lines: no VAT-UE is due, there is no empty one. EU documents outside the form are named here too;
-- VAT-UE of the month was sent. With a UPO, a mistake is corrected with VAT-UEK. Without one yet, the status comes first, and only a rejected form is made again. The ledger takes a filing only with its UPO, so a form that waits for it is kept there as an open question whose topic begins with `VAT-UE`; a list of `--filings` may hold it without `upo`;
+- VAT-UE of the month was sent. With a UPO, a mistake is corrected with VAT-UEK. Without one yet, the status comes first, and only a rejected form is made again. The ledger takes a filing only with its UPO, so a form that waits for it is kept there as an open question whose topic begins with `VAT-UE`; a list of `--filings` may hold it without `upo`. An answer to that question frees the month only when it begins with `rejected`; after any other answer the form still counts as sent, and the output says what to do. A question about no form that went out is dropped (`ledger answer <id> --drop --text "…"`);
 - the documents do not agree with `P_12`, `P_21`, `P_23` of the close or, with `--jpk`, with the rows of the JPK_V7M file, customer by customer, to the grosz. `--jpk` reads JPK_V7M(3), so months from February 2026.
 
-After a refusal a VAT-UE that an earlier run left under the name of `--out` is renamed to `<name>.old-<first 8 characters of its SHA-256>` and named in the output. The file of a month that was sent keeps its name.
+After a refusal a VAT-UE of the same month that an earlier run left under the name of `--out` is renamed to `<name>.old-<first 8 characters of its SHA-256>`. It keeps its name when the month was sent, whatever the refusal was about, and when nobody could look whether it was: the ledger was not read, or `--close` came without `--filings`. The file of another month keeps its name too. The output names the file in every case.
 
 ## What is only a CHECK
 The file is made, the command prints a line that begins with `CHECK`, and a person decides:
@@ -55,6 +55,7 @@ The file is made, the command prints a line that begins with `CHECK`, and a pers
 - a purchase from such a firm that is neither `wnt` nor an import of services, because it may be a WNT nobody recognised; accommodation and catering are left out;
 - a document of such a firm with `pit: exclude` and no kind;
 - documents from another EU country without a VAT number, all in one line; a sale marked `WSTO_EE` is left out;
+- documents outside VAT-UE whose country is not a code of two letters (`Germany`, `DEU`) and whose number does not say it either, all in one line;
 - a line below zero or 0;
 - no `--jpk`, so nothing was compared with JPK_V7M;
 - `--close` without `--filings`, so nobody looked whether the month was sent.

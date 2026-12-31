@@ -249,6 +249,9 @@ def test_a_payment_is_looked_for_in_the_bank(tmp_path):
     "JPK не подан.", "Декларация так и не была сдана.", "Взнос не оплачен.", "Фирмы нет в реестре.", "UPO отсутствует.",
     "Nie złożono deklaracji.", "Nie zlozono deklaracji.", "Brak UPO.", "Brak podstawowej deklaracji.", "Składki niezapłacone.", "Firma nie figuruje w wykazie.",
     "Декларацію не подано.", "Внески несплачені.", "Немає UPO.", "Відсутня декларація.",
+    # the same in other words
+    "The office has nothing for that month.", "The register does not contain the firm.", "Платёж не прошёл.", "Обязанность не исполнена.",
+    "Nie odnotowano wpłaty.", "Wykaz nie zawiera firmy.", "Внесок не підтверджено.", "Реєстр не містить фірми.",
 ])
 def test_a_claim_that_sounds_like_absence_names_itself(tmp_path, claim):
     f = _absent(tmp_path, claim=claim)

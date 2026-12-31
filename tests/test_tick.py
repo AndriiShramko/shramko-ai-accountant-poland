@@ -37,6 +37,14 @@ def test_message_is_russian_and_has_no_amounts(tick):
     assert "пн 22.02" in text and "с данными Mały ZUS Plus" in text and "Аванс PIT за 2027-01" in text
 
 
+def test_pit28_is_named_beside_another_open_line_and_never_calls_alone(tick, monkeypatch):
+    rows = calendar_pl.legal_deadlines(date(2027, 4, 30), date(2027, 4, 30))
+    ((_, text),) = tick.due_messages(rows, date(2027, 4, 27), {}, None)
+    assert "PIT-36 за 2026 (шкала)" in text and "PIT-28 за 2026, только для тех, кто на ryczałt" in text
+    monkeypatch.setattr(tick, "recorded", lambda led, row: row["code"] != "pit28")
+    assert tick.due_messages(rows, date(2027, 4, 27), {}, None) == []
+
+
 def test_one_message_per_tier_and_a_missed_run_is_made_up(tick, home):
     sent, send_log = [], []
 

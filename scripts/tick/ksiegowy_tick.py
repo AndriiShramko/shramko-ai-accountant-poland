@@ -35,8 +35,9 @@ from shramko_ksiegowy import calendar_pl  # noqa: E402
 from shramko_ksiegowy.ledger import Ledger, LedgerError, ledger_home, load_config  # noqa: E402
 
 WEEKDAYS = ("пн", "вт", "ср", "чт", "пт", "сб", "вс")
-FILING_OF = {"pit36": "PIT-36", "jpk_pkpir": "JPK_PKPIR"}
+FILING_OF = {"pit36": "PIT-36", "pit28": "PIT-28", "jpk_pkpir": "JPK_PKPIR"}
 CHECKED = ("jpk", "zus", "pit", "pit36", "jpk_pkpir")     # codes the ledger can show as done
+ONLY_FOR_SOME = ("pit28",)     # named beside another open line, never a reminder of its own: most people do not file it
 OVERDUE_LOOKBACK_DAYS = 60
 TIMEOUT_S = 25
 
@@ -96,7 +97,7 @@ def due_messages(rows: list, today: date, sent: dict, led) -> list:
         if tier == "overdue":               # only with a ledger, and only what it can show as done
             group = [r for r in group if r["code"] in CHECKED] if led is not None else []
         open_rows = [r for r in group if not recorded(led, r)]
-        if open_rows:
+        if any(r["code"] not in ONLY_FOR_SOME for r in open_rows):
             out.append((key, message(when, days_left, open_rows)))
     return out
 

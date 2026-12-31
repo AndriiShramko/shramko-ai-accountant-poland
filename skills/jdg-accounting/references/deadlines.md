@@ -8,7 +8,7 @@
 Each line has two dates. `date` is the last day in practice, already moved from a weekend or holiday; give this one. `legal_date` is the day named by the act; use it only to explain why they differ.
 
 ## Without it
-1. Take the day from the rule: `sus.due_day`, `pit.advance_due_day`, `kpir.entries_due`, `vat.declaration.due_day`, `vat.payment_due_day`, `vat.ue.only_months_with_transactions`.
+1. Take the day from the rule: `sus.due_day`, `pit.advance_due_day` (on ryczałt `pit.ryczalt.payment_due_day`), `kpir.entries_due`, `vat.declaration.due_day`, `vat.payment_due_day`, `vat.ue.only_months_with_transactions`.
 2. Put it into the next month.
 3. Move it when it falls on a Saturday, a Sunday or a Polish public holiday: `ordynacja.deadline_shift`. Moveable holidays such as Easter Monday and Corpus Christi count too.
 
@@ -20,7 +20,7 @@ The engine does all of it on the person's computer: `python -m shramko_ksiegowy.
 | every month | ZUS, PIT advance, KPiR, JPK_V7M and VAT, VAT-UE | the rules above |
 | January | new registration for those who move to Mały ZUS Plus | `sus.mzp.registration_in_january` |
 | January papers of ZUS | figures for Mały ZUS Plus | `sus.mzp.data_in_january_dra` |
-| spring | annual PIT return | `pit.return_deadline` |
+| spring | annual PIT return | `pit.return_deadline`; on ryczałt PIT-28, `pit.ryczalt.return_deadline` |
 | with the return | JPK_PKPIR | `pit.jpk_pkpir_and_st` |
 | the DRA of that month | annual settlement of the health contribution | `zdr.annual_settlement` |
 | within a month after | refund of the health contribution | `zdr.refund_application` |

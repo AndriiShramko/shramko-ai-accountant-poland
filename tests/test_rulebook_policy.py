@@ -212,6 +212,21 @@ def test_no_jpk_pkpir_deadline_before_2027():
 
 
 @pytest.mark.regression
+def test_the_calendar_has_the_days_of_ryczalt_and_moves_them_off_a_weekend():
+    """A person on ryczałt found no day for paying it and none for PIT-28; a person on the scale must see that PIT-28 is not theirs."""
+    rows = calendar_pl.legal_deadlines(date(2027, 1, 1), date(2028, 5, 31))
+    monthly = {r["period"]: r for r in rows if r["code"] == "pit"}
+    assert all("on ryczałt: the ryczałt" in r["what"] and "на ryczałt: сам ryczałt" in r["what_ru"] for r in monthly.values())
+    assert monthly["2026-12"]["date"] == date(2027, 1, 20)                                              # December has the common day
+    assert date(2027, 2, 20).weekday() == 5 and monthly["2027-01"]["date"] == date(2027, 2, 22)
+    assert date(2027, 6, 20).weekday() == 6 and monthly["2027-05"]["date"] == date(2027, 6, 21)
+    returns = {r["period"]: r for r in rows if r["code"] == "pit28"}
+    assert {p: r["date"] for p, r in returns.items()} == {"2026": date(2027, 4, 30), "2027": date(2028, 5, 2)}     # a Sunday, then the holiday of 1 May
+    assert date(2028, 4, 30).weekday() == 6
+    assert all(r["rule_id"] == "pit.ryczalt.return_deadline" and "only for those on ryczałt" in r["what"] and "только для тех, кто на ryczałt" in r["what_ru"] for r in returns.values())
+
+
+@pytest.mark.regression
 def test_jpk_st_is_named_only_after_the_exempt_years():
     """Dz.U. 2026 poz. 1695 frees PIT payers from sending the fixed-asset register for 2026-2028; the calendar still named it."""
     def files(year):

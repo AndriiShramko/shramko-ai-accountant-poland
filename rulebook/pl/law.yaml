@@ -587,6 +587,20 @@ rules:
     source: "Ustawa o PIT, art. 6 ust. 8 (Dz.U. 2026 poz. 592)"
     quote: "nie ma zastosowania, w przypadku gdy chociażby jeden z małżonków, osoba samotnie wychowująca dziecko lub jej dziecko: 1) stosuje przepisy: a) art. 30c lub b) ustawy o zryczałtowanym podatku dochodowym, z wyjątkiem art. 6 ust. 1a tej ustawy"
     used_by: []
+  - rule_id: pit.ryczalt.payment_due_day
+    value: 20
+    unit: day_of_month
+    checked: 2026-12-31
+    source: "Ustawa o zryczałtowanym podatku dochodowym, art. 21 ust. 1 (Dz.U. 2025 poz. 843)"
+    quote: "Podatnicy są obowiązani za każdy miesiąc obliczać ryczałt od przychodów ewidencjonowanych i wpłacać go na rachunek urzędu skarbowego w terminie do dnia 20 następnego miesiąca, a za miesiąc grudzień – w terminie do dnia 20 stycznia następnego roku podatkowego"
+    used_by: []
+  - rule_id: pit.ryczalt.return_deadline
+    value: "30 April"
+    unit: date_of_year
+    checked: 2026-12-31
+    source: "Ustawa o zryczałtowanym podatku dochodowym, art. 21 ust. 2 pkt 2 (Dz.U. 2025 poz. 843)"
+    quote: "zeznanie według ustalonego wzoru o wysokości uzyskanego przychodu, wysokości dokonanych odliczeń i należnego ryczałtu od przychodów ewidencjonowanych – w terminie od dnia 15 lutego do dnia 30 kwietnia roku następującego po roku podatkowym; zeznanie złożone przed początkiem terminu uznaje się za złożone w dniu 15 lutego roku następującego po roku podatkowym"
+    used_by: []
   - rule_id: pit.ryczalt.on_revenue
     source: "Ustawa o zryczałtowanym podatku dochodowym, art. 6 ust. 1 i art. 11 (Dz.U. 2025 poz. 843)"
     quote: "Opodatkowaniu ryczałtem od przychodów ewidencjonowanych podlegają przychody osób fizycznych lub przedsiębiorstw w spadku z pozarolniczej działalności gospodarczej"

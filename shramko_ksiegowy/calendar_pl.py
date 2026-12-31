@@ -91,8 +91,10 @@ def _month_deadlines(year: int, month: int) -> list[dict]:
         {"date": d20, "code": "zus", "period": period, "rule_id": zus_rule,
          "what": f"ZUS: DRA and payment for {period}{zus_note[0]}",
          "what_ru": f"ZUS: DRA и оплата за {period}{zus_note[1]}"},
+        # one line for both: ryczałt has the same day, December included (pit.ryczalt.payment_due_day)
         {"date": d20, "code": "pit", "period": period, "rule_id": "pit.advance_due_day",
-         "what": f"PIT advance for {period}", "what_ru": f"Аванс PIT за {period}"},
+         "what": f"PIT advance for {period} (on ryczałt: the ryczałt for that month)",
+         "what_ru": f"Аванс PIT за {period} (на ryczałt: сам ryczałt за этот месяц)"},
         {"date": d20, "code": "kpir", "period": period, "rule_id": "kpir.entries_due",
          "what": f"KPiR entries for {period}", "what_ru": f"Записи KPiR за {period}"},
         {"date": d25, "code": "jpk", "period": period, "rule_id": "vat.declaration.due_day",
@@ -114,8 +116,13 @@ def _month_deadlines(year: int, month: int) -> list[dict]:
                         "what_ru": f"Заявление на возврат переплаты здоровья за {year - 1}, если она есть"})
     if month == 4:
         out.append({"date": shift_deadline(date(year, 4, 30)), "code": "pit36", "period": str(year - 1),
-                    "rule_id": "pit.return_deadline", "what": f"PIT-36 for {year - 1}",
-                    "what_ru": f"PIT-36 за {year - 1}"})
+                    "rule_id": "pit.return_deadline", "what": f"PIT-36 for {year - 1} (tax scale)",
+                    "what_ru": f"PIT-36 за {year - 1} (шкала)"})
+        # the calendar does not know the form of taxation: the line itself says whom it concerns
+        out.append({"date": shift_deadline(date(year, 4, 30)), "code": "pit28", "period": str(year - 1),
+                    "rule_id": "pit.ryczalt.return_deadline",
+                    "what": f"PIT-28 for {year - 1}, only for those on ryczałt (a business or private renting)",
+                    "what_ru": f"PIT-28 за {year - 1}, только для тех, кто на ryczałt (фирма или частная аренда)"})
         if year >= 2027:
             out.append({"date": shift_deadline(date(year, 4, 30)), "code": "jpk_pkpir", "period": str(year - 1),
                         "rule_id": "pit.jpk_pkpir_and_st", "what": f"{' and '.join(_book_files(year - 1))} for {year - 1}",

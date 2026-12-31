@@ -40,7 +40,7 @@ answers:
 
   - id: zus-pit-december-2026
     topic: deadlines
-    rules: [sus.due_day, pit.advance_due_day]
+    rules: [sus.due_day, pit.advance_due_day, pit.ryczalt.payment_due_day]
     q:
       pl: "Do kiedy zapłacić ZUS i zaliczkę na PIT za grudzień 2026?"
       en: "When are ZUS and the PIT advance for December 2026 due?"
@@ -48,11 +48,11 @@ answers:
       uk: "До якого числа сплатити ZUS і аванс PIT за грудень 2026?"
       ru: "До какого числа платить ZUS и аванс PIT за декабрь 2026?"
     a:
-      pl: "Do {due:zus:2026-12}: deklaracja DRA i składki ZUS oraz zaliczka na PIT za grudzień. Oba terminy mijają {sus.due_day}. dnia następnego miesiąca. Zaliczka na PIT nie dotyczy karty podatkowej, a na ryczałcie zamiast niej wpłaca się ryczałt."
-      en: "By {due:zus:2026-12}: the DRA declaration and ZUS contributions, and the PIT advance for December. Both fall on day {sus.due_day} of the next month. The PIT advance does not concern the tax card (karta podatkowa), and on ryczałt the lump-sum tax is paid instead of it."
-      es: "Hasta el {due:zus:2026-12}: la declaración DRA y las cotizaciones ZUS, y el anticipo del PIT de diciembre. Ambos plazos vencen el día {sus.due_day} del mes siguiente. El anticipo del PIT no se aplica a la cuota fija (karta podatkowa), y en ryczałt se paga el ryczałt en su lugar."
-      uk: "До {due:zus:2026-12}: декларація DRA і внески ZUS, а також аванс PIT за грудень. Обидва строки минають {sus.due_day} числа наступного місяця. Аванс PIT не стосується податкової картки (karta podatkowa), а на ryczałt замість нього сплачують ryczałt."
-      ru: "До {due:zus:2026-12}: декларация DRA и взносы ZUS, а также аванс PIT за декабрь. Оба срока истекают {sus.due_day} числа следующего месяца. Аванс PIT не касается налоговой карты (karta podatkowa), а на ryczałt вместо него платят ryczałt."
+      pl: "Do {due:zus:2026-12}: deklaracja DRA i składki ZUS oraz zaliczka na PIT za grudzień. Oba terminy mijają {sus.due_day}. dnia następnego miesiąca. Zaliczka na PIT nie dotyczy karty podatkowej, a na ryczałcie zamiast niej wpłaca się ryczałt, w tym samym terminie."
+      en: "By {due:zus:2026-12}: the DRA declaration and ZUS contributions, and the PIT advance for December. Both fall on day {sus.due_day} of the next month. The PIT advance does not concern the tax card (karta podatkowa), and on ryczałt the lump-sum tax is paid instead of it, by the same day."
+      es: "Hasta el {due:zus:2026-12}: la declaración DRA y las cotizaciones ZUS, y el anticipo del PIT de diciembre. Ambos plazos vencen el día {sus.due_day} del mes siguiente. El anticipo del PIT no se aplica a la cuota fija (karta podatkowa), y en ryczałt se paga el ryczałt en su lugar, en el mismo plazo."
+      uk: "До {due:zus:2026-12}: декларація DRA і внески ZUS, а також аванс PIT за грудень. Обидва строки минають {sus.due_day} числа наступного місяця. Аванс PIT не стосується податкової картки (karta podatkowa), а на ryczałt замість нього сплачують ryczałt, у той самий строк."
+      ru: "До {due:zus:2026-12}: декларация DRA и взносы ZUS, а также аванс PIT за декабрь. Оба срока истекают {sus.due_day} числа следующего месяца. Аванс PIT не касается налоговой карты (karta podatkowa), а на ryczałt вместо него платят ryczałt, в тот же срок."
 
   - id: ksef-duty-2027
     topic: ksef
@@ -104,7 +104,7 @@ answers:
 
   - id: pit-36-2026
     topic: pit
-    rules: [pit.return_deadline, pit.jpk_pkpir_and_st]
+    rules: [pit.return_deadline, pit.jpk_pkpir_and_st, pit.ryczalt.return_deadline]
     q:
       pl: "Do kiedy PIT-36 za 2026 rok?"
       en: "When is PIT-36 for 2026 due?"
@@ -112,11 +112,11 @@ answers:
       uk: "До якого числа подати PIT-36 за 2026 рік?"
       ru: "До какого числа подать PIT-36 за 2026 год?"
     a:
-      pl: "Do {due:pit36:2026}. W tym samym terminie podatnicy PIT składający JPK_V7M przesyłają JPK_PKPIR za 2026 r. PIT-36 jest dla skali podatkowej: na podatku liniowym i ryczałcie składa się inne zeznanie."
-      en: "By {due:pit36:2026}. PIT payers who file JPK_V7M send JPK_PKPIR for 2026 by the same day. PIT-36 is for the tax scale: flat tax and ryczałt have other returns."
-      es: "Hasta el {due:pit36:2026}. En el mismo plazo, los contribuyentes del PIT que presentan JPK_V7M envían el JPK_PKPIR de 2026. El PIT-36 es para la escala progresiva: con el impuesto lineal y el ryczałt se presenta otra declaración."
-      uk: "До {due:pit36:2026}. У цей самий строк платники PIT, які подають JPK_V7M, надсилають JPK_PKPIR за 2026 рік. PIT-36 призначено для податкової шкали: на лінійному податку і ryczałt подають іншу декларацію."
-      ru: "До {due:pit36:2026}. В этот же срок плательщики PIT, которые сдают JPK_V7M, отправляют JPK_PKPIR за 2026 год. PIT-36 предназначена для налоговой шкалы: на линейном налоге и ryczałt сдают другую декларацию."
+      pl: "Do {due:pit36:2026}. W tym samym terminie podatnicy PIT składający JPK_V7M przesyłają JPK_PKPIR za 2026 r. PIT-36 jest dla skali podatkowej: na podatku liniowym składa się inne zeznanie, a na ryczałcie PIT-28, w tym samym terminie."
+      en: "By {due:pit36:2026}. PIT payers who file JPK_V7M send JPK_PKPIR for 2026 by the same day. PIT-36 is for the tax scale: the flat tax has another return, and on ryczałt it is PIT-28, by the same day."
+      es: "Hasta el {due:pit36:2026}. En el mismo plazo, los contribuyentes del PIT que presentan JPK_V7M envían el JPK_PKPIR de 2026. El PIT-36 es para la escala progresiva: con el impuesto lineal se presenta otra declaración, y en ryczałt el PIT-28, en el mismo plazo."
+      uk: "До {due:pit36:2026}. У цей самий строк платники PIT, які подають JPK_V7M, надсилають JPK_PKPIR за 2026 рік. PIT-36 призначено для податкової шкали: на лінійному податку подають іншу декларацію, а на ryczałt PIT-28, у той самий строк."
+      ru: "До {due:pit36:2026}. В этот же срок плательщики PIT, которые сдают JPK_V7M, отправляют JPK_PKPIR за 2026 год. PIT-36 предназначена для налоговой шкалы: на линейном налоге сдают другую декларацию, а на ryczałt PIT-28, в тот же срок."
 
   - id: vat-hotel-restaurant
     topic: vat-jpk

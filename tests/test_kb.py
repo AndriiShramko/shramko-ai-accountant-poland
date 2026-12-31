@@ -201,7 +201,8 @@ def test_the_answers_have_ids_of_their_own():
 def test_the_answers_that_name_one_day_for_two_papers_are_right():
     day = {(r["code"], r["period"]): r["date"] for r in calendar_pl.legal_deadlines(*CALENDAR)}
     assert day["zus", "2026-12"] == day["pit", "2026-12"] and LAW["sus.due_day"]["value"] == LAW["pit.advance_due_day"]["value"]
-    assert day["pit36", "2026"] == day["jpk_pkpir", "2026"]
+    assert LAW["pit.ryczalt.payment_due_day"]["value"] == LAW["pit.advance_due_day"]["value"]          # "on ryczałt by the same day"
+    assert day["pit36", "2026"] == day["jpk_pkpir", "2026"] == day["pit28", "2026"]
 
 
 # ---------------- the guide ----------------

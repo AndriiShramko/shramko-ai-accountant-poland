@@ -639,11 +639,11 @@ rules:
   sus.correction_limit:
     topic: corrections
     title:
-      pl: "Korekta dokumentów rozliczeniowych ZUS: ile lat od terminu opłacenia składek"
-      en: "Correcting ZUS settlement documents: years from the day the contributions were due"
-      es: "Corregir documentos de liquidación ZUS: años desde la fecha límite de pago de cotizaciones"
-      uk: "Виправлення розрахункових документів ZUS: скільки років від строку сплати внесків"
-      ru: "Исправление расчётных документов ZUS: сколько лет со срока уплаты взносов"
+      pl: "Korekta dokumentów rozliczeniowych ZUS: przez ile lat od terminu opłacenia składek"
+      en: "Correcting ZUS settlement documents: for how many years after the due date it is possible"
+      es: "Corregir documentos de liquidación ZUS: durante cuántos años tras el vencimiento se puede"
+      uk: "Виправлення розрахункових документів ZUS: протягом скількох років від строку сплати"
+      ru: "Исправление расчётных документов ZUS: в течение скольких лет со срока уплаты взносов"
     note:
       pl: "Dla dokumentów za styczeń 2022 r. ten czas mija w lutym 2027 r. Później ZUS nie przyjmuje deklaracji; gdy podstawą składek jest kwota zadeklarowana, można poprawić tylko dane na koncie ubezpieczonego. Dokumenty za okresy do grudnia 2021 r. można było korygować tylko do 1 stycznia 2024 r."
       en: "For the documents of January 2022 this time ends in February 2027. After that ZUS takes no declaration; where the base is a declared amount, only the data on the insured person's account can be corrected. Documents for periods up to December 2021 could be corrected only until 1 January 2024."
@@ -697,6 +697,12 @@ rules:
       es: "Hasta cuándo presentar la declaración anual PIT del año anterior"
       uk: "До якого числа подати річну декларацію PIT за попередній рік"
       ru: "До какого числа подать годовую декларацию PIT за прошлый год"
+    note:
+      pl: "PIT-36 na skali, PIT-36L na podatku liniowym. Na ryczałcie składa się PIT-28: pit.ryczalt.return_deadline."
+      en: "PIT-36 on the tax scale, PIT-36L on the flat tax. On ryczałt the return is PIT-28: pit.ryczalt.return_deadline."
+      es: "PIT-36 en la escala progresiva, PIT-36L con el impuesto lineal. En ryczałt se presenta el PIT-28: pit.ryczalt.return_deadline."
+      uk: "PIT-36 на шкалі, PIT-36L на лінійному податку. На ryczałt подають PIT-28: pit.ryczalt.return_deadline."
+      ru: "PIT-36 на шкале, PIT-36L на линейном налоге. На ryczałt подают PIT-28: pit.ryczalt.return_deadline."
   pit.advance_due_day:
     topic: pit
     title:
@@ -705,6 +711,12 @@ rules:
       es: "Hasta cuándo pagar el anticipo del PIT de un mes: día del mes siguiente"
       uk: "До якого числа аванс PIT за місяць: день наступного місяця"
       ru: "До какого числа аванс PIT за месяц: день следующего месяца"
+    note:
+      pl: "Zaliczka jest na skali i na podatku liniowym. Na ryczałcie płaci się sam ryczałt: pit.ryczalt.payment_due_day."
+      en: "The advance is for the tax scale and the flat tax. On ryczałt the ryczałt itself is paid: pit.ryczalt.payment_due_day."
+      es: "El anticipo es para la escala progresiva y el impuesto lineal. En ryczałt se paga el propio ryczałt: pit.ryczalt.payment_due_day."
+      uk: "Аванс платять на шкалі і на лінійному податку. На ryczałt платять сам ryczałt: pit.ryczalt.payment_due_day."
+      ru: "Аванс платят на шкале и на линейном налоге. На ryczałt платят сам ryczałt: pit.ryczalt.payment_due_day."
   pit.withheld_due_day:
     topic: pit
     title:
@@ -1080,17 +1092,17 @@ rules:
   pit.form.ryczalt_due_day:
     topic: pit
     title:
-      pl: "Do kiedy wybrać ryczałt: dzień miesiąca po pierwszym przychodzie w roku"
-      en: "When to choose ryczałt (lump sum): day of the month after the year's first revenue"
-      es: "Hasta cuándo elegir ryczałt: día del mes siguiente al primer ingreso del año"
-      uk: "До якого числа вибрати ryczałt: день місяця після першої виручки в році"
-      ru: "До какого числа выбрать ryczałt: день месяца после первой выручки в году"
+      pl: "Do kiedy zgłosić wybór ryczałtu: dzień miesiąca po pierwszym przychodzie w roku"
+      en: "By when to report choosing ryczałt: day of the month after the year's first revenue"
+      es: "Hasta cuándo comunicar la elección de ryczałt: día del mes tras el primer ingreso del año"
+      uk: "До якого числа повідомити про вибір ryczałt: день місяця після першої виручки в році"
+      ru: "До какого числа сообщить о выборе ryczałt: день месяца после первой выручки в году"
     note:
-      pl: "Pierwszy przychód w grudniu: do końca roku. W tym samym terminie rezygnuje się z ryczałtu. Dzień wolny przesuwa termin: ordynacja.deadline_shift."
-      en: "First revenue in December: by the end of the year. Ryczałt is given up by the same day. A Saturday, Sunday or public holiday moves the deadline: ordynacja.deadline_shift."
-      es: "Primer ingreso en diciembre: hasta el final del año. En el mismo plazo se renuncia al ryczałt. Un día no laborable mueve el plazo: ordynacja.deadline_shift."
-      uk: "Перша виручка у грудні: до кінця року. У той самий строк відмовляються від ryczałt. Неробочий день переносить строк: ordynacja.deadline_shift."
-      ru: "Первая выручка в декабре: до конца года. В тот же срок отказываются от ryczałt. Нерабочий день переносит срок: ordynacja.deadline_shift."
+      pl: "To dzień wyboru, nie zapłaty: płaci się według pit.ryczalt.payment_due_day. Pierwszy przychód w grudniu: do końca roku. W tym samym terminie rezygnuje się z ryczałtu. Dzień wolny przesuwa termin: ordynacja.deadline_shift."
+      en: "This is the day for choosing, not for paying: paying goes by pit.ryczalt.payment_due_day. First revenue in December: by the end of the year. Ryczałt is given up by the same day. A Saturday, Sunday or public holiday moves the deadline: ordynacja.deadline_shift."
+      es: "Es el día para elegir, no para pagar: el pago sigue pit.ryczalt.payment_due_day. Primer ingreso en diciembre: hasta el final del año. En el mismo plazo se renuncia al ryczałt. Un día no laborable mueve el plazo: ordynacja.deadline_shift."
+      uk: "Це день вибору, а не сплати: платять за pit.ryczalt.payment_due_day. Перша виручка у грудні: до кінця року. У той самий строк відмовляються від ryczałt. Неробочий день переносить строк: ordynacja.deadline_shift."
+      ru: "Это день выбора, а не оплаты: платят по pit.ryczalt.payment_due_day. Первая выручка в декабре: до конца года. В тот же срок отказываются от ryczałt. Нерабочий день переносит срок: ordynacja.deadline_shift."
   pit.form.change_before_due_day:
     topic: pit
     title:
@@ -1191,6 +1203,34 @@ rules:
       es: "Impuesto lineal, ryczałt de la empresa y cuota fija (karta podatkowa). Basta con que uno de los cónyuges los use y tenga en el año ingresos, gastos o deducciones por ello. El ryczałt del alquiler privado no lo impide."
       uk: "Лінійний податок, ryczałt з фірми і податкова картка. Досить, щоб ними користувався один із подружжя і мав від цього в році виручку, витрати чи відрахування. Ryczałt з приватної оренди не заважає."
       ru: "Линейный налог, ryczałt с фирмы и налоговая карта. Достаточно, чтобы ими пользовался один из супругов и имел от этого в году выручку, расходы или вычеты. Ryczałt с частной аренды не мешает."
+  pit.ryczalt.payment_due_day:
+    topic: pit
+    title:
+      pl: "Ryczałt za miesiąc: do kiedy zapłacić, dzień następnego miesiąca"
+      en: "Ryczałt (lump sum) for a month: by when to pay it, day of the next month"
+      es: "Ryczałt de un mes: hasta cuándo pagarlo, día del mes siguiente"
+      uk: "Ryczałt за місяць: до якого числа сплатити, день наступного місяця"
+      ru: "Ryczałt за месяц: до какого числа платить, день следующего месяца"
+    note:
+      pl: "Zapłata w tym dniu jest jeszcze w terminie. Grudzień nie ma innego dnia: płaci się do 20 stycznia włącznie. Kto płaci ryczałt raz na kwartał, ma ten sam dzień miesiąca po kwartale, za ostatni kwartał też w styczniu: quarterly.ryczalt. Dzień wolny przesuwa termin: ordynacja.deadline_shift. Dzień wyboru ryczałtu to co innego: pit.form.ryczalt_due_day."
+      en: "Paying on that day is still in time. December has no other day: it is paid by 20 January, that day included. Whoever pays ryczałt once a quarter has the same day of the month after the quarter, for the last quarter in January too: quarterly.ryczalt. A Saturday, Sunday or public holiday moves the deadline: ordynacja.deadline_shift. The day for choosing ryczałt is another matter: pit.form.ryczalt_due_day."
+      es: "Pagar ese mismo día aún está dentro del plazo. Diciembre no tiene otro día: se paga hasta el 20 de enero inclusive. Quien paga el ryczałt por trimestre tiene el mismo día del mes siguiente al trimestre, y por el último trimestre también en enero: quarterly.ryczalt. Un día no laborable mueve el plazo: ordynacja.deadline_shift. El día para elegir ryczałt es otra cosa: pit.form.ryczalt_due_day."
+      uk: "Оплата в цей день ще вчасна. Грудень не має іншого дня: платять до 20 січня включно. Хто платить ryczałt раз на квартал, має той самий день місяця після кварталу, за останній квартал теж у січні: quarterly.ryczalt. Неробочий день переносить строк: ordynacja.deadline_shift. День вибору ryczałt це інше: pit.form.ryczalt_due_day."
+      ru: "Оплата в этот день ещё вовремя. У декабря нет другого дня: платят до 20 января включительно. Кто платит ryczałt раз в квартал, у того тот же день месяца после квартала, за последний квартал тоже в январе: quarterly.ryczalt. Нерабочий день переносит срок: ordynacja.deadline_shift. День выбора ryczałt это другое: pit.form.ryczalt_due_day."
+  pit.ryczalt.return_deadline:
+    topic: pit
+    title:
+      pl: "PIT-28: do kiedy złożyć zeznanie roczne na ryczałcie za poprzedni rok"
+      en: "PIT-28: by when to file the annual ryczałt return for the previous year"
+      es: "PIT-28: hasta cuándo presentar la declaración anual de ryczałt del año anterior"
+      uk: "PIT-28: до якого числа подати річну декларацію на ryczałt за попередній рік"
+      ru: "PIT-28: до какого числа подать годовую декларацию на ryczałt за прошлый год"
+    note:
+      pl: "Zeznanie złożone w tym dniu jest jeszcze w terminie. Składa się je od 15 lutego; złożone wcześniej liczy się jak złożone 15 lutego. Można elektronicznie albo na papierze; projekt w e-Urzędzie Skarbowym lepiej samemu sprawdzić i zatwierdzić w tym terminie. Na dopłatę, która wyjdzie z zeznania, ustawa nie podaje osobnego dnia: ryczałt za każdy miesiąc miał już swój dzień, pit.ryczalt.payment_due_day, więc brakującą kwotę lepiej wpłacić od razu. PIT-28 składa też ten, kto płaci ryczałt od najmu prywatnego. Dzień wolny przesuwa termin: ordynacja.deadline_shift."
+      en: "A return filed on that day is still in time. It is filed from 15 February; one filed earlier counts as filed on 15 February. It goes electronically or on paper; a draft in e-Urząd Skarbowy is best checked and accepted by yourself within this time. For a remainder that the return shows, the act names no day of its own: the ryczałt of each month already had its day, pit.ryczalt.payment_due_day, so it is better to pay what is missing at once. Whoever pays ryczałt on private renting files PIT-28 too. A Saturday, Sunday or public holiday moves the deadline: ordynacja.deadline_shift."
+      es: "Una declaración presentada ese mismo día aún está dentro del plazo. Se presenta desde el 15 de febrero; la presentada antes cuenta como presentada el 15 de febrero. Se puede enviar por vía electrónica o en papel; el borrador de e-Urząd Skarbowy conviene revisarlo y aceptarlo uno mismo dentro del plazo. Para lo que falte por pagar según la declaración, la ley no fija un día propio: el ryczałt de cada mes ya tenía su día, pit.ryczalt.payment_due_day, así que conviene pagar lo que falta enseguida. También presenta el PIT-28 quien paga ryczałt por un alquiler privado. Un día no laborable mueve el plazo: ordynacja.deadline_shift."
+      uk: "Декларація, подана в цей день, ще вчасна. Її подають від 15 лютого; подана раніше вважається поданою 15 лютого. Можна електронно або на папері; проєкт в e-Urząd Skarbowy краще самому перевірити і затвердити в цей строк. Для доплати, яка вийде з декларації, закон не називає окремого дня: ryczałt за кожен місяць уже мав свій день, pit.ryczalt.payment_due_day, тому суму, якої бракує, краще сплатити одразу. PIT-28 подає також той, хто платить ryczałt із приватної оренди. Неробочий день переносить строк: ordynacja.deadline_shift."
+      ru: "Декларация, поданная в этот день, ещё вовремя. Её подают с 15 февраля; поданная раньше считается поданной 15 февраля. Можно электронно или на бумаге; проект в e-Urząd Skarbowy лучше самому проверить и утвердить в этот срок. Для доплаты, которая выйдет по декларации, закон не называет отдельного дня: у ryczałt за каждый месяц уже был свой день, pit.ryczalt.payment_due_day, поэтому недостающую сумму лучше заплатить сразу. PIT-28 подаёт и тот, кто платит ryczałt с частной аренды. Нерабочий день переносит срок: ordynacja.deadline_shift."
   pit.ryczalt.on_revenue:
     topic: pit
     title:
@@ -3838,7 +3878,7 @@ rules:
     title:
       pl: "Etat i firma do końca 2026 r.: choroba dotyczy obu, a praca w firmie odbiera zasiłek"
       en: "Employment and JDG until end of 2026: illness counts for both, JDG work loses the benefit"
-      es: "Empleo y empresa hasta fin de 2026: enfermo en ambos, trabajar en ella quita la prestación"
+      es: "Empleo y empresa hasta fin de 2026: trabajar enfermo en la empresa quita la prestación"
       uk: "Трудовий договір і фірма до кінця 2026: хвороба для обох, праця у фірмі забирає допомогу"
       ru: "Трудовой договор и фирма до конца 2026: болезнь для обоих, работа в фирме отнимает пособие"
     note:
@@ -4432,11 +4472,11 @@ deadlines:
   pit:
     who: all
     what:
-      pl: "Zaliczka na PIT za {period}"
-      en: "PIT advance for {period}"
-      es: "Anticipo del PIT de {period}"
-      uk: "Аванс PIT за {period}"
-      ru: "Аванс PIT за {period}"
+      pl: "Zaliczka na PIT za {period}, a na ryczałcie ryczałt za ten miesiąc"
+      en: "PIT advance for {period}, on ryczałt the ryczałt for that month"
+      es: "Anticipo del PIT de {period}; en ryczałt, el ryczałt de ese mes"
+      uk: "Аванс PIT за {period}, на ryczałt сам ryczałt за цей місяць"
+      ru: "Аванс PIT за {period}, на ryczałt сам ryczałt за этот месяц"
   kpir:
     who: all
     what:
@@ -4471,6 +4511,14 @@ deadlines:
       es: "Declaración anual PIT-36 de {year} (escala progresiva)"
       uk: "Річна декларація PIT-36 за {year} рік (податкова шкала)"
       ru: "Годовая декларация PIT-36 за {year} год (налоговая шкала)"
+  pit28:
+    who: all
+    what:
+      pl: "Zeznanie roczne PIT-28 za {year} r. (tylko ryczałt, także od najmu prywatnego)"
+      en: "Annual return PIT-28 for {year} (only ryczałt, private renting included)"
+      es: "Declaración anual PIT-28 de {year} (solo ryczałt, también por alquiler privado)"
+      uk: "Річна декларація PIT-28 за {year} рік (лише ryczałt, також із приватної оренди)"
+      ru: "Годовая декларация PIT-28 за {year} год (только ryczałt, в том числе с частной аренды)"
   jpk_pkpir:
     who: vat
     what:

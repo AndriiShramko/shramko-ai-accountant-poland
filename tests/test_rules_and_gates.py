@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from shramko_ksiegowy import interest, ledger as L, pit, rulebook, thresholds, zus
+from shramko_ksiegowy import interest, ledger as L, pit, rulebook, rules, thresholds, zus
 from shramko_ksiegowy.close import close_month
 from tests.ksef_helpers import pulled
 
@@ -40,6 +40,14 @@ def test_rulebook_2027_published_values():
     assert rulebook.forecast_average_wage(date(2027, 1, 1)) == D("10033.00")
     assert rulebook.load(2027)["zus"]["annual_base_limit"] == "300990.00"
     assert D(rulebook.load(2027)["zus"]["annual_base_limit"]) == 30 * rulebook.forecast_average_wage(date(2027, 1, 1))
+
+
+def test_the_limit_of_selling_without_a_business_is_counted_from_the_minimum_wage():
+    """Prawo przedsiębiorców art. 5 ust. 1: 225 % of the monthly minimum wage, in a quarter and not in a month."""
+    rule = {r["rule_id"]: r for r in rules.law_rules()}["unregistered.limit_share"]
+    limit = D(rulebook.load(2027)["unregistered"]["quarter_limit"])
+    assert limit == rulebook.minimum_wage(date(2027, 1, 1)) * rule["value"] / 100 == D("11137.50")
+    assert "w żadnym kwartale 225 %" in rule["quote"] and rule["unit"] == "percent"
 
 
 def test_scale_2027_is_the_scale_in_force():

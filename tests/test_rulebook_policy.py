@@ -232,6 +232,20 @@ def test_january_has_the_maly_zus_plus_day_and_may_the_refund_only_while_it_is_a
 
 
 @pytest.mark.regression
+def test_january_has_a_day_for_whoever_loses_maly_zus_plus():
+    """SUS art. 36 ust. 14a pkt 1: a change of 1 January has the whole of January; the 7 days of pkt 2 are for the other months.
+    The calendar knew only the one who moves in. The day is not moved off a weekend, as in the row beside it: a notice sent before it is in time under any reading."""
+    for year, weekday in ((2026, 5), (2027, 6), (2028, 0)):                    # a Saturday, a Sunday, a Monday
+        rows = {r["code"]: r for r in calendar_pl.legal_deadlines(date(year, 1, 1), date(year, 12, 31)) if r["code"].startswith("mzp")}
+        row = rows["mzp_leave"]
+        assert row["date"] == rows["mzp"]["date"] == date(year, 1, 31) and row["date"].weekday() == weekday
+        assert row["rule_id"] == "sus.mzp.leaving" and row["period"] == str(year)
+        assert f"if Mały ZUS Plus ended with {year - 1} (revenue over the limit or the months used up)" in row["what"] and f"закончился с {year - 1} годом" in row["what_ru"]
+    quote = {r["rule_id"]: r for r in rules.law_rules()}["sus.mzp.leaving"]["quote"]
+    assert quote.index("do końca stycznia") < quote.index("następuje w styczniu tego roku") < quote.index("7 dni od zaistnienia zmiany – w pozostałych przypadkach")
+
+
+@pytest.mark.regression
 def test_an_invoice_of_2026_paid_in_january_still_follows_the_old_white_list_rule():
     """Dz.U. 2026 poz. 1371 art. 3 ust. 2 looks at the day of the invoice; an `effective_to` told people in January that the rule had ended."""
     rule = {r["rule_id"]: r for r in rules.law_rules()}["pit.art22p.white_list_until_2026"]

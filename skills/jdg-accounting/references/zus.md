@@ -31,6 +31,7 @@ Ask only what the other title is and whether its base reaches `minimum_wage.YYYY
 - A pension: `sus.several.old_age_pension`, `sus.several.disability_pension`. A student: `sus.several.student`. Maternity benefit: `sus.several.maternity`.
 - Two businesses: `sus.several.two_businesses`, `zdr.several.two_businesses`.
 - Sickness insurance: `sus.several.sickness_voluntary`.
+- On sick leave from one of them: `sick_leave.gainful_work`, `sick_leave.two_titles_2027`, `sick_leave.tell_payer_2027`; until the end of the old year `sick_leave.two_titles_until_2026`. Ask for which of the two the doctor wrote the leave; what the illness is you do not ask.
 - The health contribution: `zdr.several.each_title`, except `zdr.several.free_small_pension`, `zdr.several.free_disability`, `zdr.several.free_minimum_wage_job`.
 
 ## Mały ZUS Plus

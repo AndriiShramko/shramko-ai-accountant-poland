@@ -14,7 +14,7 @@ items:
   - id: zus-table-2027
     what: "ZUS table of contributions 2027 and the rates of wypadkowe and Fundusz Pracy"
     check: https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/skladki/wysokosc-skladek-na-ubezpieczenia-spoleczne
-    status: "not published on 28.12.2026; wypadkowe 1.67 stands until 31.03.2027 (half of 3.33, Dz.U. 2026 poz. 1773), Fundusz Pracy waits for the budget act 2027 (print 3150), sent to the President for signature on 21.12.2026"
+    status: "not published on 28.12.2026; wypadkowe 1.67 stands until 31.03.2027 (half of 3.33: Dz.U. 2025 poz. 1874, and Dz.U. 2026 poz. 1773 for a payer registered from 31.12.2026), Fundusz Pracy waits for the budget act 2027 (print 3150), sent to the President for signature on 21.12.2026"
     expected: "January 2027; a new regulation on wypadkowe may start on 1.04.2027"
     due: [2027-01-11, 2027-04-01]
     then: "in 2027.yaml: the value and `verified` for zus.social_rates_percent.fundusz_pracy (both funds together), the row of 1.04.2027 for wypadkowe and the four of zus.monthly; the answer zus-2027 in kb/answers.yaml"
@@ -27,6 +27,14 @@ items:
     expected: "no date"
     then: "only after publication in Dz.U.: the brackets of pit.skala in 2027.yaml"
     checked: 2026-12-28
+  - id: mzp-revenue-limit
+    what: "Revenue limit of Mały ZUS Plus raised from 120 000 to 200 000 zł (SUS art. 18c ust. 1 and 7)"
+    bill: "bill of members of the Sejm, print 1940 of 16.10.2025"
+    check: https://api.sejm.gov.pl/sejm/term10/processes/1940
+    status: "sent to a committee for the first reading on 17.11.2025, nothing after it by 31.12.2026; not law, the limit stays 120 000 zł"
+    expected: "no date"
+    then: "after publication in Dz.U.: zus.maly_zus_plus.revenue_limit from its first day; then, or when the bill is dropped, take the sentence about print 1940 out of the note of zus.maly_zus_plus.revenue_limit in kb/titles.yaml"
+    checked: 2026-12-31
   - id: jpk-vat-penalty-end
     what: "End of the fine per error in the JPK records (VAT art. 109 ust. 3h); a correction becomes a right, not a duty within 14 days (ust. 3e)"
     bill: "bill adopted by the Government, announced on 23.12.2026; no Sejm print by 28.12.2026 (newest print of 18.12.2026)"

@@ -14,7 +14,8 @@ sources:
     signal: "new acts in Dziennik Ustaw (laws, regulations: PIT, VAT, ZUS, Ordynacja, KSeF)"
     keywords: ["podatk", "VAT", "ubezpieczeń społecznych", "Ordynacja", "zdrowotn", "rachunkow", "faktur", "minimalnego wynagrodzenia",
       "ustawa budżetowa na rok", "ustawy budżetowej na rok",   # the budget act sets the rate of Fundusz Pracy
-      "z tytułu wypadków przy pracy"]                           # the regulation with the accident rates
+      "z tytułu wypadków przy pracy",                           # the regulation with the accident rates
+      "w razie choroby i macierzyństwa", "Prawo przedsiębiorców"]   # sick leave with two titles; selling without a registered business
   - id: eli-mp
     url: https://api.sejm.gov.pl/eli/acts/MP/{year}
     kind: json

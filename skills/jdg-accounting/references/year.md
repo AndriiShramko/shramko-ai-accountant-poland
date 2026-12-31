@@ -1,14 +1,14 @@
 # The end of a year and the start of the next
 
 ## Before New Year
-- **Stock-taking** (spis z natury): `kpir.spis_z_natury`.
+- **Stock-taking** (spis z natury): `kpir.spis_z_natury`; the sheet and its value, `kpir.spis_sheet`; other days of a year and an empty stock, `kpir.spis_days`.
 - **Limits**, compared with the revenue of the year in the person's own program: `zus.maly_zus_plus.revenue_limit.YYYY`, `vat.exemption_limit.YYYY`.
 - **Rules that end or start with the year.** Search the rules for the last day of the old year and the first day of the new one. Known cases: `ksef.outside_limit_2026`, `ksef.cash_register_invoices_until`, `vat.ksef_number_in_transfer`, `pit.art22p.white_list_until_2026`, `pit.internet_relief_ends_2027`, `vat.split_payment.list_2027`, `ceidg.pkd2007_until`.
 - **Invoices around the date.** An invoice issued before New Year and paid after it can follow the old rule, as with `pit.art22p.white_list_until_2026`; the rule says which date decides.
 
 ## January and February
 - December is closed like any month: ZUS, PIT advance, JPK_V7M, VAT-UE.
-- Mały ZUS Plus: check first whether the person may use it, `sus.mzp.months` and `sus.mzp.min_days_previous_year`. Moving to it needs a new registration, `sus.mzp.registration_in_january`; the figures of the past year come later, `sus.mzp.data_in_january_dra`.
+- Mały ZUS Plus: check first whether the person may use it, `sus.mzp.months` and `sus.mzp.min_days_previous_year`. Moving to it needs a new registration, `sus.mzp.registration_in_january`, and so does losing it, `sus.mzp.leaving`; the figures of the past year come later, `sus.mzp.data_in_january_dra`.
 - New values: `minimum_wage.YYYY`, `forecast_average_wage.YYYY`, the ZUS rates, the tax scale. What is not `verified` yet is not a number to work with.
 - The health contribution changes its minimum in February: `zus.health.skala.minimum_base.YYYY-MM-DD`.
 - **Another form of taxation for the new year?** The choice is made once for a year: the day is `pit.form.flat_due_day` or `pit.form.ryczalt_due_day`, the way `pit.form.through_ceidg`; without a new choice the old form stays (`pit.form.stays_next_years`). Whether it pays off is a calculation for the engine or the accountant.

@@ -11,6 +11,9 @@ Say what each form takes and gives, never which one is better: that depends on n
 
 What follows is the tax scale (skala). The other forms are counted differently: say so and do not carry these steps over.
 
+## Not a business yet
+Small sales can go without registration. May the person do it: `unregistered.who`. How much: `unregistered.quarter_limit.YYYY`, from `unregistered.limit_share`. Too much: `unregistered.limit_passed`. What is still owed: `unregistered.pit`, `unregistered.vat`, `unregistered.zus`.
+
 ## The rules of a year
 - `pit.skala.first_rate.YYYY`, `pit.skala.threshold.YYYY`, `pit.skala.second_rate.YYYY`
 - `pit.skala.tax_reducing_amount.YYYY`
@@ -36,6 +39,7 @@ The day: `pit.advance_due_day`, also for December (art. 44 ust. 6). No monthly f
 - Foreign currency: `exchange_rates.pit.YYYY`.
 
 ## Is it a cost?
+The column of the book: `kpir.cost_columns`.
 Ask three questions:
 1. Was it bought to earn, or to keep the source of the income (art. 22 ust. 1)?
 2. Is there a document?

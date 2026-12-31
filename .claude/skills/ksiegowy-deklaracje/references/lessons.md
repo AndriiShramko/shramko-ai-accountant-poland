@@ -3,6 +3,7 @@
 Only general lessons, one line each, written as a rule for any JDG and not as something that happened. What happened, with the words, names, amounts and days, goes to the owner's private notes, never here. Into SKILL.md a lesson goes only generalised, replacing older text. Not read in ordinary work.
 
 - A caveat in a skill goes away when the primary text has settled it.
+- A JPK_V7M correction that adds EU services or WNT leaves the VAT-UE of the month short: correct both, and check every VAT-UE against P_12, P_21 and P_23 of the JPK as filed, not as first sent.
 - e-Urząd Skarbowy keeps one session per browser: a second tab, or clicking a menu link found before the menu expanded, logs the taxpayer out, and he has to log in again. Work in one tab, re-read refs after every menu change.
 - e-Urząd Skarbowy does not show the content of a filed JPK_V7M (only date, period, office). P_62 of the previous month, which becomes P_39, comes from the XML or UPO kept by whoever filed it; get it before the month is closed, not on the deadline.
 - PIT advances have no declaration, so e-US shows a month only after a payment lands («Zaliczka na podatek» paired with «Wpłata»). A missing month in Rozliczenia PIT means unpaid, and «Nie masz zaległości» in Raport podatnika does not prove the opposite.

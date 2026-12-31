@@ -103,7 +103,11 @@ rules:
     unit: day_of_month
     source: "Ustawa o VAT, art. 100 ust. 1 i 3 (Dz.U. 2026 poz. 1263)"
     quote: "w terminie do 25. dnia miesiąca następującego po miesiącu, w którym: 1) powstał obowiązek podatkowy z tytułu dokonania transakcji, o których mowa w ust. 1 pkt 1–4"
-    used_by: [ksiegowy-deklaracje]
+    used_by: [ksiegowy-deklaracje, ksiegowy-korekta]
+  - rule_id: vat.ue.correction_without_delay
+    source: "Ustawa o VAT, art. 101 (Dz.U. 2026 poz. 1263)"
+    quote: "W przypadku stwierdzenia jakichkolwiek błędów w złożonej informacji podsumowującej podmiot, który złożył informację podsumowującą, jest obowiązany złożyć niezwłocznie korektę tej informacji za pomocą środków komunikacji elektronicznej."
+    used_by: [ksiegowy-deklaracje, ksiegowy-korekta]
   - rule_id: vat.exemption_started_during_year
     source: "Ustawa o VAT, art. 113 ust. 9 (Dz.U. 2026 poz. 1263)"
     quote: "rozpoczynającego w trakcie roku podatkowego wykonywanie czynności określonych w art. 5, jeżeli przewidywana przez niego wartość sprzedaży nie przekroczy, w proporcji do okresu prowadzonej działalności gospodarczej w roku podatkowym, kwoty określonej w ust. 1"

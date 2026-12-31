@@ -310,6 +310,24 @@ def test_vat_ue_counts_goods_bought_and_not_only_sales():
     assert "call-off stock" in guide("references/vat-ue.md")
 
 
+def test_a_vat_ue_error_is_corrected_and_a_missing_one_is_checked_before_it_is_sent():
+    """VAT act, art. 101: an error in a filed VAT-UE is corrected without delay. A list counted as missing may have been
+    filed by an accountant before: a second primary list for the same month is a duplicate."""
+    assert "niezwłocznie korektę" in LAW["vat.ue.correction_without_delay"]["quote"]
+    assert "art. 101 " in LAW["vat.ue.correction_without_delay"]["source"]
+    page = guide("references/vat-ue.md").split("## A mistake or a delay")[1].split("## ")[0]
+    assert "`vat.ue.correction_without_delay`" in page and "duplicate" in page and "printouts" in page
+    korekta = (ROOT / ".claude" / "skills" / "ksiegowy-korekta" / "SKILL.md").read_text(encoding="utf-8")
+    assert "never gets a second primary one" in korekta and "`vat.ue.correction_without_delay`" in korekta
+    assert re.search(r"filing history and the papers of whoever filed before", korekta)
+
+
+def test_negative_control_a_guide_that_sends_a_forgotten_list_unchecked_is_caught():
+    page = "## A mistake or a delay\n- A forgotten list is sent as soon as it is found.\n## Next"
+    part = page.split("## A mistake or a delay")[1].split("## ")[0]
+    assert not ("duplicate" in part and "printouts" in part)
+
+
 def test_the_ksef_list_is_not_said_to_be_complete():
     """Until the last day of these rules an invoice of a Polish seller may stay outside KSeF; the rulebook holds the day."""
     assert str(LAW["ksef.outside_limit_2026"]["effective_to"]) == str(LAW["ksef.cash_register_invoices_until"]["value"]) == "2026-12-31"

@@ -193,6 +193,14 @@ rules:
       es: "WDT es la entrega de bienes a empresas de la UE; WNT es la adquisición de bienes a empresas de la UE. También cuentan las operaciones triangulares y los traslados a un almacén call-off stock. La sola compra de servicios a empresas de la UE, por ejemplo publicidad o suscripciones, no exige VAT-UE."
       uk: "WDT це постачання товарів фірмам з ЄС, WNT це придбання товарів у фірм з ЄС. Враховують також тристоронні операції та переміщення на склад call-off stock. Сама лише купівля послуг у фірм з ЄС, наприклад реклами чи підписок, VAT-UE не потребує."
       ru: "WDT это поставка товаров фирмам из ЕС, WNT это покупка товаров у фирм из ЕС. Учитываются также трёхсторонние операции и перемещения на склад call-off stock. Одна только покупка услуг у фирм из ЕС, например рекламы или подписок, VAT-UE не требует."
+  vat.ue.correction_without_delay:
+    topic: vat-ue
+    title:
+      pl: "Błąd w złożonej informacji VAT-UE: korekta niezwłocznie, elektronicznie"
+      en: "An error in a filed VAT-UE: a correction without delay, electronically"
+      es: "Un error en una VAT-UE presentada: corrección sin demora, por vía electrónica"
+      uk: "Помилка в поданій VAT-UE: виправлення без зволікань, електронно"
+      ru: "Ошибка в поданной VAT-UE: корректа без промедления, электронно"
   vat.customer_status.vies:
     topic: vat-ue
     title:

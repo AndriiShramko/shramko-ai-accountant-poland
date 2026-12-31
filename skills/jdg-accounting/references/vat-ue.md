@@ -48,4 +48,4 @@ The day of the VAT and the information on the vehicle: `vat.vehicle_from_eu.unti
 - The order of the steps: [fix-an-error.md](fix-an-error.md).
 
 ## Let the engine check
-On the person's computer: `python -m shramko_ksiegowy.counterparty_check` asks VIES and keeps the answer with its date; `python -m shramko_ksiegowy.close` marks which documents of the month belong to VAT-UE.
+On the person's computer: `python -m shramko_ksiegowy.counterparty_check` asks VIES and keeps the answer with its date; `python -m shramko_ksiegowy.close` marks which documents of the month belong to VAT-UE; `python -m shramko_ksiegowy.vat_ue` makes the lines of the form from them, one per firm and kind in whole złoty, and an XML checked against the official schema. The owner signs and sends it.

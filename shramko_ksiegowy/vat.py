@@ -35,18 +35,23 @@ EU_VAT_ID = re.compile(r"^(" + "|".join(EU_VAT_PREFIXES) + r")[0-9A-Z+*]{8,12}$"
 PREFIX_OF_COUNTRY = {"GR": "EL", "GB": "XI"}
 
 
-def check_eu_vat_id(e: dict):
-    """Raise when a VAT-UE line has no well-formed EU VAT ID, or one whose prefix is not the counterparty country."""
+def plain_vat_id(e: dict) -> str:
+    return re.sub(r"[\s.\-]", "", str(e.get("counterparty_vat_id") or "")).upper()
+
+
+def check_eu_vat_id(e: dict) -> tuple[str, str] | None:
+    """(prefix, number) of a VAT-UE line, None for any other. Raise when the line has no well-formed EU VAT ID,
+    or one whose prefix is not the counterparty country."""
     if e.get("vat_treatment") not in VAT_UE_TREATMENTS:
-        return
-    raw = e.get("counterparty_vat_id")
-    vat_id = re.sub(r"[\s.\-]", "", str(raw or "")).upper()
+        return None
+    raw, vat_id = e.get("counterparty_vat_id"), plain_vat_id(e)
     if not EU_VAT_ID.match(vat_id):
         raise ValueError(f"{e.get('number')}: {e['vat_treatment']} feeds VAT-UE and needs the counterparty's EU VAT ID "
                          f"(two-letter EU prefix + 8-12 characters), got {raw!r}")
     country = str(e.get("counterparty_country") or "").upper()
     if country and PREFIX_OF_COUNTRY.get(country, country) != vat_id[:2]:
         raise ValueError(f"{e.get('number')}: EU VAT ID {raw!r} does not match counterparty_country {country}")
+    return vat_id[:2], vat_id[2:]
 
 
 def deductible(e: dict) -> bool:

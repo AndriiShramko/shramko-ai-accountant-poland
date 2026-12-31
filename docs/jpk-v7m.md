@@ -115,7 +115,7 @@ Taxpayer file (private; synthetic example: [`examples/taxpayer.example.yaml`](..
 * The tests include a **negative control**: seven deliberately broken documents (missing element, wrong order, year before the schema, malformed KSeF number, three decimals, two markers, unknown element) must fail.
 
 ## Not supported yet
-Margin scheme (`SprzedazVAT_Marza`, `ZakupVAT_Marza`), bad-debt relief (`KorektaPodstawyOpodt`, `P_68`/`P_69`), `K_33`–`K_36`/`K_360` and `K_44`–`K_47` rows, `RO` collective receipts, VAT-UE (a separate file), group VAT, refund choices `P_54`–`P_61` (they can be passed in `declaration_fields`). Periods before February 2026 use the previous structure (JPK_V7M(2)).
+Margin scheme (`SprzedazVAT_Marza`, `ZakupVAT_Marza`), bad-debt relief (`KorektaPodstawyOpodt`, `P_68`/`P_69`), `K_33`–`K_36`/`K_360` and `K_44`–`K_47` rows, `RO` collective receipts, VAT-UE (a separate file: [vat-ue.md](vat-ue.md)), group VAT, refund choices `P_54`–`P_61` (they can be passed in `declaration_fields`). Periods before February 2026 use the previous structure (JPK_V7M(2)).
 
 ## Privacy
 All values come from the caller's private files. The repository holds only synthetic examples; the invented NIP `1234563218` is allowlisted in the privacy gate on purpose. Generated `*.xml` files are git-ignored.

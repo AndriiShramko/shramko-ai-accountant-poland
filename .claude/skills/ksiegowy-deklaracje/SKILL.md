@@ -36,20 +36,29 @@ $KS presubmit same --xml JPK_V7M_<YYYY-MM>.xml --report presubmit-<YYYY-MM>.json
    - `KodUrzedu`: the office from the taxpayer profile; after a change of address the competent office follows Ordynacja art. 18 and 18a, and the accountant confirms the period of the change.
    - Carry-over `P_39` = `P_62` from the UPO of the previous period, never from memory. `presubmit` gives exit 4 when `P_39` differs from the P_62 the ledger holds for the previous period (filed JPK_V7M, else its final close). Record each JPK_V7M with `--file <xml>` (or `--p62`) so the next month can be checked.
    - Legal deadline: `vat.declaration.due_day`, the 25th of the following month, shifted to the next working day. Internal target: two working days earlier, to leave time to fix a rejection. An error found after filing starts its own 14 days (/ksiegowy-korekta).
-2. **VAT-UE**: one line per EU customer of art. 28b services (part E), WDT (part C), WNT (part D) of the VAT-UE(5) form: VAT-ID and PLN value in full złoty, from `vat_ue` in `close.json`. Due on the 25th for every month in which such a transaction arose; a month without them needs no VAT-UE (`vat.ue.only_months_with_transactions`). Filing late is a petty fiscal offence (`kks.vat_ue_late`).
+2. **VAT-UE(5)**, for every month with EU transactions; a month without them needs none (`vat.ue.only_months_with_transactions`). After JPK_V7M, from the same final close:
+```bash
+$KS vat_ue --period <YYYY-MM> --taxpayer <private taxpayer file> --jpk JPK_V7M_<YYYY-MM>.xml --out VAT-UE_<YYYY-MM>.xml
+$KS vat_ue --validate VAT-UE_<YYYY-MM>.xml   # the schema, and the lines to compare with the preview
+```
+   - The form takes one line per customer and kind (part C WDT, D WNT, E services of art. 28b), in whole złoty. `vat_ue` in `close.json` is a list of documents: never type from it.
+   - Exit 2 names what stops the file: a draft or stale close, a VAT ID, no EU lines, a UPO of the month that is already there (then VAT-UEK, /ksiegowy-korekta), or a difference from JPK_V7M by customer. Mend the register, close again; never edit the XML.
+   - Show the owner every `CHECK` line: a total below zero or 0, an EU firm outside VAT-UE.
+   - A month before February 2026 has an older JPK_V7M: leave `--jpk` out and compare by hand.
+   - Due on the 25th. Filing late is a petty fiscal offence (`kks.vat_ue_late`).
 3. **ZUS DRA data**: previous-month income, health base, contribution amounts from `zus_this_month`, scheme codes (for example Mały ZUS Plus), RWS month if used. The agent enters them in eZUS after the owner's login, one line for a self-employed person paying only for himself. The DRA is due with the payment (`sus.due_day`), and a missing one shows up in the filing gate of /ksiegowy.
-4. **One login per site, then the agent submits what the task asked to file**: open the login page of the portal (e-Urząd Skarbowy for JPK_V7M and VAT-UE, eZUS for the DRA) in the owner's visible browser tab; the owner logs in, and confirms a Profil Zaufany signature with his SMS code when the portal asks. Everything else on that site the agent does itself when the task asked for filing: upload the validated XML or fill the form, submit, read the status. Older fallback: Klient JPK_WEB at e-mikrofirma.mf.gov.pl/jpk-client, where the owner picks the file and signs with Profil Zaufany. Then read the status and save the UPO with `$KS ledger file …`.
+4. **One login per site, then the agent submits what the task asked to file**: open the login page of the portal (e-Urząd Skarbowy for JPK_V7M and VAT-UE, eZUS for the DRA) in the owner's visible browser tab; the owner logs in, and confirms a Profil Zaufany signature with his SMS code when the portal asks. Everything else on that site the agent does itself when the task asked for filing: upload the validated XML or fill the form, submit, read the status. Older fallback: Klient JPK_WEB at e-mikrofirma.mf.gov.pl/jpk-client, where the owner picks the file and signs with Profil Zaufany. **The VAT-UE file** goes to <https://klient-eformularz.mf.gov.pl/declaration-client/upload>, the page the Ministry names for an e-Deklaracja in XML: the agent adds the file, the owner signs, then «status» by the reference number, which is shown once. Not tried with our file yet: when the page refuses it, type the lines of `--validate` into VAT-UE in e-Urząd Skarbowy and compare every line on «Podgląd». Then read the status and save the UPO with `$KS ledger file …`.
 5. **Payments**: each transfer with the account from the secrets note (NRB checksum verified), form symbol, period (for example `26M09`) and amount. The owner pays.
 
 ## Check the result
-`$KS jpk_v7m --validate` passes, and after submission `$KS ledger status` shows the UPO for JPK_V7M and, with EU lines, for VAT-UE. The UPO check runs 2 days before the deadline.
+`$KS jpk_v7m --validate` and, with EU lines, `$KS vat_ue --validate` pass, and after submission `$KS ledger status` shows the UPO for JPK_V7M and, with EU lines, for VAT-UE. The UPO check runs 2 days before the deadline.
 
 ## Pitfalls
 - A close with `rulebook.draft: true` or `mode: draft` is a draft: no declaration is prepared from it, and `presubmit` refuses it (exit 4). Only `ledger close --final` writes `mode: final`; the standalone `close.py` is always a draft.
 - The KEDU generator does not exist, so the DRA is entered by hand in eZUS.
-- VAT-UE, PIT-36, JPK_PKPIR and JPK_ST have no generator here; VAT-UE lines are entered in the e-Urząd Skarbowy form by the agent after the owner's login.
+- VAT-UEK, PIT-36, JPK_PKPIR and JPK_ST have no generator here. `vat_ue` does not know call-off stock and refuses the supply of a triangular transaction: such a month is filled in by hand.
 
 ## Files
-- `docs/jpk-v7m.md` in the repository root: read for the input format, markers and treatment table.
+- `docs/jpk-v7m.md` in the repository root: read for the input format, markers and treatment table; `docs/vat-ue.md` for the lines, the rounding and the refusals of VAT-UE.
 - `references/lessons.md`: general lessons only, not read in normal work; what happened goes to the owner's private notes.
 - `references/history.md`: text moved out of this file, not read in normal work.

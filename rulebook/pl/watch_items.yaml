@@ -41,7 +41,7 @@ items:
     check: https://api.sejm.gov.pl/eli/acts/DU/2026/1509/text.pdf
     status: "law, in force from 1.07.2028"
     expected: "1.07.2028"
-    then: "replace the quote of vat.ue.only_months_with_transactions, the value stays"
+    then: "replace the quote of vat.ue.only_months_with_transactions, the value stays; look for a new form and schema of VAT-UE (rulebook/pl/schemas/VAT_UE_5, vat_ue.py)"
     checked: 2026-12-28
   - id: rws-form-2028
     what: "The application for the free ZUS month no longer carries the statement on de minimis aid (SUS art. 36d ust. 2 pkt 4 repealed)"

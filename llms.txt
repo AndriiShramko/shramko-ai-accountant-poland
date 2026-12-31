@@ -29,6 +29,7 @@ The engine computes every number; a language model never does arithmetic. The ta
 - [ZUS](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/shramko_ksiegowy/zus.py): social and health contributions
 - [VAT](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/shramko_ksiegowy/vat.py): VAT declaration aggregation
 - [JPK_V7M generator](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/shramko_ksiegowy/jpk_v7m.py): XML with KSeF markers and offline XSD validation
+- [JPK_V7M sender](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/shramko_ksiegowy/jpk_send.py): the Ministry of Finance gateway without e-US, signed with the taxpayer's authorising data kept encrypted on their computer; the taxpayer sees the sums and presses «Wyślij»; the UPO is saved
 - [Deadline calendar](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/shramko_ksiegowy/calendar_pl.py): statutory deadlines moved for weekends and Polish public holidays
 - [NBP rates](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/shramko_ksiegowy/nbp.py): exchange rate of the working day before the invoice
 - [Ledger](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/shramko_ksiegowy/ledger.py): local append-only SQLite books with period lock

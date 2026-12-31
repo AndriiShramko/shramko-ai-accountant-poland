@@ -34,6 +34,7 @@ source_keys:
   "Ustawa o CEIDG": EWID
   "Ustawa – Prawo bankowe": PB
   "Rozporządzenie w sprawie kas rejestrujących": KASY-R
+  "Rozporządzenie w sprawie sposobu przesyłania ksiąg podatkowych": KSIEGI-E
 
 rules:
   # VAT and JPK_V7M
@@ -155,6 +156,30 @@ rules:
       es: "Importación de servicios sin VAT repercutido: casilla del impuesto en JPK_V7M con «0.00»"
       uk: "Імпорт послуг без нарахованого VAT: у полі податку JPK_V7M вказують «0.00»"
       ru: "Импорт услуг без начисленного VAT: в поле налога JPK_V7M указывают «0.00»"
+  vat.jpk.auth_data_signature:
+    topic: vat-jpk
+    title:
+      pl: "Jak osoba fizyczna podpisuje JPK_V7M bez podpisu zaufanego: dane autoryzujące"
+      en: "How a natural person signs JPK_V7M without a trusted profile: authorising data"
+      es: "Cómo valida una persona física el JPK_V7M sin perfil de confianza: datos de autorización"
+      uk: "Як фізособа підписує JPK_V7M без довіреного профілю: дані авторизації"
+      ru: "Как физлицо подписывает JPK_V7M без доверенного профиля: данные авторизации"
+  vat.jpk.auth_data_income_year:
+    topic: vat-jpk
+    title:
+      pl: "Przychód z zeznania za który rok podaje się w danych autoryzujących JPK"
+      en: "Revenue from the PIT return of which year goes into the JPK authorising data"
+      es: "De qué año es el ingreso del PIT que va en los datos de autorización del JPK"
+      uk: "Виручку з декларації PIT за який рік вказують у даних авторизації JPK"
+      ru: "Выручку из декларации PIT за какой год указывают в данных авторизации JPK"
+  vat.jpk.upo_is_the_proof:
+    topic: vat-jpk
+    title:
+      pl: "Co jest dowodem złożenia JPK_V7M: urzędowe poświadczenie odbioru (UPO)"
+      en: "What proves that JPK_V7M was filed: the official receipt (UPO)"
+      es: "Qué prueba que se presentó el JPK_V7M: el acuse oficial de recibo (UPO)"
+      uk: "Що доводить подання JPK_V7M: офіційне підтвердження отримання (UPO)"
+      ru: "Что доказывает подачу JPK_V7M: официальное подтверждение получения (UPO)"
   vat.customer_status.non_eu:
     topic: vat-jpk
     title:

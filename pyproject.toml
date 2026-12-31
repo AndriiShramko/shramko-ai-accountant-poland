@@ -11,7 +11,8 @@ requires-python = ">=3.11"
 dependencies = ["pyyaml>=6", "lxml>=5"]
 
 [project.optional-dependencies]
-# issuing invoices in KSeF: shramko_ksiegowy.ksef_send (XAdES login, encryption, HTTP)
+# issuing invoices in KSeF: shramko_ksiegowy.ksef_send (XAdES login, encryption, HTTP);
+# sending JPK_V7M to the MF gateway: shramko_ksiegowy.jpk_send (same three)
 ksef = ["requests>=2.31", "cryptography>=42", "lxml>=5"]
 # the buyer's PDF with the KOD I QR code (reportlab draws the QR itself)
 pdf = ["reportlab>=4"]

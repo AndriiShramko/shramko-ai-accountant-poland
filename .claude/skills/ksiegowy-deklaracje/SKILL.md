@@ -12,7 +12,7 @@ metadata:
 
 # /ksiegowy-deklaracje: files ready to sign
 
-The owner logs in once per site and confirms the signature when the portal asks; the agent prepares the files, submits them only when the task asked for filing (step 4), reads the status and records the UPO. It never types authorising data (NIP, birth date, previous-year income) and never stores it. A period counts as filed only with a UPO (status 200): XSD-valid is not accepted.
+The owner logs in once per site and confirms the signature when the portal asks; the agent prepares the files, submits them only when the task asked for filing (step 4), reads the status and records the UPO. It never types authorising data and never reads, prints or copies the stored set (`auth_store`) or its revenue figure. One exception, set by the owner of the project, for JPK_V7M through `jpk_send` (`vat.jpk.auth_data_signature`): the taxpayer types the set in the program's window (identity once, the revenue of the return two years back each January); Windows DPAPI keeps it in their account only, outside every repository, the owner's notes and the ledger. The agent runs only the `jpk_send` commands `send`, `status`, `auth set` and `auth status`, never imports `auth_store` or `jpk_send` into its own code, never sets `SHRAMKO_AUTH_STORE`, never screenshots or operates the program's windows, and starts a PRODUCTION send only when the task asked for filing; the taxpayer sees the sums and presses «Wyślij». TEST only with invented data. A period counts as filed only with a UPO (status 200): XSD-valid is not accepted.
 
 ## When not to use
 - Numbers not final: /ksiegowy-zamknij.
@@ -39,6 +39,7 @@ $KS presubmit same --xml JPK_V7M_<YYYY-MM>.xml --report presubmit-<YYYY-MM>.json
 2. **VAT-UE**: one line per EU customer of art. 28b services (part E), WDT (part C), WNT (part D) of the VAT-UE(5) form: VAT-ID and PLN value in full złoty, from `vat_ue` in `close.json`. Due on the 25th for every month in which such a transaction arose; a month without them needs no VAT-UE (`vat.ue.only_months_with_transactions`). Filing late is a petty fiscal offence (`kks.vat_ue_late`).
 3. **ZUS DRA data**: previous-month income, health base, contribution amounts from `zus_this_month`, scheme codes (for example Mały ZUS Plus), RWS month if used. The agent enters them in eZUS after the owner's login, one line for a self-employed person paying only for himself. The DRA is due with the payment (`sus.due_day`), and a missing one shows up in the filing gate of /ksiegowy.
 4. **One login per site, then the agent submits what the task asked to file**: open the login page of the portal (e-Urząd Skarbowy for JPK_V7M and VAT-UE, eZUS for the DRA) in the owner's visible browser tab; the owner logs in, and confirms a Profil Zaufany signature with his SMS code when the portal asks. Everything else on that site the agent does itself when the task asked for filing: upload the validated XML or fill the form, submit, read the status. Older fallback: Klient JPK_WEB at e-mikrofirma.mf.gov.pl/jpk-client, where the owner picks the file and signs with Profil Zaufany. Then read the status and save the UPO with `$KS ledger file …`.
+   - **JPK_V7M without e-US**: after any change of the sender, first `$KS jpk_send send <file> --auth-test <invented yaml>` (TEST gateway); then `$KS jpk_send send <file> --env prod --prod`. The window shows the NIP of the file, the period and the sums, and the bytes sent are the bytes shown. Exit 0: the UPO lies next to the file (`vat.jpk.upo_is_the_proof`), then `$KS ledger file …`. Exit 3: still processing, later `$KS jpk_send status <reference> --xml <file> --env prod`. Exit 4: refused (the gateway already holds the document, no data for the year, another NIP, not confirmed). Status 419: the stored data do not match the tax records, the taxpayer runs `auth set` again. A send stops until the revenue for the year of sending is typed (`vat.jpk.auth_data_income_year`); from 26 December `auth set` asks for the next year.
 5. **Payments**: each transfer with the account from the secrets note (NRB checksum verified), form symbol, period (for example `26M09`) and amount. The owner pays.
 
 ## Check the result
@@ -47,7 +48,7 @@ $KS presubmit same --xml JPK_V7M_<YYYY-MM>.xml --report presubmit-<YYYY-MM>.json
 ## Pitfalls
 - A close with `rulebook.draft: true` or `mode: draft` is a draft: no declaration is prepared from it, and `presubmit` refuses it (exit 4). Only `ledger close --final` writes `mode: final`; the standalone `close.py` is always a draft.
 - The KEDU generator does not exist, so the DRA is entered by hand in eZUS.
-- VAT-UE, PIT-36, JPK_PKPIR and JPK_ST have no generator here; VAT-UE lines are entered in the e-Urząd Skarbowy form by the agent after the owner's login.
+- VAT-UE, PIT-36, JPK_PKPIR and JPK_ST have no generator here; VAT-UE lines are entered in the e-Urząd Skarbowy form by the agent after the owner's login. `jpk_send` sends JPK_V7M only, not e-Deklaracje forms.
 
 ## Files
 - `docs/jpk-v7m.md` in the repository root: read for the input format, markers and treatment table.

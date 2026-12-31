@@ -56,6 +56,7 @@ sources:
   PB: https://api.sejm.gov.pl/eli/acts/DU/2026/38/text/U/D20260038Lj.pdf
   KASY-R: https://api.sejm.gov.pl/eli/acts/DU/2025/845/text.pdf
   MF-MPP: https://podatki.gov.pl/podatki-firmowe/vat/poradniki-i-informatory/mechanizm-podzielonej-platnosci-mpp
+  KSIEGI-E: https://api.sejm.gov.pl/eli/acts/DU/2025/461/text.pdf
 
 defaults: {status: verified, checked: 2026-12-28}
 
@@ -91,6 +92,24 @@ rules:
     unit: day_of_month
     source: "Ustawa o VAT, art. 99 ust. 1 (Dz.U. 2026 poz. 1263)"
     quote: "w terminie do 25. dnia miesiąca następującego po każdym kolejnym miesiącu"
+    used_by: [ksiegowy-deklaracje]
+  # VAT art. 99 ust. 11c sends the JPK_V7M "w sposób określony w przepisach wydanych na podstawie art. 193a § 3 Ordynacji
+  # podatkowej": that is the regulation below. Its § 2 ust. 2 lists the three signatures; pkt 3 with ust. 2a is the one
+  # without e-US and without Profil Zaufany (shramko_ksiegowy.jpk_send).
+  - rule_id: vat.jpk.auth_data_signature
+    source: "Rozporządzenie w sprawie sposobu przesyłania ksiąg podatkowych, § 2 ust. 2 pkt 3 i ust. 2a (Dz.U. 2025 poz. 461)"
+    quote: "innym podpisem elektronicznym zapewniającym autentyczność ksiąg, jeżeli są przesyłane przez podatnika będącego osobą fizyczną. 2a. Podpis elektroniczny, o którym mowa w ust. 2 pkt 3, jest oparty na zestawie unikalnych danych w postaci elektronicznej dotyczących podatnika przesyłającego księgę, obejmującym: 1) identyfikator podatkowy NIP albo identyfikator podatkowy numer PESEL; 2) imię (pierwsze); 3) nazwisko; 4) datę urodzenia; 5) wysokość przychodu wykazanego odpowiednio w: (...) b) zeznaniu o wysokości osiągniętego dochodu (poniesionej straty) (PIT-36)"
+    checked: 2026-12-31
+    used_by: [ksiegowy-deklaracje]
+  - rule_id: vat.jpk.auth_data_income_year
+    source: "Rozporządzenie w sprawie sposobu przesyłania ksiąg podatkowych, § 2 ust. 2a pkt 5 (Dz.U. 2025 poz. 461)"
+    quote: "za rok podatkowy o dwa lata wcześniejszy niż rok przesyłania księgi albo wartość „0” (zero), gdy za ten rok podatkowy nie złożono żadnego z wymienionych zeznań lub obliczeń"
+    checked: 2026-12-31
+    used_by: [ksiegowy-deklaracje]
+  - rule_id: vat.jpk.upo_is_the_proof
+    source: "Rozporządzenie w sprawie sposobu przesyłania ksiąg podatkowych, § 2 ust. 3a (Dz.U. 2025 poz. 461)"
+    quote: "Dowodem złożenia ksiąg jest urzędowe poświadczenie odbioru wytworzone i udostępnione nadawcy przez system teleinformatyczny organu administracji skarbowej po uprzednim przeprowadzeniu prawidłowej weryfikacji struktury logicznej, poprawności danych i podpisu elektronicznego"
+    checked: 2026-12-31
     used_by: [ksiegowy-deklaracje]
   - rule_id: vat.payment_due_day
     value: 25

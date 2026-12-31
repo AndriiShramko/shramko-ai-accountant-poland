@@ -54,3 +54,5 @@ Bad debt relief (ulga na złe długi). Ask first who did not pay: the client or 
 
 ## Let the engine build it
 On the person's computer: `python -m shramko_ksiegowy.jpk_v7m` writes the file and checks it against the official schema, `python -m shramko_ksiegowy.counterparty_check` asks VIES and the white list and keeps the answer. Without the engine: the person's invoicing program, or the free form of the tax office reached from https://www.podatki.gov.pl.
+
+`python -m shramko_ksiegowy.jpk_send` sends it to the MF gateway without e-US, signed with the authorising data (`vat.jpk.auth_data_signature`, `vat.jpk.auth_data_income_year`). The person types them once in its window, Windows keeps them encrypted, and they press «Wyślij» after seeing the sums; you never type or read them. Proof: the UPO saved next to the file (`vat.jpk.upo_is_the_proof`).

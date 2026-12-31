@@ -4,7 +4,7 @@
 pyyaml>=6
 lxml>=5
 pytest>=8
-requests>=2.31        # shramko_ksiegowy.ksef_send
-cryptography>=42      # shramko_ksiegowy.ksef_send
+requests>=2.31        # shramko_ksiegowy.ksef_send, jpk_send
+cryptography>=42      # shramko_ksiegowy.ksef_send, jpk_send
 reportlab>=4          # the PDF for the buyer
 pypdf>=5              # scripts/collect/bank_statement_pdf.py

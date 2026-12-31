@@ -15,7 +15,7 @@ metadata:
 A reviewer remark, a late document, a reconciliation difference or a counterparty's correcting invoice touches a period that already has a UPO or a payment. An error found by the owner starts a 14-day clock on the day of discovery, so the first step is to record that date. The owner signs and sends. This is bookkeeping support: the choice of route in a real case belongs to the accountant.
 
 ## When not to use
-- A period with no UPO and no payment: re-import the register, /ksiegowy-zamknij.
+- A period that was never filed, once this passed the gate (/ksiegowy Self-check, item 3): re-import the register, /ksiegowy-zamknij. A ledger with no UPO and no payment is not yet «not filed».
 - The month of a new event (discount, return): it goes to the period of the correcting invoice, step 1.
 
 ## Steps

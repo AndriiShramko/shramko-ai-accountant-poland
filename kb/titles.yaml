@@ -18,6 +18,7 @@ source_keys:
   "Ordynacja podatkowa": ORD
   "Ustawa o systemie ubezpieczeń społecznych": SUS
   "Ustawa o świadczeniach opieki zdrowotnej": ZDR
+  "Ustawa o postępowaniu w sprawach dotyczących pomocy publicznej": POM
   "Kodeks karny skarbowy": KKS
   "Rozporządzenie w sprawie podatkowej księgi przychodów i rozchodów": KPIR
   "Rozporządzenie wykonawcze Rady (UE) 282/2011": EU-282-2011
@@ -2640,6 +2641,20 @@ rules:
       es: "ZUS puede aceptar, pero no está obligado. Cuando ZUS fracciona las cotizaciones en plazos, no se cobran intereses sobre ellas desde el día siguiente a la entrada de la solicitud, y se añade un recargo por aplazamiento; tras una denegación los intereses corren sin interrupción (lectura del ust. 2). Un plazo no pagado a tiempo: todo el resto se vuelve exigible de inmediato, con intereses (ust. 3)."
       uk: "ZUS може погодитися, але не зобов'язаний. Коли ZUS дає розстрочку, пеню на ці внески не нараховують з наступного дня після надходження заяви, натомість додають пролонгаційну плату; після відмови пеня йде без перерви (прочитання ust. 2). Внесок розстрочки не сплачено вчасно: увесь залишок стає належним одразу, з пенею (ust. 3)."
       ru: "ZUS может согласиться, но не обязан. Когда ZUS даёт рассрочку, пеню на эти взносы не начисляют со дня после поступления заявления, зато прибавляют пролонгационную плату; после отказа пеня идёт без перерыва (прочтение ust. 2). Платёж рассрочки не внесён вовремя: весь остаток становится подлежащим уплате сразу, с пеней (ust. 3)."
+  pomoc.de_minimis_papers:
+    topic: late
+    title:
+      pl: "Ulga de minimis: zaświadczenia z 3 lat przed wnioskiem i formularz informacji"
+      en: "De minimis relief: certificates from 3 years before the application, and the form"
+      es: "Ayuda de minimis: certificados de 3 años antes de la solicitud y el formulario"
+      uk: "Пільга de minimis: довідки за 3 роки до заяви і формуляр інформації"
+      ru: "Льгота de minimis: справки за 3 года до заявления и формуляр информации"
+    note:
+      pl: "Kto prosi ZUS lub urząd skarbowy o ulgę stanowiącą pomoc de minimis, składa wszystkie zaświadczenia o pomocy de minimis z 3 lat przed dniem złożenia wniosku albo oświadczenie o jej wielkości lub o jej braku, a do tego formularz informacji (wzór w rozporządzeniu Rady Ministrów). Okres liczy się wstecz od dnia wniosku, nie latami kalendarzowymi. Dopóki tych dokumentów nie ma, ulgi udzielić nie można (ust. 7)."
+      en: "Whoever asks ZUS or the tax office for relief that is de minimis aid hands in every de minimis certificate from the 3 years before the day of the application, or a statement of its amount or that there was none, plus the information form (its template is in a regulation of the Council of Ministers). The period counts back from the day of the application, not by calendar years. Until these papers are in, the relief cannot be granted (ust. 7)."
+      es: "Quien pide a ZUS o a la oficina tributaria un beneficio que constituye ayuda de minimis entrega todos los certificados de ayuda de minimis de los 3 años anteriores al día de la solicitud, o una declaración de su importe o de no haberla recibido, y además el formulario de información (su modelo está en un reglamento del Consejo de Ministros). El periodo se cuenta hacia atrás desde el día de la solicitud, no por años naturales. Mientras falten estos documentos, el beneficio no puede concederse (ust. 7)."
+      uk: "Хто просить ZUS або податкову про пільгу, що є допомогою de minimis, подає всі довідки про допомогу de minimis за 3 роки до дня подання заяви або заяву про її розмір чи про те, що її не було, а також формуляр інформації (зразок у постанові Ради Міністрів). Строк рахують назад від дня заяви, а не календарними роками. Поки цих документів немає, пільгу надати не можна (ust. 7)."
+      ru: "Кто просит ZUS или налоговую о льготе, которая является помощью de minimis, подаёт все справки о помощи de minimis за 3 года до дня подачи заявления или заявление о её размере либо о том, что её не было, а также формуляр информации (образец в постановлении Совета министров). Срок считают назад от дня заявления, а не календарными годами. Пока этих документов нет, льготу дать нельзя (ust. 7)."
   kks.czynny_zal_how:
     topic: late
     title:

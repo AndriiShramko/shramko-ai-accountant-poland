@@ -234,7 +234,7 @@ def test_january_has_the_maly_zus_plus_day_and_may_the_refund_only_while_it_is_a
 @pytest.mark.regression
 def test_january_has_a_day_for_whoever_loses_maly_zus_plus():
     """SUS art. 36 ust. 14a pkt 1: a change of 1 January has the whole of January; the 7 days of pkt 2 are for the other months.
-    The calendar knew only the one who moves in. The day is not moved off a weekend, as in the row beside it: a notice sent before it is in time under any reading."""
+    The calendar knew only the one who moves in. The day is not moved off a weekend, as in the row beside it: no act read here moves it, so the day the act names is the safe one."""
     for year, weekday in ((2026, 5), (2027, 6), (2028, 0)):                    # a Saturday, a Sunday, a Monday
         rows = {r["code"]: r for r in calendar_pl.legal_deadlines(date(year, 1, 1), date(year, 12, 31)) if r["code"].startswith("mzp")}
         row = rows["mzp_leave"]

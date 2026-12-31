@@ -15,9 +15,9 @@
 
 ## Spring: the annual return
 1. The book of the whole year is complete and agrees with the bank and KSeF.
-2. `pit.return_deadline`: PIT-36 on the tax scale. On ryczałt PIT-28: `pit.ryczalt.return_deadline`.
+2. `pit.return_deadline`: the return on the tax scale and on the flat tax; its note names the forms. On ryczałt PIT-28: `pit.ryczalt.return_deadline`.
 3. `pit.jpk_pkpir_and_st`: who sends the book as a file, and for which year; its note says what is not sent.
-4. On the tax scale the tax still due is paid by the same day. On ryczałt the act names no day for it: each month had its own, so pay the rest at once. An overpayment comes back to the account the person gave to the office.
+4. On the tax scale and on the flat tax the tax still due is paid by the same day. On ryczałt the act names no day for it: each month or quarter had its own, so the rest is usually late already; pay it at once, with interest (`ordynacja.interest_self_counted`). The exception, a first business with its exempt year, is in the note of `pit.ryczalt.return_deadline`. An overpayment comes back to the account the person gave to the office.
 
 ## After the return
 - `zdr.annual_settlement`: the health contribution of the year is settled in one DRA.

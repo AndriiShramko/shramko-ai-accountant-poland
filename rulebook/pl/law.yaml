@@ -600,8 +600,8 @@ rules:
     value: "30 April"
     unit: date_of_year
     checked: 2026-12-31
-    source: "Ustawa o zryczałtowanym podatku dochodowym, art. 21 ust. 2 pkt 2 (Dz.U. 2025 poz. 843)"
-    quote: "zeznanie według ustalonego wzoru o wysokości uzyskanego przychodu, wysokości dokonanych odliczeń i należnego ryczałtu od przychodów ewidencjonowanych – w terminie od dnia 15 lutego do dnia 30 kwietnia roku następującego po roku podatkowym; zeznanie złożone przed początkiem terminu uznaje się za złożone w dniu 15 lutego roku następującego po roku podatkowym"
+    source: "Ustawa o zryczałtowanym podatku dochodowym, art. 21 ust. 2 pkt 2, ust. 6 i 10 (Dz.U. 2025 poz. 843)"
+    quote: "zeznanie według ustalonego wzoru o wysokości uzyskanego przychodu, wysokości dokonanych odliczeń i należnego ryczałtu od przychodów ewidencjonowanych – w terminie od dnia 15 lutego do dnia 30 kwietnia roku następującego po roku podatkowym; zeznanie złożone przed początkiem terminu uznaje się za złożone w dniu 15 lutego roku następującego po roku podatkowym (...) w wysokości 20 % należnego ryczałtu wykazanego w zeznaniu za rok objęty zwolnieniem; ryczałt ten płatny jest przed upływem terminów określonych na złożenie zeznań za pięć kolejnych lat podatkowych następujących bezpośrednio po roku objętym tym zwolnieniem"
     used_by: []
   - rule_id: pit.ryczalt.on_revenue
     source: "Ustawa o zryczałtowanym podatku dochodowym, art. 6 ust. 1 i art. 11 (Dz.U. 2025 poz. 843)"
@@ -726,8 +726,8 @@ rules:
     used_by: [ksiegowy-rok]
   - rule_id: sus.code_change
     checked: 2026-12-31
-    source: "Ustawa o systemie ubezpieczeń społecznych, art. 36 ust. 14 i 14a oraz art. 14 ust. 1a i 2 (Dz.U. 2026 poz. 1474)"
-    quote: "płatnik składek zawiadamia Zakład poprzez złożenie zgłoszenia wyrejestrowania i ponownego zgłoszenia do ubezpieczeń społecznych zawierającego prawidłowe dane (...) Objęcie dobrowolnie ubezpieczeniem chorobowym następuje od dnia wskazanego w zgłoszeniu tylko wówczas, gdy zgłoszenie do ubezpieczeń emerytalnego i rentowych zostanie dokonane w terminie określonym w art. 36 ust. 4 albo 4b (...) od dnia wskazanego w zgłoszeniu wyrejestrowania, o którym mowa w art. 36 ust. 11 albo 14, nie wcześniej jednak niż od dnia, w którym zgłoszenie zostało złożone w Zakładzie"
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 36 ust. 14 i 14a oraz art. 14 ust. 1a i 2 (Dz.U. 2026 poz. 1474); Ustawa o świadczeniach opieki zdrowotnej, art. 67 ust. 3 i 3a oraz art. 74 ust. 1 (Dz.U. 2025 poz. 1461)"
+    quote: "płatnik składek zawiadamia Zakład poprzez złożenie zgłoszenia wyrejestrowania i ponownego zgłoszenia do ubezpieczeń społecznych zawierającego prawidłowe dane (...) Objęcie dobrowolnie ubezpieczeniem chorobowym następuje od dnia wskazanego w zgłoszeniu tylko wówczas, gdy zgłoszenie do ubezpieczeń emerytalnego i rentowych zostanie dokonane w terminie określonym w art. 36 ust. 4 albo 4b (...) od dnia wskazanego w zgłoszeniu wyrejestrowania, o którym mowa w art. 36 ust. 11 albo 14, nie wcześniej jednak niż od dnia, w którym zgłoszenie zostało złożone w Zakładzie (...) ma obowiązek zgłosić do ubezpieczenia zdrowotnego członków rodziny, o których mowa w art. 3 ust. 2 pkt 5 i 6 (...) Członkowie rodziny uzyskują prawo do świadczeń opieki zdrowotnej od dnia zgłoszenia do ubezpieczenia zdrowotnego (...) wystarczy zgłoszenie do ubezpieczenia zdrowotnego przez jedną osobę podlegającą obowiązkowi ubezpieczenia zdrowotnego"
     used_by: [ksiegowy-rok]
   - rule_id: sus.several.job_at_minimum
     source: "Ustawa o systemie ubezpieczeń społecznych, art. 9 ust. 1 i 1a (Dz.U. 2026 poz. 1474)"

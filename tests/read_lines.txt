@@ -11,6 +11,7 @@ place =calendar.app.google/Ff729HqGk4RpzPNDA
 place =developercertificate.org/
 place =docs.astral.sh/uv/
 place e-mikrofirma.mf.gov.pl
+place =klient-eformularz.mf.gov.pl/declaration-client/upload
 place =github.com/AndriiShramko/shramko-ai-accountant-poland.git
 place login.gov.pl
 place wl-api.mf.gov.pl

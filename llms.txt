@@ -20,6 +20,7 @@ The engine computes every number; a language model never does arithmetic. The ta
 - [Privacy model](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/docs/privacy-model.md): public, private and secret zones and the gates between them
 - [Rulebook policy](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/docs/rulebook-policy.md): where each fact lives, how a rule changes, rule statuses
 - [JPK_V7M](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/docs/jpk-v7m.md): generating JPK_V7M(3) XML and validating it against the official XSD
+- [VAT-UE](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/docs/vat-ue.md): one line per EU customer and kind in whole złoty, VAT-UE(5) XML validated against the official XSD, how to hand it in
 - [Ledger and dashboard](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/docs/ledger-and-dashboard.md): append-only SQLite books, export with a SHA-256 chain, local tax dashboard
 - [Daily deadline reminder](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/docs/ksiegowy-tick.md): zero-token Telegram reminder before statutory deadlines
 

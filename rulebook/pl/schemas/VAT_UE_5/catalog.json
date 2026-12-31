@@ -1,0 +1,16 @@
+{
+  "_comment": "Offline catalog for VAT-UE(5), schema version 2-0E. The official XSD imports and includes five schemas by absolute crd.gov.pl URL; validation resolves exactly these URLs to the local copies below and never touches the network. Source of all files: Ministry of Finance (public e-Declarations schemas), downloaded 2026-12-31; the .xsd files are kept byte-for-byte as published. wyroznik.xml (publication metadata, not needed for validation) is deliberately not kept, as for JPK_V7M_3. Form: Dz.U. 2020 poz. 1138, consolidated text Dz.U. 2022 poz. 332. The correction is another form, VAT-UEK(5), http://crd.gov.pl/wzor/2021/01/26/10316/schemat.xsd: no generator here, so its schema is not kept.",
+  "schema": "VAT_UE_5.xsd",
+  "targetNamespace": "http://crd.gov.pl/wzor/2021/01/12/10293/",
+  "imports": {
+    "http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2020/03/11/eD/DefinicjeTypy/StrukturyDanych_v6-0E.xsd": "StrukturyDanych_v6-0E.xsd",
+    "http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2020/03/11/eD/DefinicjeTypy/ElementarneTypyDanych_v6-0E.xsd": "ElementarneTypyDanych_v6-0E.xsd",
+    "http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2020/03/11/eD/DefinicjeTypy/KodyUrzedowSkarbowych_v6-0E.xsd": "KodyUrzedowSkarbowych_v6-0E.xsd",
+    "http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2020/03/11/eD/DefinicjeTypy/KodyKrajow_v6-0E.xsd": "KodyKrajow_v6-0E.xsd",
+    "http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2021/01/04/eD/KodyUE/KodyKrajowUE_v3-0E.xsd": "KodyKrajowUE_v3-0E.xsd"
+  },
+  "published": {
+    "main_schema_url": "http://crd.gov.pl/wzor/2021/01/12/10293/schemat.xsd",
+    "in_force_from": "2021-01 (settlement periods from January 2021, codes GB and XI)"
+  }
+}

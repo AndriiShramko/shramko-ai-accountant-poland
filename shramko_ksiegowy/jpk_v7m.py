@@ -55,44 +55,47 @@ P48_PARTS = ("P_39", "P_41", "P_43", "P_44", "P_45", "P_46", "P_47")
 
 
 # --------------------------------------------------------------------------- schema (offline)
+# `folder` is one folder of rulebook/pl/schemas with its catalog.json; vat_ue uses the same functions for VAT_UE_5.
 
 @lru_cache(maxsize=None)
-def catalog() -> dict:
-    return json.loads((SCHEMA_DIR / "catalog.json").read_text(encoding="utf-8"))
+def catalog(folder: Path = SCHEMA_DIR) -> dict:
+    return json.loads((folder / "catalog.json").read_text(encoding="utf-8"))
 
 
 class CatalogResolver(etree.Resolver):
     """Resolves the absolute crd.gov.pl import URLs of the XSD to the local copies listed in
     catalog.json. Any other URL is left unresolved; the parser forbids network access."""
 
-    def __init__(self):
+    def __init__(self, folder: Path = SCHEMA_DIR):
         super().__init__()
+        self.folder = folder
         self.resolved: list[str] = []
 
     def resolve(self, url, pubid, context):
-        name = catalog()["imports"].get(url)
+        name = catalog(self.folder)["imports"].get(url)
         if name is None:
             return None
         self.resolved.append(url)
-        return self.resolve_filename(str(SCHEMA_DIR / name), context)
+        return self.resolve_filename(str(self.folder / name), context)
 
 
 def load_schema(resolver: CatalogResolver | None = None) -> etree.XMLSchema:
+    resolver = resolver or CatalogResolver()
     parser = etree.XMLParser(no_network=True)
-    parser.resolvers.add(resolver or CatalogResolver())
-    return etree.XMLSchema(etree.parse(str(SCHEMA_DIR / catalog()["schema"]), parser))
+    parser.resolvers.add(resolver)
+    return etree.XMLSchema(etree.parse(str(resolver.folder / catalog(resolver.folder)["schema"]), parser))
 
 
 @lru_cache(maxsize=None)
-def schema() -> etree.XMLSchema:
-    return load_schema()
+def schema(folder: Path = SCHEMA_DIR) -> etree.XMLSchema:
+    return load_schema(CatalogResolver(folder))
 
 
 def _xml_parser() -> etree.XMLParser:
     return etree.XMLParser(no_network=True, resolve_entities=False)
 
 
-def validate(xml_bytes: bytes | str) -> list[str]:
+def validate(xml_bytes: bytes | str, folder: Path = SCHEMA_DIR) -> list[str]:
     """Validate against the official XSD. Returns a list of error messages; empty means valid."""
     if isinstance(xml_bytes, str):
         xml_bytes = xml_bytes.encode("utf-8")
@@ -100,7 +103,7 @@ def validate(xml_bytes: bytes | str) -> list[str]:
         doc = etree.fromstring(xml_bytes, parser=_xml_parser())
     except etree.XMLSyntaxError as exc:
         return [f"not well-formed XML: {exc}"]
-    sch = schema()
+    sch = schema(folder)
     if sch.validate(doc):
         return []
     return [f"line {e.line}: {e.message}" for e in sch.error_log]
@@ -201,6 +204,8 @@ def _party(entry: dict) -> tuple[str, str]:
     country = str(entry.get("counterparty_country") or "").upper()
     greek = {"GR": "EL"}                                  # the XSD documents EL, not GR, for Greece
     country = greek.get(country, country)
+    if country == "GB" and vat_id.startswith("XI"):       # a firm of Northern Ireland, trading in goods
+        country = "XI"
     if not vat_id:
         return "", "brak"
     if country:
@@ -374,10 +379,15 @@ def _sub(parent, name: str, text: str | None = None, ns: str = NS, **attrs):
     return el
 
 
-def _podmiot(parent, taxpayer: dict):
+def taxpayer_nip(taxpayer: dict) -> str:
     nip = str(taxpayer.get("nip", "")).replace("-", "").replace(" ", "")
     if not nip_checksum_ok(nip):
         raise ValueError("taxpayer NIP: 10 digits with a valid checksum are required")
+    return nip
+
+
+def _podmiot(parent, taxpayer: dict):
+    nip = taxpayer_nip(taxpayer)
     podmiot = _sub(parent, "Podmiot1", rola="Podatnik")
     if taxpayer.get("full_name"):
         person = _sub(podmiot, "OsobaNiefizyczna")

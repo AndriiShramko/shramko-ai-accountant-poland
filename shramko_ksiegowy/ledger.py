@@ -366,6 +366,15 @@ class Ledger:
             args = (period,)
         return self.rows(sql + " ORDER BY COALESCE(due_date, '9999'), id", args)
 
+    def questions(self, period: str) -> list[dict]:
+        """Every question of the period once, as it stands now: still open, or with its last answer, also when the first
+        row was answered twice."""
+        first, latest = {}, {}
+        for q in self.rows("SELECT * FROM decisions WHERE period = ? ORDER BY id", (period,)):
+            first[q["id"]] = first.get(q["supersedes"], q["id"])
+            latest[first[q["id"]]] = q
+        return list(latest.values())
+
     def current_payments(self) -> list[dict]:
         return self.rows("SELECT * FROM payments p WHERE NOT EXISTS "
                          "(SELECT 1 FROM payments s WHERE s.supersedes = p.id) ORDER BY COALESCE(due_date, '9999'), id")

@@ -26,7 +26,7 @@ Any step that leaves the agent's notes (a filing, a payment order, a letter or e
 1. **Rule per claim.** Name the `rule_id` of each legal statement the step relies on and run `$KS rules show <rule_id>`: status `verified`, quote and source read. A rule that is missing or `not_verified`, or whose source the watcher reported as changed, is read in the source (isap.sejm.gov.pl, dziennikustaw.gov.pl, eli.gov.pl, official ZUS / MF pages) before the step; no source, no step: the item stays a draft with the open question.
 2. **Changes since.** The watcher heartbeat is fresh and no `changes-*.json` waits unreviewed (/ksiegowy-przepisy). The period gate `$KS rules period <YYYY-MM>` is clean.
 3. **Is the step needed at all?** The law and the owner's decisions say this step is required or useful now; an action nobody asked for and no rule requires is not taken. Who must do it (owner, accountant, office) is checked, not assumed.
-4. **Lessons.** The `references/lessons.md` of the skill doing the step is read for a matching case.
+4. **Lessons.** The `references/lessons.md` of the skill doing the step is read for a matching case; the stories behind them stay in the owner's private notes.
 5. **The line.** The report or draft ends with `закон: <rule_id>… проверено <date>` (or «правило не подтверждено, шаг не сделан»).
 
 **Calendar items are done, not announced.** A deadline from `calendar_pl` or the owner's calendar is worked by the agent on or before its day: prepare, file, record. The owner gets only the step that needs his hands (login, signature, payment), queued once with the page open in front of him; he is never the reminder.

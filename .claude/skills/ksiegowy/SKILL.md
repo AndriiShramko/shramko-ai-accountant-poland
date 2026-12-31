@@ -4,7 +4,7 @@ description: "Что платить и сдавать по JDG сейчас: ZUS
 metadata:
   owner: andrii
   status: active
-  version: "0.5.1"
+  version: "0.6.0"
   last_verified: "none"
   verify_result: "none"
   tested_models: "none"
@@ -20,6 +20,16 @@ Always:
 - Every report opens with the filings of the period: form, status (filed with UPO / ready / not started), and why not. A blocker that clears moves its filing in the same turn.
 - The owner logs in, signs and pays; the agent submits only what the task asked to file. All portal work is queued; the owner is called once per site, logs in and confirms the signature himself (password, Profil Zaufany, SMS code), and the agent does the rest there: reads balances, uploads, submits, saves the UPO. The agent never types credentials or moves money. E-mail stays a draft until he says «отправь» or «send».
 - Never ask for passwords, PESEL or authorising data in chat; he types them into the page or the secrets note.
+
+## Law gate before every real action
+Any step that leaves the agent's notes (a filing, a payment order, a letter or e-mail to an office, the accountant, a client or a university, an invoice, a report the owner will act on) runs this gate first, in the same task, and the report or the draft carries its result:
+1. **Rule per claim.** Name the `rule_id` of each legal statement the step relies on and run `$KS rules show <rule_id>`: status `verified`, quote and source read. A rule that is missing or `not_verified`, or whose source the watcher reported as changed, is read in the source (isap.sejm.gov.pl, dziennikustaw.gov.pl, eli.gov.pl, official ZUS / MF pages) before the step; no source, no step: the item stays a draft with the open question.
+2. **Changes since.** The watcher heartbeat is fresh and no `changes-*.json` waits unreviewed (/ksiegowy-przepisy). The period gate `$KS rules period <YYYY-MM>` is clean.
+3. **Is the step needed at all?** The law and the owner's decisions say this step is required or useful now; an action nobody asked for and no rule requires is not taken. Who must do it (owner, accountant, office) is checked, not assumed.
+4. **Lessons.** The `references/lessons.md` of the skill doing the step is read for a matching case.
+5. **The line.** The report or draft ends with `закон: <rule_id>… проверено <date>` (or «правило не подтверждено, шаг не сделан»).
+
+**Calendar items are done, not announced.** A deadline from `calendar_pl` or the owner's calendar is worked by the agent on or before its day: prepare, file, record. The owner gets only the step that needs his hands (login, signature, payment), queued once with the page open in front of him; he is never the reminder.
 
 ## Self-check before the owner
 The owner is not an accountant and will not catch a wrong verdict; the agent catches it before he reads the report.

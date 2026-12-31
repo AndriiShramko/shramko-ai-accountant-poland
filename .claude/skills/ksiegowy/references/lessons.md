@@ -19,3 +19,5 @@ Only general lessons, one line each, written as a rule for any JDG and not as so
 - A payment is prepared completely, so that the owner confirms once; the agent never types an account number.
 - An issued invoice is followed until the money lands: a scheduled check on the due date, a reminder to the payer when it is overdue.
 - What a session cannot reach (ledger, bank, NBP) is named before the first amount, so that a partial view is not read as the whole.
+- Every real action (filing, payment, letter, invoice, report to act on) first passes the law gate: rule per claim verified in the source, no unreviewed changes, the step is required at all, lessons read; the result line goes into the report.
+- A calendar deadline is worked by the agent on its day; the owner is called only for the step that needs his hands, never used as the reminder.

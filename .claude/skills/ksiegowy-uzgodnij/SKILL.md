@@ -4,7 +4,7 @@ description: "Сверить книги JDG с банком и сальдо eZUS
 metadata:
   owner: andrii
   status: active
-  version: "0.4.0"
+  version: "0.5.0"
   last_verified: "none"
   verify_result: "none"
   tested_models: "none"
@@ -25,18 +25,19 @@ The official balance decides. A bank scan gives suspicions; only eZUS and e-Urz�
 2. **Taxes and contributions, paid against due**: a table per obligation and period: **due** (books or accountant), **paid** (bank: date, amount, account, ZUS NRS or tax micro-account), **difference**, **interest**: `$KS interest --amount … --deadline … --paid … --kind tax|zus`, rates from `rulebook/pl/interest_rates.yaml`.
    - The no-charge thresholds differ: tax interest up to 3× the registered-letter fee (`ordynacja.interest_threshold_tax`), ZUS interest up to 1 % of the minimum wage (`sus.interest_threshold`). The 50 % rate of art. 56a never applies to ZUS (`sus.no_art_56a`).
    - Payment timing: take the date of the bank's execution confirmation, not the order date, and compare it with the deadline. A payment after the deadline is listed as late, with the days late and an interest estimate, until the official balance confirms the period.
-   - The amounts an accountant named are checked in the same way every month: a figure in a letter is not a payment. With no access to the account, the bank's own notices of transfers count as documents; a payment that no document shows by its deadline is «payment not seen», never «paid».
+   - The amounts an accountant named are checked in the same way every month: a figure in a letter is not a payment. With no access to the account, the bank's own notices of transfers count as documents; a payment that no document shows by its deadline is «payment not seen», never «paid» and not yet «not paid».
+   - Taking the books over, and every arrear or return the portal does not explain: «not filed» and «not paid» pass the gate of /ksiegowy first (Self-check, item 3), with the papers and mail of the previous accountant and the bank searched beside the portal.
    - A suspected arrear from the bank scan stays suspected until the official balance confirms it, and it never enters the «to pay» total.
 3. **Official balances**:
    - eZUS: «Stan rozliczeń», every DRA of the year with its submission date (the DRA for the previous month must be visible before the 20th), unread letters, RWS availability.
    - e-Urząd Skarbowy: tax balance and arrears, UPO of the last JPK_V7M (carry-over P_62), annual PIT status, e-Doręczenia address (`edoreczenia.ceidg`), refund account, active UPL-1 proxies, the tax office code used in JPK.
 
 ## Check the result
-`<ledger_home>/<YYYY>/<MM>/reconciliation.json` and a short section in the month report: confirmed arrears with interest to today, overpayments, unmatched items with the action for each. Newly identified payees go on their counterparty cards.
+`<ledger_home>/<YYYY>/<MM>/reconciliation.json` and a short section in the month report: confirmed arrears with interest to today, overpayments, unmatched items with the action for each. An arrear is shown with what happens without paying and the lawful ways beside paying (/ksiegowy «A demand for payment»). Newly identified payees go on their counterparty cards.
 
 ## Pitfalls
 - A bank scan over-estimates ZUS arrears (payments from other accounts or cards, ZUS allocation). ZUS credits a payment to the oldest debt first, so the eZUS saldo can show an overpayment where the scan suggests a debt.
-- e-US «Rozliczenia → PIT» lists advances only as they are paid: the office cannot see unpaid self-assessed advances, so «no arrears» there is not proof. Compare the payments per period with the advances due from the books; the gap is a real arrear with interest.
+- e-US «Rozliczenia → PIT» lists advances only as they are paid: the office cannot see unpaid self-assessed advances, so «no arrears» there is not proof. Compare the payments per period with the advances due from the books; the gap is an arrear with interest once the bank statement shows no payment either and the finding passed the gate.
 - e-US «Raport podatnika» shows every active UPL-1: one that is no longer needed stays valid until it is revoked.
 - eZUS «Podstawa wymiaru składek MDG» shows the Mały ZUS Plus base and the previous-year income ZUS used: verify the social contribution against it.
 

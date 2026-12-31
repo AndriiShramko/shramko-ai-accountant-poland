@@ -4,7 +4,7 @@ description: "Подготовить JPK_V7M, VAT-UE и данные DRA к по
 metadata:
   owner: andrii
   status: active
-  version: "0.3.0"
+  version: "0.4.0"
   last_verified: "none"
   verify_result: "none"
   tested_models: "none"
@@ -45,6 +45,7 @@ $KS presubmit same --xml JPK_V7M_<YYYY-MM>.xml --report presubmit-<YYYY-MM>.json
 `$KS jpk_v7m --validate` passes, and after submission `$KS ledger status` shows the UPO for JPK_V7M and, with EU lines, for VAT-UE. The UPO check runs 2 days before the deadline.
 
 ## Pitfalls
+- No UPO in the ledger or on the portal is not yet «not filed»: the previous accountant may have sent the return and kept the UPO. The claim passes the gate of /ksiegowy first (Self-check, item 3).
 - A close with `rulebook.draft: true` or `mode: draft` is a draft: no declaration is prepared from it, and `presubmit` refuses it (exit 4). Only `ledger close --final` writes `mode: final`; the standalone `close.py` is always a draft.
 - The KEDU generator does not exist, so the DRA is entered by hand in eZUS.
 - VAT-UE, PIT-36, JPK_PKPIR and JPK_ST have no generator here; VAT-UE lines are entered in the e-Urząd Skarbowy form by the agent after the owner's login.

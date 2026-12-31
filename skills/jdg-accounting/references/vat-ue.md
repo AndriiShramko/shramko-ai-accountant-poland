@@ -42,8 +42,8 @@ The sums of the month must agree. When they do not, the usual reasons are an inv
 The day of the VAT and the information on the vehicle: `vat.vehicle_from_eu.until_2026`, `vat.vehicle_from_eu.from_2027`.
 
 ## A mistake or a delay
-- A wrong list is corrected with the form VAT-UEK, for the month where the mistake is.
-- A forgotten list is sent as soon as it is found.
+- A wrong list is corrected with the form VAT-UEK, for the month where the mistake is, without delay: `vat.ue.correction_without_delay`.
+- A forgotten list is sent as soon as it is found. First make sure it is really missing: the history in e-Urząd Skarbowy and the papers of whoever filed before (an accountant's printouts). A second list for a month that has one is a duplicate; a mistake in it goes into VAT-UEK.
 - What the law says about it: `kks.vat_ue_late`, `kks.vat_ue_false`.
 - The order of the steps: [fix-an-error.md](fix-an-error.md).
 

@@ -27,6 +27,7 @@ sources:
   PIT-Z1695: https://api.sejm.gov.pl/eli/acts/DU/2026/1695/text.pdf
   ORD: https://api.sejm.gov.pl/eli/acts/DU/2026/622/text/U/D20260622Lj.pdf
   SUS: https://api.sejm.gov.pl/eli/acts/DU/2026/1474/text/U/D20261474Lj.pdf
+  POM: https://api.sejm.gov.pl/eli/acts/DU/2026/500/text.pdf
   ZDR: https://api.sejm.gov.pl/eli/acts/DU/2025/1461/text/U/D20251461Lj.pdf
   ZDR-Z1713: https://api.sejm.gov.pl/eli/acts/DU/2026/1713/text.pdf
   KKS: https://api.sejm.gov.pl/eli/acts/DU/2025/633/text/U/D20250633Lj.pdf
@@ -1066,6 +1067,11 @@ rules:
   - rule_id: sus.instalments
     source: "Ustawa o systemie ubezpieczeń społecznych, art. 29 ust. 1–4 (Dz.U. 2026 poz. 1474)"
     quote: "Zakład może na wniosek dłużnika odroczyć termin płatności należności z tytułu składek oraz rozłożyć należność na raty (...) Od składek, które rozłożono na raty, nie nalicza się odsetek za zwłokę począwszy od następnego dnia po dniu wpływu wniosku o udzielenie tych ulg"
+    used_by: []
+  - rule_id: pomoc.de_minimis_papers
+    source: "Ustawa o postępowaniu w sprawach dotyczących pomocy publicznej, art. 37 ust. 1 i 7 (Dz.U. 2026 poz. 500)"
+    quote: "Podmiot ubiegający się o pomoc de minimis jest zobowiązany do przedstawienia podmiotowi udzielającemu pomocy, wraz z wnioskiem o udzielenie pomocy: 1) wszystkich zaświadczeń o pomocy de minimis (...) jakie otrzymał w okresie 3 lat poprzedzających dzień złożenia wniosku o udzielenie pomocy, albo oświadczenia o wielkości tej pomocy otrzymanej w tym okresie, albo oświadczenia o nieotrzymaniu takiej pomocy w tym okresie; 2) informacji niezbędnych do udzielenia pomocy de minimis (...) 7. Do czasu przekazania przez podmiot ubiegający się o pomoc zaświadczeń, oświadczeń lub informacji, o których mowa w ust. 1, 2 i 5, pomoc nie może być udzielona temu podmiotowi"
+    checked: 2026-12-31
     used_by: []
   - rule_id: kks.czynny_zal_how
     source: "Kodeks karny skarbowy, art. 16 § 1, 2, 4 i 4a (Dz.U. 2025 poz. 633)"

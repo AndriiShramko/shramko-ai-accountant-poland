@@ -151,6 +151,16 @@ def test_open_question_is_on_record():
     assert "OQ-HEALTH-LOSS" in {q["id"] for q in law["open_questions"]}
 
 
+def test_de_minimis_window_is_three_years_before_the_application():
+    # Relief from ZUS or the tax office as de minimis: the papers cover 3 years back from the day
+    # of the application, not calendar years, and no relief is granted until they arrive.
+    law = yaml.safe_load((ROOT / "rulebook" / "pl" / "law.yaml").read_text(encoding="utf-8"))
+    rule = {r["rule_id"]: r for r in law["rules"]}["pomoc.de_minimis_papers"]
+    assert "art. 37 ust. 1 i 7" in rule["source"] and "poz. 500" in rule["source"]
+    assert "3 lat poprzedzających dzień złożenia wniosku" in rule["quote"]
+    assert "pomoc nie może być udzielona" in rule["quote"]
+
+
 # ---------------------------------------------------------------- revenue counter
 
 @pytest.mark.parametrize("revenue,level,over", [

@@ -189,12 +189,12 @@ IN_PORTAL = re.compile(rf"\b(?:on|in|inside|at|na|w|we|в|во|на|у|tab|zakla
 OFFICE_PLACE = re.compile(rf"{_SITE}|\bzus\b|\bksef\b|\bvies\b|\bceidg\b|tax office|urz[ae]d\w* skarbow|mikrorachun|\be-?dorecz"
                           r"|bial\w+ lis[tc]|white ?list|бел\w+ спис|wykaz\w* podatnik")
 # The ledger of this engine: what we entered ourselves, whatever the check calls it. The ledger of the accountant is not it,
-# nor are «our books at the previous accountant». The owner's notes and the knowledge base are ours too.
+# nor are «our books at the previous accountant» and «nasza księgowa», a person. The owner's notes and the knowledge base are ours too.
 _AT_ACCOUNTANT = r"(?! (?:at|with|of|kept by|held by|u|у|в) (?:\w+ ){0,2}?(?:accountant|accounting|bureau|ksiegow|biur|бухгалт|бюро))"
 _LEDGER = r"(?<!accountant's )(?<!accountants' )(?<!bureau's )\bledger(?! (?:\w+ )?(?:of|kept by) (?:\w+ ){0,2}?(?:accountant|accounting|bureau))"
 OURS = re.compile(
     rf"{_LEDGER}|shramko|\$ks\b|\b(?:this|our|own|the) engine\b|\bthis (?:program|tool)\b"
-    r"|(?:\bour (?:own )?(?:program|books?|records?)|\bnasz\w* (?:\w+ )?(?:program|ksieg|ewidencj)\w*"
+    r"|(?:\bour (?:own )?(?:program|books?|records?)|\bnasz\w* (?:\w+ )?(?:program|ksieg(?!ow(?!osc))|ewidencj)\w*"
     rf"|\bнаш\w* (?:\w+ )?(?:программ|програм|учет|облік|книг|реестр)\w*)\b{_AT_ACCOUNTANT}"
     r"|knowledge base|\bbaz\w* wiedzy|\bбаз\w* знан|\bnotes? of the owner|\bowner's (?:own )?notes?\b"
     r"|\b(?:notatk|заметк|нотатк)\w*\b(?! (?:\w+ )?(?:ksiegow|biur|бухгалт))")

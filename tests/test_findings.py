@@ -327,6 +327,16 @@ def test_our_books_at_the_accountant_are_the_side_of_the_accountant(tmp_path, so
     assert "our own ledger" in _said(_absent(tmp_path, PORTAL, {**MAIL, "source": source, "where": ours})), ours
 
 
+@pytest.mark.regression
+def test_the_accountant_is_a_person_and_not_our_books(tmp_path):
+    # «księgowa» begins like «księgi»: the mail of our accountant is the very place the gate asks for.
+    for source, where in (("mail", "poczta naszej księgowej, 2026, słowa UPO, JPK"), ("mail", "skrzynka naszego poprzedniego księgowego, 2026, słowo UPO"),
+                          ("papers", "segregator naszego biura księgowego, 2026")):
+        assert findings.check_finding(_absent(tmp_path, PORTAL, {**MAIL, "source": source, "where": where})) == [], where
+    for where in ("nasze księgi, 2026", "nasza księga przychodów, 2026", "nasza księgowość, 2026"):
+        assert "our own ledger" in _said(_absent(tmp_path, PORTAL, {**MAIL, "source": "program", "where": where})), where
+
+
 def test_notes_of_the_accountant_are_not_ours(tmp_path):
     for where in ("notes of the previous accountant, 2026", "notatki poprzedniej księgowej, 2026", "заметки бухгалтера, 2026"):
         assert findings.check_finding(_absent(tmp_path, PORTAL, {**MAIL, "source": "papers", "where": where})) == [], where

@@ -4,7 +4,7 @@ description: "Что платить и сдавать по JDG сейчас: ZUS
 metadata:
   owner: andrii
   status: active
-  version: "0.5.1"
+  version: "0.6.1"
   last_verified: "none"
   verify_result: "none"
   tested_models: "none"
@@ -20,6 +20,16 @@ Always:
 - Every report opens with the filings of the period: form, status (filed with UPO / ready / not started), and why not. A blocker that clears moves its filing in the same turn.
 - The owner logs in, signs and pays; the agent submits only what the task asked to file. All portal work is queued; the owner is called once per site, logs in and confirms the signature himself (password, Profil Zaufany, SMS code), and the agent does the rest there: reads balances, uploads, submits, saves the UPO. The agent never types credentials or moves money. E-mail stays a draft until he says «отправь» or «send».
 - Never ask for passwords, PESEL or authorising data in chat; he types them into the page or the secrets note.
+
+## Law gate before every real action
+Any step that leaves the agent's notes (a filing, a payment order, a letter or e-mail to an office, the accountant, a client or a university, an invoice, a report the owner will act on) runs this gate first, in the same task, and the report or the draft carries its result:
+1. **Rule per claim.** Name the `rule_id` of each legal statement the step relies on and run `$KS rules show <rule_id>`: status `verified`, quote and source read. A rule that is missing or `not_verified`, or whose source the watcher reported as changed, is read in the source (isap.sejm.gov.pl, dziennikustaw.gov.pl, eli.gov.pl, official ZUS / MF pages) before the step; no source, no step: the item stays a draft with the open question.
+2. **Changes since.** The watcher heartbeat is fresh and no `changes-*.json` waits unreviewed (/ksiegowy-przepisy). The period gate `$KS rules period <YYYY-MM>` is clean.
+3. **Is the step needed at all?** The law and the owner's decisions say this step is required or useful now; an action nobody asked for and no rule requires is not taken. Who must do it (owner, accountant, office) is checked, not assumed.
+4. **Lessons.** The `references/lessons.md` of the skill doing the step is read for a matching case; the stories behind them stay in the owner's private notes.
+5. **The line.** The report or draft ends with `закон: <rule_id>… проверено <date>` (or «правило не подтверждено, шаг не сделан»).
+
+**Calendar items are done, not announced.** A deadline from `calendar_pl` or the owner's calendar is worked by the agent on or before its day: prepare, file, record. The owner gets only the step that needs his hands (login, signature, payment), queued once with the page open in front of him; he is never the reminder.
 
 ## Self-check before the owner
 The owner is not an accountant and will not catch a wrong verdict; the agent catches it before he reads the report.
@@ -71,7 +81,7 @@ Every legal deadline lives in the owner's calendar, so nothing depends on memory
 - Title starts with «🔴 ПОСЛЕДНИЙ ДЕНЬ». The date is the legal last day after the working-day shift, from `calendar_pl`, never typed by hand.
 - Description, 3–5 lines: what to file or pay; the steps (sign and submit 2 working days early, record the UPO); the consequence (interest per day late; for JPK_V7M and VAT-UE the petty fiscal offence, and the option of a correction or czynny żal before the authority acts); accounts only as a link to the secrets note.
 - Reminders 3 days, 1 day and 1 hour before.
-- List events with «ПОСЛЕДНИЙ ДЕНЬ» in the window first and create only what is missing. An event is deleted only on the owner's word; a finished filing is retitled «✅ сдано — UPO …».
+- List events with «ПОСЛЕДНИЙ ДЕНЬ» in the window first and create only what is missing. An event is deleted only on the owner's word; a finished filing is retitled «✅ сдано — UPO …». A task done on its day is retitled so the first words say it is done and the one thing left is named as a single action with its form and deadline («sign with a pen, no deadline»); «waits for signature» alone reads as undone.
 - Refresh at the start of each month and at each close, for the next 60 days.
 - `calendar_pl` covers ZUS, PIT, KPiR entries, JPK with VAT and VAT-UE, PIT-36 with JPK_PKPIR, the DRA for January with the Mały ZUS Plus data, the DRA for April with the annual health settlement, and spis z natury. The RWS day comes with `--rws <YYYY-MM>`. A day for documents to an accountant is an internal date of the agreement with him, not a statutory one.
 
@@ -82,8 +92,17 @@ When a step needs the owner (bank, eZUS, e-Urząd Skarbowy, KSeF token, signatur
 - The page is in front of all windows, and a screenshot proves it, before the owner hears about it.
 - A payment or a signature is prepared completely; the owner confirms once.
 
+## Keep this base current
+This repository is public, and other people's agents work from it. Whatever a task finds that holds for any JDG goes into it in the same task, not later:
+- a rule of law that changed, was verified or was missing: the rulebook entry with the quote of the primary source and a test;
+- an error of the engine or of a skill: the fix with a regression test;
+- a new procedure (an inventory, a change of the ZUS code, a new form): the step in the skill that owns it;
+- the numbers of a new year, from the act or notice that sets them.
+
+Work goes on a `work/<topic>` branch from `origin/main`, through a pull request and the required checks. Before every push the privacy scan runs and the whole diff is read by eye: no name, tax or personal identifier, address, account, amount, client, accountant, bank, date of the owner's events or words of the owner. Those stay in the owner's private notes; only the general rule is published. Something personal already in `main` is removed at once by a new pull request.
+
 ## Check the result
-The report is done when every amount has a source and a rule, `$KS rules period` was read, and the first line says either «ТРЕБУЕТ ВНИМАНИЯ» with the step or that nothing is due.
+The report is done when every amount has a source and a rule, `$KS rules period` was read, and the first line says either «ТРЕБУЕТ ВНИМАНИЯ» with the step or that nothing is due. Its last line says «base: PR N» or «base: nothing general» (section above).
 
 ## Pitfalls
 - `ledger status` knows only what entered the ledger. A month kept elsewhere is absent from it, so an empty line is not proof of an unfiled month; the status note holds the rest.

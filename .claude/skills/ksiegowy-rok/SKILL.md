@@ -4,7 +4,7 @@ description: "Годовые дела JDG: счётчик przychód и Mały ZUS
 metadata:
   owner: andrii
   status: active
-  version: "0.3.0"
+  version: "0.4.0"
   last_verified: "none"
   verify_result: "none"
   tested_models: "none"
@@ -31,7 +31,12 @@ The revenue counter comes first: crossing the Mały ZUS Plus limit in one year c
 Pick the month with the highest saving and check in eZUS that it is unused this year. Calendar both as «ПОСЛЕДНИЙ ДЕНЬ»: the application, within the month before the free month (`sus.rws.filing_month`; `$KS calendar_pl --rws <YYYY-MM>`), and the settlement documents and health payment for the free month, by the usual deadline (`sus.rws.settlement_documents`).
 
 **December to January: tax form for next year**
-Compare skala, liniowy and ryczałt on actual January–November data plus a forecast, with enacted parameters only (bills marked pending). Include the ZUS consequences (health rules per form), the ryczałt rate by PKWiU of each service (mixed activities need separate records) and the deductions available per form. The owner decides; a change is reported by the 20th of the month after the first revenue of the year (PIT art. 9a ust. 2), shifted to a working day. Spis z natury at the year end (`kpir.spis_z_natury`).
+Compare skala, liniowy and ryczałt on actual January–November data plus a forecast, with enacted parameters only (bills marked pending). Include the ZUS consequences (health rules per form), the ryczałt rate by PKWiU of each service (mixed activities need separate records) and the deductions available per form. The owner decides; a change is reported by the 20th of the month after the first revenue of the year (PIT art. 9a ust. 2), shifted to a working day.
+
+**Spis z natury on 31 December** (`kpir.spis_z_natury`, rozporządzenie o PKPiR Dz.U. 2025 poz. 1299, § 20–22). The agent makes it on the day, the owner only signs:
+- Stock: goods, materials, semi-products, work in progress, finished goods, waste (§ 20 ust. 1), including the owner's goods held elsewhere and foreign goods held by him (§ 21 ust. 3). Evidence: purchases of goods and materials in the books of the year (KPiR column for purchases of goods and materials), the opening remanent (last year's closing spis or the accountant's annual summary), the owner's answer on what is physically in stock. A pure service business usually has none: the spis is still made, with zero.
+- The sheet (§ 21 ust. 2): owner name or firm, date, item numbers, description, unit, quantity, unit price in zł and gr, value, total, the clause «Spis zakończono na pozycji …», the owner's signature. Valued at purchase price or the lower market price (§ 22 ust. 1), within 14 days (§ 22 ust. 7).
+- Filed nowhere: the value is entered in the book (§ 22 ust. 6) and becomes next year's opening remanent (§ 20 ust. 2); it feeds the annual income and JPK_PKPIR. The law sets no form of signature (§ 21 ust. 2): a pen signature on the printout is enough, so the owner is not sent to any login for it; the signed sheet stays with the books.
 In December also check the PKD codes in CEIDG: PKD 2007 codes are allowed only until 31.12.2026 (law.yaml `ceidg.pkd2007_until`); a business registered earlier files a free CEIDG change to PKD 2025 codes, which the owner signs.
 
 **Annual filings**

@@ -15,7 +15,7 @@
 # links only (kb/titles.yaml, `source_keys` and `quote_in`) and never stand in a `source` (tests/test_kb.py).
 #
 # Sources. An act of parliament: the consolidated text that the Sejm keeps up to date (text/U/), read on 2026-12-28. The day of each text:
-#   VAT 2026-12-21, SUS 2026-12-21, ORD 2026-12-15, PP 2026-12-15, EDOR 2026-12-10, PB 2026-12-10, KKS 2026-11-26, EWID 2026-10-16, PIT 2026-09-16, RYC 2026-08-26, ZDR 2026-08-03, ZAS 2026-09-16.
+#   VAT 2026-12-21, SUS 2026-12-21, ORD 2026-12-15, PP 2026-12-15, EDOR 2026-12-10, PB 2026-12-10, KKS 2026-11-26, EWID 2026-10-16, PIT 2026-09-16, RYC 2026-08-26, ZDR 2026-08-03, ZAS 2026-09-16, POM 2026-12-21.
 # An act that changes one of them and was published after its day was read on its own.
 # A change that is not in force yet, and a regulation: the PDF of Dziennik Ustaw.
 sources:
@@ -57,6 +57,8 @@ sources:
   KASY-R: https://api.sejm.gov.pl/eli/acts/DU/2025/845/text.pdf
   ZAS: https://api.sejm.gov.pl/eli/acts/DU/2026/854/text/U/D20260854Lj.pdf
   MF-MPP: https://podatki.gov.pl/podatki-firmowe/vat/poradniki-i-informatory/mechanizm-podzielonej-platnosci-mpp
+  POM: https://api.sejm.gov.pl/eli/acts/DU/2026/500/text/U/D20260500Lj.pdf
+  KPA: https://api.sejm.gov.pl/eli/acts/DU/2025/1691/text.pdf
 
 defaults: {status: verified, checked: 2026-12-28}
 
@@ -722,6 +724,11 @@ rules:
     source: "Ustawa o systemie ubezpieczeń społecznych, art. 36 ust. 4 (Dz.U. 2026 poz. 1474)"
     quote: "Zgłoszeń, o których mowa w ust. 2 i 3, dokonuje się w terminie 7 dni od daty powstania obowiązku ubezpieczenia"
     used_by: [ksiegowy-rok]
+  - rule_id: sus.code_change
+    checked: 2026-12-31
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 36 ust. 14 i 14a oraz art. 14 ust. 1a i 2 (Dz.U. 2026 poz. 1474)"
+    quote: "płatnik składek zawiadamia Zakład poprzez złożenie zgłoszenia wyrejestrowania i ponownego zgłoszenia do ubezpieczeń społecznych zawierającego prawidłowe dane (...) Objęcie dobrowolnie ubezpieczeniem chorobowym następuje od dnia wskazanego w zgłoszeniu tylko wówczas, gdy zgłoszenie do ubezpieczeń emerytalnego i rentowych zostanie dokonane w terminie określonym w art. 36 ust. 4 albo 4b (...) od dnia wskazanego w zgłoszeniu wyrejestrowania, o którym mowa w art. 36 ust. 11 albo 14, nie wcześniej jednak niż od dnia, w którym zgłoszenie zostało złożone w Zakładzie"
+    used_by: [ksiegowy-rok]
   - rule_id: sus.several.job_at_minimum
     source: "Ustawa o systemie ubezpieczeń społecznych, art. 9 ust. 1 i 1a (Dz.U. 2026 poz. 1474)"
     quote: "spełniające jednocześnie warunki do objęcia ich obowiązkowo ubezpieczeniami emerytalnym i rentowymi z innych tytułów, są obejmowane ubezpieczeniami tylko z tytułu stosunku pracy (...) Mogą one dobrowolnie, na swój wniosek, być objęte ubezpieczeniami emerytalnym i rentowymi również z innych tytułów, z zastrzeżeniem ust. 1a"
@@ -1079,8 +1086,23 @@ rules:
     quote: "na wniosek podatnika, z zastrzeżeniem art. 67b, w przypadkach uzasadnionych ważnym interesem podatnika lub interesem publicznym, może: 1) odroczyć termin płatności podatku lub rozłożyć zapłatę podatku na raty; 2) odroczyć lub rozłożyć na raty zapłatę zaległości podatkowej wraz z odsetkami za zwłokę lub odsetki od nieuregulowanych w terminie zaliczek na podatek (...) na wniosek podatnika prowadzącego działalność gospodarczą może udzielać ulg w spłacie zobowiązań podatkowych, określonych w art. 67a: 1) które nie stanowią pomocy publicznej; 2) które stanowią pomoc de minimis (...)"
     used_by: []
   - rule_id: sus.instalments
-    source: "Ustawa o systemie ubezpieczeń społecznych, art. 29 ust. 1–4 (Dz.U. 2026 poz. 1474)"
-    quote: "Zakład może na wniosek dłużnika odroczyć termin płatności należności z tytułu składek oraz rozłożyć należność na raty (...) Od składek, które rozłożono na raty, nie nalicza się odsetek za zwłokę począwszy od następnego dnia po dniu wpływu wniosku o udzielenie tych ulg"
+    source: "Ustawa o systemie ubezpieczeń społecznych, art. 29 ust. 1–5 oraz art. 32 ust. 1 (Dz.U. 2026 poz. 1474)"
+    quote: "Zakład może na wniosek dłużnika odroczyć termin płatności należności z tytułu składek oraz rozłożyć należność na raty (...) Od składek, które rozłożono na raty, nie nalicza się odsetek za zwłokę począwszy od następnego dnia po dniu wpływu wniosku o udzielenie tych ulg (...) uznaje się, że płatnik składek nie posiada zadłużenia z tytułu należności z tytułu składek, jeżeli: 1) opłaca należności z tytułu składek w terminach i w wysokości ustalonych w umowie, o której mowa w ust. 1a, oraz 2) nie posiada zadłużenia z tytułu należności z tytułu składek, nieobjętych umową, o której mowa w ust. 1a"
+    used_by: []
+  - rule_id: sus.instalments_papers
+    value: 3
+    unit: years
+    effective_to: 2027-12-31
+    checked: 2026-12-31
+    source: "Ustawa o postępowaniu w sprawach dotyczących pomocy publicznej, art. 37 ust. 1 i 7 (Dz.U. 2026 poz. 500), brzmienie do 31.12.2027; Ustawa o systemie ubezpieczeń społecznych, art. 17b ust. 2 (Dz.U. 2026 poz. 1474)"
+    quote: "Podmiot ubiegający się o pomoc de minimis jest zobowiązany do przedstawienia podmiotowi udzielającemu pomocy, wraz z wnioskiem o udzielenie pomocy: 1) wszystkich zaświadczeń o pomocy de minimis oraz pomocy de minimis w rolnictwie lub rybołówstwie, jakie otrzymał w okresie 3 lat poprzedzających dzień złożenia wniosku o udzielenie pomocy, albo oświadczenia o wielkości tej pomocy otrzymanej w tym okresie, albo oświadczenia o nieotrzymaniu takiej pomocy w tym okresie; 2) informacji niezbędnych do udzielenia pomocy de minimis (...) 7. Do czasu przekazania przez podmiot ubiegający się o pomoc zaświadczeń, oświadczeń lub informacji, o których mowa w ust. 1, 2 i 5, pomoc nie może być udzielona temu podmiotowi (...) Zwolnienie z opłacenia składek, o których mowa w art. 17a, stanowi pomoc de minimis"
+    used_by: []
+  - rule_id: sus.instalments_summons
+    value: 7
+    unit: days
+    checked: 2026-12-31
+    source: "Kodeks postępowania administracyjnego, art. 64 § 2 (Dz.U. 2025 poz. 1691); Ustawa o systemie ubezpieczeń społecznych, art. 123 (Dz.U. 2026 poz. 1474)"
+    quote: "Jeżeli podanie nie spełnia innych wymagań ustalonych w przepisach prawa, należy wezwać wnoszącego do usunięcia braków w wyznaczonym terminie, nie krótszym niż siedem dni, z pouczeniem, że nieusunięcie tych braków spowoduje pozostawienie podania bez rozpoznania (...) W sprawach uregulowanych ustawą stosuje się przepisy Kodeksu postępowania administracyjnego, chyba że ustawa stanowi inaczej"
     used_by: []
   - rule_id: kks.czynny_zal_how
     source: "Kodeks karny skarbowy, art. 16 § 1, 2, 4 i 4a (Dz.U. 2025 poz. 633)"

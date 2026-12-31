@@ -349,7 +349,7 @@ def test_the_guide_names_the_five_kinds_of_a_finding():
 
 # ---------------- what a person reads under a rule, and rules that are in force ----------------
 
-ACT = re.compile(r"^(Ustawa |Ordynacja podatkowa, |Kodeks karny skarbowy, |Rozporządzenie |Obwieszczenie |Broszura informacyjna |Tabela składek ZUS |Wyliczenie|ZUS, |Zasada tego projektu)")
+ACT = re.compile(r"^(Ustawa |Ordynacja podatkowa, |Kodeks karny skarbowy, |Kodeks postępowania administracyjnego, |Rozporządzenie |Obwieszczenie |Broszura informacyjna |Tabela składek ZUS |Wyliczenie|ZUS, |Zasada tego projektu)")
 CODES = [k for k in LAW_FILE["sources"] if k not in ("VAT", "PIT", "PKD")]          # these three are words of the acts too
 SERVICE_WORDS = "and or of for with until from before after under act table policy rules force added printed day set the no page note rate limit deadline".split()
 
@@ -500,7 +500,7 @@ FAMILIES_ASKED = [("pit.car.", 11), ("vat.car.", 5), ("pit.form.", 6), ("pit.fla
                   ("vat.exemption_", 8), ("ksef.", 22),
                   ("vat.correction.", 6), ("pit.correction.", 2), ("suspension.", 12), ("vat.bad_debt.", 5), ("pit.bad_debt.", 5), ("kks.", 9), ("vat.declaration.", 3), ("pit.advance_", 3), ("pit.withheld_", 1), ("oss.", 10), ("quarterly.", 9), ("refund.", 10), ("pit.revenue_day.", 6),
                   ("vat.split_payment.", 15), ("vat.buyer_liability.", 1), ("pit.art22p.", 3), ("pit.internet_relief", 2), ("vat.vehicle_from_eu.", 2), ("vat.registration.", 2), ("ordynacja.remission_", 1),
-                  ("unregistered.", 6), ("sick_leave.", 4)]
+                  ("unregistered.", 6), ("sick_leave.", 4), ("sus.instalments", 3)]
 
 
 @pytest.mark.parametrize("family,least", FAMILIES_ASKED)
@@ -512,7 +512,7 @@ def test_a_question_people_ask_has_rules_an_answer_and_a_place_in_the_guide(fami
     assert any(set(ids) & set(row["rules"]) for row in ANSWERS)
 
 
-IN_WORDS = {"dwóch miesięcy": "2"}
+IN_WORDS = {"dwóch miesięcy": "2", "siedem dni": "7"}
 
 
 def shown_in(quote):

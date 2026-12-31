@@ -305,3 +305,13 @@ def test_a_counted_rule_shows_its_factors_and_the_quote_that_orders_the_count():
         amount, rate = re.match(r"([\d ]+) euro times (\d\.\d{4}), the NBP average rate of", r["basis"]).groups()
         assert Decimal(amount.replace(" ", "")) * Decimal(rate) == r["value"] and f"{amount} euro" in r["quote"], r["rule_id"]
         assert "https://api.nbp.pl/" in r["basis"] and r.get("effective_to"), r["rule_id"]
+
+
+def test_the_january_row_of_leaving_says_that_the_deregistration_goes_first():
+    """ePłatnik refuses the new registration while the old period stands. The advice is part of the January row and no row of December:
+    every row of `legal_deadlines` is a day of the act, and the act names no day in December."""
+    rows = calendar_pl.legal_deadlines(date(2026, 12, 1), date(2027, 1, 31))
+    (leave,) = [r for r in rows if r["code"] == "mzp_leave"]
+    assert leave["date"] == date(2027, 1, 31)
+    assert "ZWUA" in leave["what"] and "December" in leave["what"] and "ZWUA" in leave["what_ru"] and "декабре" in leave["what_ru"]
+    assert not [r for r in rows if r["date"].month == 12 and "ZWUA" in r["what"]]

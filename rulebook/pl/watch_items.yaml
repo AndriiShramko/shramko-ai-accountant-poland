@@ -103,3 +103,12 @@ items:
     expected: "17.12.2027"
     then: "nothing: refund.zus_set_against ends by itself and refund.zus_set_against_2027 follows"
     checked: 2026-12-28
+  - id: de-minimis-register-2028
+    what: "From 1.01.2028 a business no longer attaches certificates of de minimis aid or a statement about it: art. 37 ust. 1 pkt 1 of the act on proceedings in state aid matters goes out, the offices look into a register"
+    act: "Dz.U. 2026 poz. 1605, art. 1, 20-23; the same in SUS art. 36d ust. 2 pkt 4 (contribution holiday)"
+    check: https://api.sejm.gov.pl/eli/acts/DU/2026/1605/text.pdf
+    status: "published, in force for this part from 1.01.2028; applications filed earlier and still open follow the old rule, but missing certificates are no longer a formal gap (art. 23)"
+    expected: "1.01.2028"
+    due: [2027-12-01]
+    then: "sus.instalments_papers ends on 31.12.2027: a new record for ust. 1 pkt 2 and ust. 7 (the form RFD stays), the answer zus-instalments without RPD"
+    checked: 2026-12-31

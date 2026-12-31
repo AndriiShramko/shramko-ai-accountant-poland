@@ -106,8 +106,8 @@ def _month_deadlines(year: int, month: int) -> list[dict]:
                     "what": f"ZUS: new registration when moving to Mały ZUS Plus from January {year}",
                     "what_ru": f"ZUS: перерегистрация при переходе на Mały ZUS Plus с января {year}"})
         out.append({"date": date(year, 1, 31), "code": "mzp_leave", "period": str(year), "rule_id": "sus.mzp.leaving",
-                    "what": f"ZUS: new registration with the code of full ZUS, if Mały ZUS Plus ended with {year - 1} (revenue over the limit or the months used up)",
-                    "what_ru": f"ZUS: перерегистрация с кодом полного ZUS, если Mały ZUS Plus закончился с {year - 1} годом (выручка выше лимита или месяцы исчерпаны)"})
+                    "what": f"ZUS: new registration with the code of full ZUS, if Mały ZUS Plus ended with {year - 1} (revenue over the limit or the months used up); the deregistration (ZWUA) goes first and may be sent in December",
+                    "what_ru": f"ZUS: перерегистрация с кодом полного ZUS, если Mały ZUS Plus закончился с {year - 1} годом (выручка выше лимита или месяцы исчерпаны); сначала снятие с учёта (ZWUA), его можно отправить ещё в декабре"})
     if month == 5:                                 # a month after the day of the return, as long as an application is needed
         refund = shift_deadline(date(year, 5, 30))
         if refund <= rules.rule("zdr.refund_application")["effective_to"]:

@@ -59,7 +59,7 @@ On the flat tax the rate is `zus.health.liniowy.rate_percent.YYYY`, on the lump 
 ## Paid late
 `sus.interest_threshold`, the rate `interest_rates.YYYY-MM-DD` that covers the day, and `sus.no_art_56a`. More in [fix-an-error.md](fix-an-error.md).
 
-No money for it: `sus.instalments`. Attach everything to the first application: `sus.instalments_papers`; something is missing: `sus.instalments_summons`. The current contributions are paid on time all the while.
+No money for it: `sus.instalments`. Attach everything to the first application: `pomoc.de_minimis_papers`; something is missing: `sus.instalments_summons`. The current contributions are paid on time all the while.
 
 ## Papers
 `sus.documents_retention`. The person sends the DRA from their ZUS account at https://www.zus.pl or from their program.

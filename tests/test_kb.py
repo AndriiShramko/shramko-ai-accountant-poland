@@ -500,7 +500,7 @@ FAMILIES_ASKED = [("pit.car.", 11), ("vat.car.", 5), ("pit.form.", 6), ("pit.fla
                   ("vat.exemption_", 8), ("ksef.", 22),
                   ("vat.correction.", 6), ("pit.correction.", 2), ("suspension.", 12), ("vat.bad_debt.", 5), ("pit.bad_debt.", 5), ("kks.", 9), ("vat.declaration.", 3), ("pit.advance_", 3), ("pit.withheld_", 1), ("oss.", 10), ("quarterly.", 9), ("refund.", 10), ("pit.revenue_day.", 6),
                   ("vat.split_payment.", 15), ("vat.buyer_liability.", 1), ("pit.art22p.", 3), ("pit.internet_relief", 2), ("vat.vehicle_from_eu.", 2), ("vat.registration.", 2), ("ordynacja.remission_", 1),
-                  ("unregistered.", 6), ("sick_leave.", 4), ("sus.instalments", 3)]
+                  ("unregistered.", 6), ("sick_leave.", 4), ("sus.instalments", 2), ("pomoc.", 1)]
 
 
 @pytest.mark.parametrize("family,least", FAMILIES_ASKED)

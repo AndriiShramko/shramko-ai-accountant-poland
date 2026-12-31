@@ -110,5 +110,5 @@ items:
     status: "published, in force for this part from 1.01.2028; applications filed earlier and still open follow the old rule, but missing certificates are no longer a formal gap (art. 23)"
     expected: "1.01.2028"
     due: [2027-12-01]
-    then: "sus.instalments_papers ends on 31.12.2027: a new record for ust. 1 pkt 2 and ust. 7 (the form RFD stays), the answer zus-instalments without RPD"
+    then: "pomoc.de_minimis_papers (ZUS and the tax office) ends on 31.12.2027: a new record for ust. 1 pkt 2 and ust. 7 (the form RFD stays), the answer zus-instalments without RPD"
     checked: 2026-12-31

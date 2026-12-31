@@ -1089,13 +1089,13 @@ rules:
     source: "Ustawa o systemie ubezpieczeń społecznych, art. 29 ust. 1–5 oraz art. 32 ust. 1 (Dz.U. 2026 poz. 1474)"
     quote: "Zakład może na wniosek dłużnika odroczyć termin płatności należności z tytułu składek oraz rozłożyć należność na raty (...) Od składek, które rozłożono na raty, nie nalicza się odsetek za zwłokę począwszy od następnego dnia po dniu wpływu wniosku o udzielenie tych ulg (...) uznaje się, że płatnik składek nie posiada zadłużenia z tytułu należności z tytułu składek, jeżeli: 1) opłaca należności z tytułu składek w terminach i w wysokości ustalonych w umowie, o której mowa w ust. 1a, oraz 2) nie posiada zadłużenia z tytułu należności z tytułu składek, nieobjętych umową, o której mowa w ust. 1a"
     used_by: []
-  - rule_id: sus.instalments_papers
+  - rule_id: pomoc.de_minimis_papers
     value: 3
     unit: years
     effective_to: 2027-12-31
     checked: 2026-12-31
-    source: "Ustawa o postępowaniu w sprawach dotyczących pomocy publicznej, art. 37 ust. 1 i 7 (Dz.U. 2026 poz. 500), brzmienie do 31.12.2027; Ustawa o systemie ubezpieczeń społecznych, art. 17b ust. 2 (Dz.U. 2026 poz. 1474)"
-    quote: "Podmiot ubiegający się o pomoc de minimis jest zobowiązany do przedstawienia podmiotowi udzielającemu pomocy, wraz z wnioskiem o udzielenie pomocy: 1) wszystkich zaświadczeń o pomocy de minimis oraz pomocy de minimis w rolnictwie lub rybołówstwie, jakie otrzymał w okresie 3 lat poprzedzających dzień złożenia wniosku o udzielenie pomocy, albo oświadczenia o wielkości tej pomocy otrzymanej w tym okresie, albo oświadczenia o nieotrzymaniu takiej pomocy w tym okresie; 2) informacji niezbędnych do udzielenia pomocy de minimis (...) 7. Do czasu przekazania przez podmiot ubiegający się o pomoc zaświadczeń, oświadczeń lub informacji, o których mowa w ust. 1, 2 i 5, pomoc nie może być udzielona temu podmiotowi (...) Zwolnienie z opłacenia składek, o których mowa w art. 17a, stanowi pomoc de minimis"
+    source: "Ustawa o postępowaniu w sprawach dotyczących pomocy publicznej, art. 37 ust. 1 i 7 (Dz.U. 2026 poz. 500), brzmienie do 31.12.2027; Ordynacja podatkowa, art. 67b § 1 pkt 1 i 2 (Dz.U. 2026 poz. 622); Ustawa o systemie ubezpieczeń społecznych, art. 17b ust. 2 (Dz.U. 2026 poz. 1474)"
+    quote: "Podmiot ubiegający się o pomoc de minimis jest zobowiązany do przedstawienia podmiotowi udzielającemu pomocy, wraz z wnioskiem o udzielenie pomocy: 1) wszystkich zaświadczeń o pomocy de minimis oraz pomocy de minimis w rolnictwie lub rybołówstwie, jakie otrzymał w okresie 3 lat poprzedzających dzień złożenia wniosku o udzielenie pomocy, albo oświadczenia o wielkości tej pomocy otrzymanej w tym okresie, albo oświadczenia o nieotrzymaniu takiej pomocy w tym okresie; 2) informacji niezbędnych do udzielenia pomocy de minimis (...) 7. Do czasu przekazania przez podmiot ubiegający się o pomoc zaświadczeń, oświadczeń lub informacji, o których mowa w ust. 1, 2 i 5, pomoc nie może być udzielona temu podmiotowi (...) Organ podatkowy na wniosek podatnika prowadzącego działalność gospodarczą może udzielać ulg w spłacie zobowiązań podatkowych, określonych w art. 67a: 1) które nie stanowią pomocy publicznej; 2) które stanowią pomoc de minimis (...) Zwolnienie z opłacenia składek, o których mowa w art. 17a, stanowi pomoc de minimis"
     used_by: []
   - rule_id: sus.instalments_summons
     value: 7

@@ -300,6 +300,19 @@ def test_mzp_base_floor_and_ceiling():
     assert zus.mzp_base("600000", 365, 2027) == D("6019.80")      # 60 % of 10033
 
 
+def test_de_minimis_window_is_three_years_before_the_application():
+    # Relief from ZUS or the tax office as de minimis aid: the papers cover 3 years back from the day
+    # of the application, not calendar years, and no relief is granted until they arrive. One rule for both offices.
+    law = yaml.safe_load((ROOT / "rulebook" / "pl" / "law.yaml").read_text(encoding="utf-8"))
+    rules_by_id = {r["rule_id"]: r for r in law["rules"]}
+    rule = rules_by_id["pomoc.de_minimis_papers"]
+    assert (rule["value"], rule["unit"], str(rule["effective_to"])) == (3, "years", "2027-12-31")
+    assert "art. 37 ust. 1 i 7" in rule["source"] and "poz. 500" in rule["source"] and "art. 67b § 1" in rule["source"]
+    assert "3 lat poprzedzających dzień złożenia wniosku" in rule["quote"]
+    assert "pomoc nie może być udzielona" in rule["quote"]
+    assert [i for i, r in rules_by_id.items() if "3 lat poprzedzających dzień złożenia wniosku" in r.get("quote", "")] == ["pomoc.de_minimis_papers"]
+
+
 # ---------------------------------------------------------------- watcher
 
 def detector():

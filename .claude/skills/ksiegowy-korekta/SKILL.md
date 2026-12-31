@@ -4,7 +4,7 @@ description: "Исправить ошибку в поданном периоде
 metadata:
   owner: andrii
   status: active
-  version: "0.3.0"
+  version: "0.4.0"
   last_verified: "none"
   verify_result: "none"
   tested_models: "none"
@@ -21,6 +21,8 @@ A reviewer remark, a late document, a reconciliation difference or a counterpart
 ## Steps
 `KS="python ${CLAUDE_SKILL_DIR}/../ksiegowy/scripts/ks.py"`
 
+**First, is it so?** A correction or a czynny żal is prepared only after its finding passed `$KS findings check` and an independent agent tried to refute it (/ksiegowy «Self-check before the owner», items 3 and 4). For «not filed» and «not paid» the order is: the papers and the mail of the previous accountant (for a payment the bank statement), the UPO, the portal once more, and only then the draft. A czynny żal for a return that was filed in time admits an offence that did not happen. The check does not stop the 14 days of step 3, so it is done on the day of discovery.
+
 1. **Classify the cause** (a question row in the ledger): error or obvious mistake → correct the original period; later event (discount, return, renegotiation) → period of the correcting invoice (PIT art. 14 ust. 1m, VAT art. 29a). Corrections of costs: period of receipt of the correcting invoice (PIT art. 22 ust. 7c).
 2. **Recompute** with the engine on the corrected register, never by hand. Show old and new per field.
 3. **JPK_V7M correction**: `$KS jpk_v7m … --purpose 2` with the correction reason; the whole file again, records and declaration (VAT art. 99 ust. 11c). VAT art. 109 has two separate clocks:
@@ -33,8 +35,9 @@ A reviewer remark, a late document, a reconciliation difference or a counterpart
    - It is not available (§3, `ordynacja.reduced_interest_exclusions`) after delivery of a notice of intent to start a tax audit (where no notice is used, after the audit ends), after delivery of an authorisation for a customs-tax control, or when the correction results from czynności sprawdzające.
    - It never applies to ZUS (`sus.no_art_56a`).
    - A correction showing an overpayment above 10 000 zł goes with a written justification (`ordynacja.correction_overpayment_justification`).
+   - Not enough money for the whole sum: the lawful ways, with their rules, are in /ksiegowy «A demand for payment».
 5. **Correction as protection** (KKS art. 16a, `kks.correction_protection`): no penalty when a legally effective correction of the declaration or book was filed after the act (§1); if a public amount was short-paid, only when it is paid immediately, at the latest within the term set by the authority (§2); not when preparatory proceedings started, or the offence came to light in pending ones, before the correction (§3). For a JPK or tax error, correction plus immediate payment usually suffices. This is an interpretation: the accountant confirms in each case.
-6. **Czynny żal** (KKS art. 16): a notification with the essential circumstances, in writing, orally to the record or through e-Urząd Skarbowy (§4, §4a); a short-paid amount is paid within the term set by the authority (§2). It is ineffective (§5, `kks.czynny_zal_ineffective`) once the authority holds clearly documented knowledge of the offence, or after it has started an official action (search, czynność sprawdzająca, control) aimed at revealing it, unless that action gave no grounds for proceedings. For a late VAT-UE, a petty fiscal offence (`kks.vat_ue_late`), it is the main protection, since no correction undoes lateness. False data in VAT-UE: `kks.vat_ue_false`, a fine of up to 240 daily rates. The agent prepares the text, the owner files it.
+6. **Czynny żal** (KKS art. 16): a notification with the essential circumstances, in writing, orally to the record or through e-Urząd Skarbowy (§4, §4a); a short-paid amount is paid within the term set by the authority (§2). It is ineffective (§5, `kks.czynny_zal_ineffective`) once the authority holds clearly documented knowledge of the offence, or after it has started an official action (search, czynność sprawdzająca, control) aimed at revealing it, unless that action gave no grounds for proceedings. For a late VAT-UE, a petty fiscal offence (`kks.vat_ue_late`), it is the main protection, since no correction undoes lateness. False data in VAT-UE: `kks.vat_ue_false`, a fine of up to 240 daily rates. The agent prepares the text, only after the check at the head of these steps; the owner files it.
 7. **ZUS**: corrected DRA for the month; the health base changes when income changes. Interest on contributions follows the Ordynacja without art. 56a and is not charged when it would not exceed 1 % of the minimum wage (`sus.interest_threshold`), a threshold separate from the tax one (`ordynacja.interest_threshold_tax`).
 8. **Record**: what changed, why, the UPO of the correction, payments. A regression test that fails on the old logic: /ksiegowy-przeglad.
 

@@ -48,3 +48,11 @@ Invoices from outside KSeF are kept by the person, not by the system.
 
 ## Let the engine check
 On the person's computer: `python -m shramko_ksiegowy.ksef_pull` compares the invoices exported from KSeF with the register, and `python -m shramko_ksiegowy.fa3` builds a sales invoice and checks it against the official schema.
+
+## Split payment (podzielona płatność)
+The VAT of the invoice goes to a separate VAT account of the seller: `vat.split_payment.what_it_is`.
+- **Is it a duty?** Two things together: the total of the whole invoice, `vat.split_payment.obligatory_above`, and an item on the list, `vat.split_payment.list_2027`; around New Year also `vat.split_payment.list_until_2026` and `vat.split_payment.list_transition`. Ask what was bought: building work and car parts are on it too. The code decides; not sure: the seller or the accountant says the code.
+- Whom it covers: `vat.split_payment.who`, `vat.split_payment.not_for`, `vat.split_payment.business_account`.
+- The seller: `vat.split_payment.words_on_invoice`, `vat.split_payment.seller_penalty`. The buyer: `vat.split_payment.buyer_penalty`, `kks.split_payment_skipped`, `pit.art22p.split_payment_until_2026`.
+- By choice: `vat.split_payment.by_choice`, `vat.split_payment.protects`, `vat.buyer_liability.services_2027`.
+- The money on the VAT account: `vat.split_payment.vat_account_pays`, `vat.split_payment.release`.

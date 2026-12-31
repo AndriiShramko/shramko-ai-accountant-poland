@@ -18,9 +18,10 @@ RULEBOOK = ROOT / "rulebook" / "pl"
 GUIDE = ROOT / "skills" / "jdg-accounting"
 PAGES = sorted(GUIDE.rglob("*.md"))
 KB_FILES = [ROOT / "kb" / "titles.yaml", ROOT / "kb" / "answers.yaml", *PAGES]
-LANGS = {"pl", "en", "uk", "ru"}
-TOPICS = ["vat-jpk", "ksef", "vat-ue", "pit", "zus", "kpir", "corrections", "deadlines", "parameters"]
-LONGEST = {"pl": "30 października 2026 r.", "en": "30 September 2026", "uk": "30 листопада 2026 року", "ru": "30 сентября 2026 года"}
+LANGS = {"pl", "en", "es", "uk", "ru"}
+EVERYDAY = ["invoice-correction", "suspension", "unpaid-invoices", "late", "no-sales", "oss", "quarterly", "refunds", "revenue-day", "split-payment"]
+TOPICS = ["vat-jpk", "ksef", "vat-ue", "pit", "zus", "kpir", "corrections", "deadlines", "parameters", *EVERYDAY]
+LONGEST = {"pl": "30 października 2026 r.", "en": "30 September 2026", "es": "30 de septiembre de 2026", "uk": "30 листопада 2026 року", "ru": "30 сентября 2026 года"}
 CALENDAR = (date(2026, 12, 1), date(2028, 1, 31))
 META = re.compile(r"^(year|country|source|url|quote|status|checked|status_note|effective_from|effective_to)$|_(source|status)$")
 KEEP = ("source", "url", "status", "checked")
@@ -113,7 +114,12 @@ def test_every_year_value_has_a_title_or_a_reason_why_not():
     assert not ghosts, f"reasons for values that do not exist: {ghosts}"
 
 
-def four(texts, where, limit=None):
+def test_the_file_names_its_languages():
+    """The site is built from this list: a language that is not in it is not shown, whatever stands below."""
+    assert TITLES["languages"] == ["pl", "en", "es", "uk", "ru"] and set(TITLES["languages"]) == LANGS
+
+
+def complete(texts, where, limit=None):
     assert set(texts) == LANGS, where
     for lang, text in texts.items():
         assert text.strip() == text and text and "\n" not in text, f"{where} {lang}"
@@ -121,14 +127,14 @@ def four(texts, where, limit=None):
 
 
 @pytest.mark.parametrize("key", [*TITLES["rules"], *TITLES["year_values"]])
-def test_a_title_is_one_short_sentence_in_four_languages(key):
+def test_a_title_is_one_short_sentence_in_each_language(key):
     entry = TITLES["rules"].get(key) or TITLES["year_values"][key]
     filled = {lang: text.replace("{year}", "2027").replace("{from}", LONGEST.get(lang, "")) for lang, text in entry["title"].items()}
-    four(filled, key, 90)
+    complete(filled, key, 90)
     assert "{" not in "".join(filled.values()), key
     assert entry["topic"] in TOPICS == TITLES["topics"]
     if "note" in entry:
-        four(entry["note"], f"{key} note")
+        complete(entry["note"], f"{key} note")
     if key in TITLES["year_values"]:
         assert entry.get("as") == "text" or entry["unit"], key
 
@@ -149,7 +155,7 @@ def test_an_overtaken_rule_is_dropped_from_the_list_once_it_was_updated():
         checked = LAW[rule_id].get("checked", LAW_FILE["defaults"]["checked"])
         assert checked <= entry["found"], f"{rule_id} was checked on {checked}: delete it from `overtaken`"
         assert entry["url"].startswith("https://") and entry["source"]
-        four(entry["note"], rule_id)
+        complete(entry["note"], rule_id)
 
 
 def test_every_line_of_the_calendar_has_its_words():
@@ -160,21 +166,21 @@ def test_every_line_of_the_calendar_has_its_words():
     extra = {k for k, v in TITLES["deadlines"].items() if v.get("with") in used}
     assert used | extra == set(TITLES["deadlines"])
     for key, entry in TITLES["deadlines"].items():
-        four(entry["what"], key)
+        complete(entry["what"], key)
         assert entry["who"] in ("all", "vat", "vat-ue", "zus")
         assert entry.get("rule_id", next(iter(LAW))) in LAW
 
 
 # ---------------- answers ----------------
 
-FORMS = r"JPK_V7M|JPK_PKPIR|PIT-\d+|VAT-\w+|K_\d+"
+FORMS = r"JPK_V7M|JPK_PKPIR|PIT-\d+|VAT-\w+|K_\d+|PKD 20(?:07|25)\b"
 HOLE = re.compile(r"\{(?:(?:from|to):)?([a-z][a-z0-9_.-]*)\}|\{due:([a-z0-9_]+):(\d{4}(?:-\d\d)?)\}")
 
 
 @pytest.mark.parametrize("row", ANSWERS, ids=lambda r: r["id"])
 def test_an_answer_stands_on_verified_rules_and_holds_no_number_of_its_own(row):
-    four(row["q"], row["id"])
-    four(row["a"], row["id"])
+    complete(row["q"], row["id"])
+    complete(row["a"], row["id"])
     assert row["topic"] in TOPICS
     assert row["rules"] and all(STATUS.get(r) == "verified" for r in row["rules"]), {r: STATUS.get(r) for r in row["rules"]}
     days = {(r["code"], r["period"]) for r in calendar_pl.legal_deadlines(*CALENDAR)}
@@ -246,7 +252,7 @@ def test_the_guide_is_small_and_whole():
     start = (GUIDE / "SKILL.md").read_text(encoding="utf-8")
     front = yaml.safe_load(start.split("---")[1])
     assert front["name"] == GUIDE.name and len(front["description"]) <= 1024
-    assert len(PAGES) == 11
+    assert len(PAGES) == 12
     for page in PAGES:
         text = page.read_text(encoding="utf-8")
         assert len(text.encode("utf-8")) <= 6 * 1024, f"{name(page)}: {len(text.encode('utf-8'))} bytes"
@@ -407,7 +413,10 @@ def year_periods():
 PERIOD = {k: (r.get("effective_from"), r.get("effective_to")) for k, r in LAW.items()} | year_periods()
 # A rule that an answer names on purpose as one that ends or has ended -> the words that say so, in every language of the answer.
 SAYS_ITS_END = {("ksef-duty-2027", "ksef.outside_limit_2026"): "{to:ksef.outside_limit_2026}",
+                ("what-changes-2027", "ksef.outside_limit_2026"): "{to:ksef.outside_limit_2026}",
                 ("zus-2027", "zus.monthly.health_skala_minimum.2027-01-01"): "{from:zus.monthly.health_skala_minimum.2027-02-01}"}
+# A rule whose value is a later day than its own first day -> the hole that says this day, in every language of the answer.
+SAYS_ITS_DAY = {("what-changes-2027", "ksef.penalties_from"): "{ksef.penalties_from}"}
 
 
 def out_of_force(answers, today, status=STATUS):
@@ -421,7 +430,8 @@ def out_of_force(answers, today, status=STATUS):
             said = SAYS_ITS_END.get((row["id"], rule_id))
             if last and last < today and not (said and all(said in text for text in row["a"].values())):
                 out.append(f"{row['id']}: {rule_id} ended on {last}")
-            if first and first > today and not all(str(first.year) in row["q"][lang] or f"{{from:{rule_id}}}" in row["a"][lang] for lang in LANGS):
+            day = SAYS_ITS_DAY.get((row["id"], rule_id), f"{{from:{rule_id}}}")
+            if first and first > today and not all(str(first.year) in row["q"][lang] or day in row["a"][lang] for lang in LANGS):
                 out.append(f"{row['id']}: {rule_id} starts on {first}, and neither the question nor the answer says so")
     return out
 
@@ -441,13 +451,54 @@ def test_negative_control_an_ended_or_unverified_rule_is_caught():
     silent = row | {"q": {lang: "?" for lang in LANGS}}
     assert out_of_force([silent], date(2026, 12, 28)) == ["vat-exemption-2027: vat.exemption_limit.2027 starts on 2027-01-01, and neither the question nor the answer says so"]
     assert out_of_force([row], date(2027, 1, 2), STATUS | {"vat.exemption_limit.2027": "pending"}) == ["vat-exemption-2027: vat.exemption_limit.2027 is pending"]
+    (row,) = [r for r in ANSWERS if r["id"] == "what-changes-2027"]
+    silent = row | {"a": row["a"] | {"uk": row["a"]["uk"].replace("{ksef.penalties_from}", "")}}
+    assert out_of_force([silent], date(2026, 12, 28)) == ["what-changes-2027: ksef.penalties_from starts on 2026-12-31, and neither the question nor the answer says so"]
+    assert all(LAW[rule]["value"] > LAW[rule]["effective_from"] for _, rule in SAYS_ITS_DAY)
 
 
 # ---------------- the questions people ask most ----------------
 
+def test_what_changes_in_a_year_names_a_rule_that_starts_or_ends_there():
+    """A list of changes that stands on rules of any year tells nobody what is new; the two sums no act has yet are said in words."""
+    (row,) = [r for r in ANSWERS if r["id"] == "what-changes-2027"]
+    changed = [r for r in row["rules"] if "2027" in r or any(str(d).startswith(("2026-12-31", "2027-")) for d in (*PERIOD[r], LAW.get(r, {}).get("value"), LAW.get(r, {}).get("invoices_issued_until")))]
+    assert set(row["rules"]) - set(changed) == {"ksef.duty_exceptions", "pit.art22p.cash_limit", "vat.cash_register.invoice_needs_nip_on_receipt"}      # what stays, and what to do now
+    for lang, word in {"pl": "Nie ogłoszono jeszcze", "en": "Not published yet", "es": "Todavía no se han publicado", "uk": "Ще не оголошено", "ru": "Ещё не объявлены"}.items():
+        assert word in row["a"][lang] and "Fundusz" in row["a"][lang], lang
+
+
+def test_a_list_that_ends_has_a_follower_and_a_rule_for_the_turn_of_the_year():
+    old, new, turn = (LAW[f"vat.split_payment.list_{k}"] for k in ("until_2026", "2027", "transition"))
+    assert new["effective_from"] - old["effective_to"] == timedelta(days=1) and turn["effective_from"] == new["effective_from"]
+    for old_id, new_id in (("vat.vehicle_from_eu.until_2026", "vat.vehicle_from_eu.from_2027"), ("pit.internet_relief", "pit.internet_relief_ends_2027"), ("refund.zus_set_against", "refund.zus_set_against_2027")):
+        assert LAW[new_id]["effective_from"] - LAW[old_id]["effective_to"] == timedelta(days=1), old_id
+
+
+def empty_topics(topics, status=STATUS):
+    """Topics without a verified rule. A year value counts by its days: `minimum_wage` holds `minimum_wage.2027`."""
+    held = {entry["topic"] for key, entry in TITLES["rules"].items() if status[key] == "verified"}
+    held |= {entry["topic"] for key, entry in TITLES["year_values"].items() if any(k.startswith(key + ".") and status[k] == "verified" for k in YEAR)}
+    return [t for t in topics if t not in held]
+
+
+def test_every_topic_has_a_verified_rule_and_every_everyday_topic_an_answer():
+    """A topic with nothing in it is an empty page of the site."""
+    assert not empty_topics(TOPICS)
+    assert not set(EVERYDAY) - {row["topic"] for row in ANSWERS}
+
+
+def test_negative_control_an_empty_topic_is_caught():
+    assert empty_topics([*TOPICS, "pets"]) == ["pets"]
+    held = {key: "pending" for key, entry in TITLES["rules"].items() if entry["topic"] == "oss"}
+    assert empty_topics(TOPICS, STATUS | held) == ["oss"]
+
+
 FAMILIES_ASKED = [("pit.car.", 11), ("vat.car.", 5), ("pit.form.", 6), ("pit.flat.", 4), ("pit.ryczalt.", 5), ("pit.karta.", 2),
                   ("sus.start_relief.", 4), ("sus.preferential.", 4), ("sus.mzp.", 8), ("sus.code.", 4), ("sus.several.", 10), ("zdr.several.", 5), ("vat.cash_register.", 12),
-                  ("vat.exemption_", 8), ("ksef.", 22)]
+                  ("vat.exemption_", 8), ("ksef.", 22),
+                  ("vat.correction.", 6), ("pit.correction.", 2), ("suspension.", 12), ("vat.bad_debt.", 5), ("pit.bad_debt.", 5), ("kks.", 9), ("vat.declaration.", 3), ("pit.advance_", 3), ("pit.withheld_", 1), ("oss.", 10), ("quarterly.", 9), ("refund.", 10), ("pit.revenue_day.", 6),
+                  ("vat.split_payment.", 15), ("vat.buyer_liability.", 1), ("pit.art22p.", 3), ("pit.internet_relief", 2), ("vat.vehicle_from_eu.", 2), ("vat.registration.", 2), ("ordynacja.remission_", 1)]
 
 
 @pytest.mark.parametrize("family,least", FAMILIES_ASKED)
@@ -510,3 +561,21 @@ def test_nothing_personal_in_the_base():
         assert not re.search(r"[\w.+-]+@[\w-]+\.\w+", text), f"{name(path)}: an e-mail address"
     done = subprocess.run([sys.executable, "scripts/privacy_scan.py", "--all", "--no-denylist"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
     assert done.returncode == 0, done.stdout[-1500:]
+
+
+UNIT_WORDS = {"days": {"pl": "dni|dnia|dzie", "en": "day", "es": r"\bdías?\b", "uk": "дн|день", "ru": "дн|день"},
+              "months": {"pl": "miesi", "en": "month", "es": r"\bmes(?:es)?\b", "uk": "місяц", "ru": "месяц"},
+              "years": {"pl": "lat|rok", "en": "year", "es": r"\baños?\b", "uk": "рок|рік", "ru": "лет|год"}}
+
+
+def test_a_number_of_days_months_or_years_has_its_word_in_the_answer():
+    """The builder writes the bare number: "within 45" without "days" is read by nobody."""
+    units = {key: r.get("unit") for key, r in LAW.items()}
+    bad = []
+    for a in ANSWERS:
+        for lang, text in a["a"].items():
+            for m in re.finditer(r"\{([a-z0-9_.]+)\}([^{]{0,45})", text):
+                words = UNIT_WORDS.get(units.get(m[1]))
+                if words and not re.search(words[lang], m[2]):
+                    bad.append((a["id"], lang, m[1], m[2]))
+    assert not bad, bad

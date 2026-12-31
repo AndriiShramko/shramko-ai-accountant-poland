@@ -30,6 +30,8 @@ The day: `pit.advance_due_day`, also for December (art. 44 ust. 6). No monthly f
 
 ## Which month
 - Revenue: the day the goods were handed over or the service was done, not later than the invoice or the payment (art. 14 ust. 1c).
+- Without an invoice, in periods, a prepayment: `pit.revenue_day.done`, `pit.revenue_day.no_invoice`, `pit.revenue_day.periods`, `pit.revenue_day.prepayment`. VAT on a prepayment comes earlier: `vat.prepayment_day`.
+- Only when paid, if the person chose it in time: `pit.revenue_day.cash_method`, `pit.revenue_day.cash_method_day`.
 - Cost in the KPiR: the day on which the invoice was issued (art. 22 ust. 6b).
 - Foreign currency: `exchange_rates.pit.YYYY`.
 
@@ -43,7 +45,8 @@ Then:
 - VAT that was deducted is not a cost.
 - An expensive thing used for longer than a year is as a rule written off over time (art. 22a and the next ones). The base has no rule for it yet.
 - Something used privately too: only the business part, with a reason that can be shown.
-- Paid the wrong way: `pit.art22p.cash_limit`, `pit.art22p.white_list_until_2026`.
+- Paid the wrong way: `pit.art22p.cash_limit`; for invoices of the old year also `pit.art22p.white_list_until_2026`, `pit.art22p.split_payment_until_2026`. Money collected for another seller: `pit.collected_payment.white_list_until_2026`.
+- Another depreciation rate for the year: `pit.depreciation_rate_change_2027`. The internet relief: `pit.internet_relief`, `pit.internet_relief_ends_2027`.
 
 ## A car
 First ask whose car it is, how it is driven and since when the firm has it. No plate number, no price.

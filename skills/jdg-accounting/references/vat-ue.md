@@ -10,8 +10,15 @@ A separate list sent next to JPK_V7M. When and by which day: `vat.ue.only_months
 
 ## What stays out
 - **Services bought from EU firms** (software, advertising). They go only into JPK_V7M. This is the most frequent confusion.
-- Sales to private persons.
+- Sales to private persons: see the next chapter.
 - Anything with firms outside the EU.
+
+## Sales to private persons in the EU
+Ask what is sold: goods sent there, an electronic service, a live lesson or show over the internet, or other work done by a person? `oss.which_sales`.
+1. Goods and electronic services, all countries together: `oss.limit`; which goods count by the new rule: `oss.limit_goods_from_poland_2027`.
+2. Below it: Polish VAT, in JPK_V7M with the mark WSTO_EE. Above it: `oss.over_limit` (also a small firm's exemption abroad), `oss.what_it_is` with the day by which OSS still covers the first sale.
+3. In OSS: `oss.return` (its day does not move from a weekend), `oss.not_in_jpk`, `oss.records`.
+4. Before joining OSS early: `oss.own_choice`, `oss.registration_is_choice_2027`.
 
 ## Before the first transaction
 The person registers for EU VAT in the tax office with the form VAT-R, before the first sale or purchase (art. 97). From then on they use the number with the prefix PL. Not sure whether they are registered? They look themselves up in VIES: https://ec.europa.eu/taxation_customs/vies/.
@@ -30,6 +37,9 @@ The person registers for EU VAT in the tax office with the form VAT-R, before th
 | goods bought | K_23 |
 
 The sums of the month must agree. When they do not, the usual reasons are an invoice in another month, a service booked as goods, or a purchase of services that got into the list by mistake.
+
+## A car or another vehicle from the EU
+The day of the VAT and the information on the vehicle: `vat.vehicle_from_eu.until_2026`, `vat.vehicle_from_eu.from_2027`.
 
 ## A mistake or a delay
 - A wrong list is corrected with the form VAT-UEK, for the month where the mistake is.

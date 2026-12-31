@@ -29,9 +29,9 @@ A branch can bring its own git hooks, tests and scripts, and each of them is a p
 ## You know the rules but do not use git
 For accountants, tax advisers and owners who found a wrong, outdated or missing rule. Nothing to install.
 
-1. **Find the rule.** Its name in Polish, English, Ukrainian and Russian is in [`kb/titles.yaml`](kb/titles.yaml), its value and the words of the act in [`rulebook/pl/law.yaml`](rulebook/pl/law.yaml) or in the file of the year.
+1. **Find the rule.** Its name in Polish, English, Spanish, Ukrainian and Russian is in [`kb/titles.yaml`](kb/titles.yaml), its value and the words of the act in [`rulebook/pl/law.yaml`](rulebook/pl/law.yaml) or in the file of the year.
 2. **Open the form** [Rule change](https://github.com/AndriiShramko/shramko-ai-accountant-poland/issues/new?template=rule-change.yml) (a free GitHub account is enough) and fill in five fields: the rule, what is wrong, the article with its words and link, from which day, an invented example. Polish is fine. Or tell your AI agent, if it is connected to <https://skills.flyreelstudio.eu>: it prepares the text, you read it and send it yourself.
-3. **What happens next.** A maintainer opens the act, compares the words and changes the rule in public; your issue shows it. Say so if you want your name in [CONTRIBUTORS.md](CONTRIBUTORS.md).
+3. **What happens next.** A maintainer opens the act, compares the words and changes the rule in public; your issue shows it. Whoever points out a fault, in an issue or on <https://skills.flyreelstudio.eu/share>, or confirms a rule against the act, is named in [CONTRIBUTORS.md](CONTRIBUTORS.md) if they wish, with one link of their choice: say so there.
 
 The page is public: no client, no firm, no real amount, no scan of a document.
 
@@ -81,4 +81,4 @@ Setup: [AGENT_SETUP.md](AGENT_SETUP.md). Entry points:
 - [ ] Docs updated where behaviour changed.
 - [ ] Every commit signed off (`git commit -s`); one topic per pull request.
 
-Contributors are listed in [CONTRIBUTORS.md](CONTRIBUTORS.md); add your row in your first pull request.
+Contributors are listed in [CONTRIBUTORS.md](CONTRIBUTORS.md); add your row in your first pull request. Without one, see "You know the rules but do not use git".

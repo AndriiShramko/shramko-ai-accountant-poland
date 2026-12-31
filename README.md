@@ -19,7 +19,7 @@
 - Is there a private, local dashboard that shows which Polish taxes (PIT, ZUS, VAT) to pay, to which account and by which day?
 
 ## Use it from your own AI agent
-You do not need to run anything from this repository. Connect the knowledge to the AI you already talk to (Claude, ChatGPT, Codex, Cursor and others) and ask in your language: "until when do I send JPK_V7M?", "do I have to use KSeF?". Your agent gets the rules of a JDG in Polish, English, Ukrainian and Russian, each with its official source, the words of the act and the day of the check, the calendar of deadlines, and a guide it follows step by step. It does not ask for your NIP, PESEL or bank account, and it does not sign, file or pay.
+You do not need to run anything from this repository. Connect the knowledge to the AI you already talk to (Claude, ChatGPT, Codex, Cursor and others) and ask in your language: "until when do I send JPK_V7M?", "do I have to use KSeF?". Your agent gets the rules of a JDG in Polish, English, Spanish, Ukrainian and Russian, each with its official source, the words of the act and the day of the check, the calendar of deadlines, and a guide it follows step by step. It does not ask for your NIP, PESEL or bank account, and it does not sign, file or pay.
 
 | | Live connection | Copy from git |
 |---|---|---|
@@ -41,7 +41,7 @@ codex plugin add jdg-accounting@shramko-accountant
 npx skills add AndriiShramko/shramko-ai-accountant-poland --skill jdg-accounting
 ```
 
-Everything the live connection serves lies open here: the guide in [`skills/jdg-accounting/`](skills/jdg-accounting/SKILL.md), the names of the rules in four languages and the answers in [`kb/`](kb/), the rules in [`rulebook/pl/`](rulebook/pl/). Found a wrong or missing rule? You can correct it [without git](CONTRIBUTING.md#you-know-the-rules-but-do-not-use-git).
+Everything the live connection serves lies open here: the guide in [`skills/jdg-accounting/`](skills/jdg-accounting/SKILL.md), the names of the rules in five languages and the answers in [`kb/`](kb/), the rules in [`rulebook/pl/`](rulebook/pl/). Found a wrong or missing rule? You can correct it [without git](CONTRIBUTING.md#you-know-the-rules-but-do-not-use-git).
 
 ## What is inside
 | Part | What it does |

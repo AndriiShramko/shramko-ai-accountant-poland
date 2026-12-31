@@ -26,9 +26,11 @@ Each step feeds the next one, so keep the order. Ask where the person is now and
 All of them fall in the **next** month. Ready dates, already moved from weekends: [deadlines.md](deadlines.md).
 
 ## A month without sales
-- An active VAT payer still sends JPK_V7M.
-- ZUS is still due.
-- There is no PIT advance when the tax counted from the start of the year is covered by the earlier advances.
+- An active VAT payer still sends JPK_V7M: `vat.declaration.zero`. An exempt one: `vat.declaration.exempt_seller`.
+- ZUS is still due: `sus.dra_every_month`.
+- There is no PIT advance when the tax counted from the start of the year is covered by the earlier advances (`pit.advance_up_to_1000`). Simplified advances are paid all the same: `pit.advance_simplified`.
+- Employees? Their tax advances and contributions are still paid in: `pit.withheld_due_day`. The rest of payroll is not covered here.
+- Several such months ahead? A pause may be cheaper: [year.md](year.md).
 - VAT-UE is sent only when goods were bought from EU firms that month or, less often, moved to a call-off stock in the EU; buying only services needs none (`vat.ue.only_months_with_transactions`).
 
 ## Check before sending

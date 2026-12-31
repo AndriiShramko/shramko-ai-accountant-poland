@@ -158,14 +158,14 @@ class FakeKsef:
 @pytest.fixture
 def seller_env(tmp_path, monkeypatch):
     """A synthetic TEST seller: key under PW, a certificate valid `days` days, config and secrets note."""
-    def make(days=400, extra=""):
+    def make(days=400, extra="", start=None):
         keydir = tmp_path / "keys"
         keydir.mkdir(exist_ok=True)
         key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
         (keydir / "agent.key").write_bytes(key.private_bytes(
             serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
             serialization.BestAvailableEncryption(PW.encode())))
-        (keydir / "agent.crt").write_bytes(cert_for(key, days).public_bytes(serialization.Encoding.PEM))
+        (keydir / "agent.crt").write_bytes(cert_for(key, days, start).public_bytes(serialization.Encoding.PEM))
         note = tmp_path / "secrets.md"
         note.write_text(f"| KSeF key password | `{PW}` | test |\n", encoding="utf-8")
         cfg = tmp_path / "config.yaml"
@@ -343,9 +343,13 @@ def test_renewal_is_due_within_30_days():
     assert not ks.renew_due(now + dt.timedelta(days=30, seconds=1), now)
 
 
+# The file is named after the day in Warsaw: 22:30 UTC is still the same day there in winter (+1 h) and the next one in summer (+2 h).
+@pytest.mark.parametrize("now,tag", [("2027-01-15T23:30", "2027-01-24"), ("2027-07-15T23:30", "2027-07-25")])
 def test_renew_writes_a_successor_next_to_the_old_pair_and_never_overwrites(tmp_path, seller_env, monkeypatch,
-                                                                          capsys):
-    keydir = seller_env(days=10)
+                                                                          capsys, now, tag):
+    now = dt.datetime.fromisoformat(now).replace(tzinfo=UTC)
+    monkeypatch.setattr(ks, "utcnow", lambda: now)
+    keydir = seller_env(days=10, start=now - dt.timedelta(hours=1))
     old = {p.name: p.read_bytes() for p in keydir.iterdir()}
     fake = install(monkeypatch, FakeKsef())
     assert ks.main(["cert", "renew"]) == 0
@@ -354,7 +358,6 @@ def test_renew_writes_a_successor_next_to_the_old_pair_and_never_overwrites(tmp_
     old_cert = x509.load_pem_x509_certificate(old["agent.crt"])
     start = ks.successor_valid_from(old_cert.not_valid_after_utc)
     assert fake.enroll_body["validFrom"] == ks.iso(start) and fake.enroll_body["certificateType"] == "Authentication"
-    tag = (start + dt.timedelta(hours=2)).date().isoformat()
     new_key, new_crt = keydir / f"agent.from-{tag}.key", keydir / f"agent.from-{tag}.crt"
     assert result["key_file"] == new_key.name and result["cert_file"] == new_crt.name
     assert {p.name: p.read_bytes() for p in keydir.iterdir() if p.name in old} == old

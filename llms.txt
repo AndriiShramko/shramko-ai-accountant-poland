@@ -11,8 +11,8 @@ The engine computes every number; a language model never does arithmetic. The ta
 - [Warnings](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/docs/warnings.md): not tax advice, who signs and pays, when the agent refuses a final close
 
 ## For the agent of any JDG owner or accountant
-- [Guide](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/skills/jdg-accounting/SKILL.md): how to answer accounting questions of a Polish JDG with checked rules; its `references/` cover the month, KSeF, VAT and JPK_V7M, VAT-UE, PIT, ZUS, deadlines, corrections, the year
-- [Names of the rules](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/kb/titles.yaml): every rule and year value in Polish, English, Ukrainian and Russian
+- [Guide](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/skills/jdg-accounting/SKILL.md): how to answer accounting questions of a Polish JDG with checked rules; its `references/` cover the month, KSeF, VAT and JPK_V7M, VAT-UE and OSS, PIT, ZUS, deadlines and quarterly settlement, corrected invoices, late papers, unpaid invoices, split payment, refunds, a suspended business, the year
+- [Names of the rules](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/kb/titles.yaml): every rule and year value in Polish, English, Spanish, Ukrainian and Russian
 - [Questions and answers](https://github.com/AndriiShramko/shramko-ai-accountant-poland/blob/main/kb/answers.yaml): what people ask most, each answer built from rules
 - [Live connection](https://skills.flyreelstudio.eu): the same base as a remote MCP server, sign-in with an e-mail
 

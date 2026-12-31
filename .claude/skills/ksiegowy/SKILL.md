@@ -81,7 +81,7 @@ Every legal deadline lives in the owner's calendar, so nothing depends on memory
 - Title starts with «🔴 ПОСЛЕДНИЙ ДЕНЬ». The date is the legal last day after the working-day shift, from `calendar_pl`, never typed by hand.
 - Description, 3–5 lines: what to file or pay; the steps (sign and submit 2 working days early, record the UPO); the consequence (interest per day late; for JPK_V7M and VAT-UE the petty fiscal offence, and the option of a correction or czynny żal before the authority acts); accounts only as a link to the secrets note.
 - Reminders 3 days, 1 day and 1 hour before.
-- List events with «ПОСЛЕДНИЙ ДЕНЬ» in the window first and create only what is missing. An event is deleted only on the owner's word; a finished filing is retitled «✅ сдано — UPO …».
+- List events with «ПОСЛЕДНИЙ ДЕНЬ» in the window first and create only what is missing. An event is deleted only on the owner's word; a finished filing is retitled «✅ сдано — UPO …». A task done on its day is retitled so the first words say it is done and the one thing left is named as a single action with its form and deadline («sign with a pen, no deadline»); «waits for signature» alone reads as undone.
 - Refresh at the start of each month and at each close, for the next 60 days.
 - `calendar_pl` covers ZUS, PIT, KPiR entries, JPK with VAT and VAT-UE, PIT-36 with JPK_PKPIR, the DRA for January with the Mały ZUS Plus data, the DRA for April with the annual health settlement, and spis z natury. The RWS day comes with `--rws <YYYY-MM>`. A day for documents to an accountant is an internal date of the agreement with him, not a statutory one.
 

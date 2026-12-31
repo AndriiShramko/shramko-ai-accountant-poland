@@ -4,7 +4,7 @@ description: "Что платить и сдавать по JDG сейчас: ZUS
 metadata:
   owner: andrii
   status: active
-  version: "0.6.0"
+  version: "0.6.1"
   last_verified: "none"
   verify_result: "none"
   tested_models: "none"
@@ -92,8 +92,17 @@ When a step needs the owner (bank, eZUS, e-Urząd Skarbowy, KSeF token, signatur
 - The page is in front of all windows, and a screenshot proves it, before the owner hears about it.
 - A payment or a signature is prepared completely; the owner confirms once.
 
+## Keep this base current
+This repository is public, and other people's agents work from it. Whatever a task finds that holds for any JDG goes into it in the same task, not later:
+- a rule of law that changed, was verified or was missing: the rulebook entry with the quote of the primary source and a test;
+- an error of the engine or of a skill: the fix with a regression test;
+- a new procedure (an inventory, a change of the ZUS code, a new form): the step in the skill that owns it;
+- the numbers of a new year, from the act or notice that sets them.
+
+Work goes on a `work/<topic>` branch from `origin/main`, through a pull request and the required checks. Before every push the privacy scan runs and the whole diff is read by eye: no name, tax or personal identifier, address, account, amount, client, accountant, bank, date of the owner's events or words of the owner. Those stay in the owner's private notes; only the general rule is published. Something personal already in `main` is removed at once by a new pull request.
+
 ## Check the result
-The report is done when every amount has a source and a rule, `$KS rules period` was read, and the first line says either «ТРЕБУЕТ ВНИМАНИЯ» with the step or that nothing is due.
+The report is done when every amount has a source and a rule, `$KS rules period` was read, and the first line says either «ТРЕБУЕТ ВНИМАНИЯ» with the step or that nothing is due. Its last line says «base: PR N» or «base: nothing general» (section above).
 
 ## Pitfalls
 - `ledger status` knows only what entered the ledger. A month kept elsewhere is absent from it, so an empty line is not proof of an unfiled month; the status note holds the rest.

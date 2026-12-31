@@ -21,3 +21,4 @@ Only general lessons, one line each, written as a rule for any JDG and not as so
 - What a session cannot reach (ledger, bank, NBP) is named before the first amount, so that a partial view is not read as the whole.
 - Every real action (filing, payment, letter, invoice, report to act on) first passes the law gate: rule per claim verified in the source, no unreviewed changes, the step is required at all, lessons read; the result line goes into the report.
 - A calendar deadline is worked by the agent on its day; the owner is called only for the step that needs his hands, never used as the reminder.
+- A finding that holds for any JDG is closed only when its general form is in this public repository (rule with source and test, skill step, fix); the diff is read for personal data before the push, and the story stays in the owner's private notes.

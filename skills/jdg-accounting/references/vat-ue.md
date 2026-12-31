@@ -44,6 +44,7 @@ The day of the VAT and the information on the vehicle: `vat.vehicle_from_eu.unti
 ## A mistake or a delay
 - A wrong list is corrected with the form VAT-UEK, for the month where the mistake is.
 - A forgotten list is sent as soon as it is found.
+- Goods sold (WDT) were missing or wrong in the list: the zero rate is lost unless the seller properly explains the failure in writing to the head of the tax office. The explanation goes together with the list or the correction: `vat.ue.wdt_zero_rate`.
 - What the law says about it: `kks.vat_ue_late`, `kks.vat_ue_false`.
 - The order of the steps: [fix-an-error.md](fix-an-error.md).
 

@@ -107,6 +107,11 @@ rules:
     source: "Ustawa o VAT, art. 100 ust. 1 i 3 (Dz.U. 2026 poz. 1263)"
     quote: "w terminie do 25. dnia miesiąca następującego po miesiącu, w którym: 1) powstał obowiązek podatkowy z tytułu dokonania transakcji, o których mowa w ust. 1 pkt 1–4"
     used_by: [ksiegowy-deklaracje]
+  - rule_id: vat.ue.wdt_zero_rate
+    checked: 2026-12-31
+    source: "Ustawa o VAT, art. 42 ust. 1, 1a i 2, art. 100 ust. 1 pkt 1, ust. 3 pkt 1 i ust. 8 oraz art. 101 (Dz.U. 2026 poz. 1263)"
+    quote: "Stawka podatku, o której mowa w ust. 1, nie ma zastosowania, jeżeli: 1) podatnik nie dopełnił obowiązku, o którym mowa w art. 100 ust. 1 pkt 1 lub ust. 3 pkt 1, lub 2) złożona informacja podsumowująca nie zawiera prawidłowych danych dotyczących wewnątrzwspólnotowych dostaw towarów zgodnie z wymogami, o których mowa w art. 100 ust. 8 – chyba że podatnik należycie na piśmie wyjaśnił uchybienie naczelnikowi urzędu skarbowego (...) W przypadku stwierdzenia jakichkolwiek błędów w złożonej informacji podsumowującej podmiot, który złożył informację podsumowującą, jest obowiązany złożyć niezwłocznie korektę tej informacji"
+    used_by: []
   - rule_id: vat.exemption_started_during_year
     source: "Ustawa o VAT, art. 113 ust. 9 (Dz.U. 2026 poz. 1263)"
     quote: "rozpoczynającego w trakcie roku podatkowego wykonywanie czynności określonych w art. 5, jeżeli przewidywana przez niego wartość sprzedaży nie przekroczy, w proporcji do okresu prowadzonej działalności gospodarczej w roku podatkowym, kwoty określonej w ust. 1"

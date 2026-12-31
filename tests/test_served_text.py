@@ -28,12 +28,18 @@ spec.loader.exec_module(scan)
 
 # Schemas of the Ministry of Finance, byte for byte: they have comments and long lines of their own. A new version: a new sum here.
 OFFICIAL = {
-    "JPK_V7M_3.xsd": "1870324001ba1318f0535841b963571e970b45ef32ba5ca3d433f0dc5da412df",
-    "KodyKrajow_v13-0E.xsd": "a9a531883c0c35d38e8ad619d1042830affa17fd464f97fbbae8d8fa17d2e553",
-    "KodyUrzedowSkarbowych_v8-0E.xsd": "af27f583ea1ceb44ed37e0ec0d9bfdf2bfda74aadd5841ccbf0fc241175c2e91",
-    "StrukturyDanych_v12-0E.xsd": "01c45f7515f46cfa9bec843feef1409c126af3bee4d4e25f0325ae6323a9d512",
+    "JPK_V7M_3/JPK_V7M_3.xsd": "1870324001ba1318f0535841b963571e970b45ef32ba5ca3d433f0dc5da412df",
+    "JPK_V7M_3/KodyKrajow_v13-0E.xsd": "a9a531883c0c35d38e8ad619d1042830affa17fd464f97fbbae8d8fa17d2e553",
+    "JPK_V7M_3/KodyUrzedowSkarbowych_v8-0E.xsd": "af27f583ea1ceb44ed37e0ec0d9bfdf2bfda74aadd5841ccbf0fc241175c2e91",
+    "JPK_V7M_3/StrukturyDanych_v12-0E.xsd": "01c45f7515f46cfa9bec843feef1409c126af3bee4d4e25f0325ae6323a9d512",
+    "VAT_UE_5/VAT_UE_5.xsd": "26ef2a26f17754f522531521d483a0a6644e6e97b58ab71a21d217ceaba5b2f7",
+    "VAT_UE_5/ElementarneTypyDanych_v6-0E.xsd": "6dde449a89e2515d622ae23c0804d08d5e1c1fcd2b51ef5c342314744e7e9886",
+    "VAT_UE_5/KodyKrajowUE_v3-0E.xsd": "443b082a889f9569beaef52219e8021366f86989b1b79ca57b5adc08a1d2fd25",
+    "VAT_UE_5/KodyKrajow_v6-0E.xsd": "3a722259838c9d09c331687e17f93f4e61e90a8f6b9bdf3195d9627fc2a4b70b",
+    "VAT_UE_5/KodyUrzedowSkarbowych_v6-0E.xsd": "e6c8f205620ae9f84a468f5f61bd78c332e0a37f8af462d2bab6cf6eb06b8e48",
+    "VAT_UE_5/StrukturyDanych_v6-0E.xsd": "9102df97681d999091dcc2ae523497de9b65a6933078552192e92fd8d5ab2a08",
 }
-SCHEMAS = "rulebook/pl/schemas/JPK_V7M_3/"
+SCHEMAS = "rulebook/pl/schemas/"
 
 
 

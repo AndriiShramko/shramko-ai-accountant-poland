@@ -308,10 +308,50 @@ def test_an_empty_field_of_yaml_is_not_an_answer(tmp_path):
 @pytest.mark.parametrize("source,where", [
     ("program", "ledger status, 2026"), ("papers", "our own ledger, returns, 2026"), ("program", "shramko_ksiegowy, returns, 2026"), ("program", "$KS status, 2026"),
     ("program", "nasz program, 2026"), ("papers", "наш учёт, 2026"), ("mail", "ledger, 2026, words UPO"),
+    ("papers", "notes of the owner, 2026"), ("papers", "the owner’s notes, 2026"), ("papers", "knowledge base, folder 2026"), ("papers", "notatki właściciela, 2026"),
+    ("program", "baza wiedzy, 2026"), ("papers", "заметки владельца, 2026"), ("papers", "база знаний, 2026"), ("papers", "нотатки власника, 2026"),
 ])
 def test_our_own_ledger_is_no_side_under_any_source(tmp_path, source, where):
     # It holds what we entered: a return the previous accountant sent is not in it.
     assert "our own ledger" in _said(_absent(tmp_path, PORTAL, {**MAIL, "source": source, "where": where}))
+
+
+@pytest.mark.regression
+@pytest.mark.parametrize("source,where", [
+    ("program", "our books at the previous accountant, 2026"), ("program", "our records kept by the accounting bureau, 2026"),
+    ("papers", "nasze księgi u poprzedniej księgowej, 2026"), ("papers", "наши книги у бухгалтера, 2026"),
+])
+def test_our_books_at_the_accountant_are_the_side_of_the_accountant(tmp_path, source, where):
+    assert findings.check_finding(_absent(tmp_path, PORTAL, {**MAIL, "source": source, "where": where})) == []
+    ours = where.split(" at ")[0].split(" kept ")[0].split(" u ")[0].split(" у ")[0] + ", 2026"
+    assert "our own ledger" in _said(_absent(tmp_path, PORTAL, {**MAIL, "source": source, "where": ours})), ours
+
+
+def test_notes_of_the_accountant_are_not_ours(tmp_path):
+    for where in ("notes of the previous accountant, 2026", "notatki poprzedniej księgowej, 2026", "заметки бухгалтера, 2026"):
+        assert findings.check_finding(_absent(tmp_path, PORTAL, {**MAIL, "source": "papers", "where": where})) == [], where
+
+
+@pytest.mark.regression
+def test_a_list_of_the_office_is_an_empty_place_and_no_reason(tmp_path):
+    f = _absent(tmp_path, absence=False)
+    for reason in ("the report of the office is held as a document and read", "the list of sent documents is held", "the office's report is held",
+                   "a list of documents sent, a file", "raport podatnika, dokument", "lista wysłanych dokumentów, plik", "отчёт налоговой, документ", "список отправленных документов, файл",
+                   "список надісланих документів, файл"):
+        for verdict in (f["verdict"], "match"):
+            assert "absence_reason that names the document" in _said({**f, "verdict": verdict, "absence_reason": reason}), reason
+    for reason in ("the letter of the tax office is held", "the list of sent invoices is held", "lista wysłanych faktur, plik", "list wysłany do biura, dokument", "the report of the accountant, a document",
+                   "the statement of the bank is held, a document"):
+        assert findings.check_finding({**f, "absence_reason": reason}) == [], reason
+
+
+@pytest.mark.regression
+def test_the_skill_reports_a_note_as_it_stands_and_an_open_in_its_own_words():
+    # The OPEN line speaks to the agent («do not act, do not pass on») and leaves the places empty.
+    from pathlib import Path
+    text = (Path(__file__).resolve().parents[1] / ".claude/skills/ksiegowy/SKILL.md").read_text(encoding="utf-8")
+    assert "A NOTE line goes into the report word for word" in text and "NOTE and OPEN" not in text
+    assert "for every OPEN line the gate prints, write `I do not see it in <place>, still looking in <place>` with the places filled in" in text
 
 
 @pytest.mark.regression

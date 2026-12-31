@@ -188,12 +188,23 @@ PORTAL = re.compile(_PORTAL)
 IN_PORTAL = re.compile(rf"\b(?:on|in|inside|at|na|w|we|в|во|на|у|tab|zakladk\w*|вкладк\w*|skrzynk\w*|mailbox|inbox)\s+(?:(?:of|the|a|same|tax|this|tym|samym|том|же|этом)\s+){{0,3}}(?:{_PORTAL})")
 OFFICE_PLACE = re.compile(rf"{_SITE}|\bzus\b|\bksef\b|\bvies\b|\bceidg\b|tax office|urz[ae]d\w* skarbow|mikrorachun|\be-?dorecz"
                           r"|bial\w+ lis[tc]|white ?list|бел\w+ спис|wykaz\w* podatnik")
-# The ledger of this engine: what we entered ourselves, whatever the check calls it. The ledger of the accountant is not it.
+# The ledger of this engine: what we entered ourselves, whatever the check calls it. The ledger of the accountant is not it,
+# nor are «our books at the previous accountant». The owner's notes and the knowledge base are ours too.
+_AT_ACCOUNTANT = r"(?! (?:at|with|of|kept by|held by|u|у|в) (?:\w+ ){0,2}?(?:accountant|accounting|bureau|ksiegow|biur|бухгалт|бюро))"
 _LEDGER = r"(?<!accountant's )(?<!accountants' )(?<!bureau's )\bledger(?! (?:\w+ )?(?:of|kept by) (?:\w+ ){0,2}?(?:accountant|accounting|bureau))"
 OURS = re.compile(
-    rf"{_LEDGER}|shramko|\$ks\b|\b(?:this|our|own|the) engine\b|\bthis (?:program|tool)\b|\bour (?:own )?(?:program|books?|records?)\b"
-    r"|\bnasz\w* (?:\w+ )?(?:program|ksieg|ewidencj)|\bнаш\w* (?:\w+ )?(?:программ|програм|учет|облік|книг|реестр)")
-EMPTY_PLACE = re.compile(rf"{_PORTAL}|{_LEDGER}")          # as the reason of an `absence: no`; a result computed by the engine is a reason
+    rf"{_LEDGER}|shramko|\$ks\b|\b(?:this|our|own|the) engine\b|\bthis (?:program|tool)\b"
+    r"|(?:\bour (?:own )?(?:program|books?|records?)|\bnasz\w* (?:\w+ )?(?:program|ksieg|ewidencj)\w*"
+    rf"|\bнаш\w* (?:\w+ )?(?:программ|програм|учет|облік|книг|реестр)\w*)\b{_AT_ACCOUNTANT}"
+    r"|knowledge base|\bbaz\w* wiedzy|\bбаз\w* знан|\bnotes? of the owner|\bowner's (?:own )?notes?\b"
+    r"|\b(?:notatk|заметк|нотатк)\w*\b(?! (?:\w+ )?(?:ksiegow|biur|бухгалт))")
+# A report or a list of the office, a list of what was sent: held as a paper or not, what is not on it proves nothing.
+_LISTED = (r"\b(?:report|list|statement|extract)s? (?:of|from) (?:the )?(?:returns\b|(?:sent|submitted|filed) (?:documents|returns|forms|declarations)|(?:documents|forms) (?:sent|submitted|filed))"
+           r"|\b(?:report|list)s? (?:of|from) (?:the )?(?:tax )?office\b|\boffice(?:'s)? (?:report|list)\b"
+           r"|\braport\w* (?:z )?(?:podatnik|urzed)|\blis(?:ta|ty|te|cie) (?:wyslanych|zlozonych)\b(?! faktur)"
+           r"|\b(?:отчет|список|списк)\w* налоговой\b|\bзвіт\w* податкової\b|\bспис\w* (?:отправленн|поданн|надіслан|поданих)\w*\b(?! (?:счет|фактур|рахун))")
+# As the reason of an `absence: no`; a result computed by the engine is a reason.
+EMPTY_PLACE = re.compile(rf"{_PORTAL}|{_LEDGER}|{_LISTED}")
 
 
 def _is_error(verdict) -> bool:
@@ -262,7 +273,7 @@ def _check_place(check: dict) -> str:
         return "no «found» (write «nothing» when nothing was found)"
     place, own = _place(check), source not in OFFICE
     if source != "ledger" and OURS.search(place):
-        return "where names our own ledger or program: it holds only what we entered and counts for neither side; search the mail, papers or program of whoever would have done it"
+        return "where names our own ledger, program or notes: it holds only what we entered and counts for neither side; search the mail, papers or program of whoever would have done it"
     if source in DOER | {"bank_statement"} and PORTAL.search(place) and not OWN_PLACE.search(place) or source in DOER and IN_PORTAL.search(place):
         return f"where names a portal, not {source}: a portal is the side of the office under any name"
     if source in DOER and not OWN_PLACE.search(place) and not WHOSE.search(place):
@@ -288,7 +299,7 @@ def check_absence(f: dict) -> list[str]:
             return []
         problems = []
         if EMPTY_PLACE.search(reason) or not HELD.search(NO_THING.sub("", reason)):
-            problems.append("absence: no needs an absence_reason that names the document you hold or the result computed; a portal, a history of returns or the ledger that "
+            problems.append("absence: no needs an absence_reason that names the document you hold or the result computed; a portal, a report or list of the office, a history of returns or the ledger that "
                             "shows nothing is an empty place: write absence with what and two checks")
         if f.get("verdict") != "match" and _part(f, "refuted").get("result") != "stands":
             problems.append(f"refuted: the claim says «{word}» of a return or a payment; absence: no needs an independent check with result stands here at every severity")

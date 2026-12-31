@@ -225,7 +225,7 @@ def check_absence(f: dict) -> list[str]:
     problems = []
     for c in checks:
         found, name = _said(c.get("found")), f"absence, {c.get('source', '?')}"
-        if c.get("result") not in RESULTS:
+        if str(c.get("result")) not in RESULTS:
             problems.append(f"{name}: result must be absent, present or not_reached")
         elif c["result"] == "present":
             problems.append(f"{name}: it is there («{found}»), the claim falls; drop the finding or write what is really wrong")
@@ -233,9 +233,9 @@ def check_absence(f: dict) -> list[str]:
             problems.append(f"{name}: found says «{found}» and result says absent; write what was not there, or result present")
     if problems or is_open:
         return problems
-    what = absence.get("what")
+    what = str(absence.get("what"))
     if what not in ABSENCE:
-        return [f"absence: what must be one of {', '.join(sorted(ABSENCE))}"]
+        return [f"absence: what must be one of {', '.join(sorted(ABSENCE))}; two of them are two findings"]
     if len(about) > 1:
         problems.append("absence: «not filed» and «not paid» are two findings, each is searched in its own places")
     elif about and what not in ABOUT[min(about)]:

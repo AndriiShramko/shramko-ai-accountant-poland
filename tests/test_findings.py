@@ -218,7 +218,7 @@ def test_a_place_nobody_reached_is_not_a_check(tmp_path, second):
 @pytest.mark.parametrize("field,value,word", [
     ("found", None, "no «found»"), ("found", " - ", "no «found»"), ("where", None, "whose mailbox"),
     ("where", "mail of the previous accountant, words UPO", "the period"), ("where", "mail of the previous accountant, 2026", "the words searched"),
-    ("result", "nothing", "result must be"), ("source", "somewhere", "source must be"),
+    ("result", "nothing", "result must be"), ("result", ["absent"], "result must be"), ("source", "somewhere", "source must be"),
 ])
 def test_a_check_says_where_when_and_what(tmp_path, field, value, word):
     assert word in _said(_absent(tmp_path, PORTAL, {**MAIL, field: value}))
@@ -280,7 +280,8 @@ def test_a_false_alarm_passes_with_its_reason(tmp_path):
 
 
 @pytest.mark.regression
-@pytest.mark.parametrize("absence", [True, {}, "the portal is empty", {"what": "not_filed", "checks": ["the portal"]}, {"what": "late", "checks": [PORTAL, MAIL]}])
+@pytest.mark.parametrize("absence", [True, {}, "the portal is empty", {"what": "not_filed", "checks": ["the portal"]}, {"what": "late", "checks": [PORTAL, MAIL]},
+                                     {"what": ["not_filed", "not_paid"], "checks": [PORTAL, MAIL]}])
 def test_a_half_written_absence_gets_a_message_and_no_traceback(tmp_path, absence):
     assert "absence: w" in _said(_absent(tmp_path, absence=absence))
 
